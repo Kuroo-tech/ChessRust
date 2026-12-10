@@ -1,0 +1,290 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chessrust.invalid/spec/match-receipt.v1.schema.json",
+  "title": "match-receipt.v1.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "key_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "game_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "mode": {
+      "enum": [
+        "ai_ranked",
+        "public_ranked",
+        "friend_ranked",
+        "friend_correspondence_ranked",
+        "casual"
+      ]
+    },
+    "variant": {
+      "enum": [
+        "standard",
+        "chess960"
+      ]
+    },
+    "start_fen": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "chess960_index": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 959
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "time_control_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "policy_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "transcript_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "result": {
+      "enum": [
+        "white_win",
+        "black_win",
+        "draw",
+        "aborted",
+        "unresolved"
+      ]
+    },
+    "termination": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "rating_status": {
+      "enum": [
+        "rated",
+        "unrated",
+        "disputed"
+      ]
+    },
+    "rating_events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "before": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 4000
+          },
+          "after": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 4000
+          },
+          "delta": {
+            "type": "integer",
+            "minimum": -4000,
+            "maximum": 4000
+          },
+          "rated_games_before": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "rated_games_after": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "rating_revision_before": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "rating_revision_after": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "k": {
+            "enum": [
+              16,
+              24,
+              32
+            ]
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ]
+          }
+        },
+        "required": [
+          "account_id",
+          "before",
+          "after",
+          "delta",
+          "rated_games_before",
+          "rated_games_after",
+          "rating_revision_before",
+          "rating_revision_after",
+          "k",
+          "score"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 2
+    },
+    "committed_at": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{86}$"
+    }
+  },
+  "required": [
+    "schema_version",
+    "key_id",
+    "game_id",
+    "mode",
+    "variant",
+    "start_fen",
+    "chess960_index",
+    "time_control_id",
+    "policy_version",
+    "transcript_sha256",
+    "result",
+    "termination",
+    "rating_status",
+    "rating_events",
+    "committed_at",
+    "signature"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "rating_status": {
+            "const": "rated"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "result": {
+            "enum": [
+              "white_win",
+              "black_win",
+              "draw"
+            ]
+          },
+          "mode": {
+            "not": {
+              "const": "casual"
+            }
+          },
+          "rating_events": {
+            "minItems": 1
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "rating_events": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "rating_status": {
+            "const": "rated"
+          },
+          "mode": {
+            "const": "ai_ranked"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "rating_events": {
+            "minItems": 1,
+            "maxItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "rating_status": {
+            "const": "rated"
+          },
+          "mode": {
+            "enum": [
+              "public_ranked",
+              "friend_ranked",
+              "friend_correspondence_ranked"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "rating_events": {
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "variant": {
+            "const": "standard"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "chess960_index": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

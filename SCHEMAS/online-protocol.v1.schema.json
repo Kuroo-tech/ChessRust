@@ -1,0 +1,1178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chessrust.invalid/spec/online-protocol.v1.schema.json",
+  "title": "online-protocol.v1.schema.json",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "protocol_version": {
+          "const": 1
+        },
+        "message_type": {
+          "const": "command"
+        },
+        "command_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "game_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "kind": {
+          "enum": [
+            "ready",
+            "move",
+            "claim_draw",
+            "offer_draw",
+            "accept_draw",
+            "resign",
+            "abort",
+            "sync"
+          ]
+        },
+        "payload": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "protocol_version",
+        "message_type",
+        "command_id",
+        "game_id",
+        "expected_revision",
+        "kind",
+        "payload"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "ready"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "move"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "uci": {
+                    "type": "string",
+                    "pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$"
+                  }
+                },
+                "required": [
+                  "uci"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "claim_draw"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "proposed_uci": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "proposed_uci"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "offer_draw"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "accept_draw"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "offer_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "required": [
+                  "offer_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "resign"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "abort"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "sync"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "last_seq": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "last_seq"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol_version": {
+          "const": 1
+        },
+        "message_type": {
+          "const": "event"
+        },
+        "game_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "kind": {
+          "enum": [
+            "ready",
+            "started",
+            "move",
+            "draw_offer",
+            "draw_declined",
+            "finished",
+            "snapshot",
+            "suspended",
+            "ack",
+            "error"
+          ]
+        },
+        "payload": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "protocol_version",
+        "message_type",
+        "game_id",
+        "revision",
+        "seq",
+        "kind",
+        "payload"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "ready"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "side": {
+                    "enum": [
+                      "white",
+                      "black"
+                    ]
+                  },
+                  "ready": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "side",
+                  "ready"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "started"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "match": {
+                    "$ref": "#/$defs/match"
+                  },
+                  "clock": {
+                    "$ref": "#/$defs/clock"
+                  }
+                },
+                "required": [
+                  "match",
+                  "clock"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "move"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "ply": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "uci": {
+                    "type": "string",
+                    "pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$"
+                  },
+                  "san": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "clock": {
+                    "$ref": "#/$defs/clock"
+                  }
+                },
+                "required": [
+                  "ply",
+                  "uci",
+                  "san",
+                  "clock"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "draw_offer"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "offer_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "side": {
+                    "enum": [
+                      "white",
+                      "black"
+                    ]
+                  }
+                },
+                "required": [
+                  "offer_id",
+                  "side"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "draw_declined"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "offer_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "reason": {
+                    "enum": [
+                      "declined",
+                      "expired",
+                      "move_played",
+                      "game_finished"
+                    ]
+                  }
+                },
+                "required": [
+                  "offer_id",
+                  "reason"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "finished"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "result": {
+                    "enum": [
+                      "white_win",
+                      "black_win",
+                      "draw",
+                      "aborted",
+                      "unresolved"
+                    ]
+                  },
+                  "termination": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "rating_status": {
+                    "enum": [
+                      "rated",
+                      "unrated",
+                      "disputed"
+                    ]
+                  },
+                  "receipt_available": {
+                    "type": "boolean"
+                  },
+                  "clock": {
+                    "$ref": "#/$defs/clock"
+                  }
+                },
+                "required": [
+                  "result",
+                  "termination",
+                  "rating_status",
+                  "receipt_available",
+                  "clock"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "snapshot"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "match": {
+                    "$ref": "#/$defs/match"
+                  },
+                  "state": {
+                    "enum": [
+                      "waiting",
+                      "ready",
+                      "playing",
+                      "reconnecting",
+                      "suspended",
+                      "finished"
+                    ]
+                  },
+                  "clock": {
+                    "$ref": "#/$defs/clock"
+                  },
+                  "position_fen": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "ply": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "white_ready": {
+                    "type": "boolean"
+                  },
+                  "black_ready": {
+                    "type": "boolean"
+                  },
+                  "draw_offer_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "moves": {
+                    "type": "array",
+                    "maxItems": 4096,
+                    "items": {
+                      "$ref": "#/$defs/move"
+                    }
+                  },
+                  "page_from_ply": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "next_from_ply": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "terminal": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/finished"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "match",
+                  "state",
+                  "clock",
+                  "position_fen",
+                  "ply",
+                  "white_ready",
+                  "black_ready",
+                  "draw_offer_id",
+                  "moves",
+                  "page_from_ply",
+                  "next_from_ply",
+                  "terminal"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "suspended"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "clock": {
+                    "$ref": "#/$defs/clock"
+                  }
+                },
+                "required": [
+                  "reason",
+                  "clock"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "ack"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "command_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "disposition": {
+                    "enum": [
+                      "applied",
+                      "duplicate",
+                      "resync_required"
+                    ]
+                  },
+                  "committed_seq": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "command_id",
+                  "disposition",
+                  "committed_seq"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "error"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "command_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "code": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "retryable": {
+                    "type": "boolean"
+                  },
+                  "message": {
+                    "type": "string",
+                    "maxLength": 512
+                  }
+                },
+                "required": [
+                  "command_id",
+                  "code",
+                  "retryable",
+                  "message"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "$defs": {
+    "clock": {
+      "type": "object",
+      "properties": {
+        "white_ms": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "black_ms": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "active_side": {
+          "anyOf": [
+            {
+              "enum": [
+                "white",
+                "black"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "waiting",
+            "running",
+            "paused",
+            "finished"
+          ]
+        },
+        "correspondence_due_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "minLength": 20,
+              "maxLength": 64
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "enum": [
+            "realtime",
+            "correspondence",
+            "untimed"
+          ]
+        }
+      },
+      "required": [
+        "white_ms",
+        "black_ms",
+        "active_side",
+        "status",
+        "correspondence_due_at",
+        "kind"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "realtime"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "white_ms": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "black_ms": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "correspondence_due_at": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "white_ms": {
+                "type": "null"
+              },
+              "black_ms": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "untimed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "correspondence_due_at": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "correspondence"
+              },
+              "status": {
+                "const": "running"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "correspondence_due_at": {
+                "type": "string",
+                "format": "date-time",
+                "minLength": 20,
+                "maxLength": 64
+              }
+            }
+          }
+        }
+      ]
+    },
+    "move": {
+      "type": "object",
+      "properties": {
+        "ply": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "uci": {
+          "type": "string",
+          "pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$"
+        },
+        "san": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "clock": {
+          "$ref": "#/$defs/clock"
+        }
+      },
+      "required": [
+        "ply",
+        "uci",
+        "san",
+        "clock"
+      ],
+      "additionalProperties": false
+    },
+    "participant": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "kind": {
+          "enum": [
+            "human",
+            "bot",
+            "guest"
+          ]
+        },
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "handle"
+      ],
+      "additionalProperties": false
+    },
+    "match": {
+      "type": "object",
+      "properties": {
+        "variant": {
+          "enum": [
+            "standard",
+            "chess960"
+          ]
+        },
+        "start_fen": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "chess960_index": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 959
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mode": {
+          "enum": [
+            "ai_ranked",
+            "public_ranked",
+            "friend_ranked",
+            "friend_correspondence_ranked",
+            "casual"
+          ]
+        },
+        "time_control_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "policy_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "white": {
+          "$ref": "#/$defs/participant"
+        },
+        "black": {
+          "$ref": "#/$defs/participant"
+        }
+      },
+      "required": [
+        "variant",
+        "start_fen",
+        "chess960_index",
+        "mode",
+        "time_control_id",
+        "policy_version",
+        "white",
+        "black"
+      ],
+      "additionalProperties": false
+    },
+    "finished": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "enum": [
+            "white_win",
+            "black_win",
+            "draw",
+            "aborted",
+            "unresolved"
+          ]
+        },
+        "termination": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "rating_status": {
+          "enum": [
+            "rated",
+            "unrated",
+            "disputed"
+          ]
+        },
+        "receipt_available": {
+          "type": "boolean"
+        },
+        "clock": {
+          "$ref": "#/$defs/clock"
+        }
+      },
+      "required": [
+        "result",
+        "termination",
+        "rating_status",
+        "receipt_available",
+        "clock"
+      ],
+      "additionalProperties": false
+    },
+    "snapshot": {
+      "type": "object",
+      "properties": {
+        "match": {
+          "$ref": "#/$defs/match"
+        },
+        "state": {
+          "enum": [
+            "waiting",
+            "ready",
+            "playing",
+            "reconnecting",
+            "suspended",
+            "finished"
+          ]
+        },
+        "clock": {
+          "$ref": "#/$defs/clock"
+        },
+        "position_fen": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "ply": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "white_ready": {
+          "type": "boolean"
+        },
+        "black_ready": {
+          "type": "boolean"
+        },
+        "draw_offer_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "moves": {
+          "type": "array",
+          "maxItems": 4096,
+          "items": {
+            "$ref": "#/$defs/move"
+          }
+        },
+        "page_from_ply": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "next_from_ply": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "terminal": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/finished"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "match",
+        "state",
+        "clock",
+        "position_fen",
+        "ply",
+        "white_ready",
+        "black_ready",
+        "draw_offer_id",
+        "moves",
+        "page_from_ply",
+        "next_from_ply",
+        "terminal"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

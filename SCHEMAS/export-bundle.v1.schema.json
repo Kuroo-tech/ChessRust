@@ -1,0 +1,1077 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chessrust.invalid/spec/export-bundle.v1.schema.json",
+  "title": "export-bundle.v1.schema.json",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "const": "manifest"
+        },
+        "snapshot_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "created_at": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "part_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "index": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 99999
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 67108864
+              },
+              "records": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "index",
+              "bytes",
+              "records",
+              "sha256"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 100000
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "snapshot_id",
+        "created_at",
+        "part_count",
+        "parts"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "const": "part"
+        },
+        "snapshot_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99999
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/record"
+          },
+          "minItems": 0,
+          "maxItems": 100000
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "snapshot_id",
+        "index",
+        "records"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "const": "single"
+        },
+        "manifest": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "kind": {
+              "const": "manifest"
+            },
+            "snapshot_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "created_at": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "part_count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "parts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "index": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 99999
+                  },
+                  "bytes": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 67108864
+                  },
+                  "records": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                },
+                "required": [
+                  "index",
+                  "bytes",
+                  "records",
+                  "sha256"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 100000
+            }
+          },
+          "required": [
+            "schema_version",
+            "kind",
+            "snapshot_id",
+            "created_at",
+            "part_count",
+            "parts"
+          ],
+          "additionalProperties": false
+        },
+        "part": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "kind": {
+              "const": "part"
+            },
+            "snapshot_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "index": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99999
+            },
+            "records": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/record"
+              },
+              "minItems": 0,
+              "maxItems": 100000
+            }
+          },
+          "required": [
+            "schema_version",
+            "kind",
+            "snapshot_id",
+            "index",
+            "records"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "manifest",
+        "part"
+      ],
+      "additionalProperties": false
+    }
+  ],
+  "$defs": {
+    "record": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "profile",
+            "game",
+            "active_game",
+            "raw_pgn_chunk",
+            "analysis_tree",
+            "tree_node",
+            "study",
+            "puzzle",
+            "fsrs_event",
+            "fsrs_schedule",
+            "review_report",
+            "review_checkpoint",
+            "setting",
+            "bot_roster",
+            "bot_reference",
+            "favorite",
+            "peer_session",
+            "peer_envelope",
+            "server_receipt",
+            "competition",
+            "record_chunk"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "data": {
+          "type": "object"
+        },
+        "record_version": {
+          "const": 1
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "revision",
+        "data",
+        "record_version"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "profile"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_profile"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "game"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_game"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "active_game"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_active_game"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "raw_pgn_chunk"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_raw_pgn_chunk"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "analysis_tree"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_analysis_tree"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "tree_node"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_tree_node"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "study"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_study"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "puzzle"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_puzzle"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "fsrs_event"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_fsrs_event"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "fsrs_schedule"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_fsrs_schedule"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "review_report"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_review_report"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "review_checkpoint"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_review_checkpoint"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "setting"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_setting"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "bot_roster"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_bot_roster"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "bot_reference"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_bot_reference"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "favorite"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_favorite"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "peer_session"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_peer_session"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "peer_envelope"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_peer_envelope"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "server_receipt"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_server_receipt"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "competition"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_competition"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "record_chunk"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_record_chunk"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "data_profile": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "data_game": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "variant": {
+          "enum": [
+            "standard",
+            "chess960"
+          ]
+        },
+        "initial_fen": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "moves": {
+          "type": "array",
+          "maxItems": 100000
+        }
+      },
+      "required": [
+        "id",
+        "variant",
+        "initial_fen"
+      ]
+    },
+    "data_active_game": {
+      "type": "object",
+      "properties": {
+        "game_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "game_id"
+      ]
+    },
+    "data_raw_pgn_chunk": {
+      "type": "object",
+      "properties": {
+        "game_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "bytes_base64url": {
+          "type": "string",
+          "maxLength": 349526,
+          "pattern": "^[A-Za-z0-9_-]*$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "game_id",
+        "index",
+        "bytes_base64url",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "data_analysis_tree": {
+      "type": "object",
+      "properties": {
+        "game_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "root_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "root_id"
+      ]
+    },
+    "data_tree_node": {
+      "type": "object",
+      "properties": {
+        "node_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "uci": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "node_id",
+        "parent_id"
+      ]
+    },
+    "data_study": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "initial_fen": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "analysis_tree_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "initial_fen",
+        "analysis_tree_id"
+      ]
+    },
+    "data_puzzle": {
+      "type": "object",
+      "properties": {
+        "puzzle_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "puzzle_id"
+      ]
+    },
+    "data_fsrs_event": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "puzzle_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "attempt_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "minLength": 20,
+          "maxLength": 64
+        },
+        "rating": {
+          "enum": [
+            "Again",
+            "Hard",
+            "Good",
+            "Easy"
+          ]
+        },
+        "scheduler_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "hint_used": {
+          "type": "boolean"
+        },
+        "correctness": {
+          "type": "boolean"
+        },
+        "source": {
+          "enum": [
+            "scheduled",
+            "manual"
+          ]
+        }
+      },
+      "required": [
+        "event_id",
+        "puzzle_id",
+        "attempt_id",
+        "timestamp",
+        "rating",
+        "scheduler_version",
+        "hint_used",
+        "correctness",
+        "source"
+      ]
+    },
+    "data_fsrs_schedule": {
+      "type": "object",
+      "properties": {
+        "puzzle_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "due_at": {
+          "type": "string",
+          "format": "date-time",
+          "minLength": 20,
+          "maxLength": 64
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "puzzle_id",
+        "due_at",
+        "version"
+      ]
+    },
+    "data_review_report": {
+      "type": "object",
+      "properties": {
+        "game_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "game_id"
+      ]
+    },
+    "data_review_checkpoint": {
+      "type": "object",
+      "properties": {
+        "game_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "game_id"
+      ]
+    },
+    "data_setting": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "key"
+      ]
+    },
+    "data_bot_roster": {
+      "type": "object",
+      "properties": {
+        "roster_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "roster_version"
+      ]
+    },
+    "data_bot_reference": {
+      "type": "object",
+      "properties": {
+        "bot_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "bot_id"
+      ]
+    },
+    "data_favorite": {
+      "type": "object",
+      "properties": {
+        "bot_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "bot_id"
+      ]
+    },
+    "data_peer_session": {
+      "type": "object",
+      "properties": {
+        "game_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "game_id"
+      ]
+    },
+    "data_peer_envelope": {
+      "$ref": "https://chessrust.invalid/spec/signed-envelope.v1.schema.json"
+    },
+    "data_server_receipt": {
+      "$ref": "https://chessrust.invalid/spec/match-receipt.v1.schema.json"
+    },
+    "data_competition": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "data_record_chunk": {
+      "type": "object",
+      "properties": {
+        "owner_type": {
+          "enum": [
+            "profile",
+            "game",
+            "active_game",
+            "analysis_tree",
+            "tree_node",
+            "study",
+            "puzzle",
+            "fsrs_event",
+            "fsrs_schedule",
+            "review_report",
+            "review_checkpoint",
+            "setting",
+            "bot_roster",
+            "bot_reference",
+            "favorite",
+            "peer_session",
+            "competition"
+          ]
+        },
+        "owner_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "bytes_base64url": {
+          "type": "string",
+          "maxLength": 349526,
+          "pattern": "^[A-Za-z0-9_-]*$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "owner_type",
+        "owner_id",
+        "index",
+        "bytes_base64url",
+        "sha256"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
