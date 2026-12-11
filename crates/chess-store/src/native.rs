@@ -33,3 +33,27 @@ pub fn read_probe(path: &Path) -> Result<Option<String>, Box<dyn Error>> {
         .get(chess_core::PROBE_KEY)?
         .map(|guard| guard.value().to_owned()))
 }
+
+use crate::ProfileUpdate;
+use chess_core::universe::{OpponentProfiles, PROFILE_KEY};
+
+pub fn profiles(
+    database: &Database,
+    update: Option<ProfileUpdate<'_>>,
+) -> Result<OpponentProfiles, Box<dyn Error>> {
+    let transaction = database.begin_write()?;
+    let profiles = {
+        let mut table = transaction.open_table(TABLE)?;
+        let mut profiles = match table.get(PROFILE_KEY)? {
+            Some(value) => OpponentProfiles::decode(value.value())?,
+            None => OpponentProfiles::default(),
+        };
+        if let Some(update) = update {
+            update.apply(&mut profiles)?;
+            table.insert(PROFILE_KEY, profiles.encode()?.as_str())?;
+        }
+        profiles
+    };
+    transaction.commit()?;
+    Ok(profiles)
+}

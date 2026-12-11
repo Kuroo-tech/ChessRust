@@ -16,6 +16,8 @@ pub fn mount() {
         spawn_local(async move {
             storage.set(chess_store::web::probe().await.unwrap_or("error"));
         });
+        let arena_active = RwSignal::new(false);
+        let opponent_decision = RwSignal::new(None);
         let handle = clock.and_then(|clock| {
             Client::mount(clock, move |event| match event {
                 Notice::Ready(ms) => {
@@ -38,7 +40,10 @@ pub fn mount() {
                             .unwrap_or_else(|| "Terminal position".into()),
                     );
                 }
-                Notice::Practice(decision) => {
+                Notice::Practice(id, decision) if id != "local-position" => {
+                    opponent_decision.set(Some((id, decision)));
+                }
+                Notice::Practice(_, decision) => {
                     status.set("Practice decision".into());
                     result.set(match decision.action {
                         worker::BotAction::Play { r#move } => r#move,
@@ -67,6 +72,9 @@ pub fn mount() {
         let start = {
             let handle = handle.clone();
             move |priority, practice: bool| {
+                if arena_active.get_untracked() {
+                    return;
+                }
                 let Some(handle) = handle.as_ref() else {
                     return;
                 };
@@ -124,7 +132,11 @@ pub fn mount() {
                 );
             }
         };
+        let arena_worker = handle.clone();
         let invalidate = move || {
+            if arena_active.get_untracked() {
+                return;
+            }
             if let Some(handle) = &handle {
                 Client::stop(handle);
             }
@@ -168,6 +180,7 @@ pub fn mount() {
                 <output id="search-result">{result}</output>
                 <output id="ui-ms" hidden>{ready_at}</output>
                 <output id="worker-ms" hidden>{elapsed}</output>
+                {crate::opponents::view(arena_worker, arena_active, opponent_decision)}
             </main>
         }
     });

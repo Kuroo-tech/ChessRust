@@ -4,6 +4,7 @@ mod eval;
 mod matchmaking;
 mod policy;
 mod search;
+pub mod universe;
 pub mod worker;
 
 pub use eval::*;

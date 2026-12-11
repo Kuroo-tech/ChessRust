@@ -1,6 +1,8 @@
 //! Local Leptos CSR feasibility page.
 
 #[cfg(all(feature = "web", target_arch = "wasm32"))]
+mod opponents;
+#[cfg(all(target_arch = "wasm32", feature = "web"))]
 mod web;
 #[cfg(all(feature = "web", target_arch = "wasm32"))]
 mod worker_client;

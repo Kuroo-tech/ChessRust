@@ -10,6 +10,7 @@ mod rating;
 mod record;
 mod search_position;
 mod tree;
+pub mod universe;
 mod variant;
 pub mod worker;
 

@@ -11,7 +11,7 @@ function measure(directory) {
   const workerName = files.includes('compat-worker_loader.js') ? 'compat-worker' : 'task1-worker';
   assert(files.includes(`${workerName}_loader.js`));
   const workerFiles = new Set([`${workerName}.js`, `${workerName}_loader.js`, `${workerName}_bg.wasm`]);
-  assert(files.every(name => /^(index\.html|chess-ui[-_][\w-]+\.(js|wasm))$/.test(name)
+  assert(files.every(name => /^(index\.html|chess-ui[-_][\w-]+\.(js|wasm)|opponents-[a-f0-9]+\.css)$/.test(name)
     || workerFiles.has(name)), files.join(', '));
   const measurements = files.map(name => {
     const bytes = readFileSync(join(directory, name));

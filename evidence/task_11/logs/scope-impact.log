@@ -1,0 +1,95 @@
+## work...origin/work
+ M CONTRACTS/05-engine.md
+ M Cargo.lock
+ M SCHEMAS/worker-protocol.v1.schema.json
+ M TASKS/tasks_11.md
+ M TASKS/tasks_manifest.json
+ M crates/chess-bot/src/lib.rs
+ M crates/chess-bot/src/matchmaking.rs
+ M crates/chess-bot/src/policy.rs
+ M crates/chess-bot/src/worker.rs
+ M crates/chess-core/src/lib.rs
+ M crates/chess-core/src/worker.rs
+ M crates/chess-store/src/lib.rs
+ M crates/chess-store/src/native.rs
+ M crates/chess-store/src/web.rs
+ M crates/chess-ui/Cargo.toml
+ M crates/chess-ui/src/main.rs
+ M crates/chess-ui/src/web.rs
+ M crates/chess-ui/src/worker_client.rs
+ M docs/purity-exceptions.md
+ M index.html
+ M scripts/task1-bundles.mjs
+ M src-tauri/tauri.conf.json
+?? assets/
+?? crates/chess-bot/src/universe.rs
+?? crates/chess-bot/tests/task11_universe.rs
+?? crates/chess-core/src/universe.rs
+?? crates/chess-store/tests/task11_profiles.rs
+?? crates/chess-ui/src/opponents.rs
+?? scripts/task11-assets.mjs
+?? scripts/task11-browser.py
+?? scripts/task11-evidence.py
+?? scripts/task11-gates.sh
+?? scripts/task11-platform.py
+?? scripts/task11-prerequisite.py
+ CONTRACTS/05-engine.md                 |   2 +
+ Cargo.lock                             |   1 +
+ SCHEMAS/worker-protocol.v1.schema.json |   7 +-
+ TASKS/tasks_11.md                      |   1 +
+ TASKS/tasks_manifest.json              |   3 +-
+ crates/chess-bot/src/lib.rs            |   1 +
+ crates/chess-bot/src/matchmaking.rs    |  43 +++++++++--
+ crates/chess-bot/src/policy.rs         | 136 ++++++++++++++++++++++++++++-----
+ crates/chess-bot/src/worker.rs         |   9 +--
+ crates/chess-core/src/lib.rs           |   1 +
+ crates/chess-core/src/worker.rs        |  23 +++++-
+ crates/chess-store/src/lib.rs          |  35 +++++++++
+ crates/chess-store/src/native.rs       |  24 ++++++
+ crates/chess-store/src/web.rs          |  42 ++++++++++
+ crates/chess-ui/Cargo.toml             |   3 +-
+ crates/chess-ui/src/main.rs            |   2 +
+ crates/chess-ui/src/web.rs             |  15 +++-
+ crates/chess-ui/src/worker_client.rs   |  11 ++-
+ docs/purity-exceptions.md              |   3 +
+ index.html                             |   1 +
+ scripts/task1-bundles.mjs              |   2 +-
+ src-tauri/tauri.conf.json              |   2 +-
+ 22 files changed, 325 insertions(+), 42 deletions(-)
+assets/bot-avatars/README.md
+assets/bot-avatars/basalt-heron.svg
+assets/bot-avatars/cinder-kite.svg
+assets/bot-avatars/copper-comet.svg
+assets/bot-avatars/ember-pike.svg
+assets/bot-avatars/flint-moth.svg
+assets/bot-avatars/glacier-fern.svg
+assets/bot-avatars/granite-quill.svg
+assets/bot-avatars/indigo-ford.svg
+assets/bot-avatars/ivory-tern.svg
+assets/bot-avatars/juniper-loom.svg
+assets/bot-avatars/marble-finch.svg
+assets/bot-avatars/moss-lantern.svg
+assets/bot-avatars/ochre-latch.svg
+assets/bot-avatars/opal-thimble.svg
+assets/bot-avatars/orbit-wren.svg
+assets/bot-avatars/porcelain-reef.svg
+assets/bot-avatars/prism-nettle.svg
+assets/bot-avatars/quartz-jackal.svg
+assets/bot-avatars/saffron-cairn.svg
+assets/bot-avatars/silver-vesper.svg
+assets/bot-avatars/slate-shell.svg
+assets/bot-avatars/teal-kestrel.svg
+assets/bot-avatars/umber-dune.svg
+assets/bot-avatars/velvet-rook.svg
+assets/opponents.css
+crates/chess-bot/src/universe.rs
+crates/chess-bot/tests/task11_universe.rs
+crates/chess-core/src/universe.rs
+crates/chess-store/tests/task11_profiles.rs
+crates/chess-ui/src/opponents.rs
+scripts/task11-assets.mjs
+scripts/task11-browser.py
+scripts/task11-evidence.py
+scripts/task11-gates.sh
+scripts/task11-platform.py
+scripts/task11-prerequisite.py

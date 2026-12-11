@@ -72,13 +72,7 @@ pub const TIER_SEEDS: [TierSeed; 5] = [
     },
 ];
 
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
-pub enum BotStyle {
-    #[default]
-    Balanced,
-    Tactical,
-    Quiet,
-}
+pub use chess_core::worker::PlayStyle as BotStyle;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum BotAction {
@@ -477,26 +471,17 @@ fn select(
         return Some(best_move);
     }
 
-    let phase_bias = if Square::ALL
+    let sparse = Square::ALL
         .iter()
         .filter(|&&sq| position.piece_at(sq).is_some())
         .count()
-        <= 12
-    {
-        1.1
-    } else {
-        1.2
-    };
-    let in_check = position.in_check();
+        <= 12;
     let mut weights = [0.0; crate::MAX_MULTI_PV as usize];
     for ((eval, _, mv), weight) in candidates.iter().zip(&mut weights) {
         if let Eval::Cp(cp) = eval
             && best_cp.saturating_sub(*cp) <= tier.max_drop_cp
         {
-            let bias = match (style, tactical(position, *mv), in_check) {
-                (BotStyle::Tactical, true, false) | (BotStyle::Quiet, false, false) => phase_bias,
-                _ => 1.0,
-            };
+            let bias = style_bias(position, *mv, style, sparse);
             *weight = (f64::from(*cp - best_cp) / (100.0 * temperature)).exp() * bias;
         }
     }
@@ -509,6 +494,47 @@ fn select(
         sample -= weight;
     }
     Some(best_move)
+}
+
+fn style_bias(position: &Position, mv: Move, style: BotStyle, sparse: bool) -> f64 {
+    if position.in_check() {
+        return 1.0;
+    }
+    let forcing = tactical(position, mv);
+    let (file, rank, piece, capture) = match mv {
+        Move::Ordinary { from, to } | Move::Promotion { from, to, .. } => (
+            to.file() as u8,
+            to.rank() as u8,
+            position.piece_at(from).map(|(_, piece)| piece),
+            position.piece_at(to).is_some(),
+        ),
+        Move::Castle { .. } => {
+            return match style {
+                BotStyle::Defensive => 1.24,
+                BotStyle::Quiet if sparse => 1.1,
+                BotStyle::Quiet => 1.2,
+                _ => 1.0,
+            };
+        }
+    };
+    let relative_rank = if position.side_to_move() == Color::White {
+        rank
+    } else {
+        7 - rank
+    };
+    let preferred = match style {
+        BotStyle::Tactical if forcing => return if sparse { 1.1 } else { 1.2 },
+        BotStyle::Quiet if !forcing => return if sparse { 1.1 } else { 1.2 },
+        BotStyle::Aggressive => {
+            relative_rank >= 4 || position.after(mv).is_ok_and(|next| next.in_check())
+        }
+        BotStyle::Defensive => !forcing && relative_rank <= 2,
+        BotStyle::Positional => !forcing && (2..=5).contains(&file) && (2..=5).contains(&rank),
+        BotStyle::Endgame => capture || (sparse && piece == Some(Piece::King)),
+        BotStyle::Unorthodox => matches!(file, 0 | 1 | 6 | 7),
+        _ => false,
+    };
+    if preferred { 1.24 } else { 1.0 }
 }
 
 fn order(eval: Eval, mover: Color) -> (i8, i32) {
@@ -665,6 +691,78 @@ mod tests {
             to: Square::A8,
         };
         assert_eq!(select_with(&search, tier, &mut rng), mv("a2a3"));
+    }
+
+    #[test]
+    fn roster_styles_shift_only_eligible_probabilities() {
+        let families = [
+            BotStyle::Aggressive,
+            BotStyle::Defensive,
+            BotStyle::Tactical,
+            BotStyle::Positional,
+            BotStyle::Endgame,
+            BotStyle::Unorthodox,
+        ];
+        let fen = "6k1/8/8/1p3p2/4P3/8/P7/4K2R w - - 0 1";
+        let reference = ["e4e5", "a2a3", "e4f5", "e1d2", "h1h8"];
+        let samples = 12_000;
+        for variant in [Variant::Standard, Variant::Chess960] {
+            let position = Position::from_variant_fen(variant, fen).unwrap();
+            let mut search = crate::search(
+                &SearchHistory::new(&position),
+                SearchBudget::default(),
+                || signal(0),
+            )
+            .unwrap();
+            search.lines = reference
+                .into_iter()
+                .enumerate()
+                .map(|(i, mv)| line(&position, mv, Eval::Cp(-12 * i as i32), ScoreBound::Exact))
+                .collect();
+            search.lines.extend([
+                line(&position, "a2a4", Eval::Cp(-300), ScoreBound::Exact),
+                line(&position, "h1h7", Eval::Cp(1000), ScoreBound::Lower),
+            ]);
+            let candidates = reference.map(|uci| position.parse_uci(uci).unwrap());
+            let distribution = |style| {
+                let mut rng = ChaCha8Rng::seed_from_u64(9611);
+                let mut counts = [0; 5];
+                for _ in 0..samples {
+                    let choice =
+                        select(&position, &search, TIER_SEEDS[2], 0.0, style, &mut rng).unwrap();
+                    let index = candidates
+                        .iter()
+                        .position(|mv| *mv == choice)
+                        .expect("eligible move");
+                    counts[index] += 1;
+                }
+                counts
+            };
+            let baseline = distribution(BotStyle::Balanced);
+            println!("{variant:?}, neutral | {baseline:?}");
+            for family in families {
+                let actual = distribution(family);
+                assert_ne!(actual, baseline);
+                let favored = candidates.map(|mv| style_bias(&position, mv, family, true) > 1.0);
+                let favored_count = |counts: [u32; 5]| {
+                    counts
+                        .iter()
+                        .zip(favored)
+                        .filter_map(|(&count, preferred)| preferred.then_some(count))
+                        .sum::<u32>()
+                };
+                assert!(favored_count(actual) > favored_count(baseline) + 100);
+                let mean_drop = actual
+                    .iter()
+                    .enumerate()
+                    .map(|(i, &count)| i as f64 * 12.0 * f64::from(count))
+                    .sum::<f64>()
+                    / f64::from(samples);
+                println!(
+                    "{variant:?}, {family:?} | {actual:?} | mean selected score drop {mean_drop:.2} cp"
+                );
+            }
+        }
     }
 
     #[test]

@@ -7,7 +7,7 @@ use chess_core::{Color, MonotonicMs, Position, PositionError};
 
 use crate::search::search_observed;
 use crate::{
-    BotAction, BotError, BotPolicy, BotStyle, Eval, MIN_SEARCH_MEMORY_BYTES, SCALAR_ENGINE_VERSION,
+    BotAction, BotError, BotPolicy, Eval, MIN_SEARCH_MEMORY_BYTES, SCALAR_ENGINE_VERSION,
     SCALAR_EVAL_VERSION, ScoreBound, SearchBudget, SearchHistory, SearchSignal, SearchStatus,
 };
 
@@ -130,13 +130,8 @@ pub fn execute_bot(
         .min(watchdog)
         .min(options.flag_at_ms.unwrap_or(watchdog));
     let (position, history) = replay(identity, &job.search, deadline, &mut now)?;
-    let style = match options.style {
-        worker::PlayStyle::Balanced => BotStyle::Balanced,
-        worker::PlayStyle::Tactical => BotStyle::Tactical,
-        worker::PlayStyle::Quiet => BotStyle::Quiet,
-    };
     progress(Progress::default());
-    let decision = BotPolicy::practice(options.target, style, options.seed)
+    let decision = BotPolicy::practice(options.target, options.style, options.seed)
         .decide_turn(
             crate::policy::BotTurn {
                 position: &position,

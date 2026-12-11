@@ -94,12 +94,33 @@ pub struct BotPrevious {
     pub losing_streak: u8,
 }
 
-#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum PlayStyle {
+    #[default]
     Balanced,
     Tactical,
     Quiet,
+    Aggressive,
+    Defensive,
+    Positional,
+    Endgame,
+    Unorthodox,
+}
+
+impl PlayStyle {
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::Balanced => "Balanced",
+            Self::Tactical => "Tactical",
+            Self::Quiet => "Quiet",
+            Self::Aggressive => "Aggressive",
+            Self::Defensive => "Defensive",
+            Self::Positional => "Positional",
+            Self::Endgame => "Endgame",
+            Self::Unorthodox => "Balanced / unorthodox",
+        }
+    }
 }
 
 #[derive(Debug, Serialize, Deserialize)]

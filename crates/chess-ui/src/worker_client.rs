@@ -27,7 +27,7 @@ pub(crate) enum Notice {
     Ready(f64),
     Started(Priority, Progress),
     Finished(Priority, SearchResult),
-    Practice(worker::BotResponse),
+    Practice(String, worker::BotResponse),
     Cancelled,
     Failed(&'static str),
 }
@@ -135,7 +135,9 @@ impl Client {
             client.generation += 1;
             let generation = client.generation;
             let now = client.now();
-            if let Some(options) = &mut bot {
+            if let Some(options) = &mut bot
+                && options.turn_started_ms == 0
+            {
                 options.turn_started_ms = now;
             }
             let hard_deadline = request
@@ -213,7 +215,7 @@ impl Client {
         }
         let options = WorkerOptions::new();
         options.set_type(WorkerType::Module);
-        let Ok(worker) = Worker::new_with_options("./compat-worker_loader.js", &options) else {
+        let Ok(worker) = Worker::new_with_options("/compat-worker_loader.js", &options) else {
             client.fail_link("Worker unavailable");
             return;
         };
@@ -423,8 +425,9 @@ impl Client {
                 .is_some_and(|decision| now >= decision.play_at_ms)
                 && let Some(decision) = job.decision.take()
             {
+                let game_id = std::mem::take(&mut job.identity.game_id);
                 client.active = None;
-                (client.notify)(Notice::Practice(decision));
+                (client.notify)(Notice::Practice(game_id, decision));
             } else {
                 return;
             }

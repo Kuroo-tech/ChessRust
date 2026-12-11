@@ -359,7 +359,12 @@
                     "enum": [
                       "balanced",
                       "tactical",
-                      "quiet"
+                      "quiet",
+                      "aggressive",
+                      "defensive",
+                      "positional",
+                      "endgame",
+                      "unorthodox"
                     ]
                   },
                   "seed": {

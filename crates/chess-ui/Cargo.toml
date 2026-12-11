@@ -13,8 +13,9 @@ web = ["dep:leptos", "dep:wasm-bindgen", "dep:web-sys", "dep:js-sys", "dep:chess
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 chess-core.workspace = true
+chess-bot = { path = "../chess-bot" }
 chess-store = { workspace = true, optional = true }
 js-sys = { version = "0.3", optional = true }
 leptos = { version = "=0.8.23", default-features = false, features = ["csr"], optional = true }
 wasm-bindgen = { workspace = true, optional = true }
-web-sys = { workspace = true, optional = true, features = ["Event", "MessageEvent", "Performance", "Window", "Worker", "WorkerOptions", "WorkerType"] }
+web-sys = { workspace = true, optional = true, features = ["Crypto", "History", "Location", "Event", "MessageEvent", "Performance", "Window", "Worker", "WorkerOptions", "WorkerType"] }
