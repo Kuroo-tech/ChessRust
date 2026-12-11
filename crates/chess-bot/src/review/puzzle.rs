@@ -1,6 +1,7 @@
 use std::collections::BTreeMap;
 
-use chess_core::{Color, GameId, Move, RecordHash, Variant};
+use chess_core::trainer::{PuzzleChallenge, TrainerError};
+use chess_core::{Color, GameId, Move, Position, RecordHash, Variant};
 use sha2::{Digest, Sha256};
 
 use super::{LineEvidence, MoveClass, PlyReport, ReviewJobKey};
@@ -52,6 +53,22 @@ impl Puzzle {
 
     pub fn provenance(&self) -> &[PuzzleSource] {
         &self.provenance
+    }
+
+    /// Bind an attempt to the accepted solutions of a specific Review source.
+    pub fn training_challenge(
+        &self,
+        source: &ReviewJobKey,
+        ply: usize,
+    ) -> Result<PuzzleChallenge, TrainerError> {
+        let source = self
+            .provenance
+            .iter()
+            .find(|item| item.job == *source && item.ply == ply)
+            .ok_or(TrainerError::IncorrectPuzzle)?;
+        let position = Position::from_variant_fen(self.variant, &source.root_fen)
+            .map_err(|_| TrainerError::InvalidSolutions)?;
+        PuzzleChallenge::new(self.id, position, source.solutions.clone())
     }
 
     /// Each immutable source retains its own accepted set and evidence.

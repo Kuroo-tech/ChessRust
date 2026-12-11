@@ -366,7 +366,7 @@ impl Position {
         decode_move(&self.board, mv)
     }
 
-    fn validate(&self, mv: Move) -> Result<BackendMove, PositionError> {
+    pub(crate) fn validate(&self, mv: Move) -> Result<BackendMove, PositionError> {
         let raw = encode_move(mv);
         if !self.board.is_legal(raw) || self.decode(raw) != mv {
             return Err(PositionError::IllegalMove);
