@@ -348,6 +348,20 @@ impl Position {
             && self.board.same_position(&other.board)
     }
 
+    /// FEN position fields for repetition, excluding counters and unusable en passant.
+    /// The caller must include the variant when using these fields as an identity.
+    pub fn repetition_fen(&self) -> String {
+        let fen = self.to_string();
+        let fields = fen.rsplitn(3, ' ').nth(2).unwrap_or(&fen);
+        if !has_legal_ep(&self.board)
+            && let Some((position, ep)) = fields.rsplit_once(' ')
+            && ep != "-"
+        {
+            return format!("{position} -");
+        }
+        fields.to_owned()
+    }
+
     fn decode(&self, mv: BackendMove) -> Move {
         decode_move(&self.board, mv)
     }
@@ -376,18 +390,7 @@ pub(crate) fn en_passant_square(board: &Board) -> Option<Square> {
 }
 
 pub(crate) fn repetition_hash(board: &Board, variant: Variant) -> u64 {
-    let side = board.side_to_move();
-    let legal_ep = en_passant_square(board).is_some_and(|to| {
-        let attackers = get_pawn_attacks(to, !side) & board.colored_pieces(side, Piece::Pawn);
-        attackers.into_iter().any(|from| {
-            board.is_legal(BackendMove {
-                from,
-                to,
-                promotion: None,
-            })
-        })
-    });
-    let board_hash = if legal_ep {
+    let board_hash = if has_legal_ep(board) {
         board.hash()
     } else {
         board.hash_without_ep()
@@ -396,6 +399,20 @@ pub(crate) fn repetition_hash(board: &Board, variant: Variant) -> u64 {
         Variant::Standard => board_hash,
         Variant::Chess960 => board_hash ^ 0xeac0_3c62_76e7_5a8d,
     }
+}
+
+fn has_legal_ep(board: &Board) -> bool {
+    let side = board.side_to_move();
+    en_passant_square(board).is_some_and(|to| {
+        let attackers = get_pawn_attacks(to, !side) & board.colored_pieces(side, Piece::Pawn);
+        attackers.into_iter().any(|from| {
+            board.is_legal(BackendMove {
+                from,
+                to,
+                promotion: None,
+            })
+        })
+    })
 }
 
 pub(crate) fn encode_move(mv: Move) -> BackendMove {

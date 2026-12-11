@@ -119,6 +119,14 @@ impl SearchPosition {
         self.after(compact)
     }
 
+    pub fn compact_move(&self, mv: Move) -> Result<CompactMove, PositionError> {
+        let compact = CompactMove::new(encode_move(mv));
+        if self.canonical_move(compact)? != mv {
+            return Err(PositionError::IllegalMove);
+        }
+        Ok(compact)
+    }
+
     pub fn after(&self, mv: CompactMove) -> Result<Self, PositionError> {
         let raw = mv.raw();
         let mut board = self.board.clone();

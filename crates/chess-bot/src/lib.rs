@@ -3,6 +3,7 @@
 mod eval;
 mod matchmaking;
 mod policy;
+pub mod review;
 mod search;
 pub mod universe;
 pub mod worker;

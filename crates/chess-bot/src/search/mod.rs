@@ -552,6 +552,7 @@ impl<F: FnMut() -> SearchSignal> Search<'_, F> {
         path: &Path<'_>,
         depth: u8,
         count: usize,
+        mut review: Option<&mut ReviewRoot>,
     ) -> Result<Iteration, Abort> {
         self.enter()?;
         self.age = depth;
@@ -560,12 +561,25 @@ impl<F: FnMut() -> SearchSignal> Search<'_, F> {
             let Some(mv) = self.frames[0].moves[index].mv else {
                 continue;
             };
+            if review.as_ref().is_some_and(|review| {
+                !review.restricted.is_empty() && !review.restricted.contains(&mv)
+            }) {
+                continue;
+            }
             let position = path.position.after(mv)?;
             let child = path.child(&position, self.history);
             let score = -self.visit(&child, depth - 1, Window::FULL)?;
             self.poll()?;
             let mut pv = Variation::EMPTY;
             pv.prepend(mv, &self.frames[1].pv);
+            if let Some(review) = review.as_deref_mut() {
+                review
+                    .pending
+                    .push((mv, Eval::from_score(score, path.position.side_to_move())));
+                if mv == review.played {
+                    review.pending_played = Some(RootLine { score, pv });
+                }
+            }
             iteration.add(RootLine { score, pv }, usize::from(self.budget.multi_pv));
             if iteration.claim.is_none()
                 && let Some(claim) = child.proposed_claim()
@@ -708,7 +722,7 @@ impl Evaluator {
         budget: SearchBudget,
         sample: impl FnMut() -> SearchSignal,
     ) -> Result<SearchResult, SearchError> {
-        run_search(self, history, budget, sample, |_, _| {})
+        run_search(self, history, budget, sample, |_, _| {}, None)
     }
 }
 
@@ -718,7 +732,144 @@ pub(crate) fn search_observed(
     sample: impl FnMut() -> SearchSignal,
     report: impl FnMut(u64, u8),
 ) -> Result<SearchResult, SearchError> {
-    run_search(Evaluator::default(), history, budget, sample, report)
+    run_search(Evaluator::default(), history, budget, sample, report, None)
+}
+
+struct ReviewRoot {
+    played: CompactMove,
+    restricted: Vec<CompactMove>,
+    pending_played: Option<RootLine>,
+    completed_played: Option<RootLine>,
+    pending: Vec<(CompactMove, Eval)>,
+    completed: Vec<(CompactMove, Eval)>,
+}
+
+pub(crate) struct ReviewSearch {
+    pub result: SearchResult,
+    pub played: Option<SearchLine>,
+    pub candidates: Vec<(Move, Eval)>,
+}
+
+pub(crate) fn search_review(
+    history: &SearchHistory,
+    budget: SearchBudget,
+    played: Move,
+    restricted: &[Move],
+    sample: impl FnMut() -> SearchSignal,
+) -> Result<ReviewSearch, SearchError> {
+    let compact = history
+        .root
+        .compact_move(played)
+        .map_err(SearchError::Position)?;
+    let mut review = ReviewRoot {
+        played: compact,
+        restricted: restricted
+            .iter()
+            .map(|&mv| history.root.compact_move(mv).map_err(SearchError::Position))
+            .collect::<Result<_, _>>()?,
+        pending_played: None,
+        completed_played: None,
+        pending: Vec::new(),
+        completed: Vec::new(),
+    };
+    let root = &history.root;
+    let result = run_search(
+        Evaluator::default(),
+        history,
+        budget,
+        sample,
+        |_, _| {},
+        Some(&mut review),
+    )?;
+    let played = review
+        .completed_played
+        .map(|line| {
+            Ok(SearchLine {
+                eval: Eval::from_score(line.score, result.root_side),
+                bound: ScoreBound::Exact,
+                pv: line.pv.canonical(root)?,
+            })
+        })
+        .transpose()?;
+    let candidates = review
+        .completed
+        .into_iter()
+        .map(|(mv, eval)| {
+            Ok((
+                root.canonical_move(mv).map_err(SearchError::Position)?,
+                eval,
+            ))
+        })
+        .collect::<Result<_, SearchError>>()?;
+    Ok(ReviewSearch {
+        result,
+        played,
+        candidates,
+    })
+}
+
+/// Prove a mate outcome by visiting every defense, including legal draw claims.
+/// The caller owns the work allowance. This verifier does not use TT or evaluation.
+pub(crate) fn prove_review_mate(
+    history: &SearchHistory,
+    first: Move,
+    winner: Color,
+    plies: u8,
+    mut enter: impl FnMut() -> bool,
+) -> bool {
+    fn forced(
+        history: &SearchHistory,
+        path: &Path<'_>,
+        winner: Color,
+        remaining: u8,
+        enter: &mut impl FnMut() -> bool,
+    ) -> Option<bool> {
+        if !enter() {
+            return None;
+        }
+        let position = path.position;
+        if let Some(outcome) = path.terminal(position.visit_legal_moves(|_| true)) {
+            return Some(
+                outcome.reason == TerminationReason::Checkmate && position.side_to_move() != winner,
+            );
+        }
+        let attacking = position.side_to_move() == winner;
+        if remaining == 0 || (!attacking && path.claim().is_some()) {
+            return Some(false);
+        }
+        let mut outcome = Some(!attacking);
+        position.visit_legal_moves(|mv| {
+            let Ok(next) = position.after(mv) else {
+                outcome = None;
+                return true;
+            };
+            let child = path.child(&next, history);
+            let branch = if !attacking && child.proposed_claim().is_some() {
+                Some(false)
+            } else {
+                forced(history, &child, winner, remaining - 1, enter)
+            };
+            if branch.is_none() || branch == Some(attacking) {
+                outcome = branch;
+                return true;
+            }
+            false
+        });
+        outcome
+    }
+
+    if !(1..=5).contains(&plies) || !enter() {
+        return false;
+    }
+    let root = history.root_path();
+    history.root.play(first).is_ok_and(|next| {
+        let child = root.child(&next, history);
+        // The selected root move is fixed, including when the mover is defending.
+        // A defending mover with a legal claim could avoid this outcome.
+        (history.root.side_to_move() == winner
+            || (root.claim().is_none() && child.proposed_claim().is_none()))
+            && forced(history, &child, winner, plies - 1, &mut enter) == Some(true)
+    })
 }
 
 fn run_search(
@@ -727,6 +878,7 @@ fn run_search(
     budget: SearchBudget,
     mut sample: impl FnMut() -> SearchSignal,
     mut report: impl FnMut(u64, u8),
+    mut review: Option<&mut ReviewRoot>,
 ) -> Result<SearchResult, SearchError> {
     if budget.max_depth > MAX_SEARCH_PLY
         || !(1..=MAX_MULTI_PV).contains(&budget.multi_pv)
@@ -828,7 +980,12 @@ fn run_search(
         let (count, _) = engine.frames[0].fill(root, None, true);
         engine.frames[0].order(count);
         for depth in 1..=budget.max_depth {
-            let iteration = engine.root_iteration(&path, depth, count)?;
+            let iteration = engine.root_iteration(&path, depth, count, review.as_deref_mut())?;
+            if let Some(review) = review.as_deref_mut() {
+                review.completed_played = review.pending_played.take();
+                std::mem::swap(&mut review.completed, &mut review.pending);
+                review.pending.clear();
+            }
             completed = Some(iteration);
             result.completed_depth = depth;
             report(engine.nodes, depth);
