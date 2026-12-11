@@ -1,4 +1,4 @@
-use chess_core::{Position, Variant, worker};
+use chess_core::{Position, Rating, Variant, worker};
 use leptos::{mount::mount_to_body, prelude::*, task::spawn_local};
 
 use crate::worker_client::{Client, Notice, Priority};
@@ -38,6 +38,16 @@ pub fn mount() {
                             .unwrap_or_else(|| "Terminal position".into()),
                     );
                 }
+                Notice::Practice(decision) => {
+                    status.set("Practice decision".into());
+                    result.set(match decision.action {
+                        worker::BotAction::Play { r#move } => r#move,
+                        worker::BotAction::ClaimDraw { .. } => "Claim draw".into(),
+                        worker::BotAction::AcceptDraw {} => "Accept draw".into(),
+                        worker::BotAction::Resign {} => "Resign".into(),
+                        worker::BotAction::Terminal {} => "Terminal position".into(),
+                    });
+                }
                 Notice::Cancelled => {
                     status.set("Cancelled".into());
                     result.set(String::new());
@@ -56,7 +66,7 @@ pub fn mount() {
         let variant = RwSignal::new(Variant::Standard);
         let start = {
             let handle = handle.clone();
-            move |priority| {
+            move |priority, practice: bool| {
                 let Some(handle) = handle.as_ref() else {
                     return;
                 };
@@ -71,21 +81,47 @@ pub fn mount() {
                     initial_fen: root.to_string(),
                     history: Vec::new(),
                     budget: worker::Budget {
-                        max_nodes: if priority == Priority::Play {
+                        max_nodes: if practice {
+                            20_000
+                        } else if priority == Priority::Play {
                             4000
                         } else {
                             1_500_000
                         },
-                        max_depth: if priority == Priority::Play { 4 } else { 12 },
+                        max_depth: if practice {
+                            5
+                        } else if priority == Priority::Play {
+                            4
+                        } else {
+                            12
+                        },
                         deadline_ms: None,
-                        multi_pv: 1,
+                        multi_pv: if practice { 3 } else { 1 },
                         memory_cap_bytes: (1 << 20) + (1 << 18),
                         thread_cap: 1,
                     },
                 };
                 result.set(String::new());
                 status.set("Queued".into());
-                Client::enqueue(handle, priority, "local-position".into(), root, request);
+                let bot = practice.then_some(worker::BotOptions {
+                    policy_version: worker::BOT_POLICY_VERSION,
+                    target: Rating::INITIAL,
+                    style: worker::PlayStyle::Balanced,
+                    seed: 1,
+                    turn_started_ms: 0,
+                    flag_at_ms: None,
+                    opponent_ms: None,
+                    offered_draw: false,
+                    previous: None,
+                });
+                Client::enqueue(
+                    handle,
+                    priority,
+                    "local-position".into(),
+                    root,
+                    request,
+                    bot,
+                );
             }
         };
         let invalidate = move || {
@@ -94,6 +130,7 @@ pub fn mount() {
             }
         };
         let review = start.clone();
+        let practice = start.clone();
         let edit_fen = invalidate.clone();
         let edit_variant = invalidate.clone();
 
@@ -122,8 +159,9 @@ pub fn mount() {
                     edit_fen();
                 }/>
                 <div>
-                    <button id="play" on:click=move |_| start(Priority::Play)>"Play search"</button>
-                    <button id="review" on:click=move |_| review(Priority::Review)>"Review search"</button>
+                    <button id="play" on:click=move |_| start(Priority::Play, false)>"Play search"</button>
+                    <button id="review" on:click=move |_| review(Priority::Review, false)>"Review search"</button>
+                    <button id="practice" on:click=move |_| practice(Priority::Play, true)>"AI practice move"</button>
                     <button id="stop" on:click=move |_| invalidate()>"Stop"</button>
                 </div>
                 <p id="search-status" aria-live="polite">{status}</p>

@@ -292,6 +292,7 @@ version = "0.1.0"
 dependencies = [
  "axum",
  "axum-server",
+ "chess-bot",
  "chess-core",
  "sqlx",
  "tokio",

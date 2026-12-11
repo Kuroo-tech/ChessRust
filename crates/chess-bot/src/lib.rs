@@ -2,11 +2,13 @@
 
 mod eval;
 mod matchmaking;
+mod policy;
 mod search;
 pub mod worker;
 
 pub use eval::*;
 pub use matchmaking::*;
+pub use policy::*;
 pub use search::*;
 pub fn probe(message: &str) -> String {
     if message != "task1:ping:v1" {

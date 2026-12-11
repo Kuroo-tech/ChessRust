@@ -1,6 +1,6 @@
 #[cfg(target_arch = "wasm32")]
 fn main() {
-    use chess_bot::worker::{cancelled, execute};
+    use chess_bot::worker::{cancelled, execute, execute_bot};
     use chess_core::worker::{Body, HELLO, LOADED, MESSAGE_BYTES, Message, ready_frame};
     use js_sys::JsString;
     use wasm_bindgen::{JsCast, JsValue, closure::Closure};
@@ -47,6 +47,15 @@ fn main() {
                         |progress| send(Message::new(identity.clone(), Body::Progress(progress))),
                     ) {
                         Ok(result) => Body::Result(result),
+                        Err(error) => Body::Error(error),
+                    },
+                    Body::BotTurn(job) => match execute_bot(
+                        &identity,
+                        job,
+                        || (clock.time_origin() + clock.now()) as u64,
+                        |progress| send(Message::new(identity.clone(), Body::Progress(progress))),
+                    ) {
+                        Ok(result) => Body::BotDecision(result),
                         Err(error) => Body::Error(error),
                     },
                     Body::Cancel(_) => Body::Result(cancelled()),

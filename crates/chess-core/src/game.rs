@@ -464,6 +464,14 @@ impl ChessGame {
         self.status
     }
 
+    pub fn draw_offer(&self) -> Option<Color> {
+        self.draw_offer
+    }
+
+    pub fn is_ranked(&self) -> bool {
+        self.mode == GameMode::Ranked
+    }
+
     pub fn clock(&self) -> Option<ClockState> {
         self.clock
     }

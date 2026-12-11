@@ -27,6 +27,7 @@ pub(crate) enum Notice {
     Ready(f64),
     Started(Priority, Progress),
     Finished(Priority, SearchResult),
+    Practice(worker::BotResponse),
     Cancelled,
     Failed(&'static str),
 }
@@ -37,6 +38,8 @@ struct Job {
     identity: Identity,
     request: worker::Search,
     hard_deadline: u64,
+    bot: Option<worker::BotOptions>,
+    decision: Option<worker::BotResponse>,
     sent: bool,
     progress: Progress,
 }
@@ -121,6 +124,7 @@ impl Client {
         game_id: String,
         root: Position,
         mut request: worker::Search,
+        mut bot: Option<worker::BotOptions>,
     ) {
         {
             let mut client = handle.borrow_mut();
@@ -130,11 +134,19 @@ impl Client {
             }
             client.generation += 1;
             let generation = client.generation;
+            let now = client.now();
+            if let Some(options) = &mut bot {
+                options.turn_started_ms = now;
+            }
             let hard_deadline = request
                 .budget
                 .deadline_ms
                 .unwrap_or(u64::MAX)
-                .min(client.now().saturating_add(worker::JOB_LIMIT_MS));
+                .min(now.saturating_add(worker::JOB_LIMIT_MS))
+                .min(
+                    bot.and_then(|options| options.flag_at_ms)
+                        .unwrap_or(u64::MAX),
+                );
             request.budget.deadline_ms = Some(hard_deadline);
             let job = Job {
                 priority,
@@ -147,6 +159,8 @@ impl Client {
                 request,
                 root,
                 hard_deadline,
+                bot,
+                decision: None,
                 sent: false,
                 progress: Progress::default(),
             };
@@ -307,7 +321,8 @@ impl Client {
                             return;
                         }
                         Body::Result(result)
-                            if result.runtime_profile == Profile::Compat
+                            if job.bot.is_none()
+                                && result.runtime_profile == Profile::Compat
                                 && result.engine_version == worker::ENGINE_VERSION
                                 && result.eval_version == worker::EVAL_VERSION
                                 && result.asset_version == worker::NO_ASSET
@@ -318,6 +333,21 @@ impl Client {
                         {
                             client.active = None;
                             (client.notify)(Notice::Finished(priority, result));
+                        }
+                        Body::BotDecision(decision)
+                            if job.bot.is_some_and(|options| {
+                                decision.play_at_ms >= options.turn_started_ms
+                            }) && job.decision.is_none()
+                                && decision.nodes >= job.progress.nodes
+                                && decision.completed_depth >= job.progress.completed_depth
+                                && decision.valid_for(
+                                    &job.root,
+                                    job.request.budget,
+                                    job.hard_deadline,
+                                ) =>
+                        {
+                            job.hard_deadline = decision.deadline_ms;
+                            job.decision = Some(decision);
                         }
                         Body::Error(_) => {
                             client.active = None;
@@ -381,15 +411,23 @@ impl Client {
                 return;
             }
             let now = client.now();
-            if !client
-                .active
+            let Some(job) = client.active.as_mut() else {
+                return;
+            };
+            if now >= job.hard_deadline {
+                client.abort_active();
+                (client.notify)(Notice::Failed("Search timed out"));
+            } else if job
+                .decision
                 .as_ref()
-                .is_some_and(|job| now >= job.hard_deadline)
+                .is_some_and(|decision| now >= decision.play_at_ms)
+                && let Some(decision) = job.decision.take()
             {
+                client.active = None;
+                (client.notify)(Notice::Practice(decision));
+            } else {
                 return;
             }
-            client.abort_active();
-            (client.notify)(Notice::Failed("Search timed out"));
         }
         Self::advance(handle);
     }
@@ -402,7 +440,12 @@ fn encode_search(job: &mut Job) -> Option<String> {
         history: std::mem::take(&mut job.request.history),
         budget: job.request.budget,
     };
-    Message::new(job.identity.clone(), Body::Search(request))
-        .encode()
-        .ok()
+    let body = match job.bot {
+        Some(options) => Body::BotTurn(worker::BotRequest {
+            search: request,
+            options,
+        }),
+        None => Body::Search(request),
+    };
+    Message::new(job.identity.clone(), body).encode().ok()
 }

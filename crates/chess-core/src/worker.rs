@@ -4,9 +4,10 @@ use serde::{Deserialize, Serialize};
 use serde_json::value::RawValue;
 use sha2::{Digest, Sha256};
 
-use crate::{Position, Variant};
+use crate::{DrawClaim, Position, Variant};
 
 pub const VERSION: u8 = 1;
+pub const BOT_POLICY_VERSION: u16 = 1;
 pub const SAFE_INTEGER: u64 = (1 << 53) - 1;
 pub const MESSAGE_BYTES: usize = 1 << 20;
 pub const LOADED: &str = "chessrust/worker/1:loaded";
@@ -41,6 +42,8 @@ pub struct Message {
 #[serde(tag = "kind", content = "payload", rename_all = "snake_case")]
 pub enum Body {
     Search(Search),
+    BotTurn(BotRequest),
+    BotDecision(BotResponse),
     Cancel(Cancel),
     Progress(Progress),
     Result(SearchResult),
@@ -58,6 +61,94 @@ pub struct Search {
     pub initial_fen: String,
     pub history: Vec<String>,
     pub budget: Budget,
+}
+
+#[derive(Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct BotRequest {
+    pub search: Search,
+    pub options: BotOptions,
+}
+
+#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct BotOptions {
+    pub policy_version: u16,
+    pub target: crate::Rating,
+    pub style: PlayStyle,
+    pub seed: u64,
+    pub turn_started_ms: u64,
+    #[serde(deserialize_with = "nullable")]
+    pub flag_at_ms: Option<u64>,
+    #[serde(deserialize_with = "nullable")]
+    pub opponent_ms: Option<u64>,
+    pub offered_draw: bool,
+    #[serde(deserialize_with = "nullable")]
+    pub previous: Option<BotPrevious>,
+}
+
+#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct BotPrevious {
+    pub ply: usize,
+    pub losing_streak: u8,
+}
+
+#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum PlayStyle {
+    Balanced,
+    Tactical,
+    Quiet,
+}
+
+#[derive(Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct BotResponse {
+    pub policy_version: u16,
+    pub action: BotAction,
+    pub play_at_ms: u64,
+    pub deadline_ms: u64,
+    pub nodes: u64,
+    pub completed_depth: u8,
+    pub search_ms: u64,
+    pub partial_fallback: bool,
+    pub losing_streak: u8,
+}
+
+#[derive(Debug, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
+pub enum BotAction {
+    Play {
+        r#move: String,
+    },
+    ClaimDraw {
+        claim: DrawClaim,
+        #[serde(deserialize_with = "nullable")]
+        proposed: Option<String>,
+    },
+    AcceptDraw {},
+    Resign {},
+    Terminal {},
+}
+
+impl BotResponse {
+    pub fn valid_for(&self, root: &Position, budget: Budget, latest: u64) -> bool {
+        self.play_at_ms < self.deadline_ms
+            && self.deadline_ms <= latest
+            && (Progress {
+                nodes: self.nodes,
+                completed_depth: self.completed_depth,
+            })
+            .within(budget)
+            && match &self.action {
+                BotAction::Play { r#move } => canonical_move(root, r#move).is_some(),
+                BotAction::ClaimDraw { proposed, .. } => proposed
+                    .as_deref()
+                    .is_none_or(|mv| canonical_move(root, mv).is_some()),
+                _ => true,
+            }
+    }
 }
 
 #[derive(Clone, Copy, Debug, Serialize, Deserialize)]
@@ -271,6 +362,8 @@ impl Message {
         let payload = raw.payload.get();
         let body = match raw.kind.as_str() {
             "search" => serde_json::from_str(payload).map(Body::Search),
+            "bot_turn" => serde_json::from_str(payload).map(Body::BotTurn),
+            "bot_decision" => serde_json::from_str(payload).map(Body::BotDecision),
             "cancel" => serde_json::from_str(payload).map(Body::Cancel),
             "progress" => serde_json::from_str(payload).map(Body::Progress),
             "result" => serde_json::from_str(payload).map(Body::Result),
@@ -298,6 +391,19 @@ impl Identity {
 }
 
 impl Search {
+    fn valid(&self) -> bool {
+        let budget = self.budget;
+        text_range(&self.initial_fen, 256)
+            && self.history.len() <= 100_000
+            && self.history.iter().all(|mv| uci(mv))
+            && (1..=SAFE_INTEGER).contains(&budget.max_nodes)
+            && (1..=128).contains(&budget.max_depth)
+            && budget.deadline_ms.is_none_or(|d| d <= SAFE_INTEGER)
+            && (1..=5).contains(&budget.multi_pv)
+            && (1..=SAFE_INTEGER).contains(&budget.memory_cap_bytes)
+            && (1..=4).contains(&budget.thread_cap)
+    }
+
     /// The canonical FEN and complete variant-aware UCI transcript form the
     /// position identity. NUL delimiters are outside both canonical grammars.
     pub fn position_key(&self) -> String {
@@ -388,17 +494,34 @@ impl Body {
     fn valid(&self) -> bool {
         match self {
             Self::Cancel(_) => true,
-            Self::Search(search) => {
-                let budget = search.budget;
-                text_range(&search.initial_fen, 256)
-                    && search.history.len() <= 100_000
-                    && search.history.iter().all(|mv| uci(mv))
-                    && (1..=SAFE_INTEGER).contains(&budget.max_nodes)
-                    && (1..=128).contains(&budget.max_depth)
-                    && budget.deadline_ms.is_none_or(|d| d <= SAFE_INTEGER)
-                    && (1..=5).contains(&budget.multi_pv)
-                    && (1..=SAFE_INTEGER).contains(&budget.memory_cap_bytes)
-                    && (1..=4).contains(&budget.thread_cap)
+            Self::Search(search) => search.valid(),
+            Self::BotTurn(request) => {
+                let options = request.options;
+                request.search.valid()
+                    && options.policy_version == BOT_POLICY_VERSION
+                    && options.seed <= SAFE_INTEGER
+                    && options.turn_started_ms <= SAFE_INTEGER
+                    && options.flag_at_ms.is_none_or(|ms| ms <= SAFE_INTEGER)
+                    && options.opponent_ms.is_none_or(|ms| ms <= SAFE_INTEGER)
+                    && options
+                        .previous
+                        .is_none_or(|prior| prior.ply <= 100_000 && prior.losing_streak <= 2)
+            }
+            Self::BotDecision(decision) => {
+                decision.policy_version == BOT_POLICY_VERSION
+                    && decision.play_at_ms <= SAFE_INTEGER
+                    && decision.deadline_ms <= SAFE_INTEGER
+                    && decision.nodes <= SAFE_INTEGER
+                    && decision.completed_depth <= 128
+                    && decision.search_ms <= SAFE_INTEGER
+                    && decision.losing_streak <= 3
+                    && match &decision.action {
+                        BotAction::Play { r#move } => uci(r#move),
+                        BotAction::ClaimDraw { proposed, .. } => {
+                            proposed.as_deref().is_none_or(uci)
+                        }
+                        _ => true,
+                    }
             }
             Self::Progress(progress) => {
                 progress.nodes <= SAFE_INTEGER && progress.completed_depth <= 128

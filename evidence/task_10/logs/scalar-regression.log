@@ -1,0 +1,72 @@
+127.0.0.1 - - [11/Dec/2026 12:26:45] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 12:26:45] "GET /favicon.ico HTTP/1.1" 204 -
+127.0.0.1 - - [11/Dec/2026 12:26:45] "GET /worker.js HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 12:26:45] "GET /task6_scalar.js HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 12:26:45] "GET /task6_scalar_bg.wasm HTTP/1.1" 200 -
+Chromium 160.0.8195.19 | dedicated WASM worker | scalar trace
+63 lines identical | SHA-256 33b853c6f82937581289b170831e7483744963cd927e41ff2c731173d7f4da3f
+mate	f7g7	3	452	Complete	None	None	None
+line	Exact	Mate { side: White, plies: 1 }	f7g7
+line	Exact	Mate { side: White, plies: 1 }	f7h7
+line	Exact	Mate { side: White, plies: 1 }	f7e8
+line	Exact	Mate { side: White, plies: 1 }	f7f8
+line	Exact	Mate { side: White, plies: 3 }	f7f3 h8g8 f3a8
+hanging-queen	d4d5	3	2320	Complete	None	None	None
+line	Exact	Cp(545)	d4d5 e8e7 e1e2
+line	Exact	Cp(-441)	d4a4 e8e7 e1e2
+line	Exact	Cp(-441)	d4h4 e8e7 e1e2
+line	Exact	Cp(-442)	d4d2 d5e4 e1d1
+line	Exact	Cp(-443)	d4d1 d5e4 e1f2
+quiet-evasion	h8g8	3	66	Complete	None	None	None
+line	Exact	Cp(-556)	h8g8 h1f1 g8h8
+stalemate	-	0	0	Complete	Some(Outcome { result: Draw, reason: Stalemate })	Some(Cp(0))	None
+dead	-	0	0	Complete	Some(Outcome { result: Draw, reason: DeadPosition })	Some(Cp(0))	None
+castle-exchange	f1e2	3	682	Complete	None	None	None
+line	Exact	Cp(541)	f1e2 e8d7 e2d3
+line	Exact	Cp(541)	f1f2 e8d7 f2e3
+line	Exact	Cp(541)	g1g4 e8d7 f1e2
+line	Exact	Cp(541)	g1g5 e8d7 f1e2
+line	Exact	Cp(541)	g1g7 e8f8 g7g4
+ep	e1d2	3	267	Complete	None	None	None
+line	Exact	Cp(28)	e1d2 e8d7 d2d3
+line	Exact	Cp(28)	e1e2 e8d7 e2d3
+line	Exact	Cp(24)	e1f2 d5d4 e5e6
+line	Exact	Cp(20)	e1d1 e8d7 d1d2
+line	Exact	Cp(16)	e1f1 d5d4 e5e6
+promotion	a7b8q	3	1194	Complete	None	None	None
+line	Exact	Cp(973)	a7b8q e8d7 b8e5
+line	Exact	Cp(536)	a7b8r e8d7 e1d2
+line	Exact	Cp(0)	a7b8n
+line	Exact	Cp(0)	a7b8b
+line	Exact	Cp(-522)	e1d2 b8a8 d2d3 a8a7
+delta-castle	2	2	2023595775029603543	560685649201899689	-521
+delta-ep	2	1	1392100857609929094	3902693888636254514	-192
+delta-promotion	2	1	13583134672204276448	3490001423802526492	-317
+repetition-2	b1c3	2	458	Complete	None	None	None
+line	Exact	Cp(0)	b1c3 b8c6
+line	Exact	Cp(0)	g1f3
+line	Exact	Cp(-9)	e2e4 b8c6
+repetition-3	b1c3	2	458	Complete	None	None	None
+line	Exact	Cp(0)	b1c3 b8c6
+line	Exact	Cp(0)	g1f3
+line	Exact	Cp(-9)	e2e4 b8c6
+repetition-4	-	0	0	Complete	Some(Outcome { result: Draw, reason: FivefoldRepetition })	Some(Cp(0))	None
+standard	b1c3	2	2000	Partial(Nodes)	None	None	None
+line	Exact	Cp(0)	b1c3 b8c6
+line	Exact	Cp(0)	g1f3 b8c6
+line	Exact	Cp(-9)	e2e4 b8c6
+kiwipete	e1c1	0	2000	Partial(Nodes)	None	None	None
+chess960-333	a1b3	2	2000	Partial(Nodes)	None	None	None
+line	Exact	Cp(0)	a1b3 a8b6
+line	Exact	Cp(-2)	h1g3 a8b6
+line	Exact	Cp(-6)	f2f4 a8b6 g1b6 c7b6
+cancel	b1c3	1	75	Cancelled	None	None	None
+line	Exact	Cp(38)	b1c3
+line	Exact	Cp(38)	g1f3
+line	Exact	Cp(29)	e2e4
+deadline	b1c3	1	85	Partial(Deadline)	None	None	None
+line	Exact	Cp(38)	b1c3
+line	Exact	Cp(38)	g1f3
+line	Exact	Cp(29)	e2e4
+WASM linear bytes after parity: 5701632
+Page requests loopback only (4). Worker module and WASM served on loopback.

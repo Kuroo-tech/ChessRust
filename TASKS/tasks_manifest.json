@@ -246,7 +246,8 @@
         "CONTRACTS/12-quality-release.md"
       ],
       "schemas": [
-        "SCHEMAS/task-result.v1.schema.json"
+        "SCHEMAS/task-result.v1.schema.json",
+        "SCHEMAS/worker-protocol.v1.schema.json"
       ],
       "acceptance_ids": [
         "10-A",

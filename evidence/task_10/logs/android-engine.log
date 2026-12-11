@@ -1,0 +1,4 @@
+target/x86_64-linux-android/release/examples/task10_policy: 1 file pushed, 0 skipped. 396.5 MB/s (5548720 bytes in 0.013s)
+15
+x86_64
+adb: 21 exact policy decisions matched the Linux reference.
