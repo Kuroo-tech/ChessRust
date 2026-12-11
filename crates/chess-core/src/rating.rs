@@ -105,13 +105,7 @@ impl AccountRating {
     }
 
     pub fn k(self) -> u16 {
-        if self.provisional() {
-            32
-        } else if self.rating.get() < 2100 {
-            24
-        } else {
-            16
-        }
+        rating_k(self.rating, self.rated_games)
     }
 }
 
@@ -180,15 +174,48 @@ pub fn expected_score(player: Rating, opponent: Rating) -> f64 {
     1.0 / (1.0 + 10.0_f64.powf(difference / 400.0))
 }
 
+fn rating_k(rating: Rating, rated_games: u32) -> u16 {
+    if rated_games < 30 {
+        32
+    } else if rating.get() < 2100 {
+        24
+    } else {
+        16
+    }
+}
+
+fn rating_after(before: Rating, k: u16, score: RatedScore, expected: f64) -> u16 {
+    let raw = (f64::from(k) * (score.points() - expected)).round() as i16;
+    (before.0 as i16 + raw).clamp(Rating::MIN as i16, Rating::MAX as i16) as u16
+}
+
+/// Check a signed historical event against the same rating policy that proposes online changes.
+pub fn historical_k(before: Rating, rated_games: u32) -> u16 {
+    rating_k(before, rated_games)
+}
+
+pub fn historical_rating_after(
+    before: Rating,
+    opponent: Rating,
+    rated_games: u32,
+    score: RatedScore,
+) -> u16 {
+    rating_after(
+        before,
+        rating_k(before, rated_games),
+        score,
+        expected_score(before, opponent),
+    )
+}
+
 fn change(
     before: AccountRating,
     score: RatedScore,
     expected: f64,
 ) -> Result<RatingChange, RatingError> {
-    let raw = (f64::from(before.k()) * (score.points() - expected)).round() as i16;
-    let updated = (before.rating.0 as i16 + raw).clamp(Rating::MIN as i16, Rating::MAX as i16);
+    let updated = rating_after(before.rating, before.k(), score, expected);
     let after = AccountRating {
-        rating: Rating(updated as u16),
+        rating: Rating(updated),
         rated_games: before
             .rated_games
             .checked_add(1)
@@ -202,7 +229,7 @@ fn change(
     Ok(RatingChange {
         before,
         after,
-        delta: updated - before.rating.0 as i16,
+        delta: updated as i16 - before.rating.0 as i16,
         score,
     })
 }

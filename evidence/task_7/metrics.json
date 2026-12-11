@@ -1,0 +1,3078 @@
+{
+  "baseline_native": [
+    {
+      "candidate": "Scalar",
+      "fixture": "chess960-333",
+      "regime": "fixed-node",
+      "cold_ms": 4.962162,
+      "samples": 30,
+      "p50_ms": 4.885,
+      "p95_ms": 4.979742,
+      "p50_nps": 2456426.0,
+      "depth_range": [
+        3,
+        3
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 201.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      }
+    },
+    {
+      "candidate": "Scalar",
+      "fixture": "chess960-333",
+      "regime": "fixed-time",
+      "cold_ms": 34.080399,
+      "samples": 30,
+      "p50_ms": 34.998,
+      "p95_ms": 34.999459,
+      "p50_nps": 2351948.5,
+      "depth_range": [
+        4,
+        4
+      ],
+      "nodes_range": [
+        80103,
+        83192
+      ],
+      "tt_hits_p50": 1704.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      }
+    },
+    {
+      "candidate": "Scalar",
+      "fixture": "kiwipete",
+      "regime": "fixed-node",
+      "cold_ms": 5.174598,
+      "samples": 30,
+      "p50_ms": 5.109,
+      "p95_ms": 5.182403,
+      "p50_nps": 2348769.0,
+      "depth_range": [
+        0,
+        0
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 0.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      }
+    },
+    {
+      "candidate": "Scalar",
+      "fixture": "kiwipete",
+      "regime": "fixed-time",
+      "cold_ms": 34.401148,
+      "samples": 30,
+      "p50_ms": 34.998,
+      "p95_ms": 34.999494,
+      "p50_nps": 2222522.5,
+      "depth_range": [
+        0,
+        0
+      ],
+      "nodes_range": [
+        76060,
+        78483
+      ],
+      "tt_hits_p50": 0.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      }
+    },
+    {
+      "candidate": "Scalar",
+      "fixture": "standard",
+      "regime": "fixed-node",
+      "cold_ms": 5.201161,
+      "samples": 30,
+      "p50_ms": 4.79,
+      "p95_ms": 4.865013,
+      "p50_nps": 2505194.5,
+      "depth_range": [
+        3,
+        3
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 243.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      }
+    },
+    {
+      "candidate": "Scalar",
+      "fixture": "standard",
+      "regime": "fixed-time",
+      "cold_ms": 34.73732,
+      "samples": 30,
+      "p50_ms": 34.998,
+      "p95_ms": 34.999268,
+      "p50_nps": 2320859.5,
+      "depth_range": [
+        4,
+        4
+      ],
+      "nodes_range": [
+        79994,
+        82124
+      ],
+      "tt_hits_p50": 1498.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      }
+    }
+  ],
+  "baseline_browser": [
+    {
+      "candidate": "Scalar",
+      "fixture": "chess960-333",
+      "regime": "fixed-node",
+      "cold_ms": 6.9,
+      "samples": 30,
+      "p50_ms": 6.8,
+      "p95_ms": 7.0,
+      "p50_nps": 1764706.0,
+      "depth_range": [
+        3,
+        3
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 201.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      }
+    },
+    {
+      "candidate": "Scalar",
+      "fixture": "chess960-333",
+      "regime": "fixed-time",
+      "cold_ms": 34.1,
+      "samples": 30,
+      "p50_ms": 35.0,
+      "p95_ms": 35.0,
+      "p50_nps": 1674871.5,
+      "depth_range": [
+        4,
+        4
+      ],
+      "nodes_range": [
+        57075,
+        60426
+      ],
+      "tt_hits_p50": 1250.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      }
+    },
+    {
+      "candidate": "Scalar",
+      "fixture": "kiwipete",
+      "regime": "fixed-node",
+      "cold_ms": 7.3,
+      "samples": 30,
+      "p50_ms": 7.3,
+      "p95_ms": 7.6,
+      "p50_nps": 1643836.0,
+      "depth_range": [
+        0,
+        0
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 0.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      }
+    },
+    {
+      "candidate": "Scalar",
+      "fixture": "kiwipete",
+      "regime": "fixed-time",
+      "cold_ms": 34.9,
+      "samples": 30,
+      "p50_ms": 35.0,
+      "p95_ms": 35.0,
+      "p50_nps": 1566085.5,
+      "depth_range": [
+        0,
+        0
+      ],
+      "nodes_range": [
+        51336,
+        55600
+      ],
+      "tt_hits_p50": 0.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      }
+    },
+    {
+      "candidate": "Scalar",
+      "fixture": "standard",
+      "regime": "fixed-node",
+      "cold_ms": 10.9,
+      "samples": 30,
+      "p50_ms": 6.6,
+      "p95_ms": 8.0,
+      "p50_nps": 1818182.0,
+      "depth_range": [
+        3,
+        3
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 243.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      }
+    },
+    {
+      "candidate": "Scalar",
+      "fixture": "standard",
+      "regime": "fixed-time",
+      "cold_ms": 34.7,
+      "samples": 30,
+      "p50_ms": 35.0,
+      "p95_ms": 35.0,
+      "p50_nps": 1729471.5,
+      "depth_range": [
+        4,
+        4
+      ],
+      "nodes_range": [
+        55693,
+        61831
+      ],
+      "tt_hits_p50": 1212.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      }
+    }
+  ],
+  "ablation_native": [
+    {
+      "candidate": "Aspiration",
+      "fixture": "chess960-333",
+      "regime": "fixed-node",
+      "cold_ms": 4.995935,
+      "samples": 30,
+      "p50_ms": 5.006,
+      "p95_ms": 5.150125,
+      "p50_nps": 2396888.0,
+      "depth_range": [
+        3,
+        3
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 465.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 930,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Aspiration",
+      "fixture": "chess960-333",
+      "regime": "fixed-time",
+      "cold_ms": 34.996941,
+      "samples": 30,
+      "p50_ms": 34.997,
+      "p95_ms": 34.999083,
+      "p50_nps": 2317008.5,
+      "depth_range": [
+        4,
+        4
+      ],
+      "nodes_range": [
+        79877,
+        81858
+      ],
+      "tt_hits_p50": 2314.5,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 1200,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Aspiration",
+      "fixture": "kiwipete",
+      "regime": "fixed-node",
+      "cold_ms": 5.130129,
+      "samples": 30,
+      "p50_ms": 5.124,
+      "p95_ms": 5.304302,
+      "p50_nps": 2342111.5,
+      "depth_range": [
+        0,
+        0
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 0.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Aspiration",
+      "fixture": "kiwipete",
+      "regime": "fixed-time",
+      "cold_ms": 34.997041,
+      "samples": 30,
+      "p50_ms": 34.998,
+      "p95_ms": 34.999083,
+      "p50_nps": 2227529.5,
+      "depth_range": [
+        0,
+        0
+      ],
+      "nodes_range": [
+        77314,
+        78432
+      ],
+      "tt_hits_p50": 0.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Aspiration",
+      "fixture": "standard",
+      "regime": "fixed-node",
+      "cold_ms": 4.892821,
+      "samples": 30,
+      "p50_ms": 4.879,
+      "p95_ms": 4.988744,
+      "p50_nps": 2459512.5,
+      "depth_range": [
+        3,
+        3
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 569.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 1050,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Aspiration",
+      "fixture": "standard",
+      "regime": "fixed-time",
+      "cold_ms": 34.997278,
+      "samples": 30,
+      "p50_ms": 34.997,
+      "p95_ms": 34.999301,
+      "p50_nps": 2322568.0,
+      "depth_range": [
+        4,
+        4
+      ],
+      "nodes_range": [
+        77861,
+        82193
+      ],
+      "tt_hits_p50": 2333.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 1380,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Lmr",
+      "fixture": "chess960-333",
+      "regime": "fixed-node",
+      "cold_ms": 4.972575,
+      "samples": 30,
+      "p50_ms": 5.023,
+      "p95_ms": 5.12227,
+      "p50_nps": 2389168.5,
+      "depth_range": [
+        3,
+        3
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 201.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Lmr",
+      "fixture": "chess960-333",
+      "regime": "fixed-time",
+      "cold_ms": 34.997989,
+      "samples": 30,
+      "p50_ms": 34.998,
+      "p95_ms": 34.999256,
+      "p50_nps": 2331794.0,
+      "depth_range": [
+        4,
+        4
+      ],
+      "nodes_range": [
+        81036,
+        82512
+      ],
+      "tt_hits_p50": 1683.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Lmr",
+      "fixture": "kiwipete",
+      "regime": "fixed-node",
+      "cold_ms": 5.13266,
+      "samples": 30,
+      "p50_ms": 5.164,
+      "p95_ms": 6.227768,
+      "p50_nps": 2323838.5,
+      "depth_range": [
+        0,
+        0
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 0.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Lmr",
+      "fixture": "kiwipete",
+      "regime": "fixed-time",
+      "cold_ms": 34.999215,
+      "samples": 30,
+      "p50_ms": 34.997,
+      "p95_ms": 34.999034,
+      "p50_nps": 2225323.0,
+      "depth_range": [
+        0,
+        0
+      ],
+      "nodes_range": [
+        75794,
+        78378
+      ],
+      "tt_hits_p50": 0.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Lmr",
+      "fixture": "standard",
+      "regime": "fixed-node",
+      "cold_ms": 4.827168,
+      "samples": 30,
+      "p50_ms": 4.847,
+      "p95_ms": 4.958341,
+      "p50_nps": 2475722.0,
+      "depth_range": [
+        3,
+        3
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 243.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Lmr",
+      "fixture": "standard",
+      "regime": "fixed-time",
+      "cold_ms": 34.994616,
+      "samples": 30,
+      "p50_ms": 34.997,
+      "p95_ms": 34.999262,
+      "p50_nps": 2310836.0,
+      "depth_range": [
+        4,
+        4
+      ],
+      "nodes_range": [
+        79246,
+        81872
+      ],
+      "tt_hits_p50": 1496.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 604,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Nmp",
+      "fixture": "chess960-333",
+      "regime": "fixed-node",
+      "cold_ms": 4.979158,
+      "samples": 30,
+      "p50_ms": 5.012,
+      "p95_ms": 5.091587,
+      "p50_nps": 2394101.0,
+      "depth_range": [
+        3,
+        3
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 201.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Nmp",
+      "fixture": "chess960-333",
+      "regime": "fixed-time",
+      "cold_ms": 34.997261,
+      "samples": 30,
+      "p50_ms": 34.997,
+      "p95_ms": 34.998756,
+      "p50_nps": 2333513.5,
+      "depth_range": [
+        4,
+        4
+      ],
+      "nodes_range": [
+        78535,
+        82401
+      ],
+      "tt_hits_p50": 1686.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Nmp",
+      "fixture": "kiwipete",
+      "regime": "fixed-node",
+      "cold_ms": 5.740679,
+      "samples": 30,
+      "p50_ms": 5.137,
+      "p95_ms": 5.349728,
+      "p50_nps": 2335987.0,
+      "depth_range": [
+        0,
+        0
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 0.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Nmp",
+      "fixture": "kiwipete",
+      "regime": "fixed-time",
+      "cold_ms": 34.997381,
+      "samples": 30,
+      "p50_ms": 34.997,
+      "p95_ms": 34.999075,
+      "p50_nps": 2222644.5,
+      "depth_range": [
+        0,
+        0
+      ],
+      "nodes_range": [
+        74959,
+        78480
+      ],
+      "tt_hits_p50": 0.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Nmp",
+      "fixture": "standard",
+      "regime": "fixed-node",
+      "cold_ms": 4.846827,
+      "samples": 30,
+      "p50_ms": 4.85,
+      "p95_ms": 4.991245,
+      "p50_nps": 2474281.5,
+      "depth_range": [
+        3,
+        3
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 243.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Nmp",
+      "fixture": "standard",
+      "regime": "fixed-time",
+      "cold_ms": 34.993536,
+      "samples": 30,
+      "p50_ms": 34.997,
+      "p95_ms": 34.999102,
+      "p50_nps": 2314810.5,
+      "depth_range": [
+        4,
+        4
+      ],
+      "nodes_range": [
+        40553,
+        81852
+      ],
+      "tt_hits_p50": 1498.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Ordering",
+      "fixture": "chess960-333",
+      "regime": "fixed-node",
+      "cold_ms": 6.161576,
+      "samples": 30,
+      "p50_ms": 6.164,
+      "p95_ms": 6.411815,
+      "p50_nps": 1946945.0,
+      "depth_range": [
+        3,
+        3
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 374.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 103140,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Ordering",
+      "fixture": "chess960-333",
+      "regime": "fixed-time",
+      "cold_ms": 34.99671,
+      "samples": 30,
+      "p50_ms": 34.997,
+      "p95_ms": 34.999307,
+      "p50_nps": 1625328.0,
+      "depth_range": [
+        4,
+        4
+      ],
+      "nodes_range": [
+        48822,
+        57239
+      ],
+      "tt_hits_p50": 2248.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 817262,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Ordering",
+      "fixture": "kiwipete",
+      "regime": "fixed-node",
+      "cold_ms": 13.702589,
+      "samples": 30,
+      "p50_ms": 13.66,
+      "p95_ms": 13.899984,
+      "p50_nps": 878474.0,
+      "depth_range": [
+        0,
+        0
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 0.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 551250,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Ordering",
+      "fixture": "kiwipete",
+      "regime": "fixed-time",
+      "cold_ms": 34.997408,
+      "samples": 30,
+      "p50_ms": 34.998,
+      "p95_ms": 34.999092,
+      "p50_nps": 843493.0,
+      "depth_range": [
+        0,
+        0
+      ],
+      "nodes_range": [
+        29347,
+        29739
+      ],
+      "tt_hits_p50": 0.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 1371496,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Ordering",
+      "fixture": "standard",
+      "regime": "fixed-node",
+      "cold_ms": 5.115978,
+      "samples": 30,
+      "p50_ms": 5.102,
+      "p95_ms": 5.213186,
+      "p50_nps": 2352200.5,
+      "depth_range": [
+        3,
+        3
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 428.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 25260,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Ordering",
+      "fixture": "standard",
+      "regime": "fixed-time",
+      "cold_ms": 34.997693,
+      "samples": 30,
+      "p50_ms": 34.997,
+      "p95_ms": 34.999689,
+      "p50_nps": 1820239.5,
+      "depth_range": [
+        5,
+        5
+      ],
+      "nodes_range": [
+        59400,
+        64738
+      ],
+      "tt_hits_p50": 2982.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 566979,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Pvs",
+      "fixture": "chess960-333",
+      "regime": "fixed-node",
+      "cold_ms": 4.909302,
+      "samples": 30,
+      "p50_ms": 4.917,
+      "p95_ms": 4.968962,
+      "p50_nps": 2440661.0,
+      "depth_range": [
+        3,
+        3
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 285.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 58230,
+        "researches": 5550,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Pvs",
+      "fixture": "chess960-333",
+      "regime": "fixed-time",
+      "cold_ms": 34.992099,
+      "samples": 30,
+      "p50_ms": 34.998,
+      "p95_ms": 34.999344,
+      "p50_nps": 2323591.0,
+      "depth_range": [
+        4,
+        4
+      ],
+      "nodes_range": [
+        77118,
+        82004
+      ],
+      "tt_hits_p50": 3035.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 211993,
+        "researches": 16718,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Pvs",
+      "fixture": "kiwipete",
+      "regime": "fixed-node",
+      "cold_ms": 5.103509,
+      "samples": 30,
+      "p50_ms": 5.13,
+      "p95_ms": 5.271628,
+      "p50_nps": 2339199.0,
+      "depth_range": [
+        0,
+        0
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 0.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Pvs",
+      "fixture": "kiwipete",
+      "regime": "fixed-time",
+      "cold_ms": 34.99817,
+      "samples": 30,
+      "p50_ms": 34.997,
+      "p95_ms": 34.99905,
+      "p50_nps": 2226302.0,
+      "depth_range": [
+        0,
+        0
+      ],
+      "nodes_range": [
+        77370,
+        78478
+      ],
+      "tt_hits_p50": 0.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Pvs",
+      "fixture": "standard",
+      "regime": "fixed-node",
+      "cold_ms": 4.98178,
+      "samples": 30,
+      "p50_ms": 4.836,
+      "p95_ms": 4.920095,
+      "p50_nps": 2481632.0,
+      "depth_range": [
+        3,
+        3
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 307.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 63780,
+        "researches": 5730,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Pvs",
+      "fixture": "standard",
+      "regime": "fixed-time",
+      "cold_ms": 34.996626,
+      "samples": 30,
+      "p50_ms": 34.997,
+      "p95_ms": 34.999068,
+      "p50_nps": 2302546.5,
+      "depth_range": [
+        4,
+        4
+      ],
+      "nodes_range": [
+        53494,
+        81616
+      ],
+      "tt_hits_p50": 2849.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 215886,
+        "researches": 14454,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Scalar",
+      "fixture": "chess960-333",
+      "regime": "fixed-node",
+      "cold_ms": 5.07831,
+      "samples": 30,
+      "p50_ms": 4.995,
+      "p95_ms": 5.068435,
+      "p50_nps": 2402550.5,
+      "depth_range": [
+        3,
+        3
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 201.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Scalar",
+      "fixture": "chess960-333",
+      "regime": "fixed-time",
+      "cold_ms": 34.646268,
+      "samples": 30,
+      "p50_ms": 34.998,
+      "p95_ms": 34.999019,
+      "p50_nps": 2337024.5,
+      "depth_range": [
+        4,
+        4
+      ],
+      "nodes_range": [
+        72722,
+        82465
+      ],
+      "tt_hits_p50": 1688.5,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Scalar",
+      "fixture": "kiwipete",
+      "regime": "fixed-node",
+      "cold_ms": 5.193093,
+      "samples": 30,
+      "p50_ms": 5.124,
+      "p95_ms": 5.27628,
+      "p50_nps": 2341859.0,
+      "depth_range": [
+        0,
+        0
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 0.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Scalar",
+      "fixture": "kiwipete",
+      "regime": "fixed-time",
+      "cold_ms": 34.882843,
+      "samples": 30,
+      "p50_ms": 34.998,
+      "p95_ms": 34.999277,
+      "p50_nps": 2223410.5,
+      "depth_range": [
+        0,
+        0
+      ],
+      "nodes_range": [
+        73802,
+        78427
+      ],
+      "tt_hits_p50": 0.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Scalar",
+      "fixture": "standard",
+      "regime": "fixed-node",
+      "cold_ms": 5.140072,
+      "samples": 30,
+      "p50_ms": 4.861,
+      "p95_ms": 4.95068,
+      "p50_nps": 2468496.5,
+      "depth_range": [
+        3,
+        3
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 243.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Scalar",
+      "fixture": "standard",
+      "regime": "fixed-time",
+      "cold_ms": 34.754484,
+      "samples": 30,
+      "p50_ms": 34.997,
+      "p95_ms": 34.998473,
+      "p50_nps": 2310871.5,
+      "depth_range": [
+        4,
+        4
+      ],
+      "nodes_range": [
+        40629,
+        81850
+      ],
+      "tt_hits_p50": 1498.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    }
+  ],
+  "ablation_browser": [
+    {
+      "candidate": "Aspiration",
+      "fixture": "chess960-333",
+      "regime": "fixed-node",
+      "cold_ms": 7.0,
+      "samples": 30,
+      "p50_ms": 6.9,
+      "p95_ms": 7.2,
+      "p50_nps": 1739130.0,
+      "depth_range": [
+        3,
+        3
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 465.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 930,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Aspiration",
+      "fixture": "chess960-333",
+      "regime": "fixed-time",
+      "cold_ms": 35.0,
+      "samples": 30,
+      "p50_ms": 35.0,
+      "p95_ms": 35.0,
+      "p50_nps": 1694800.0,
+      "depth_range": [
+        4,
+        4
+      ],
+      "nodes_range": [
+        57680,
+        60486
+      ],
+      "tt_hits_p50": 1811.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 1200,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Aspiration",
+      "fixture": "kiwipete",
+      "regime": "fixed-node",
+      "cold_ms": 7.3,
+      "samples": 30,
+      "p50_ms": 7.4,
+      "p95_ms": 7.6,
+      "p50_nps": 1621622.0,
+      "depth_range": [
+        0,
+        0
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 0.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Aspiration",
+      "fixture": "kiwipete",
+      "regime": "fixed-time",
+      "cold_ms": 35.0,
+      "samples": 30,
+      "p50_ms": 35.0,
+      "p95_ms": 35.0,
+      "p50_nps": 1576614.5,
+      "depth_range": [
+        0,
+        0
+      ],
+      "nodes_range": [
+        51786,
+        56065
+      ],
+      "tt_hits_p50": 0.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Aspiration",
+      "fixture": "standard",
+      "regime": "fixed-node",
+      "cold_ms": 7.3,
+      "samples": 30,
+      "p50_ms": 6.6,
+      "p95_ms": 6.9,
+      "p50_nps": 1818182.0,
+      "depth_range": [
+        3,
+        3
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 569.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 1050,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Aspiration",
+      "fixture": "standard",
+      "regime": "fixed-time",
+      "cold_ms": 35.0,
+      "samples": 30,
+      "p50_ms": 35.0,
+      "p95_ms": 35.0,
+      "p50_nps": 1716471.0,
+      "depth_range": [
+        4,
+        4
+      ],
+      "nodes_range": [
+        59192,
+        61207
+      ],
+      "tt_hits_p50": 1980.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 1380,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Lmr",
+      "fixture": "chess960-333",
+      "regime": "fixed-node",
+      "cold_ms": 6.8,
+      "samples": 30,
+      "p50_ms": 6.9,
+      "p95_ms": 7.0,
+      "p50_nps": 1739130.0,
+      "depth_range": [
+        3,
+        3
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 201.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Lmr",
+      "fixture": "chess960-333",
+      "regime": "fixed-time",
+      "cold_ms": 35.0,
+      "samples": 30,
+      "p50_ms": 35.0,
+      "p95_ms": 35.0,
+      "p50_nps": 1709400.0,
+      "depth_range": [
+        4,
+        4
+      ],
+      "nodes_range": [
+        56996,
+        61083
+      ],
+      "tt_hits_p50": 1256.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Lmr",
+      "fixture": "kiwipete",
+      "regime": "fixed-node",
+      "cold_ms": 7.4,
+      "samples": 30,
+      "p50_ms": 7.4,
+      "p95_ms": 7.6,
+      "p50_nps": 1621622.0,
+      "depth_range": [
+        0,
+        0
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 0.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Lmr",
+      "fixture": "kiwipete",
+      "regime": "fixed-time",
+      "cold_ms": 35.0,
+      "samples": 30,
+      "p50_ms": 35.0,
+      "p95_ms": 35.0,
+      "p50_nps": 1575071.5,
+      "depth_range": [
+        0,
+        0
+      ],
+      "nodes_range": [
+        53814,
+        55994
+      ],
+      "tt_hits_p50": 0.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Lmr",
+      "fixture": "standard",
+      "regime": "fixed-node",
+      "cold_ms": 7.1,
+      "samples": 30,
+      "p50_ms": 6.7,
+      "p95_ms": 7.9,
+      "p50_nps": 1791045.0,
+      "depth_range": [
+        3,
+        3
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 243.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Lmr",
+      "fixture": "standard",
+      "regime": "fixed-time",
+      "cold_ms": 35.0,
+      "samples": 30,
+      "p50_ms": 35.0,
+      "p95_ms": 35.0,
+      "p50_nps": 1724585.5,
+      "depth_range": [
+        4,
+        4
+      ],
+      "nodes_range": [
+        50203,
+        61176
+      ],
+      "tt_hits_p50": 1212.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Nmp",
+      "fixture": "chess960-333",
+      "regime": "fixed-node",
+      "cold_ms": 6.8,
+      "samples": 30,
+      "p50_ms": 6.9,
+      "p95_ms": 7.1,
+      "p50_nps": 1739130.0,
+      "depth_range": [
+        3,
+        3
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 201.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Nmp",
+      "fixture": "chess960-333",
+      "regime": "fixed-time",
+      "cold_ms": 35.0,
+      "samples": 30,
+      "p50_ms": 35.0,
+      "p95_ms": 35.0,
+      "p50_nps": 1707200.0,
+      "depth_range": [
+        4,
+        4
+      ],
+      "nodes_range": [
+        29666,
+        61007
+      ],
+      "tt_hits_p50": 1256.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Nmp",
+      "fixture": "kiwipete",
+      "regime": "fixed-node",
+      "cold_ms": 7.4,
+      "samples": 30,
+      "p50_ms": 7.4,
+      "p95_ms": 7.6,
+      "p50_nps": 1621622.0,
+      "depth_range": [
+        0,
+        0
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 0.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Nmp",
+      "fixture": "kiwipete",
+      "regime": "fixed-time",
+      "cold_ms": 35.0,
+      "samples": 30,
+      "p50_ms": 35.0,
+      "p95_ms": 35.0,
+      "p50_nps": 1575857.0,
+      "depth_range": [
+        0,
+        0
+      ],
+      "nodes_range": [
+        53387,
+        56051
+      ],
+      "tt_hits_p50": 0.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Nmp",
+      "fixture": "standard",
+      "regime": "fixed-node",
+      "cold_ms": 6.6,
+      "samples": 30,
+      "p50_ms": 6.7,
+      "p95_ms": 7.3,
+      "p50_nps": 1791045.0,
+      "depth_range": [
+        3,
+        3
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 243.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Nmp",
+      "fixture": "standard",
+      "regime": "fixed-time",
+      "cold_ms": 35.0,
+      "samples": 30,
+      "p50_ms": 35.0,
+      "p95_ms": 35.0,
+      "p50_nps": 1718600.0,
+      "depth_range": [
+        4,
+        4
+      ],
+      "nodes_range": [
+        54593,
+        61164
+      ],
+      "tt_hits_p50": 1211.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Ordering",
+      "fixture": "chess960-333",
+      "regime": "fixed-node",
+      "cold_ms": 9.0,
+      "samples": 30,
+      "p50_ms": 9.1,
+      "p95_ms": 9.2,
+      "p50_nps": 1318681.0,
+      "depth_range": [
+        3,
+        3
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 374.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 103140,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Ordering",
+      "fixture": "chess960-333",
+      "regime": "fixed-time",
+      "cold_ms": 35.0,
+      "samples": 30,
+      "p50_ms": 35.0,
+      "p95_ms": 35.0,
+      "p50_nps": 1164114.5,
+      "depth_range": [
+        4,
+        4
+      ],
+      "nodes_range": [
+        39505,
+        41342
+      ],
+      "tt_hits_p50": 1814.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 517823,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Ordering",
+      "fixture": "kiwipete",
+      "regime": "fixed-node",
+      "cold_ms": 22.3,
+      "samples": 30,
+      "p50_ms": 22.1,
+      "p95_ms": 22.9,
+      "p50_nps": 542986.0,
+      "depth_range": [
+        0,
+        0
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 0.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 551250,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Ordering",
+      "fixture": "kiwipete",
+      "regime": "fixed-time",
+      "cold_ms": 35.0,
+      "samples": 30,
+      "p50_ms": 35.0,
+      "p95_ms": 35.0,
+      "p50_nps": 532185.5,
+      "depth_range": [
+        0,
+        0
+      ],
+      "nodes_range": [
+        18221,
+        18940
+      ],
+      "tt_hits_p50": 0.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 854390,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Ordering",
+      "fixture": "standard",
+      "regime": "fixed-node",
+      "cold_ms": 12.1,
+      "samples": 30,
+      "p50_ms": 7.2,
+      "p95_ms": 7.4,
+      "p50_nps": 1666667.0,
+      "depth_range": [
+        3,
+        3
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 428.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 25260,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Ordering",
+      "fixture": "standard",
+      "regime": "fixed-time",
+      "cold_ms": 35.0,
+      "samples": 30,
+      "p50_ms": 35.0,
+      "p95_ms": 35.0,
+      "p50_nps": 1316528.5,
+      "depth_range": [
+        4,
+        4
+      ],
+      "nodes_range": [
+        44009,
+        46925
+      ],
+      "tt_hits_p50": 2539.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 345419,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Pvs",
+      "fixture": "chess960-333",
+      "regime": "fixed-node",
+      "cold_ms": 6.8,
+      "samples": 30,
+      "p50_ms": 6.8,
+      "p95_ms": 7.0,
+      "p50_nps": 1764706.0,
+      "depth_range": [
+        3,
+        3
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 285.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 58230,
+        "researches": 5550,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Pvs",
+      "fixture": "chess960-333",
+      "regime": "fixed-time",
+      "cold_ms": 35.0,
+      "samples": 30,
+      "p50_ms": 35.0,
+      "p95_ms": 35.0,
+      "p50_nps": 1696300.0,
+      "depth_range": [
+        4,
+        4
+      ],
+      "nodes_range": [
+        57623,
+        60526
+      ],
+      "tt_hits_p50": 2362.5,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 175265,
+        "researches": 14279,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Pvs",
+      "fixture": "kiwipete",
+      "regime": "fixed-node",
+      "cold_ms": 7.6,
+      "samples": 30,
+      "p50_ms": 7.4,
+      "p95_ms": 7.6,
+      "p50_nps": 1621622.0,
+      "depth_range": [
+        0,
+        0
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 0.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Pvs",
+      "fixture": "kiwipete",
+      "regime": "fixed-time",
+      "cold_ms": 35.0,
+      "samples": 30,
+      "p50_ms": 35.0,
+      "p95_ms": 35.0,
+      "p50_nps": 1576357.5,
+      "depth_range": [
+        0,
+        0
+      ],
+      "nodes_range": [
+        51993,
+        56122
+      ],
+      "tt_hits_p50": 0.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Pvs",
+      "fixture": "standard",
+      "regime": "fixed-node",
+      "cold_ms": 8.9,
+      "samples": 30,
+      "p50_ms": 6.7,
+      "p95_ms": 6.9,
+      "p50_nps": 1791045.0,
+      "depth_range": [
+        3,
+        3
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 307.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 63780,
+        "researches": 5730,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Pvs",
+      "fixture": "standard",
+      "regime": "fixed-time",
+      "cold_ms": 35.0,
+      "samples": 30,
+      "p50_ms": 35.0,
+      "p95_ms": 35.0,
+      "p50_nps": 1692014.0,
+      "depth_range": [
+        4,
+        4
+      ],
+      "nodes_range": [
+        55035,
+        60345
+      ],
+      "tt_hits_p50": 1992.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 162025,
+        "researches": 11177,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Scalar",
+      "fixture": "chess960-333",
+      "regime": "fixed-node",
+      "cold_ms": 7.0,
+      "samples": 30,
+      "p50_ms": 6.9,
+      "p95_ms": 7.0,
+      "p50_nps": 1739130.0,
+      "depth_range": [
+        3,
+        3
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 201.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Scalar",
+      "fixture": "chess960-333",
+      "regime": "fixed-time",
+      "cold_ms": 34.8,
+      "samples": 30,
+      "p50_ms": 35.0,
+      "p95_ms": 35.0,
+      "p50_nps": 1701386.0,
+      "depth_range": [
+        4,
+        4
+      ],
+      "nodes_range": [
+        39665,
+        60962
+      ],
+      "tt_hits_p50": 1256.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Scalar",
+      "fixture": "kiwipete",
+      "regime": "fixed-node",
+      "cold_ms": 7.7,
+      "samples": 30,
+      "p50_ms": 7.45,
+      "p95_ms": 8.3,
+      "p50_nps": 1610811.0,
+      "depth_range": [
+        0,
+        0
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 0.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Scalar",
+      "fixture": "kiwipete",
+      "regime": "fixed-time",
+      "cold_ms": 35.0,
+      "samples": 30,
+      "p50_ms": 35.0,
+      "p95_ms": 35.0,
+      "p50_nps": 1581314.5,
+      "depth_range": [
+        0,
+        0
+      ],
+      "nodes_range": [
+        48488,
+        56117
+      ],
+      "tt_hits_p50": 0.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Scalar",
+      "fixture": "standard",
+      "regime": "fixed-node",
+      "cold_ms": 13.0,
+      "samples": 30,
+      "p50_ms": 6.65,
+      "p95_ms": 6.8,
+      "p50_nps": 1804613.5,
+      "depth_range": [
+        3,
+        3
+      ],
+      "nodes_range": [
+        12000,
+        12000
+      ],
+      "tt_hits_p50": 243.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Nodes)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    },
+    {
+      "candidate": "Scalar",
+      "fixture": "standard",
+      "regime": "fixed-time",
+      "cold_ms": 34.5,
+      "samples": 30,
+      "p50_ms": 35.0,
+      "p95_ms": 35.0,
+      "p50_nps": 1719142.5,
+      "depth_range": [
+        4,
+        4
+      ],
+      "nodes_range": [
+        57090,
+        61362
+      ],
+      "tt_hits_p50": 1211.0,
+      "search_reservation_bytes": 1310696,
+      "tt_bytes": 262120,
+      "status": {
+        "Partial(Deadline)": 30
+      },
+      "activity": {
+        "scouts": 0,
+        "researches": 0,
+        "aspiration_failures": 0,
+        "exchanges": 0,
+        "reductions": 0,
+        "null_probes": 0,
+        "null_verifications": 0,
+        "null_cutoffs": 0
+      }
+    }
+  ],
+  "matches": [
+    {
+      "candidate": "Aspiration",
+      "regime": "fixed-node",
+      "pairs": 12,
+      "outcomes": {
+        "W": 7,
+        "D": 0,
+        "L": 5,
+        "U": 12
+      },
+      "by_variant": {
+        "Chess960": {
+          "W": 4,
+          "D": 0,
+          "L": 2,
+          "U": 6
+        },
+        "Standard": {
+          "W": 3,
+          "D": 0,
+          "L": 3,
+          "U": 6
+        }
+      },
+      "score_identification_elo": [
+        -154.1,
+        231.9
+      ],
+      "paired_95_elo": [
+        "-inf",
+        "+inf"
+      ]
+    },
+    {
+      "candidate": "Aspiration",
+      "regime": "fixed-time",
+      "pairs": 12,
+      "outcomes": {
+        "W": 4,
+        "D": 1,
+        "L": 6,
+        "U": 13
+      },
+      "by_variant": {
+        "Chess960": {
+          "W": 3,
+          "D": 0,
+          "L": 4,
+          "U": 5
+        },
+        "Standard": {
+          "W": 1,
+          "D": 1,
+          "L": 2,
+          "U": 8
+        }
+      },
+      "score_identification_elo": [
+        -254.7,
+        172.0
+      ],
+      "paired_95_elo": [
+        "-inf",
+        "+inf"
+      ]
+    },
+    {
+      "candidate": "Lmr",
+      "regime": "fixed-node",
+      "pairs": 12,
+      "outcomes": {
+        "W": 6,
+        "D": 0,
+        "L": 6,
+        "U": 12
+      },
+      "by_variant": {
+        "Chess960": {
+          "W": 3,
+          "D": 0,
+          "L": 3,
+          "U": 6
+        },
+        "Standard": {
+          "W": 3,
+          "D": 0,
+          "L": 3,
+          "U": 6
+        }
+      },
+      "score_identification_elo": [
+        -190.8,
+        190.8
+      ],
+      "paired_95_elo": [
+        "-inf",
+        "+inf"
+      ]
+    },
+    {
+      "candidate": "Lmr",
+      "regime": "fixed-time",
+      "pairs": 12,
+      "outcomes": {
+        "W": 6,
+        "D": 2,
+        "L": 6,
+        "U": 10
+      },
+      "by_variant": {
+        "Chess960": {
+          "W": 4,
+          "D": 0,
+          "L": 4,
+          "U": 4
+        },
+        "Standard": {
+          "W": 2,
+          "D": 2,
+          "L": 2,
+          "U": 6
+        }
+      },
+      "score_identification_elo": [
+        -154.1,
+        154.1
+      ],
+      "paired_95_elo": [
+        "-inf",
+        "+inf"
+      ]
+    },
+    {
+      "candidate": "Nmp",
+      "regime": "fixed-node",
+      "pairs": 12,
+      "outcomes": {
+        "W": 6,
+        "D": 0,
+        "L": 6,
+        "U": 12
+      },
+      "by_variant": {
+        "Chess960": {
+          "W": 3,
+          "D": 0,
+          "L": 3,
+          "U": 6
+        },
+        "Standard": {
+          "W": 3,
+          "D": 0,
+          "L": 3,
+          "U": 6
+        }
+      },
+      "score_identification_elo": [
+        -190.8,
+        190.8
+      ],
+      "paired_95_elo": [
+        "-inf",
+        "+inf"
+      ]
+    },
+    {
+      "candidate": "Nmp",
+      "regime": "fixed-time",
+      "pairs": 12,
+      "outcomes": {
+        "W": 6,
+        "D": 2,
+        "L": 5,
+        "U": 11
+      },
+      "by_variant": {
+        "Chess960": {
+          "W": 4,
+          "D": 0,
+          "L": 4,
+          "U": 4
+        },
+        "Standard": {
+          "W": 2,
+          "D": 2,
+          "L": 1,
+          "U": 7
+        }
+      },
+      "score_identification_elo": [
+        -154.1,
+        190.8
+      ],
+      "paired_95_elo": [
+        "-inf",
+        "+inf"
+      ]
+    },
+    {
+      "candidate": "Ordering",
+      "regime": "fixed-node",
+      "pairs": 12,
+      "outcomes": {
+        "W": 9,
+        "D": 0,
+        "L": 5,
+        "U": 10
+      },
+      "by_variant": {
+        "Chess960": {
+          "W": 4,
+          "D": 0,
+          "L": 2,
+          "U": 6
+        },
+        "Standard": {
+          "W": 5,
+          "D": 0,
+          "L": 3,
+          "U": 4
+        }
+      },
+      "score_identification_elo": [
+        -88.7,
+        231.9
+      ],
+      "paired_95_elo": [
+        "-inf",
+        "+inf"
+      ]
+    },
+    {
+      "candidate": "Ordering",
+      "regime": "fixed-time",
+      "pairs": 12,
+      "outcomes": {
+        "W": 3,
+        "D": 0,
+        "L": 7,
+        "U": 14
+      },
+      "by_variant": {
+        "Chess960": {
+          "W": 2,
+          "D": 0,
+          "L": 6,
+          "U": 4
+        },
+        "Standard": {
+          "W": 1,
+          "D": 0,
+          "L": 1,
+          "U": 10
+        }
+      },
+      "score_identification_elo": [
+        -338.0,
+        154.1
+      ],
+      "paired_95_elo": [
+        "-inf",
+        "+inf"
+      ]
+    },
+    {
+      "candidate": "Pvs",
+      "regime": "fixed-node",
+      "pairs": 12,
+      "outcomes": {
+        "W": 8,
+        "D": 0,
+        "L": 4,
+        "U": 12
+      },
+      "by_variant": {
+        "Chess960": {
+          "W": 4,
+          "D": 0,
+          "L": 3,
+          "U": 5
+        },
+        "Standard": {
+          "W": 4,
+          "D": 0,
+          "L": 1,
+          "U": 7
+        }
+      },
+      "score_identification_elo": [
+        -120.4,
+        279.6
+      ],
+      "paired_95_elo": [
+        "-inf",
+        "+inf"
+      ]
+    },
+    {
+      "candidate": "Pvs",
+      "regime": "fixed-time",
+      "pairs": 12,
+      "outcomes": {
+        "W": 5,
+        "D": 1,
+        "L": 7,
+        "U": 11
+      },
+      "by_variant": {
+        "Chess960": {
+          "W": 4,
+          "D": 0,
+          "L": 4,
+          "U": 4
+        },
+        "Standard": {
+          "W": 1,
+          "D": 1,
+          "L": 3,
+          "U": 7
+        }
+      },
+      "score_identification_elo": [
+        -210.7,
+        137.0
+      ],
+      "paired_95_elo": [
+        "-inf",
+        "+inf"
+      ]
+    }
+  ]
+}

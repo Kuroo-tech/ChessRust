@@ -1,0 +1,2 @@
+# Command transcripts retain the raw output, including trailing blank lines.
+logs/*.log whitespace=-blank-at-eof

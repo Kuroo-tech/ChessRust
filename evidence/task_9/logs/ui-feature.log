@@ -1,0 +1,17 @@
+    Checking web-sys v0.3.107
+    Checking chess-core v0.1.0 (/home/ubuntu/Projects/ChessRust/crates/chess-core)
+    Checking reactive_graph v0.2.16
+    Checking gloo-utils v0.2.0
+    Checking wasm-streams v0.5.0
+    Checking idb v0.6.5
+    Checking gloo-net v0.6.0
+    Checking server_fn v0.8.13
+    Checking rexie v0.6.2
+    Checking chess-store v0.1.0 (/home/ubuntu/Projects/ChessRust/crates/chess-store)
+    Checking reactive_stores v0.4.4
+    Checking tachys v0.2.19
+    Checking leptos_server v0.8.8
+    Checking leptos_dom v0.8.8
+    Checking leptos v0.8.23
+    Checking chess-ui v0.1.0 (/home/ubuntu/Projects/ChessRust/crates/chess-ui)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 13.78s

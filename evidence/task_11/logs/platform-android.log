@@ -1,0 +1,15 @@
+target/x86_64-linux-android/release/examples/task10_policy: 1 file pushed, 0 skipped. 582.8 MB/s (5550272 bytes in 0.009s)
+15
+x86_64
+{"variant": "standard", "style": "aggressive", "decision": {"kind": "play", "move": "g1f3"}}
+{"variant": "standard", "style": "defensive", "decision": {"kind": "play", "move": "g1f3"}}
+{"variant": "standard", "style": "tactical", "decision": {"kind": "play", "move": "g1f3"}}
+{"variant": "standard", "style": "positional", "decision": {"kind": "play", "move": "g1f3"}}
+{"variant": "standard", "style": "endgame", "decision": {"kind": "play", "move": "g1f3"}}
+{"variant": "standard", "style": "unorthodox", "decision": {"kind": "play", "move": "g1f3"}}
+{"variant": "chess960", "style": "aggressive", "decision": {"kind": "play", "move": "b2b3"}}
+{"variant": "chess960", "style": "defensive", "decision": {"kind": "play", "move": "b2b3"}}
+{"variant": "chess960", "style": "tactical", "decision": {"kind": "play", "move": "b2b3"}}
+{"variant": "chess960", "style": "positional", "decision": {"kind": "play", "move": "b2b3"}}
+{"variant": "chess960", "style": "endgame", "decision": {"kind": "play", "move": "b2b3"}}
+{"variant": "chess960", "style": "unorthodox", "decision": {"kind": "play", "move": "b2b3"}}

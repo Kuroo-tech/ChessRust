@@ -1,0 +1,52 @@
+#opponents-heading {
+  margin-block-start: 1.6rem;
+}
+
+#opponents-heading + div {
+  display: flex;
+  gap: .45rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+#practice-game table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: min(100%, 27rem);
+}
+
+#practice-game td {
+  aspect-ratio: 1;
+  height: min(11vw, 3.375rem);
+  text-align: center;
+  background: #f0e5cf;
+  color: #171c22;
+  font-size: clamp(1.15rem, 5vw, 2.15rem);
+  padding: 0;
+}
+
+#practice-game tr:nth-child(odd) td:nth-child(even),
+#practice-game tr:nth-child(even) td:nth-child(odd) {
+  background: #ad8d78;
+}
+
+#practice-game img {
+  vertical-align: middle;
+  margin-inline-end: .35rem;
+}
+
+.player-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  aspect-ratio: 1;
+  margin-inline-end: .35rem;
+  background: #344865;
+  color: #fff;
+  border-radius: .45rem;
+}
+
+#opponent-clock, #player-clock {
+  font-variant-numeric: tabular-nums;
+  margin-inline-start: .5rem;
+}

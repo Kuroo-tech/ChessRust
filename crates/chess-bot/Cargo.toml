@@ -15,13 +15,19 @@ pgn-spike = ["chess-core/pgn-spike"]
 [dependencies]
 chess-core.workspace = true
 rand_chacha = { version = "=0.3.1", default-features = false }
+sha2 = "=0.10.9"
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 js-sys = { version = "0.3", optional = true }
 wasm-bindgen = { workspace = true, optional = true }
-web-sys = { workspace = true, optional = true, features = ["DedicatedWorkerGlobalScope", "MessageEvent", "console"] }
+web-sys = { workspace = true, optional = true, features = ["DedicatedWorkerGlobalScope", "MessageEvent", "Performance", "WorkerGlobalScope", "console"] }
 
 [[bin]]
 name = "task1-worker"
 path = "src/bin/task1-worker.rs"
+required-features = ["web-worker"]
+
+[[bin]]
+name = "compat-worker"
+path = "src/bin/compat-worker.rs"
 required-features = ["web-worker"]

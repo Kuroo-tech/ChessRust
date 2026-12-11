@@ -16,6 +16,7 @@ Canonical contracts:
 
 Structural schemas (Rust semantic validation still mandatory):
 - [task-result.v1.schema.json](../SCHEMAS/task-result.v1.schema.json)
+- [worker-protocol.v1.schema.json](../SCHEMAS/worker-protocol.v1.schema.json)
 
 ## 2. Implementation checklist
 - Implement versioned tier seed table, legal exact candidate softmax/temperature/drop and mate ordering, bounded style/time behavior, draw/resign rules, time scramble under 10s with real deadline; no rubber-banding. One BotDecision contract for local/server. Optional Polyglot <=512 KiB licensed and validated, Standard only, search fallback; Optional Maia-style prior only as legal rerank after qualification.

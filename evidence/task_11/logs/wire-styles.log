@@ -1,0 +1,12 @@
+{"variant": "standard", "style": "aggressive", "decision": {"kind": "play", "move": "g1f3"}}
+{"variant": "standard", "style": "defensive", "decision": {"kind": "play", "move": "g1f3"}}
+{"variant": "standard", "style": "tactical", "decision": {"kind": "play", "move": "g1f3"}}
+{"variant": "standard", "style": "positional", "decision": {"kind": "play", "move": "g1f3"}}
+{"variant": "standard", "style": "endgame", "decision": {"kind": "play", "move": "g1f3"}}
+{"variant": "standard", "style": "unorthodox", "decision": {"kind": "play", "move": "g1f3"}}
+{"variant": "chess960", "style": "aggressive", "decision": {"kind": "play", "move": "b2b3"}}
+{"variant": "chess960", "style": "defensive", "decision": {"kind": "play", "move": "b2b3"}}
+{"variant": "chess960", "style": "tactical", "decision": {"kind": "play", "move": "b2b3"}}
+{"variant": "chess960", "style": "positional", "decision": {"kind": "play", "move": "b2b3"}}
+{"variant": "chess960", "style": "endgame", "decision": {"kind": "play", "move": "b2b3"}}
+{"variant": "chess960", "style": "unorthodox", "decision": {"kind": "play", "move": "b2b3"}}

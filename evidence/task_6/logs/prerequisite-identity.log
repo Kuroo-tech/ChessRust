@@ -1,0 +1,6 @@
+Specification dc81e638a158adcbe3f5b42223bd6306f7b90a347c31c7ff7fea48e02bc0f8a9 matches after restoring original POSIX mode metadata.
+Traceback (most recent call last):
+  File "/workspace/scratch/task6-prerequisite.py", line 45, in <module>
+    assert report in {a["path"] for a in result["artifacts"]}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

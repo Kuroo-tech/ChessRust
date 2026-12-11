@@ -1,7 +1,17 @@
 //! Bot policy and the preserved worker transport fixture.
 
+mod eval;
 mod matchmaking;
+mod policy;
+pub mod review;
+mod search;
+pub mod universe;
+pub mod worker;
+
+pub use eval::*;
 pub use matchmaking::*;
+pub use policy::*;
+pub use search::*;
 pub fn probe(message: &str) -> String {
     if message != "task1:ping:v1" {
         return "task1:reject".to_owned();

@@ -1,0 +1,4 @@
+{"path":"target/task7-release/release/examples/task6_scalar","sha256":"ecb549cc771f74c333eeec392c5130b74eb3db6a4a9d18f2b36a2d9bf754599c","raw":5221912,"gzip":560979,"brotli":274685}
+{"path":"target/task7-local/worker/task6_scalar_bg.wasm","sha256":"705e28bf32bfdbcf999b1a73583ffa6a15253e7ab361c7fb70924cc8802a3fb7","raw":3998170,"gzip":298818,"brotli":92101,"importModules":["./task6_scalar_bg.js"]}
+{"path":"target/task7-local/candidate-worker/task7_search_bg.wasm","sha256":"64c1a922305f0fbd941a7c82d1f8986b297c170e1ef6ad44f2e243e4b2665c44","raw":4038190,"gzip":299758,"brotli":92896,"importModules":["./task7_search_bg.js"]}
+{"path":"target/task7-local/selective-worker/task7_search_bg.wasm","sha256":"770826ac7b6c775c6d384b69a57f3c753f6dfde566a3b3dd8987898e3d9e88cf","raw":4055546,"gzip":302788,"brotli":94725,"importModules":["./task7_search_bg.js"]}

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/workspace/ChessRust/scripts/task1-purity.py", line 38, in <module>
+    main()
+  File "/workspace/ChessRust/scripts/task1-purity.py", line 15, in main
+    assert not re.search(r"\bunsafe\s*\{|\bextern\s+\"C\"", source.read_text()), source
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: crates/chess-bot/examples/task6_scalar.rs

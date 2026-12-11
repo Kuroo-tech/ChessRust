@@ -1,0 +1,4 @@
+Chromium 160.0.8195.19
+standard: offline AI worker, legal reply, profile during timed game, completed encounter, rematch as Black, cancel and zero requests
+960: offline AI worker, legal reply, profile during timed game, completed encounter, rematch as Black, cancel and zero requests
+24 unique handles, bundled decoded avatar, stable route/direct reload, IndexedDB favorites and variant-separated user records survive reload. Ranked Elo and online counts absent.

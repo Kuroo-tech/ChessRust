@@ -11,3 +11,28 @@ Validate with Draft 2020-12 tooling and semantic Rust tests; include valid, malf
 ## DTO and schema synchronization
 
 `spec_id: chessrust` identifies this baseline. Schema/protocol/algorithm versions are independently versioned for compatibility. Every `$id` is a local registry key, never a URL to fetch. Task 1 installs a schema validator with a closed local registry; `tools/check_spec.py` checks the specification and synthetic positive/negative examples (not implementation evidence). For each wire/backup DTO, use a single Rust type definition plus deterministic schema generation (for example a verified compatible schemars configuration) or a parity harness against a deliberately handwritten canonical schema. Serde tagging/renaming/default/unknown-field behavior, nullability, range and safe integer rules must match. No silently ignored fields; reject duplicate JSON keys before canonicalization and validate sizes before allocation. For backup definitions that intentionally start as structural minima, Task 15 must replace every implemented record definition with a fully specified closed generated schema, including nested data, and exercise every record kind with valid/invalid/unknown-field round trips. Peer and receipt types reuse exact schemas by local `$ref`. Task 25 must finalize peer session/envelope payload compatibility before its acceptance. Compare generated schema or schema/DTO acceptance corpus in CI; contract/schema/DTO updates atomic. Task 23/24 must implement the exact online event/command shapes and actual replay/clock/membership semantics; a conforming structure never proves authority. No arbitrary `Value` in domain DTOs. A `record_chunk` is bounded bytes for a typed owner record, not an opaque alternate record; reassemble with total cap and validate the full typed owner before activation.
+
+The Task 15 client backup schema embeds the closed local game, active snapshot,
+variation tree and trainer representations. Nullable fields are present as
+explicit JSON nulls. Local DTOs keep the existing Rust spelling for game
+variants and move provenance. Server receipts retain the signed wire spelling.
+UTC review timestamps are represented as whole seconds in the trainer DTO.
+Reserved peer records remain structurally documented and are rejected by the
+Task 15 importer.
+
+A portable server history record contains an exact match receipt and its
+transcript. The transcript digest is SHA-256 over UTF-8
+`ChessRust/server-transcript/v1`, one NUL byte, and RFC 8785 JCS of the typed
+transcript object. The object binds the game ID, the committed start payload,
+the contiguous move payloads in ply order, the committed finish payload, the
+optional realtime control values and the optional pinned bot anchor. The start, move, clock and finish shapes retain the
+online schema definitions. Connection notifications, acknowledgments and
+snapshot pages are derived from the committed data and are outside this digest.
+A rated bot transcript must match an application-pinned historical anchor.
+Receipt and transcript are always validated together for local history.
+
+A portable Review checkpoint stores the complete replay path, engine and
+analysis versions, evidence for completed plies, puzzle provenance and charged
+work on the interrupted ply. Moves inside checkpoint evidence use typed
+ordinary, promotion and king-to-rook castling forms. Resume reconstructs legal
+position and repetition history from the game and ordered path.

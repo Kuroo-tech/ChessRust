@@ -1,7 +1,7 @@
 {
   "identifier": "task1-local",
-  "description": "Read a fixed app-owned redb feasibility marker through the local window",
+  "description": "Read the feasibility marker and use the bounded local repository from the app-owned window",
   "local": true,
   "windows": ["main"],
-  "permissions": ["allow-read-task1-probe"]
+  "permissions": ["allow-read-task1-probe", "allow-local-repository"]
 }

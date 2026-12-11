@@ -1,0 +1,20 @@
+09e953222dbe80aaea5c33dab265413b295cb8376418445c877708c61e31987d  /workspace/scratch/task6-stockfish.tar
+7fecbc0b26454b62be5e3b237b58dc5666401b56e520aeb1b0bf8f53fa8f2ef3  /workspace/.chessrust-tools/task6-stockfish/stockfish/stockfish-ubuntu-x86-64-avx2
+                    GNU GENERAL PUBLIC LICENSE
+                       Version 3, 29 June 2007
+
+ Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.
+
+                            Preamble
+1.11.2
+Stockfish 17.1 by the Stockfish developers (see AUTHORS file)
+
+Stockfish is a powerful chess engine for playing and analyzing.
+It is released as free software licensed under the GNU GPLv3 License.
+Stockfish is normally used with a graphical user interface (GUI) and implements
+the Universal Chess Interface (UCI) protocol to communicate with a GUI, an API, etc.
+For any further information, visit https://github.com/official-stockfish/Stockfish#readme
+or read the corresponding README.md and Copying.txt files distributed along with this program.
+

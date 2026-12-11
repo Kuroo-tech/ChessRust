@@ -146,8 +146,9 @@ def sample(s, root):
     if t=='string':
         if s.get('format')=='date-time': return UTC
         pattern=s.get('pattern','')
-        options=['a','e2e4','01-A','a'*43,'a'*64,'a'*86,'a'*22,'TASKS/tasks_1.md','CONTRACTS/01-product.md','SCHEMAS/task-result.v1.schema.json']
+        options=['a','a1','e2e4','01-A','a'*32,'a'*43,'a'*64,'a'*86,'a'*22,'TASKS/tasks_1.md','CONTRACTS/01-product.md','SCHEMAS/task-result.v1.schema.json']
         if pattern:
+            options.insert(0, 'a'*max(s.get('minLength',1),1))
             for x in options:
                 if re.fullmatch(pattern,x): return x
             raise ValueError(f'No synthetic sample for {pattern}')
@@ -214,7 +215,11 @@ name='export-bundle.v1.schema.json';s=schemas[name];rec=s['$defs']['record'];typ
 for kind in types:
     value=sample(rec,s);value['type']=kind
     schema=s['$defs']['data_'+kind]
-    if kind=='server_receipt': value['data']=unrated
+    if kind=='server_receipt':
+        value['data']=sample(schema,s)
+        value['data']['receipt']=unrated
+        for point in ('started','finished'):
+            value['data']['transcript'][point]['clock']['kind']='untimed'
     elif kind=='peer_envelope':
         peer=schemas['signed-envelope.v1.schema.json'];v=sample(peer,peer);v['kind']='move';v['payload']={'uci':'e2e4'};value['data']=v
     else: value['data']=sample(schema,s)

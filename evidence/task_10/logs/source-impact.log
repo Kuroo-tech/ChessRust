@@ -1,0 +1,64 @@
+## work...origin/work
+ M .github/workflows/task1.yml
+ M CONTRACTS/05-engine.md
+ M Cargo.lock
+ M SCHEMAS/worker-protocol.v1.schema.json
+ M TASKS/tasks_10.md
+ M TASKS/tasks_manifest.json
+ M crates/chess-bot/src/bin/compat-worker.rs
+ M crates/chess-bot/src/lib.rs
+ M crates/chess-bot/src/worker.rs
+ M crates/chess-core/src/game.rs
+ M crates/chess-core/src/worker.rs
+ M crates/chess-server/Cargo.toml
+ M crates/chess-ui/src/web.rs
+ M crates/chess-ui/src/worker_client.rs
+?? crates/chess-bot/examples/task10_policy.rs
+?? crates/chess-bot/src/policy.rs
+?? crates/chess-server/tests/bot_policy.rs
+?? scripts/task10-browser.py
+?? scripts/task10-calibrate.py
+?? scripts/task10-evidence.py
+?? scripts/task10-gates.sh
+?? scripts/task10-platform.py
+?? scripts/task10-prerequisite.py
+?? scripts/task10-record.py
+?? scripts/task10-wire.py
+ .github/workflows/task1.yml               |   3 +-
+ CONTRACTS/05-engine.md                    |   2 +
+ Cargo.lock                                |   1 +
+ SCHEMAS/worker-protocol.v1.schema.json    | 449 ++++++++++++++++++++++++------
+ TASKS/tasks_10.md                         |   1 +
+ TASKS/tasks_manifest.json                 |   3 +-
+ crates/chess-bot/src/bin/compat-worker.rs |  11 +-
+ crates/chess-bot/src/lib.rs               |   2 +
+ crates/chess-bot/src/worker.rs            | 156 +++++++++--
+ crates/chess-core/src/game.rs             |   8 +
+ crates/chess-core/src/worker.rs           | 147 +++++++++-
+ crates/chess-server/Cargo.toml            |   1 +
+ crates/chess-ui/src/web.rs                |  54 +++-
+ crates/chess-ui/src/worker_client.rs      |  63 ++++-
+ 14 files changed, 760 insertions(+), 141 deletions(-)
+crates/chess-bot/examples/task10_policy.rs
+crates/chess-bot/src/policy.rs
+crates/chess-server/tests/bot_policy.rs
+scripts/task10-browser.py
+scripts/task10-calibrate.py
+scripts/task10-evidence.py
+scripts/task10-gates.sh
+scripts/task10-platform.py
+scripts/task10-prerequisite.py
+scripts/task10-record.py
+scripts/task10-wire.py
+diff --git a/Cargo.lock b/Cargo.lock
+index e3d96e5..97e5d73 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -292,6 +292,7 @@ version = "0.1.0"
+ dependencies = [
+  "axum",
+  "axum-server",
++ "chess-bot",
+  "chess-core",
+  "sqlx",
+  "tokio",

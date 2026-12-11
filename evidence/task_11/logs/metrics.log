@@ -1,0 +1,3 @@
+Chromium 160.0.8195.19
+target/task10-dist: warm worker startup p50/p95 150.9/166.89 ms; practice click-to-result p95 1347.96 ms; page JS heap peak sample 27360880 bytes; main-thread task CPU p95 12.4 ms; Chromium process VmHWM by type (KiB) {'browser': 228852, 'renderer': 270200, 'GPU': 93228, 'network.mojom.NetworkService': 130868, 'storage.mojom.StorageService': 54112}
+target/task11-dist: warm worker startup p50/p95 161.2/185.07 ms; practice click-to-result p95 1375.65 ms; page JS heap peak sample 35343852 bytes; main-thread task CPU p95 15.88 ms; Chromium process VmHWM by type (KiB) {'browser': 231716, 'renderer': 321972, 'GPU': 96056, 'network.mojom.NetworkService': 136304, 'storage.mojom.StorageService': 56528}

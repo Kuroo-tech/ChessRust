@@ -442,7 +442,7 @@ pub(crate) fn game_id_text(id: GameId) -> String {
     format!("{:032x}", id.0)
 }
 
-fn parse_game_id(id: &str) -> Result<GameId, RecordError> {
+pub(crate) fn parse_game_id(id: &str) -> Result<GameId, RecordError> {
     if !is_hex(id, 32) {
         return Err(RecordError::Identity);
     }

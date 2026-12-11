@@ -16,6 +16,7 @@ Canonical contracts:
 
 Structural schemas (Rust semantic validation still mandatory):
 - [task-result.v1.schema.json](../SCHEMAS/task-result.v1.schema.json)
+- [worker-protocol.v1.schema.json](../SCHEMAS/worker-protocol.v1.schema.json)
 
 ## 2. Implementation checklist
 - >=24 stable fictional BotIds, unique handles, licensed/original local SVG avatars, six meaningful style families, profile descriptions, variant/time capabilities, anchor status, repertoire labels. Same ID/asset across restart/upgrade, deterministic bounded generated opponent if necessary.

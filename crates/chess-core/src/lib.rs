@@ -2,14 +2,20 @@
 
 mod adjudication;
 mod clock;
+pub mod corpus;
 mod game;
 mod pgn;
 mod position;
 mod queue;
 mod rating;
 mod record;
+pub mod review_data;
+mod search_position;
+pub mod trainer;
 mod tree;
+pub mod universe;
 mod variant;
+pub mod worker;
 
 pub use clock::*;
 use cozy_chess::{Board, Move as ProbeMove, util};
@@ -19,6 +25,7 @@ pub use position::*;
 pub use queue::*;
 pub use rating::*;
 pub use record::*;
+pub use search_position::*;
 pub use tree::*;
 pub use variant::*;
 

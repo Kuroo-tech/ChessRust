@@ -1,0 +1,241 @@
+candidate,budget,variant,seed,candidate_color,result,plies,opening_uci
+Pvs,fixed-node,Standard,1,Black,U,96,g2g3 a7a5 f1h3 g7g6
+Pvs,fixed-node,Standard,1,White,U,96,g2g3 a7a5 f1h3 g7g6
+Pvs,fixed-node,Standard,2,White,U,96,a2a4 b8a6 f2f4 a6b8 e2e3
+Pvs,fixed-node,Standard,2,Black,W,43,a2a4 b8a6 f2f4 a6b8 e2e3
+Pvs,fixed-node,Standard,3,Black,U,96,c2c4 d7d6 e2e3 e7e6 e3e4 e8e7
+Pvs,fixed-node,Standard,3,White,U,96,c2c4 d7d6 e2e3 e7e6 e3e4 e8e7
+Pvs,fixed-node,Standard,4,White,W,84,f2f3 f7f6 h2h4 c7c5 f3f4 h7h5 d2d3
+Pvs,fixed-node,Standard,4,Black,U,96,f2f3 f7f6 h2h4 c7c5 f3f4 h7h5 d2d3
+Pvs,fixed-node,Standard,5,Black,U,96,g2g4 g8h6 f1g2 h6g8 g4g5 h7h6 g2e4 e7e6
+Pvs,fixed-node,Standard,5,White,W,45,g2g4 g8h6 f1g2 h6g8 g4g5 h7h6 g2e4 e7e6
+Pvs,fixed-node,Standard,6,White,W,76,b1c3 b7b5 g1h3 c8a6 e2e3 g7g6 h3g5 d7d6 f1c4
+Pvs,fixed-node,Standard,6,Black,L,90,b1c3 b7b5 g1h3 c8a6 e2e3 g7g6 h3g5 d7d6 f1c4
+Pvs,fixed-node,Chess960,1,Black,U,96,f1e3 f8e6 a2a4 g7g6
+Pvs,fixed-node,Chess960,1,White,U,96,f1e3 f8e6 a2a4 g7g6
+Pvs,fixed-node,Chess960,2,White,W,78,b1a3 d7d6 e2e4 b8d7 c2c4
+Pvs,fixed-node,Chess960,2,Black,L,78,b1a3 d7d6 e2e4 b8d7 c2c4
+Pvs,fixed-node,Chess960,3,Black,W,80,c2c4 d8e6 b1e4 c8d6 d1c3 d6c4
+Pvs,fixed-node,Chess960,3,White,W,77,c2c4 d8e6 b1e4 c8d6 d1c3 d6c4
+Pvs,fixed-node,Chess960,4,White,U,96,f1e3 f7f6 d2d3 e7e6 d1c3 e6e5 f2f3
+Pvs,fixed-node,Chess960,4,Black,U,96,f1e3 f7f6 d2d3 e7e6 d1c3 e6e5 f2f3
+Pvs,fixed-node,Chess960,5,Black,W,38,g2g4 g7g6 e1g2 a7a5 g2e3 f8e6 e3c4 b7b5
+Pvs,fixed-node,Chess960,5,White,L,40,g2g4 g7g6 e1g2 a7a5 g2e3 f8e6 e3c4 b7b5
+Pvs,fixed-node,Chess960,6,White,U,96,c2c4 a7a5 b2b3 c7c6 d2d4 a8a7 d1e3 g7g5 e1b4
+Pvs,fixed-node,Chess960,6,Black,L,50,c2c4 a7a5 b2b3 c7c6 d2d4 a8a7 d1e3 g7g5 e1b4
+Pvs,fixed-time,Standard,1,Black,L,87,g2g3 a7a5 f1h3 g7g6
+Pvs,fixed-time,Standard,1,White,U,96,g2g3 a7a5 f1h3 g7g6
+Pvs,fixed-time,Standard,2,White,U,96,a2a4 b8a6 f2f4 a6b8 e2e3
+Pvs,fixed-time,Standard,2,Black,L,92,a2a4 b8a6 f2f4 a6b8 e2e3
+Pvs,fixed-time,Standard,3,Black,U,96,c2c4 d7d6 e2e3 e7e6 e3e4 e8e7
+Pvs,fixed-time,Standard,3,White,U,96,c2c4 d7d6 e2e3 e7e6 e3e4 e8e7
+Pvs,fixed-time,Standard,4,White,L,87,f2f3 f7f6 h2h4 c7c5 f3f4 h7h5 d2d3
+Pvs,fixed-time,Standard,4,Black,W,79,f2f3 f7f6 h2h4 c7c5 f3f4 h7h5 d2d3
+Pvs,fixed-time,Standard,5,Black,U,96,g2g4 g8h6 f1g2 h6g8 g4g5 h7h6 g2e4 e7e6
+Pvs,fixed-time,Standard,5,White,U,96,g2g4 g8h6 f1g2 h6g8 g4g5 h7h6 g2e4 e7e6
+Pvs,fixed-time,Standard,6,White,D,94,b1c3 b7b5 g1h3 c8a6 e2e3 g7g6 h3g5 d7d6 f1c4
+Pvs,fixed-time,Standard,6,Black,U,96,b1c3 b7b5 g1h3 c8a6 e2e3 g7g6 h3g5 d7d6 f1c4
+Pvs,fixed-time,Chess960,1,Black,U,96,f1e3 f8e6 a2a4 g7g6
+Pvs,fixed-time,Chess960,1,White,U,96,f1e3 f8e6 a2a4 g7g6
+Pvs,fixed-time,Chess960,2,White,L,81,b1a3 d7d6 e2e4 b8d7 c2c4
+Pvs,fixed-time,Chess960,2,Black,W,95,b1a3 d7d6 e2e4 b8d7 c2c4
+Pvs,fixed-time,Chess960,3,Black,W,84,c2c4 d8e6 b1e4 c8d6 d1c3 d6c4
+Pvs,fixed-time,Chess960,3,White,L,78,c2c4 d8e6 b1e4 c8d6 d1c3 d6c4
+Pvs,fixed-time,Chess960,4,White,U,96,f1e3 f7f6 d2d3 e7e6 d1c3 e6e5 f2f3
+Pvs,fixed-time,Chess960,4,Black,U,96,f1e3 f7f6 d2d3 e7e6 d1c3 e6e5 f2f3
+Pvs,fixed-time,Chess960,5,Black,L,41,g2g4 g7g6 e1g2 a7a5 g2e3 f8e6 e3c4 b7b5
+Pvs,fixed-time,Chess960,5,White,W,41,g2g4 g7g6 e1g2 a7a5 g2e3 f8e6 e3c4 b7b5
+Pvs,fixed-time,Chess960,6,White,L,73,c2c4 a7a5 b2b3 c7c6 d2d4 a8a7 d1e3 g7g5 e1b4
+Pvs,fixed-time,Chess960,6,Black,W,67,c2c4 a7a5 b2b3 c7c6 d2d4 a8a7 d1e3 g7g5 e1b4
+Aspiration,fixed-node,Standard,1,Black,U,96,g2g3 a7a5 f1h3 g7g6
+Aspiration,fixed-node,Standard,1,White,U,96,g2g3 a7a5 f1h3 g7g6
+Aspiration,fixed-node,Standard,2,White,U,96,a2a4 b8a6 f2f4 a6b8 e2e3
+Aspiration,fixed-node,Standard,2,Black,W,43,a2a4 b8a6 f2f4 a6b8 e2e3
+Aspiration,fixed-node,Standard,3,Black,U,96,c2c4 d7d6 e2e3 e7e6 e3e4 e8e7
+Aspiration,fixed-node,Standard,3,White,U,96,c2c4 d7d6 e2e3 e7e6 e3e4 e8e7
+Aspiration,fixed-node,Standard,4,White,W,84,f2f3 f7f6 h2h4 c7c5 f3f4 h7h5 d2d3
+Aspiration,fixed-node,Standard,4,Black,L,80,f2f3 f7f6 h2h4 c7c5 f3f4 h7h5 d2d3
+Aspiration,fixed-node,Standard,5,Black,L,41,g2g4 g8h6 f1g2 h6g8 g4g5 h7h6 g2e4 e7e6
+Aspiration,fixed-node,Standard,5,White,W,45,g2g4 g8h6 f1g2 h6g8 g4g5 h7h6 g2e4 e7e6
+Aspiration,fixed-node,Standard,6,White,U,96,b1c3 b7b5 g1h3 c8a6 e2e3 g7g6 h3g5 d7d6 f1c4
+Aspiration,fixed-node,Standard,6,Black,L,90,b1c3 b7b5 g1h3 c8a6 e2e3 g7g6 h3g5 d7d6 f1c4
+Aspiration,fixed-node,Chess960,1,Black,U,96,f1e3 f8e6 a2a4 g7g6
+Aspiration,fixed-node,Chess960,1,White,U,96,f1e3 f8e6 a2a4 g7g6
+Aspiration,fixed-node,Chess960,2,White,W,78,b1a3 d7d6 e2e4 b8d7 c2c4
+Aspiration,fixed-node,Chess960,2,Black,L,78,b1a3 d7d6 e2e4 b8d7 c2c4
+Aspiration,fixed-node,Chess960,3,Black,W,80,c2c4 d8e6 b1e4 c8d6 d1c3 d6c4
+Aspiration,fixed-node,Chess960,3,White,W,77,c2c4 d8e6 b1e4 c8d6 d1c3 d6c4
+Aspiration,fixed-node,Chess960,4,White,U,96,f1e3 f7f6 d2d3 e7e6 d1c3 e6e5 f2f3
+Aspiration,fixed-node,Chess960,4,Black,U,96,f1e3 f7f6 d2d3 e7e6 d1c3 e6e5 f2f3
+Aspiration,fixed-node,Chess960,5,Black,W,40,g2g4 g7g6 e1g2 a7a5 g2e3 f8e6 e3c4 b7b5
+Aspiration,fixed-node,Chess960,5,White,L,40,g2g4 g7g6 e1g2 a7a5 g2e3 f8e6 e3c4 b7b5
+Aspiration,fixed-node,Chess960,6,White,U,96,c2c4 a7a5 b2b3 c7c6 d2d4 a8a7 d1e3 g7g5 e1b4
+Aspiration,fixed-node,Chess960,6,Black,U,96,c2c4 a7a5 b2b3 c7c6 d2d4 a8a7 d1e3 g7g5 e1b4
+Aspiration,fixed-time,Standard,1,Black,L,83,g2g3 a7a5 f1h3 g7g6
+Aspiration,fixed-time,Standard,1,White,W,87,g2g3 a7a5 f1h3 g7g6
+Aspiration,fixed-time,Standard,2,White,U,96,a2a4 b8a6 f2f4 a6b8 e2e3
+Aspiration,fixed-time,Standard,2,Black,U,96,a2a4 b8a6 f2f4 a6b8 e2e3
+Aspiration,fixed-time,Standard,3,Black,U,96,c2c4 d7d6 e2e3 e7e6 e3e4 e8e7
+Aspiration,fixed-time,Standard,3,White,U,96,c2c4 d7d6 e2e3 e7e6 e3e4 e8e7
+Aspiration,fixed-time,Standard,4,White,L,87,f2f3 f7f6 h2h4 c7c5 f3f4 h7h5 d2d3
+Aspiration,fixed-time,Standard,4,Black,U,96,f2f3 f7f6 h2h4 c7c5 f3f4 h7h5 d2d3
+Aspiration,fixed-time,Standard,5,Black,U,96,g2g4 g8h6 f1g2 h6g8 g4g5 h7h6 g2e4 e7e6
+Aspiration,fixed-time,Standard,5,White,U,96,g2g4 g8h6 f1g2 h6g8 g4g5 h7h6 g2e4 e7e6
+Aspiration,fixed-time,Standard,6,White,D,94,b1c3 b7b5 g1h3 c8a6 e2e3 g7g6 h3g5 d7d6 f1c4
+Aspiration,fixed-time,Standard,6,Black,U,96,b1c3 b7b5 g1h3 c8a6 e2e3 g7g6 h3g5 d7d6 f1c4
+Aspiration,fixed-time,Chess960,1,Black,U,96,f1e3 f8e6 a2a4 g7g6
+Aspiration,fixed-time,Chess960,1,White,U,96,f1e3 f8e6 a2a4 g7g6
+Aspiration,fixed-time,Chess960,2,White,L,81,b1a3 d7d6 e2e4 b8d7 c2c4
+Aspiration,fixed-time,Chess960,2,Black,W,95,b1a3 d7d6 e2e4 b8d7 c2c4
+Aspiration,fixed-time,Chess960,3,Black,U,96,c2c4 d8e6 b1e4 c8d6 d1c3 d6c4
+Aspiration,fixed-time,Chess960,3,White,L,78,c2c4 d8e6 b1e4 c8d6 d1c3 d6c4
+Aspiration,fixed-time,Chess960,4,White,U,96,f1e3 f7f6 d2d3 e7e6 d1c3 e6e5 f2f3
+Aspiration,fixed-time,Chess960,4,Black,U,96,f1e3 f7f6 d2d3 e7e6 d1c3 e6e5 f2f3
+Aspiration,fixed-time,Chess960,5,Black,L,91,g2g4 g7g6 e1g2 a7a5 g2e3 f8e6 e3c4 b7b5
+Aspiration,fixed-time,Chess960,5,White,W,41,g2g4 g7g6 e1g2 a7a5 g2e3 f8e6 e3c4 b7b5
+Aspiration,fixed-time,Chess960,6,White,L,73,c2c4 a7a5 b2b3 c7c6 d2d4 a8a7 d1e3 g7g5 e1b4
+Aspiration,fixed-time,Chess960,6,Black,W,73,c2c4 a7a5 b2b3 c7c6 d2d4 a8a7 d1e3 g7g5 e1b4
+Ordering,fixed-node,Standard,1,Black,U,96,g2g3 a7a5 f1h3 g7g6
+Ordering,fixed-node,Standard,1,White,W,67,g2g3 a7a5 f1h3 g7g6
+Ordering,fixed-node,Standard,2,White,L,41,a2a4 b8a6 f2f4 a6b8 e2e3
+Ordering,fixed-node,Standard,2,Black,L,76,a2a4 b8a6 f2f4 a6b8 e2e3
+Ordering,fixed-node,Standard,3,Black,W,72,c2c4 d7d6 e2e3 e7e6 e3e4 e8e7
+Ordering,fixed-node,Standard,3,White,U,96,c2c4 d7d6 e2e3 e7e6 e3e4 e8e7
+Ordering,fixed-node,Standard,4,White,W,84,f2f3 f7f6 h2h4 c7c5 f3f4 h7h5 d2d3
+Ordering,fixed-node,Standard,4,Black,W,41,f2f3 f7f6 h2h4 c7c5 f3f4 h7h5 d2d3
+Ordering,fixed-node,Standard,5,Black,U,96,g2g4 g8h6 f1g2 h6g8 g4g5 h7h6 g2e4 e7e6
+Ordering,fixed-node,Standard,5,White,U,96,g2g4 g8h6 f1g2 h6g8 g4g5 h7h6 g2e4 e7e6
+Ordering,fixed-node,Standard,6,White,W,90,b1c3 b7b5 g1h3 c8a6 e2e3 g7g6 h3g5 d7d6 f1c4
+Ordering,fixed-node,Standard,6,Black,L,50,b1c3 b7b5 g1h3 c8a6 e2e3 g7g6 h3g5 d7d6 f1c4
+Ordering,fixed-node,Chess960,1,Black,U,96,f1e3 f8e6 a2a4 g7g6
+Ordering,fixed-node,Chess960,1,White,U,96,f1e3 f8e6 a2a4 g7g6
+Ordering,fixed-node,Chess960,2,White,W,88,b1a3 d7d6 e2e4 b8d7 c2c4
+Ordering,fixed-node,Chess960,2,Black,W,59,b1a3 d7d6 e2e4 b8d7 c2c4
+Ordering,fixed-node,Chess960,3,Black,U,96,c2c4 d8e6 b1e4 c8d6 d1c3 d6c4
+Ordering,fixed-node,Chess960,3,White,U,96,c2c4 d8e6 b1e4 c8d6 d1c3 d6c4
+Ordering,fixed-node,Chess960,4,White,W,72,f1e3 f7f6 d2d3 e7e6 d1c3 e6e5 f2f3
+Ordering,fixed-node,Chess960,4,Black,U,96,f1e3 f7f6 d2d3 e7e6 d1c3 e6e5 f2f3
+Ordering,fixed-node,Chess960,5,Black,W,40,g2g4 g7g6 e1g2 a7a5 g2e3 f8e6 e3c4 b7b5
+Ordering,fixed-node,Chess960,5,White,L,40,g2g4 g7g6 e1g2 a7a5 g2e3 f8e6 e3c4 b7b5
+Ordering,fixed-node,Chess960,6,White,L,79,c2c4 a7a5 b2b3 c7c6 d2d4 a8a7 d1e3 g7g5 e1b4
+Ordering,fixed-node,Chess960,6,Black,U,96,c2c4 a7a5 b2b3 c7c6 d2d4 a8a7 d1e3 g7g5 e1b4
+Ordering,fixed-time,Standard,1,Black,U,96,g2g3 a7a5 f1h3 g7g6
+Ordering,fixed-time,Standard,1,White,U,96,g2g3 a7a5 f1h3 g7g6
+Ordering,fixed-time,Standard,2,White,U,96,a2a4 b8a6 f2f4 a6b8 e2e3
+Ordering,fixed-time,Standard,2,Black,U,96,a2a4 b8a6 f2f4 a6b8 e2e3
+Ordering,fixed-time,Standard,3,Black,U,96,c2c4 d7d6 e2e3 e7e6 e3e4 e8e7
+Ordering,fixed-time,Standard,3,White,U,96,c2c4 d7d6 e2e3 e7e6 e3e4 e8e7
+Ordering,fixed-time,Standard,4,White,U,96,f2f3 f7f6 h2h4 c7c5 f3f4 h7h5 d2d3
+Ordering,fixed-time,Standard,4,Black,W,81,f2f3 f7f6 h2h4 c7c5 f3f4 h7h5 d2d3
+Ordering,fixed-time,Standard,5,Black,U,96,g2g4 g8h6 f1g2 h6g8 g4g5 h7h6 g2e4 e7e6
+Ordering,fixed-time,Standard,5,White,U,96,g2g4 g8h6 f1g2 h6g8 g4g5 h7h6 g2e4 e7e6
+Ordering,fixed-time,Standard,6,White,U,96,b1c3 b7b5 g1h3 c8a6 e2e3 g7g6 h3g5 d7d6 f1c4
+Ordering,fixed-time,Standard,6,Black,L,96,b1c3 b7b5 g1h3 c8a6 e2e3 g7g6 h3g5 d7d6 f1c4
+Ordering,fixed-time,Chess960,1,Black,U,96,f1e3 f8e6 a2a4 g7g6
+Ordering,fixed-time,Chess960,1,White,U,96,f1e3 f8e6 a2a4 g7g6
+Ordering,fixed-time,Chess960,2,White,U,96,b1a3 d7d6 e2e4 b8d7 c2c4
+Ordering,fixed-time,Chess960,2,Black,L,76,b1a3 d7d6 e2e4 b8d7 c2c4
+Ordering,fixed-time,Chess960,3,Black,L,79,c2c4 d8e6 b1e4 c8d6 d1c3 d6c4
+Ordering,fixed-time,Chess960,3,White,W,61,c2c4 d8e6 b1e4 c8d6 d1c3 d6c4
+Ordering,fixed-time,Chess960,4,White,U,96,f1e3 f7f6 d2d3 e7e6 d1c3 e6e5 f2f3
+Ordering,fixed-time,Chess960,4,Black,L,84,f1e3 f7f6 d2d3 e7e6 d1c3 e6e5 f2f3
+Ordering,fixed-time,Chess960,5,Black,L,71,g2g4 g7g6 e1g2 a7a5 g2e3 f8e6 e3c4 b7b5
+Ordering,fixed-time,Chess960,5,White,L,40,g2g4 g7g6 e1g2 a7a5 g2e3 f8e6 e3c4 b7b5
+Ordering,fixed-time,Chess960,6,White,L,49,c2c4 a7a5 b2b3 c7c6 d2d4 a8a7 d1e3 g7g5 e1b4
+Ordering,fixed-time,Chess960,6,Black,W,59,c2c4 a7a5 b2b3 c7c6 d2d4 a8a7 d1e3 g7g5 e1b4
+Lmr,fixed-node,Standard,1,Black,U,96,g2g3 a7a5 f1h3 g7g6
+Lmr,fixed-node,Standard,1,White,U,96,g2g3 a7a5 f1h3 g7g6
+Lmr,fixed-node,Standard,2,White,L,43,a2a4 b8a6 f2f4 a6b8 e2e3
+Lmr,fixed-node,Standard,2,Black,W,43,a2a4 b8a6 f2f4 a6b8 e2e3
+Lmr,fixed-node,Standard,3,Black,U,96,c2c4 d7d6 e2e3 e7e6 e3e4 e8e7
+Lmr,fixed-node,Standard,3,White,U,96,c2c4 d7d6 e2e3 e7e6 e3e4 e8e7
+Lmr,fixed-node,Standard,4,White,W,80,f2f3 f7f6 h2h4 c7c5 f3f4 h7h5 d2d3
+Lmr,fixed-node,Standard,4,Black,L,80,f2f3 f7f6 h2h4 c7c5 f3f4 h7h5 d2d3
+Lmr,fixed-node,Standard,5,Black,L,45,g2g4 g8h6 f1g2 h6g8 g4g5 h7h6 g2e4 e7e6
+Lmr,fixed-node,Standard,5,White,W,45,g2g4 g8h6 f1g2 h6g8 g4g5 h7h6 g2e4 e7e6
+Lmr,fixed-node,Standard,6,White,U,96,b1c3 b7b5 g1h3 c8a6 e2e3 g7g6 h3g5 d7d6 f1c4
+Lmr,fixed-node,Standard,6,Black,U,96,b1c3 b7b5 g1h3 c8a6 e2e3 g7g6 h3g5 d7d6 f1c4
+Lmr,fixed-node,Chess960,1,Black,U,96,f1e3 f8e6 a2a4 g7g6
+Lmr,fixed-node,Chess960,1,White,U,96,f1e3 f8e6 a2a4 g7g6
+Lmr,fixed-node,Chess960,2,White,W,78,b1a3 d7d6 e2e4 b8d7 c2c4
+Lmr,fixed-node,Chess960,2,Black,L,78,b1a3 d7d6 e2e4 b8d7 c2c4
+Lmr,fixed-node,Chess960,3,Black,W,78,c2c4 d8e6 b1e4 c8d6 d1c3 d6c4
+Lmr,fixed-node,Chess960,3,White,L,78,c2c4 d8e6 b1e4 c8d6 d1c3 d6c4
+Lmr,fixed-node,Chess960,4,White,U,96,f1e3 f7f6 d2d3 e7e6 d1c3 e6e5 f2f3
+Lmr,fixed-node,Chess960,4,Black,U,96,f1e3 f7f6 d2d3 e7e6 d1c3 e6e5 f2f3
+Lmr,fixed-node,Chess960,5,Black,W,40,g2g4 g7g6 e1g2 a7a5 g2e3 f8e6 e3c4 b7b5
+Lmr,fixed-node,Chess960,5,White,L,40,g2g4 g7g6 e1g2 a7a5 g2e3 f8e6 e3c4 b7b5
+Lmr,fixed-node,Chess960,6,White,U,96,c2c4 a7a5 b2b3 c7c6 d2d4 a8a7 d1e3 g7g5 e1b4
+Lmr,fixed-node,Chess960,6,Black,U,96,c2c4 a7a5 b2b3 c7c6 d2d4 a8a7 d1e3 g7g5 e1b4
+Lmr,fixed-time,Standard,1,Black,L,87,g2g3 a7a5 f1h3 g7g6
+Lmr,fixed-time,Standard,1,White,W,87,g2g3 a7a5 f1h3 g7g6
+Lmr,fixed-time,Standard,2,White,U,96,a2a4 b8a6 f2f4 a6b8 e2e3
+Lmr,fixed-time,Standard,2,Black,U,96,a2a4 b8a6 f2f4 a6b8 e2e3
+Lmr,fixed-time,Standard,3,Black,U,96,c2c4 d7d6 e2e3 e7e6 e3e4 e8e7
+Lmr,fixed-time,Standard,3,White,U,96,c2c4 d7d6 e2e3 e7e6 e3e4 e8e7
+Lmr,fixed-time,Standard,4,White,L,87,f2f3 f7f6 h2h4 c7c5 f3f4 h7h5 d2d3
+Lmr,fixed-time,Standard,4,Black,W,87,f2f3 f7f6 h2h4 c7c5 f3f4 h7h5 d2d3
+Lmr,fixed-time,Standard,5,Black,U,96,g2g4 g8h6 f1g2 h6g8 g4g5 h7h6 g2e4 e7e6
+Lmr,fixed-time,Standard,5,White,U,96,g2g4 g8h6 f1g2 h6g8 g4g5 h7h6 g2e4 e7e6
+Lmr,fixed-time,Standard,6,White,D,94,b1c3 b7b5 g1h3 c8a6 e2e3 g7g6 h3g5 d7d6 f1c4
+Lmr,fixed-time,Standard,6,Black,D,94,b1c3 b7b5 g1h3 c8a6 e2e3 g7g6 h3g5 d7d6 f1c4
+Lmr,fixed-time,Chess960,1,Black,U,96,f1e3 f8e6 a2a4 g7g6
+Lmr,fixed-time,Chess960,1,White,U,96,f1e3 f8e6 a2a4 g7g6
+Lmr,fixed-time,Chess960,2,White,L,81,b1a3 d7d6 e2e4 b8d7 c2c4
+Lmr,fixed-time,Chess960,2,Black,W,81,b1a3 d7d6 e2e4 b8d7 c2c4
+Lmr,fixed-time,Chess960,3,Black,W,84,c2c4 d8e6 b1e4 c8d6 d1c3 d6c4
+Lmr,fixed-time,Chess960,3,White,L,84,c2c4 d8e6 b1e4 c8d6 d1c3 d6c4
+Lmr,fixed-time,Chess960,4,White,U,96,f1e3 f7f6 d2d3 e7e6 d1c3 e6e5 f2f3
+Lmr,fixed-time,Chess960,4,Black,U,96,f1e3 f7f6 d2d3 e7e6 d1c3 e6e5 f2f3
+Lmr,fixed-time,Chess960,5,Black,L,41,g2g4 g7g6 e1g2 a7a5 g2e3 f8e6 e3c4 b7b5
+Lmr,fixed-time,Chess960,5,White,W,41,g2g4 g7g6 e1g2 a7a5 g2e3 f8e6 e3c4 b7b5
+Lmr,fixed-time,Chess960,6,White,L,73,c2c4 a7a5 b2b3 c7c6 d2d4 a8a7 d1e3 g7g5 e1b4
+Lmr,fixed-time,Chess960,6,Black,W,73,c2c4 a7a5 b2b3 c7c6 d2d4 a8a7 d1e3 g7g5 e1b4
+Nmp,fixed-node,Standard,1,Black,U,96,g2g3 a7a5 f1h3 g7g6
+Nmp,fixed-node,Standard,1,White,U,96,g2g3 a7a5 f1h3 g7g6
+Nmp,fixed-node,Standard,2,White,L,43,a2a4 b8a6 f2f4 a6b8 e2e3
+Nmp,fixed-node,Standard,2,Black,W,43,a2a4 b8a6 f2f4 a6b8 e2e3
+Nmp,fixed-node,Standard,3,Black,U,96,c2c4 d7d6 e2e3 e7e6 e3e4 e8e7
+Nmp,fixed-node,Standard,3,White,U,96,c2c4 d7d6 e2e3 e7e6 e3e4 e8e7
+Nmp,fixed-node,Standard,4,White,W,80,f2f3 f7f6 h2h4 c7c5 f3f4 h7h5 d2d3
+Nmp,fixed-node,Standard,4,Black,L,80,f2f3 f7f6 h2h4 c7c5 f3f4 h7h5 d2d3
+Nmp,fixed-node,Standard,5,Black,L,45,g2g4 g8h6 f1g2 h6g8 g4g5 h7h6 g2e4 e7e6
+Nmp,fixed-node,Standard,5,White,W,45,g2g4 g8h6 f1g2 h6g8 g4g5 h7h6 g2e4 e7e6
+Nmp,fixed-node,Standard,6,White,U,96,b1c3 b7b5 g1h3 c8a6 e2e3 g7g6 h3g5 d7d6 f1c4
+Nmp,fixed-node,Standard,6,Black,U,96,b1c3 b7b5 g1h3 c8a6 e2e3 g7g6 h3g5 d7d6 f1c4
+Nmp,fixed-node,Chess960,1,Black,U,96,f1e3 f8e6 a2a4 g7g6
+Nmp,fixed-node,Chess960,1,White,U,96,f1e3 f8e6 a2a4 g7g6
+Nmp,fixed-node,Chess960,2,White,W,78,b1a3 d7d6 e2e4 b8d7 c2c4
+Nmp,fixed-node,Chess960,2,Black,L,78,b1a3 d7d6 e2e4 b8d7 c2c4
+Nmp,fixed-node,Chess960,3,Black,W,78,c2c4 d8e6 b1e4 c8d6 d1c3 d6c4
+Nmp,fixed-node,Chess960,3,White,L,78,c2c4 d8e6 b1e4 c8d6 d1c3 d6c4
+Nmp,fixed-node,Chess960,4,White,U,96,f1e3 f7f6 d2d3 e7e6 d1c3 e6e5 f2f3
+Nmp,fixed-node,Chess960,4,Black,U,96,f1e3 f7f6 d2d3 e7e6 d1c3 e6e5 f2f3
+Nmp,fixed-node,Chess960,5,Black,W,40,g2g4 g7g6 e1g2 a7a5 g2e3 f8e6 e3c4 b7b5
+Nmp,fixed-node,Chess960,5,White,L,40,g2g4 g7g6 e1g2 a7a5 g2e3 f8e6 e3c4 b7b5
+Nmp,fixed-node,Chess960,6,White,U,96,c2c4 a7a5 b2b3 c7c6 d2d4 a8a7 d1e3 g7g5 e1b4
+Nmp,fixed-node,Chess960,6,Black,U,96,c2c4 a7a5 b2b3 c7c6 d2d4 a8a7 d1e3 g7g5 e1b4
+Nmp,fixed-time,Standard,1,Black,U,96,g2g3 a7a5 f1h3 g7g6
+Nmp,fixed-time,Standard,1,White,W,87,g2g3 a7a5 f1h3 g7g6
+Nmp,fixed-time,Standard,2,White,U,96,a2a4 b8a6 f2f4 a6b8 e2e3
+Nmp,fixed-time,Standard,2,Black,U,96,a2a4 b8a6 f2f4 a6b8 e2e3
+Nmp,fixed-time,Standard,3,Black,U,96,c2c4 d7d6 e2e3 e7e6 e3e4 e8e7
+Nmp,fixed-time,Standard,3,White,U,96,c2c4 d7d6 e2e3 e7e6 e3e4 e8e7
+Nmp,fixed-time,Standard,4,White,L,87,f2f3 f7f6 h2h4 c7c5 f3f4 h7h5 d2d3
+Nmp,fixed-time,Standard,4,Black,W,87,f2f3 f7f6 h2h4 c7c5 f3f4 h7h5 d2d3
+Nmp,fixed-time,Standard,5,Black,U,96,g2g4 g8h6 f1g2 h6g8 g4g5 h7h6 g2e4 e7e6
+Nmp,fixed-time,Standard,5,White,U,96,g2g4 g8h6 f1g2 h6g8 g4g5 h7h6 g2e4 e7e6
+Nmp,fixed-time,Standard,6,White,D,94,b1c3 b7b5 g1h3 c8a6 e2e3 g7g6 h3g5 d7d6 f1c4
+Nmp,fixed-time,Standard,6,Black,D,94,b1c3 b7b5 g1h3 c8a6 e2e3 g7g6 h3g5 d7d6 f1c4
+Nmp,fixed-time,Chess960,1,Black,U,96,f1e3 f8e6 a2a4 g7g6
+Nmp,fixed-time,Chess960,1,White,U,96,f1e3 f8e6 a2a4 g7g6
+Nmp,fixed-time,Chess960,2,White,L,81,b1a3 d7d6 e2e4 b8d7 c2c4
+Nmp,fixed-time,Chess960,2,Black,W,81,b1a3 d7d6 e2e4 b8d7 c2c4
+Nmp,fixed-time,Chess960,3,Black,W,84,c2c4 d8e6 b1e4 c8d6 d1c3 d6c4
+Nmp,fixed-time,Chess960,3,White,L,84,c2c4 d8e6 b1e4 c8d6 d1c3 d6c4
+Nmp,fixed-time,Chess960,4,White,U,96,f1e3 f7f6 d2d3 e7e6 d1c3 e6e5 f2f3
+Nmp,fixed-time,Chess960,4,Black,U,96,f1e3 f7f6 d2d3 e7e6 d1c3 e6e5 f2f3
+Nmp,fixed-time,Chess960,5,Black,L,41,g2g4 g7g6 e1g2 a7a5 g2e3 f8e6 e3c4 b7b5
+Nmp,fixed-time,Chess960,5,White,W,41,g2g4 g7g6 e1g2 a7a5 g2e3 f8e6 e3c4 b7b5
+Nmp,fixed-time,Chess960,6,White,L,73,c2c4 a7a5 b2b3 c7c6 d2d4 a8a7 d1e3 g7g5 e1b4
+Nmp,fixed-time,Chess960,6,Black,W,73,c2c4 a7a5 b2b3 c7c6 d2d4 a8a7 d1e3 g7g5 e1b4

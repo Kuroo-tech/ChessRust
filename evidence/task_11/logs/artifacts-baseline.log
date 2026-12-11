@@ -1,0 +1,67 @@
+{
+  "node": "v26.14.0",
+  "full": {
+    "files": [
+      {
+        "name": "chess-ui-112e4bbecd9a1a15.js",
+        "sha256": "a84110d7c222d1acf79babc6e35c10c0fc8f635bec40173f2e2279648aadfe7f",
+        "raw": 43566,
+        "gzip": 7792,
+        "brotli": 6715
+      },
+      {
+        "name": "chess-ui-ab4986578b638014_bg.wasm",
+        "sha256": "8b72de9618a4b5213058cc7d0ec73b460cabb286aca76de485698d17ee98b1ce",
+        "raw": 1659785,
+        "gzip": 272495,
+        "brotli": 191275,
+        "imports": [
+          "./chess-ui_bg.js"
+        ]
+      },
+      {
+        "name": "compat-worker.js",
+        "sha256": "91bdaea1e5bddd4a8106b73c82e1244b7b29e8ba0d003f7f60dff706ee75c03c",
+        "raw": 12131,
+        "gzip": 3254,
+        "brotli": 2890
+      },
+      {
+        "name": "compat-worker_bg.wasm",
+        "sha256": "de2409b2c1ad67ddba13933af225660e4e400e3973b38013511acdcade7b6236",
+        "raw": 5084237,
+        "gzip": 424244,
+        "brotli": 161107,
+        "imports": [
+          "./compat-worker_bg.js"
+        ]
+      },
+      {
+        "name": "compat-worker_loader.js",
+        "sha256": "31d0214cf6a09da27241332eb3b70601a9a60b47fef5ecf8efae7e04668f22bc",
+        "raw": 51,
+        "gzip": 67,
+        "brotli": 55
+      },
+      {
+        "name": "index.html",
+        "sha256": "43f144c71348d17e0778aa97555b104a57b690d5729e81ce1031e338ccdcb0f0",
+        "raw": 871,
+        "gzip": 558,
+        "brotli": 424
+      }
+    ],
+    "wasm": {
+      "raw": 6744022,
+      "gzip": 696739,
+      "brotli": 352382
+    },
+    "install": {
+      "raw": 6800641,
+      "gzip": 708410,
+      "brotli": 362466
+    }
+  },
+  "ablation": null,
+  "pgnDelta": null
+}

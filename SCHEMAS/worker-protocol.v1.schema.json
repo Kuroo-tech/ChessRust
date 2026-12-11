@@ -32,7 +32,9 @@
         "cancel",
         "progress",
         "result",
-        "error"
+        "error",
+        "bot_turn",
+        "bot_decision"
       ]
     },
     "payload": {
@@ -61,87 +63,7 @@
       "then": {
         "properties": {
           "payload": {
-            "type": "object",
-            "properties": {
-              "variant": {
-                "enum": [
-                  "standard",
-                  "chess960"
-                ]
-              },
-              "initial_fen": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 256
-              },
-              "history": {
-                "type": "array",
-                "items": {
-                  "type": "string",
-                  "pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$"
-                },
-                "minItems": 0,
-                "maxItems": 100000
-              },
-              "budget": {
-                "type": "object",
-                "properties": {
-                  "max_nodes": {
-                    "type": "integer",
-                    "minimum": 1,
-                    "maximum": 9007199254740991
-                  },
-                  "max_depth": {
-                    "type": "integer",
-                    "minimum": 1,
-                    "maximum": 128
-                  },
-                  "deadline_ms": {
-                    "anyOf": [
-                      {
-                        "type": "integer",
-                        "minimum": 0,
-                        "maximum": 9007199254740991
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "multi_pv": {
-                    "type": "integer",
-                    "minimum": 1,
-                    "maximum": 5
-                  },
-                  "memory_cap_bytes": {
-                    "type": "integer",
-                    "minimum": 1,
-                    "maximum": 9007199254740991
-                  },
-                  "thread_cap": {
-                    "type": "integer",
-                    "minimum": 1,
-                    "maximum": 4
-                  }
-                },
-                "required": [
-                  "max_nodes",
-                  "max_depth",
-                  "deadline_ms",
-                  "multi_pv",
-                  "memory_cap_bytes",
-                  "thread_cap"
-                ],
-                "additionalProperties": false
-              }
-            },
-            "required": [
-              "variant",
-              "initial_fen",
-              "history",
-              "budget"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/search"
           }
         }
       }
@@ -405,6 +327,372 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "bot_turn"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "search": {
+                "$ref": "#/$defs/search"
+              },
+              "options": {
+                "type": "object",
+                "properties": {
+                  "policy_version": {
+                    "const": 1
+                  },
+                  "target": {
+                    "type": "integer",
+                    "minimum": 100,
+                    "maximum": 4000
+                  },
+                  "style": {
+                    "enum": [
+                      "balanced",
+                      "tactical",
+                      "quiet",
+                      "aggressive",
+                      "defensive",
+                      "positional",
+                      "endgame",
+                      "unorthodox"
+                    ]
+                  },
+                  "seed": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "turn_started_ms": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "flag_at_ms": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "opponent_ms": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "offered_draw": {
+                    "type": "boolean"
+                  },
+                  "previous": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "ply": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 100000
+                          },
+                          "losing_streak": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 2
+                          }
+                        },
+                        "required": [
+                          "ply",
+                          "losing_streak"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "policy_version",
+                  "target",
+                  "style",
+                  "seed",
+                  "turn_started_ms",
+                  "flag_at_ms",
+                  "opponent_ms",
+                  "offered_draw",
+                  "previous"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "search",
+              "options"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "bot_decision"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "policy_version": {
+                "const": 1
+              },
+              "action": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "const": "play"
+                      },
+                      "move": {
+                        "type": "string",
+                        "pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "move"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "const": "claim_draw"
+                      },
+                      "claim": {
+                        "enum": [
+                          "ThreefoldRepetition",
+                          "FiftyMove"
+                        ]
+                      },
+                      "proposed": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "claim",
+                      "proposed"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "const": "accept_draw"
+                      }
+                    },
+                    "required": [
+                      "kind"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "const": "resign"
+                      }
+                    },
+                    "required": [
+                      "kind"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "const": "terminal"
+                      }
+                    },
+                    "required": [
+                      "kind"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "play_at_ms": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "deadline_ms": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "nodes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "completed_depth": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 128
+              },
+              "search_ms": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "partial_fallback": {
+                "type": "boolean"
+              },
+              "losing_streak": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              }
+            },
+            "required": [
+              "policy_version",
+              "action",
+              "play_at_ms",
+              "deadline_ms",
+              "nodes",
+              "completed_depth",
+              "search_ms",
+              "partial_fallback",
+              "losing_streak"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
     }
-  ]
+  ],
+  "$defs": {
+    "search": {
+      "type": "object",
+      "properties": {
+        "variant": {
+          "enum": [
+            "standard",
+            "chess960"
+          ]
+        },
+        "initial_fen": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$"
+          },
+          "minItems": 0,
+          "maxItems": 100000
+        },
+        "budget": {
+          "type": "object",
+          "properties": {
+            "max_nodes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "max_depth": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 128
+            },
+            "deadline_ms": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "multi_pv": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "memory_cap_bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "thread_cap": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4
+            }
+          },
+          "required": [
+            "max_nodes",
+            "max_depth",
+            "deadline_ms",
+            "multi_pv",
+            "memory_cap_bytes",
+            "thread_cap"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "variant",
+        "initial_fen",
+        "history",
+        "budget"
+      ],
+      "additionalProperties": false
+    }
+  }
 }

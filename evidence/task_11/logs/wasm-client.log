@@ -1,0 +1,10 @@
+warning: unused dependency `chess-bot`
+  --> crates/chess-ui/Cargo.toml:16:1
+   |
+16 | chess-bot = { path = "../chess-bot" }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `chess-bot`
+warning: `chess-ui` (manifest) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s

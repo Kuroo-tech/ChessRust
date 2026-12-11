@@ -1,0 +1,4 @@
+   Compiling serde_json v1.0.157
+    Checking chess-core v0.1.0 (/home/ubuntu/Projects/ChessRust/crates/chess-core)
+    Checking chess-bot v0.1.0 (/home/ubuntu/Projects/ChessRust/crates/chess-bot)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.38s

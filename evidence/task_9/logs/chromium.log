@@ -1,0 +1,1327 @@
+{
+  "browser": "160.0.8195.19",
+  "requests": [
+    "/",
+    "/chess-ui-72e20acc5ef338c_bg.wasm",
+    "/chess-ui-ac84fa651605dcd9.js",
+    "/compat-worker.js",
+    "/compat-worker_bg.wasm",
+    "/compat-worker_loader.js"
+  ],
+  "native_worker_parity": [
+    {
+      "id": "case-1",
+      "variant": "standard",
+      "progress": 4,
+      "best_move": "b1c3",
+      "terminal": false,
+      "lines": [
+        {
+          "move": "b1c3",
+          "eval": {
+            "kind": "cp",
+            "value": 38
+          },
+          "bound": "exact",
+          "pv": [
+            "b1c3",
+            "b8c6",
+            "g1f3"
+          ]
+        },
+        {
+          "move": "g1f3",
+          "eval": {
+            "kind": "cp",
+            "value": 38
+          },
+          "bound": "exact",
+          "pv": [
+            "g1f3",
+            "b8c6",
+            "b1c3"
+          ]
+        },
+        {
+          "move": "e2e4",
+          "eval": {
+            "kind": "cp",
+            "value": 29
+          },
+          "bound": "exact",
+          "pv": [
+            "e2e4",
+            "b8c6",
+            "b1c3"
+          ]
+        }
+      ],
+      "completed_depth": 3,
+      "nodes": 3200,
+      "elapsed_ms": 12,
+      "runtime_profile": "compat",
+      "engine_version": "scalar-search-1",
+      "eval_version": "scalar-hce-1",
+      "asset_version": "none",
+      "outcome": "partial"
+    },
+    {
+      "id": "case-2",
+      "variant": "standard",
+      "progress": 4,
+      "best_move": "b1c3",
+      "terminal": false,
+      "lines": [
+        {
+          "move": "b1c3",
+          "eval": {
+            "kind": "cp",
+            "value": 38
+          },
+          "bound": "exact",
+          "pv": [
+            "b1c3",
+            "b8c6",
+            "g1f3"
+          ]
+        },
+        {
+          "move": "e2e4",
+          "eval": {
+            "kind": "cp",
+            "value": 29
+          },
+          "bound": "exact",
+          "pv": [
+            "e2e4",
+            "b8c6",
+            "b1c3"
+          ]
+        },
+        {
+          "move": "e2e3",
+          "eval": {
+            "kind": "cp",
+            "value": 28
+          },
+          "bound": "exact",
+          "pv": [
+            "e2e3",
+            "b8c6",
+            "b1c3"
+          ]
+        }
+      ],
+      "completed_depth": 3,
+      "nodes": 3200,
+      "elapsed_ms": 8,
+      "runtime_profile": "compat",
+      "engine_version": "scalar-search-1",
+      "eval_version": "scalar-hce-1",
+      "asset_version": "none",
+      "outcome": "partial"
+    },
+    {
+      "id": "case-3",
+      "variant": "standard",
+      "progress": 1,
+      "best_move": null,
+      "terminal": true,
+      "lines": [],
+      "completed_depth": 0,
+      "nodes": 0,
+      "elapsed_ms": 0,
+      "runtime_profile": "compat",
+      "engine_version": "scalar-search-1",
+      "eval_version": "scalar-hce-1",
+      "asset_version": "none",
+      "outcome": "complete"
+    },
+    {
+      "id": "case-4",
+      "variant": "standard",
+      "progress": 5,
+      "best_move": "e8e7",
+      "terminal": false,
+      "lines": [
+        {
+          "move": "e8e7",
+          "eval": {
+            "kind": "cp",
+            "value": -532
+          },
+          "bound": "exact",
+          "pv": [
+            "e8e7",
+            "g1f2",
+            "e7f6",
+            "f1d1"
+          ]
+        },
+        {
+          "move": "e8d7",
+          "eval": {
+            "kind": "cp",
+            "value": -537
+          },
+          "bound": "exact",
+          "pv": [
+            "e8d7",
+            "g1f2",
+            "d7d6",
+            "f2e3"
+          ]
+        },
+        {
+          "move": "e8d8",
+          "eval": {
+            "kind": "cp",
+            "value": -543
+          },
+          "bound": "exact",
+          "pv": [
+            "e8d8",
+            "g1f2",
+            "d8d7",
+            "f2e3"
+          ]
+        }
+      ],
+      "completed_depth": 4,
+      "nodes": 1650,
+      "elapsed_ms": 2,
+      "runtime_profile": "compat",
+      "engine_version": "scalar-search-1",
+      "eval_version": "scalar-hce-1",
+      "asset_version": "none",
+      "outcome": "complete"
+    },
+    {
+      "id": "case-5",
+      "variant": "chess960",
+      "progress": 5,
+      "best_move": "e8e7",
+      "terminal": false,
+      "lines": [
+        {
+          "move": "e8e7",
+          "eval": {
+            "kind": "cp",
+            "value": -532
+          },
+          "bound": "exact",
+          "pv": [
+            "e8e7",
+            "g1f2",
+            "e7f6",
+            "f1d1"
+          ]
+        },
+        {
+          "move": "e8d7",
+          "eval": {
+            "kind": "cp",
+            "value": -537
+          },
+          "bound": "exact",
+          "pv": [
+            "e8d7",
+            "g1f2",
+            "d7d6",
+            "f2e3"
+          ]
+        },
+        {
+          "move": "e8d8",
+          "eval": {
+            "kind": "cp",
+            "value": -543
+          },
+          "bound": "exact",
+          "pv": [
+            "e8d8",
+            "g1f2",
+            "d8d7",
+            "f2e3"
+          ]
+        }
+      ],
+      "completed_depth": 4,
+      "nodes": 1650,
+      "elapsed_ms": 1,
+      "runtime_profile": "compat",
+      "engine_version": "scalar-search-1",
+      "eval_version": "scalar-hce-1",
+      "asset_version": "none",
+      "outcome": "complete"
+    },
+    {
+      "id": "case-6",
+      "variant": "standard",
+      "progress": 5,
+      "best_move": "e8d7",
+      "terminal": false,
+      "lines": [
+        {
+          "move": "e8d7",
+          "eval": {
+            "kind": "cp",
+            "value": 0
+          },
+          "bound": "exact",
+          "pv": [
+            "e8d7",
+            "e1d1",
+            "d7d6"
+          ]
+        },
+        {
+          "move": "e8f7",
+          "eval": {
+            "kind": "cp",
+            "value": 0
+          },
+          "bound": "exact",
+          "pv": [
+            "e8f7",
+            "d6d7",
+            "f7e7",
+            "d7d8q",
+            "e7d8"
+          ]
+        },
+        {
+          "move": "e8d8",
+          "eval": {
+            "kind": "cp",
+            "value": 0
+          },
+          "bound": "exact",
+          "pv": [
+            "e8d8",
+            "e1d2",
+            "d8d7",
+            "d2c1",
+            "d7d6"
+          ]
+        }
+      ],
+      "completed_depth": 4,
+      "nodes": 551,
+      "elapsed_ms": 0,
+      "runtime_profile": "compat",
+      "engine_version": "scalar-search-1",
+      "eval_version": "scalar-hce-1",
+      "asset_version": "none",
+      "outcome": "complete"
+    },
+    {
+      "id": "case-7",
+      "variant": "standard",
+      "progress": 1,
+      "best_move": null,
+      "terminal": true,
+      "lines": [],
+      "completed_depth": 0,
+      "nodes": 0,
+      "elapsed_ms": 0,
+      "runtime_profile": "compat",
+      "engine_version": "scalar-search-1",
+      "eval_version": "scalar-hce-1",
+      "asset_version": "none",
+      "outcome": "complete"
+    },
+    {
+      "id": "case-8",
+      "variant": "standard",
+      "progress": 5,
+      "best_move": "e8d7",
+      "terminal": false,
+      "lines": [
+        {
+          "move": "e8d7",
+          "eval": {
+            "kind": "cp",
+            "value": -979
+          },
+          "bound": "exact",
+          "pv": [
+            "e8d7",
+            "b8e5",
+            "d7c6",
+            "e1d2"
+          ]
+        },
+        {
+          "move": "e8e7",
+          "eval": {
+            "kind": "cp",
+            "value": -979
+          },
+          "bound": "exact",
+          "pv": [
+            "e8e7",
+            "b8e5",
+            "e7d7",
+            "e1d2"
+          ]
+        },
+        {
+          "move": "e8f7",
+          "eval": {
+            "kind": "cp",
+            "value": -985
+          },
+          "bound": "exact",
+          "pv": [
+            "e8f7",
+            "b8e5",
+            "f7g6",
+            "e1d2"
+          ]
+        }
+      ],
+      "completed_depth": 4,
+      "nodes": 2799,
+      "elapsed_ms": 1,
+      "runtime_profile": "compat",
+      "engine_version": "scalar-search-1",
+      "eval_version": "scalar-hce-1",
+      "asset_version": "none",
+      "outcome": "complete"
+    },
+    {
+      "id": "case-9",
+      "variant": "standard",
+      "progress": 5,
+      "best_move": "e8d7",
+      "terminal": false,
+      "lines": [
+        {
+          "move": "e8d7",
+          "eval": {
+            "kind": "cp",
+            "value": -539
+          },
+          "bound": "exact",
+          "pv": [
+            "e8d7",
+            "b8b6",
+            "d7e7",
+            "e1d2"
+          ]
+        },
+        {
+          "move": "e8e7",
+          "eval": {
+            "kind": "cp",
+            "value": -539
+          },
+          "bound": "exact",
+          "pv": [
+            "e8e7",
+            "b8b6",
+            "e7d7",
+            "e1d2"
+          ]
+        },
+        {
+          "move": "e8f7",
+          "eval": {
+            "kind": "cp",
+            "value": -539
+          },
+          "bound": "exact",
+          "pv": [
+            "e8f7",
+            "b8b6",
+            "f7e7",
+            "e1d2"
+          ]
+        }
+      ],
+      "completed_depth": 4,
+      "nodes": 1429,
+      "elapsed_ms": 2,
+      "runtime_profile": "compat",
+      "engine_version": "scalar-search-1",
+      "eval_version": "scalar-hce-1",
+      "asset_version": "none",
+      "outcome": "complete"
+    },
+    {
+      "id": "case-10",
+      "variant": "standard",
+      "progress": 1,
+      "best_move": null,
+      "terminal": true,
+      "lines": [],
+      "completed_depth": 0,
+      "nodes": 0,
+      "elapsed_ms": 0,
+      "runtime_profile": "compat",
+      "engine_version": "scalar-search-1",
+      "eval_version": "scalar-hce-1",
+      "asset_version": "none",
+      "outcome": "complete"
+    },
+    {
+      "id": "case-11",
+      "variant": "standard",
+      "progress": 1,
+      "best_move": null,
+      "terminal": true,
+      "lines": [],
+      "completed_depth": 0,
+      "nodes": 0,
+      "elapsed_ms": 0,
+      "runtime_profile": "compat",
+      "engine_version": "scalar-search-1",
+      "eval_version": "scalar-hce-1",
+      "asset_version": "none",
+      "outcome": "complete"
+    },
+    {
+      "id": "case-12",
+      "variant": "chess960",
+      "progress": 5,
+      "best_move": "e8d7",
+      "terminal": false,
+      "lines": [
+        {
+          "move": "e8d7",
+          "eval": {
+            "kind": "cp",
+            "value": 0
+          },
+          "bound": "exact",
+          "pv": [
+            "e8d7",
+            "e1d1",
+            "d7d6"
+          ]
+        },
+        {
+          "move": "e8f7",
+          "eval": {
+            "kind": "cp",
+            "value": 0
+          },
+          "bound": "exact",
+          "pv": [
+            "e8f7",
+            "d6d7",
+            "f7e7",
+            "d7d8q",
+            "e7d8"
+          ]
+        },
+        {
+          "move": "e8d8",
+          "eval": {
+            "kind": "cp",
+            "value": 0
+          },
+          "bound": "exact",
+          "pv": [
+            "e8d8",
+            "e1d2",
+            "d8d7",
+            "d2c1",
+            "d7d6"
+          ]
+        }
+      ],
+      "completed_depth": 4,
+      "nodes": 551,
+      "elapsed_ms": 1,
+      "runtime_profile": "compat",
+      "engine_version": "scalar-search-1",
+      "eval_version": "scalar-hce-1",
+      "asset_version": "none",
+      "outcome": "complete"
+    },
+    {
+      "id": "case-13",
+      "variant": "chess960",
+      "progress": 1,
+      "best_move": null,
+      "terminal": true,
+      "lines": [],
+      "completed_depth": 0,
+      "nodes": 0,
+      "elapsed_ms": 0,
+      "runtime_profile": "compat",
+      "engine_version": "scalar-search-1",
+      "eval_version": "scalar-hce-1",
+      "asset_version": "none",
+      "outcome": "complete"
+    },
+    {
+      "id": "case-14",
+      "variant": "chess960",
+      "progress": 5,
+      "best_move": "e8d7",
+      "terminal": false,
+      "lines": [
+        {
+          "move": "e8d7",
+          "eval": {
+            "kind": "cp",
+            "value": -979
+          },
+          "bound": "exact",
+          "pv": [
+            "e8d7",
+            "b8e5",
+            "d7c6",
+            "e1d2"
+          ]
+        },
+        {
+          "move": "e8e7",
+          "eval": {
+            "kind": "cp",
+            "value": -979
+          },
+          "bound": "exact",
+          "pv": [
+            "e8e7",
+            "b8e5",
+            "e7d7",
+            "e1d2"
+          ]
+        },
+        {
+          "move": "e8f7",
+          "eval": {
+            "kind": "cp",
+            "value": -985
+          },
+          "bound": "exact",
+          "pv": [
+            "e8f7",
+            "b8e5",
+            "f7g6",
+            "e1d2"
+          ]
+        }
+      ],
+      "completed_depth": 4,
+      "nodes": 2799,
+      "elapsed_ms": 2,
+      "runtime_profile": "compat",
+      "engine_version": "scalar-search-1",
+      "eval_version": "scalar-hce-1",
+      "asset_version": "none",
+      "outcome": "complete"
+    },
+    {
+      "id": "case-15",
+      "variant": "chess960",
+      "progress": 5,
+      "best_move": "e8d7",
+      "terminal": false,
+      "lines": [
+        {
+          "move": "e8d7",
+          "eval": {
+            "kind": "cp",
+            "value": -539
+          },
+          "bound": "exact",
+          "pv": [
+            "e8d7",
+            "b8b6",
+            "d7e7",
+            "e1d2"
+          ]
+        },
+        {
+          "move": "e8e7",
+          "eval": {
+            "kind": "cp",
+            "value": -539
+          },
+          "bound": "exact",
+          "pv": [
+            "e8e7",
+            "b8b6",
+            "e7d7",
+            "e1d2"
+          ]
+        },
+        {
+          "move": "e8f7",
+          "eval": {
+            "kind": "cp",
+            "value": -539
+          },
+          "bound": "exact",
+          "pv": [
+            "e8f7",
+            "b8b6",
+            "f7e7",
+            "e1d2"
+          ]
+        }
+      ],
+      "completed_depth": 4,
+      "nodes": 1429,
+      "elapsed_ms": 1,
+      "runtime_profile": "compat",
+      "engine_version": "scalar-search-1",
+      "eval_version": "scalar-hce-1",
+      "asset_version": "none",
+      "outcome": "complete"
+    },
+    {
+      "id": "case-16",
+      "variant": "chess960",
+      "progress": 1,
+      "best_move": null,
+      "terminal": true,
+      "lines": [],
+      "completed_depth": 0,
+      "nodes": 0,
+      "elapsed_ms": 0,
+      "runtime_profile": "compat",
+      "engine_version": "scalar-search-1",
+      "eval_version": "scalar-hce-1",
+      "asset_version": "none",
+      "outcome": "complete"
+    },
+    {
+      "id": "case-17",
+      "variant": "chess960",
+      "progress": 1,
+      "best_move": null,
+      "terminal": true,
+      "lines": [],
+      "completed_depth": 0,
+      "nodes": 0,
+      "elapsed_ms": 0,
+      "runtime_profile": "compat",
+      "engine_version": "scalar-search-1",
+      "eval_version": "scalar-hce-1",
+      "asset_version": "none",
+      "outcome": "complete"
+    }
+  ],
+  "compat_worker_linear_bytes": {
+    "ready": 4915200,
+    "after_play": 5701632
+  },
+  "chromium_high_water_kib": {
+    "browser": 229944,
+    "GPU": 93700,
+    "network.mojom.NetworkService": 134380,
+    "storage.mojom.StorageService": 56384
+  },
+  "startup_ms": {
+    "cold": [
+      {
+        "ui": 136.29999999981374,
+        "worker": 112.0
+      },
+      {
+        "ui": 107.09999999962747,
+        "worker": 89.70000000018626
+      },
+      {
+        "ui": 80.29999999981374,
+        "worker": 113.09999999962747
+      },
+      {
+        "ui": 106.90000000037253,
+        "worker": 89.40000000037253
+      },
+      {
+        "ui": 107.0,
+        "worker": 79.70000000018626
+      },
+      {
+        "ui": 107.90000000037253,
+        "worker": 83.70000000018626
+      },
+      {
+        "ui": 98.0,
+        "worker": 88.40000000037253
+      },
+      {
+        "ui": 94.09999999962747,
+        "worker": 94.59999999962747
+      },
+      {
+        "ui": 101.5,
+        "worker": 83.79999999981374
+      },
+      {
+        "ui": 103.09999999962747,
+        "worker": 87.70000000018626
+      },
+      {
+        "ui": 80.19999999925494,
+        "worker": 114.1000000005588
+      },
+      {
+        "ui": 99.0,
+        "worker": 90.79999999981374
+      },
+      {
+        "ui": 98.29999999981374,
+        "worker": 80.09999999962747
+      },
+      {
+        "ui": 94.0,
+        "worker": 86.20000000018626
+      },
+      {
+        "ui": 93.70000000018626,
+        "worker": 87.90000000037253
+      },
+      {
+        "ui": 108.90000000037253,
+        "worker": 81.40000000037253
+      },
+      {
+        "ui": 98.40000000037253,
+        "worker": 95.3999999994412
+      },
+      {
+        "ui": 99.6000000005588,
+        "worker": 91.29999999981374
+      },
+      {
+        "ui": 89.6000000005588,
+        "worker": 99.5
+      },
+      {
+        "ui": 107.20000000018626,
+        "worker": 89.8999999994412
+      },
+      {
+        "ui": 105.59999999962747,
+        "worker": 87.40000000037253
+      },
+      {
+        "ui": 78.1000000005588,
+        "worker": 104.40000000037253
+      },
+      {
+        "ui": 109.1000000005588,
+        "worker": 87.6000000005588
+      },
+      {
+        "ui": 84.79999999981374,
+        "worker": 109.79999999981374
+      },
+      {
+        "ui": 110.09999999962747,
+        "worker": 83.40000000037253
+      },
+      {
+        "ui": 99.79999999981374,
+        "worker": 86.79999999981374
+      },
+      {
+        "ui": 96.1000000005588,
+        "worker": 90.70000000018626
+      },
+      {
+        "ui": 99.5,
+        "worker": 85.70000000018626
+      },
+      {
+        "ui": 106.79999999981374,
+        "worker": 88.20000000018626
+      },
+      {
+        "ui": 98.30000000074506,
+        "worker": 88.70000000018626
+      }
+    ],
+    "warm": [
+      {
+        "ui": 52.89999999944121,
+        "worker": 73.1000000005588
+      },
+      {
+        "ui": 50.200000000186265,
+        "worker": 60.59999999962747
+      },
+      {
+        "ui": 52.799999999813735,
+        "worker": 60.10000000055879
+      },
+      {
+        "ui": 48.60000000055879,
+        "worker": 59.89999999944121
+      },
+      {
+        "ui": 45.39999999944121,
+        "worker": 66.79999999981374
+      },
+      {
+        "ui": 47.799999999813735,
+        "worker": 61.700000000186265
+      },
+      {
+        "ui": 48.0,
+        "worker": 61.700000000186265
+      },
+      {
+        "ui": 57.19999999925494,
+        "worker": 47.89999999944121
+      },
+      {
+        "ui": 57.0,
+        "worker": 49.59999999962747
+      },
+      {
+        "ui": 47.700000000186265,
+        "worker": 65.90000000037253
+      },
+      {
+        "ui": 47.799999999813735,
+        "worker": 65.69999999925494
+      },
+      {
+        "ui": 61.30000000074506,
+        "worker": 52.80000000074506
+      },
+      {
+        "ui": 58.09999999962747,
+        "worker": 49.299999999813735
+      },
+      {
+        "ui": 42.0,
+        "worker": 57.799999999813735
+      },
+      {
+        "ui": 41.700000000186265,
+        "worker": 61.10000000055879
+      },
+      {
+        "ui": 52.09999999962747,
+        "worker": 61.09999999962747
+      },
+      {
+        "ui": 47.299999999813735,
+        "worker": 64.20000000018626
+      },
+      {
+        "ui": 44.09999999962747,
+        "worker": 65.40000000037253
+      },
+      {
+        "ui": 47.799999999813735,
+        "worker": 65.20000000018626
+      },
+      {
+        "ui": 48.40000000037253,
+        "worker": 63.799999999813735
+      },
+      {
+        "ui": 42.0,
+        "worker": 59.5
+      },
+      {
+        "ui": 46.700000000186265,
+        "worker": 58.90000000037253
+      },
+      {
+        "ui": 47.700000000186265,
+        "worker": 64.8999999994412
+      },
+      {
+        "ui": 59.200000000186265,
+        "worker": 55.0
+      },
+      {
+        "ui": 41.0,
+        "worker": 58.200000000186265
+      },
+      {
+        "ui": 46.10000000055879,
+        "worker": 59.700000000186265
+      },
+      {
+        "ui": 45.799999999813735,
+        "worker": 59.90000000037253
+      },
+      {
+        "ui": 57.80000000074506,
+        "worker": 49.0
+      },
+      {
+        "ui": 51.5,
+        "worker": 61.80000000074506
+      },
+      {
+        "ui": 43.60000000055879,
+        "worker": 67.90000000037253
+      }
+    ]
+  },
+  "startup_summary_ms": {
+    "cold_ui": {
+      "p50": 99.5,
+      "p95": 110.09999999962747
+    },
+    "cold_worker": {
+      "p50": 88.40000000037253,
+      "p95": 113.09999999962747
+    },
+    "warm_ui": {
+      "p50": 47.799999999813735,
+      "p95": 59.200000000186265
+    },
+    "warm_worker": {
+      "p50": 60.59999999962747,
+      "p95": 67.90000000037253
+    }
+  },
+  "cancel_ms": [
+    {
+      "ack": 21.800000000745058,
+      "terminate": 0.20000000018626451,
+      "recreate": 72.20000000018626
+    },
+    {
+      "ack": 16.299999999813735,
+      "terminate": 0,
+      "recreate": 67.5
+    },
+    {
+      "ack": 16.700000000186265,
+      "terminate": 0.09999999962747097,
+      "recreate": 83.79999999981374
+    },
+    {
+      "ack": 21,
+      "terminate": 0.10000000055879354,
+      "recreate": 109.70000000018626
+    },
+    {
+      "ack": 19.899999999441206,
+      "terminate": 0,
+      "recreate": 118.8999999994412
+    },
+    {
+      "ack": 23.90000000037253,
+      "terminate": 0,
+      "recreate": 148.90000000037253
+    },
+    {
+      "ack": 26,
+      "terminate": 0,
+      "recreate": 155.3999999994412
+    },
+    {
+      "ack": 31.399999999441206,
+      "terminate": 0,
+      "recreate": 196.3999999994412
+    },
+    {
+      "ack": 11.900000000372529,
+      "terminate": 0.10000000055879354,
+      "recreate": 207.5
+    },
+    {
+      "ack": 31,
+      "terminate": 0.10000000055879354,
+      "recreate": 222.40000000037253
+    },
+    {
+      "ack": 43.299999999813735,
+      "terminate": 0,
+      "recreate": 252.90000000037253
+    },
+    {
+      "ack": 45.59999999962747,
+      "terminate": 0,
+      "recreate": 261.59999999962747
+    },
+    {
+      "ack": 39.90000000037253,
+      "terminate": 0.10000000055879354,
+      "recreate": 214.1000000005588
+    },
+    {
+      "ack": 1.2000000001862645,
+      "terminate": 0.20000000018626451,
+      "recreate": 188.09999999962747
+    },
+    {
+      "ack": 39.89999999944121,
+      "terminate": 0,
+      "recreate": 195.09999999962747
+    },
+    {
+      "ack": 31.899999999441206,
+      "terminate": 0.09999999962747097,
+      "recreate": 190.20000000018626
+    },
+    {
+      "ack": 35.09999999962747,
+      "terminate": 0.20000000018626451,
+      "recreate": 208.20000000018626
+    },
+    {
+      "ack": 33.10000000055879,
+      "terminate": 0,
+      "recreate": 432.70000000018626
+    },
+    {
+      "ack": 31.399999999441206,
+      "terminate": 0.09999999962747097,
+      "recreate": 174.79999999981374
+    },
+    {
+      "ack": 32.09999999962747,
+      "terminate": 0,
+      "recreate": 198.09999999962747
+    },
+    {
+      "ack": 6.7999999998137355,
+      "terminate": 0.10000000055879354,
+      "recreate": 200.79999999981374
+    },
+    {
+      "ack": 60.299999999813735,
+      "terminate": 0.10000000055879354,
+      "recreate": 196.29999999981374
+    },
+    {
+      "ack": 36.59999999962747,
+      "terminate": 0,
+      "recreate": 200.29999999981374
+    },
+    {
+      "ack": 46.5,
+      "terminate": 0.10000000055879354,
+      "recreate": 193.29999999981374
+    },
+    {
+      "ack": 16.59999999962747,
+      "terminate": 0,
+      "recreate": 209.59999999962747
+    },
+    {
+      "ack": 47.5,
+      "terminate": 0,
+      "recreate": 197.6000000005588
+    },
+    {
+      "ack": 32.59999999962747,
+      "terminate": 0,
+      "recreate": 199.79999999981374
+    },
+    {
+      "ack": 40.60000000055879,
+      "terminate": 0.10000000055879354,
+      "recreate": 215.79999999981374
+    },
+    {
+      "ack": 48.09999999962747,
+      "terminate": 0,
+      "recreate": 208.79999999981374
+    },
+    {
+      "ack": 5.6000000005587935,
+      "terminate": 0.10000000055879354,
+      "recreate": 188.90000000037253
+    }
+  ],
+  "cancel_summary_ms": {
+    "ack": {
+      "p50": 31.399999999441206,
+      "p95": 48.09999999962747
+    },
+    "terminate": {
+      "p50": 0,
+      "p95": 0.20000000018626451
+    },
+    "recreate": {
+      "p50": 196.3999999994412,
+      "p95": 261.59999999962747
+    }
+  },
+  "scheduler": {
+    "priority": "live Review worker terminated; Play completed",
+    "rejected_same_link_fields_or_payloads": 8,
+    "rejected_prior_transport": true,
+    "request_after_preempt": "2",
+    "review_queued_behind_play": true,
+    "active_watchdog": "dropped late result, clean next worker",
+    "position_invalidation": "old result ignored after FEN/variant edit",
+    "offline_resident_search": "Chess960 under browser offline mode"
+  },
+  "startup_watchdog": {
+    "timeout_ms": 2513.399999999441,
+    "fresh_worker_after_explicit_retry": true
+  },
+  "profiles": {
+    "none": {
+      "startup_ms": {
+        "ui": 106.0,
+        "worker": 93.70000000018626
+      },
+      "wasm_probe": {
+        "isolated": false,
+        "shared": "undefined",
+        "workers": [
+          {
+            "simd": 7,
+            "isolated": false
+          }
+        ],
+        "total": null
+      },
+      "two_worker_probe": null,
+      "same_origin_cookie": true,
+      "cross_origin_credentialed_fetch_blocked": true,
+      "compat_result": "b1c3",
+      "requests": [
+        "http://127.0.0.1:33413/.task9-session",
+        "http://127.0.0.1:40719/",
+        "http://127.0.0.1:40719/.task9-probe.js",
+        "http://127.0.0.1:40719/.task9-session",
+        "http://127.0.0.1:40719/chess-ui-72e20acc5ef338c_bg.wasm",
+        "http://127.0.0.1:40719/chess-ui-ac84fa651605dcd9.js",
+        "http://127.0.0.1:40719/compat-worker.js",
+        "http://127.0.0.1:40719/compat-worker_bg.wasm",
+        "http://127.0.0.1:40719/compat-worker_loader.js"
+      ]
+    },
+    "credentialless": {
+      "startup_ms": {
+        "ui": 131.34499999973923,
+        "worker": 83.97999999951571
+      },
+      "wasm_probe": {
+        "isolated": true,
+        "shared": "function",
+        "workers": [
+          {
+            "simd": 7,
+            "isolated": true,
+            "atomic": 0
+          },
+          {
+            "simd": 7,
+            "isolated": true,
+            "atomic": 2
+          },
+          {
+            "simd": 7,
+            "isolated": true,
+            "atomic": 3
+          },
+          {
+            "simd": 7,
+            "isolated": true,
+            "atomic": 1
+          }
+        ],
+        "total": 4
+      },
+      "two_worker_probe": {
+        "isolated": true,
+        "shared": "function",
+        "workers": [
+          {
+            "simd": 7,
+            "isolated": true,
+            "atomic": 0
+          },
+          {
+            "simd": 7,
+            "isolated": true,
+            "atomic": 1
+          }
+        ],
+        "total": 2
+      },
+      "same_origin_cookie": true,
+      "cross_origin_credentialed_fetch_blocked": true,
+      "compat_result": "b1c3",
+      "requests": [
+        "http://127.0.0.1:33413/.task9-session",
+        "http://127.0.0.1:34461/",
+        "http://127.0.0.1:34461/.task9-probe.js",
+        "http://127.0.0.1:34461/.task9-session",
+        "http://127.0.0.1:34461/chess-ui-72e20acc5ef338c_bg.wasm",
+        "http://127.0.0.1:34461/chess-ui-ac84fa651605dcd9.js",
+        "http://127.0.0.1:34461/compat-worker.js",
+        "http://127.0.0.1:34461/compat-worker_bg.wasm",
+        "http://127.0.0.1:34461/compat-worker_loader.js"
+      ]
+    },
+    "require-corp": {
+      "startup_ms": {
+        "ui": 111.24000000022352,
+        "worker": 100.7050000000745
+      },
+      "wasm_probe": {
+        "isolated": true,
+        "shared": "function",
+        "workers": [
+          {
+            "simd": 7,
+            "isolated": true,
+            "atomic": 1
+          },
+          {
+            "simd": 7,
+            "isolated": true,
+            "atomic": 0
+          },
+          {
+            "simd": 7,
+            "isolated": true,
+            "atomic": 3
+          },
+          {
+            "simd": 7,
+            "isolated": true,
+            "atomic": 2
+          }
+        ],
+        "total": 4
+      },
+      "two_worker_probe": {
+        "isolated": true,
+        "shared": "function",
+        "workers": [
+          {
+            "simd": 7,
+            "isolated": true,
+            "atomic": 0
+          },
+          {
+            "simd": 7,
+            "isolated": true,
+            "atomic": 1
+          }
+        ],
+        "total": 2
+      },
+      "same_origin_cookie": true,
+      "cross_origin_credentialed_fetch_blocked": true,
+      "compat_result": "b1c3",
+      "requests": [
+        "http://127.0.0.1:33413/.task9-session",
+        "http://127.0.0.1:33949/",
+        "http://127.0.0.1:33949/.task9-probe.js",
+        "http://127.0.0.1:33949/.task9-session",
+        "http://127.0.0.1:33949/chess-ui-72e20acc5ef338c_bg.wasm",
+        "http://127.0.0.1:33949/chess-ui-ac84fa651605dcd9.js",
+        "http://127.0.0.1:33949/compat-worker.js",
+        "http://127.0.0.1:33949/compat-worker_bg.wasm",
+        "http://127.0.0.1:33949/compat-worker_loader.js"
+      ]
+    }
+  }
+}

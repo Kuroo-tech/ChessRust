@@ -1,0 +1,739 @@
+{
+  "evaluated_version": "scalar-hce-1",
+  "parity_trace_sha256": "33b853c6f82937581289b170831e7483744963cd927e41ff2c731173d7f4da3f",
+  "configuration": {
+    "threads": 1,
+    "depth_cap": 9,
+    "desktop_affinity": 0,
+    "fixed_nodes": 12000,
+    "fixed_time_ms": 35,
+    "timed_node_safety_cap": 500000,
+    "cold_samples": 1,
+    "warm_samples": 30
+  },
+  "runtime": {
+    "native-before": {
+      "fixtures": {
+        "chess960-333/fixed-node": {
+          "first_search_ms": 5.383215,
+          "p50_ms": 5.1870285,
+          "p95_ms": 5.748206,
+          "median_nodes_per_second": 2313464.5,
+          "completed_depths": [
+            3
+          ],
+          "nodes_min": 12000,
+          "nodes_max": 12000,
+          "tt_hits_min": 201,
+          "tt_hits_max": 201,
+          "tt_bytes": 262120,
+          "search_reserved_bytes": 1310696
+        },
+        "chess960-333/fixed-time": {
+          "first_search_ms": 34.706457,
+          "p50_ms": 34.996975500000005,
+          "p95_ms": 34.998583,
+          "median_nodes_per_second": 2204332.0,
+          "completed_depths": [
+            4
+          ],
+          "nodes_min": 73049,
+          "nodes_max": 81050,
+          "tt_hits_min": 1486,
+          "tt_hits_max": 1664,
+          "tt_bytes": 262120,
+          "search_reserved_bytes": 1310696
+        },
+        "kiwipete/fixed-node": {
+          "first_search_ms": 5.551143,
+          "p50_ms": 5.5085655,
+          "p95_ms": 6.42455,
+          "median_nodes_per_second": 2178434.0,
+          "completed_depths": [
+            0
+          ],
+          "nodes_min": 12000,
+          "nodes_max": 12000,
+          "tt_hits_min": 0,
+          "tt_hits_max": 0,
+          "tt_bytes": 262120,
+          "search_reserved_bytes": 1310696
+        },
+        "kiwipete/fixed-time": {
+          "first_search_ms": 34.118932,
+          "p50_ms": 34.9972845,
+          "p95_ms": 34.998119,
+          "median_nodes_per_second": 2049401.5,
+          "completed_depths": [
+            0
+          ],
+          "nodes_min": 65805,
+          "nodes_max": 76323,
+          "tt_hits_min": 0,
+          "tt_hits_max": 0,
+          "tt_bytes": 262120,
+          "search_reserved_bytes": 1310696
+        },
+        "standard/fixed-node": {
+          "first_search_ms": 5.499258,
+          "p50_ms": 5.15014,
+          "p95_ms": 5.43847,
+          "median_nodes_per_second": 2330034.0,
+          "completed_depths": [
+            3
+          ],
+          "nodes_min": 12000,
+          "nodes_max": 12000,
+          "tt_hits_min": 243,
+          "tt_hits_max": 243,
+          "tt_bytes": 262120,
+          "search_reserved_bytes": 1310696
+        },
+        "standard/fixed-time": {
+          "first_search_ms": 34.133664,
+          "p50_ms": 34.99683,
+          "p95_ms": 34.998017,
+          "median_nodes_per_second": 2155606.0,
+          "completed_depths": [
+            4
+          ],
+          "nodes_min": 63355,
+          "nodes_max": 78888,
+          "tt_hits_min": 1248,
+          "tt_hits_max": 1464,
+          "tt_bytes": 262120,
+          "search_reserved_bytes": 1310696
+        }
+      },
+      "max_rss_kib": 6796
+    },
+    "native": {
+      "fixtures": {
+        "chess960-333/fixed-node": {
+          "first_search_ms": 5.318248,
+          "p50_ms": 5.3337335,
+          "p95_ms": 6.201436,
+          "median_nodes_per_second": 2249831.5,
+          "completed_depths": [
+            3
+          ],
+          "nodes_min": 12000,
+          "nodes_max": 12000,
+          "tt_hits_min": 201,
+          "tt_hits_max": 201,
+          "tt_bytes": 262120,
+          "search_reserved_bytes": 1310696
+        },
+        "chess960-333/fixed-time": {
+          "first_search_ms": 34.981133,
+          "p50_ms": 34.996916999999996,
+          "p95_ms": 34.99833,
+          "median_nodes_per_second": 2205532.0,
+          "completed_depths": [
+            4
+          ],
+          "nodes_min": 73766,
+          "nodes_max": 80386,
+          "tt_hits_min": 1492,
+          "tt_hits_max": 1654,
+          "tt_bytes": 262120,
+          "search_reserved_bytes": 1310696
+        },
+        "kiwipete/fixed-node": {
+          "first_search_ms": 5.573576,
+          "p50_ms": 5.492889,
+          "p95_ms": 5.850452,
+          "median_nodes_per_second": 2184648.5,
+          "completed_depths": [
+            0
+          ],
+          "nodes_min": 12000,
+          "nodes_max": 12000,
+          "tt_hits_min": 0,
+          "tt_hits_max": 0,
+          "tt_bytes": 262120,
+          "search_reserved_bytes": 1310696
+        },
+        "kiwipete/fixed-time": {
+          "first_search_ms": 34.666659,
+          "p50_ms": 34.99726,
+          "p95_ms": 34.997979,
+          "median_nodes_per_second": 2110546.5,
+          "completed_depths": [
+            0
+          ],
+          "nodes_min": 70906,
+          "nodes_max": 77035,
+          "tt_hits_min": 0,
+          "tt_hits_max": 0,
+          "tt_bytes": 262120,
+          "search_reserved_bytes": 1310696
+        },
+        "standard/fixed-node": {
+          "first_search_ms": 5.35021,
+          "p50_ms": 5.132695,
+          "p95_ms": 5.739403,
+          "median_nodes_per_second": 2337981.0,
+          "completed_depths": [
+            3
+          ],
+          "nodes_min": 12000,
+          "nodes_max": 12000,
+          "tt_hits_min": 243,
+          "tt_hits_max": 243,
+          "tt_bytes": 262120,
+          "search_reserved_bytes": 1310696
+        },
+        "standard/fixed-time": {
+          "first_search_ms": 34.860374,
+          "p50_ms": 34.997087,
+          "p95_ms": 34.998582,
+          "median_nodes_per_second": 2141229.5,
+          "completed_depths": [
+            4
+          ],
+          "nodes_min": 69960,
+          "nodes_max": 78901,
+          "tt_hits_min": 1339,
+          "tt_hits_max": 1464,
+          "tt_bytes": 262120,
+          "search_reserved_bytes": 1310696
+        }
+      },
+      "max_rss_kib": 6744
+    },
+    "browser-before": {
+      "fixtures": {
+        "chess960-333/fixed-node": {
+          "first_search_ms": 9.3,
+          "p50_ms": 7.5,
+          "p95_ms": 9.2,
+          "median_nodes_per_second": 1600000.0,
+          "completed_depths": [
+            3
+          ],
+          "nodes_min": 12000,
+          "nodes_max": 12000,
+          "tt_hits_min": 201,
+          "tt_hits_max": 201,
+          "tt_bytes": 262120,
+          "search_reserved_bytes": 1310696
+        },
+        "chess960-333/fixed-time": {
+          "first_search_ms": 34.8,
+          "p50_ms": 35.0,
+          "p95_ms": 35.0,
+          "median_nodes_per_second": 1521900.0,
+          "completed_depths": [
+            4
+          ],
+          "nodes_min": 44107,
+          "nodes_max": 57197,
+          "tt_hits_min": 979,
+          "tt_hits_max": 1195,
+          "tt_bytes": 262120,
+          "search_reserved_bytes": 1310696
+        },
+        "kiwipete/fixed-node": {
+          "first_search_ms": 8.2,
+          "p50_ms": 7.8,
+          "p95_ms": 8.6,
+          "median_nodes_per_second": 1538462.0,
+          "completed_depths": [
+            0
+          ],
+          "nodes_min": 12000,
+          "nodes_max": 12000,
+          "tt_hits_min": 0,
+          "tt_hits_max": 0,
+          "tt_bytes": 262120,
+          "search_reserved_bytes": 1310696
+        },
+        "kiwipete/fixed-time": {
+          "first_search_ms": 34.8,
+          "p50_ms": 35.0,
+          "p95_ms": 35.0,
+          "median_nodes_per_second": 1440200.0,
+          "completed_depths": [
+            0
+          ],
+          "nodes_min": 45737,
+          "nodes_max": 53162,
+          "tt_hits_min": 0,
+          "tt_hits_max": 0,
+          "tt_bytes": 262120,
+          "search_reserved_bytes": 1310696
+        },
+        "standard/fixed-node": {
+          "first_search_ms": 11.9,
+          "p50_ms": 7.25,
+          "p95_ms": 9.9,
+          "median_nodes_per_second": 1655251.5,
+          "completed_depths": [
+            3
+          ],
+          "nodes_min": 12000,
+          "nodes_max": 12000,
+          "tt_hits_min": 243,
+          "tt_hits_max": 243,
+          "tt_bytes": 262120,
+          "search_reserved_bytes": 1310696
+        },
+        "standard/fixed-time": {
+          "first_search_ms": 34.7,
+          "p50_ms": 35.0,
+          "p95_ms": 35.0,
+          "median_nodes_per_second": 1595728.5,
+          "completed_depths": [
+            4
+          ],
+          "nodes_min": 31517,
+          "nodes_max": 57786,
+          "tt_hits_min": 818,
+          "tt_hits_max": 1207,
+          "tt_bytes": 262120,
+          "search_reserved_bytes": 1310696
+        }
+      },
+      "wasm_linear_bytes": 5701632,
+      "process_high_water_kib": {
+        "browser": 214096,
+        "renderer": 161584,
+        "GPU": 89240,
+        "network.mojom.NetworkService": 120092,
+        "storage.mojom.StorageService": 54084
+      }
+    },
+    "browser": {
+      "fixtures": {
+        "chess960-333/fixed-node": {
+          "first_search_ms": 8.7,
+          "p50_ms": 8.350000000000001,
+          "p95_ms": 8.9,
+          "median_nodes_per_second": 1437177.0,
+          "completed_depths": [
+            3
+          ],
+          "nodes_min": 12000,
+          "nodes_max": 12000,
+          "tt_hits_min": 201,
+          "tt_hits_max": 201,
+          "tt_bytes": 262120,
+          "search_reserved_bytes": 1310696
+        },
+        "chess960-333/fixed-time": {
+          "first_search_ms": 34.1,
+          "p50_ms": 35.0,
+          "p95_ms": 35.0,
+          "median_nodes_per_second": 1554585.5,
+          "completed_depths": [
+            4
+          ],
+          "nodes_min": 48335,
+          "nodes_max": 58035,
+          "tt_hits_min": 1039,
+          "tt_hits_max": 1229,
+          "tt_bytes": 262120,
+          "search_reserved_bytes": 1310696
+        },
+        "kiwipete/fixed-node": {
+          "first_search_ms": 8.3,
+          "p50_ms": 8.1,
+          "p95_ms": 8.7,
+          "median_nodes_per_second": 1481481.0,
+          "completed_depths": [
+            0
+          ],
+          "nodes_min": 12000,
+          "nodes_max": 12000,
+          "tt_hits_min": 0,
+          "tt_hits_max": 0,
+          "tt_bytes": 262120,
+          "search_reserved_bytes": 1310696
+        },
+        "kiwipete/fixed-time": {
+          "first_search_ms": 34.8,
+          "p50_ms": 35.0,
+          "p95_ms": 35.0,
+          "median_nodes_per_second": 1447785.5,
+          "completed_depths": [
+            0
+          ],
+          "nodes_min": 41370,
+          "nodes_max": 52167,
+          "tt_hits_min": 0,
+          "tt_hits_max": 0,
+          "tt_bytes": 262120,
+          "search_reserved_bytes": 1310696
+        },
+        "standard/fixed-node": {
+          "first_search_ms": 12.9,
+          "p50_ms": 8.05,
+          "p95_ms": 10.1,
+          "median_nodes_per_second": 1490740.5,
+          "completed_depths": [
+            3
+          ],
+          "nodes_min": 12000,
+          "nodes_max": 12000,
+          "tt_hits_min": 243,
+          "tt_hits_max": 243,
+          "tt_bytes": 262120,
+          "search_reserved_bytes": 1310696
+        },
+        "standard/fixed-time": {
+          "first_search_ms": 34.2,
+          "p50_ms": 35.0,
+          "p95_ms": 35.0,
+          "median_nodes_per_second": 1526729.0,
+          "completed_depths": [
+            4
+          ],
+          "nodes_min": 49978,
+          "nodes_max": 57157,
+          "tt_hits_min": 1108,
+          "tt_hits_max": 1205,
+          "tt_bytes": 262120,
+          "search_reserved_bytes": 1310696
+        }
+      },
+      "wasm_linear_bytes": 5701632,
+      "process_high_water_kib": {
+        "browser": 214432,
+        "renderer": 160928,
+        "GPU": 87708,
+        "network.mojom.NetworkService": 120168,
+        "storage.mojom.StorageService": 53844
+      }
+    },
+    "android-runtime": {
+      "fixtures": {
+        "chess960-333/fixed-node": {
+          "first_search_ms": 5.531437,
+          "p50_ms": 5.5395045,
+          "p95_ms": 5.950819,
+          "median_nodes_per_second": 2166258.5,
+          "completed_depths": [
+            3
+          ],
+          "nodes_min": 12000,
+          "nodes_max": 12000,
+          "tt_hits_min": 201,
+          "tt_hits_max": 201,
+          "tt_bytes": 262120,
+          "search_reserved_bytes": 1310696
+        },
+        "chess960-333/fixed-time": {
+          "first_search_ms": 34.988606,
+          "p50_ms": 34.995847999999995,
+          "p95_ms": 35.014473,
+          "median_nodes_per_second": 2286612.0,
+          "completed_depths": [
+            4
+          ],
+          "nodes_min": 75175,
+          "nodes_max": 82812,
+          "tt_hits_min": 1518,
+          "tt_hits_max": 1712,
+          "tt_bytes": 262120,
+          "search_reserved_bytes": 1310696
+        },
+        "kiwipete/fixed-node": {
+          "first_search_ms": 5.377933,
+          "p50_ms": 5.178167500000001,
+          "p95_ms": 5.706436,
+          "median_nodes_per_second": 2317423.0,
+          "completed_depths": [
+            0
+          ],
+          "nodes_min": 12000,
+          "nodes_max": 12000,
+          "tt_hits_min": 0,
+          "tt_hits_max": 0,
+          "tt_bytes": 262120,
+          "search_reserved_bytes": 1310696
+        },
+        "kiwipete/fixed-time": {
+          "first_search_ms": 34.997881,
+          "p50_ms": 34.996392,
+          "p95_ms": 35.00277,
+          "median_nodes_per_second": 2159856.0,
+          "completed_depths": [
+            0
+          ],
+          "nodes_min": 72509,
+          "nodes_max": 79052,
+          "tt_hits_min": 0,
+          "tt_hits_max": 0,
+          "tt_bytes": 262120,
+          "search_reserved_bytes": 1310696
+        },
+        "standard/fixed-node": {
+          "first_search_ms": 5.448969,
+          "p50_ms": 5.1794775,
+          "p95_ms": 5.944705,
+          "median_nodes_per_second": 2316843.5,
+          "completed_depths": [
+            3
+          ],
+          "nodes_min": 12000,
+          "nodes_max": 12000,
+          "tt_hits_min": 243,
+          "tt_hits_max": 243,
+          "tt_bytes": 262120,
+          "search_reserved_bytes": 1310696
+        },
+        "standard/fixed-time": {
+          "first_search_ms": 34.699127,
+          "p50_ms": 34.996038999999996,
+          "p95_ms": 35.00175,
+          "median_nodes_per_second": 2261959.0,
+          "completed_depths": [
+            4
+          ],
+          "nodes_min": 75834,
+          "nodes_max": 82611,
+          "tt_hits_min": 1428,
+          "tt_hits_max": 1521,
+          "tt_bytes": 262120,
+          "search_reserved_bytes": 1310696
+        }
+      },
+      "max_rss_kib": 7544,
+      "process_launch_ms": {
+        "p50": 3.3505000000000003,
+        "p95": 5.696
+      }
+    }
+  },
+  "production_bundle": {
+    "files": [
+      {
+        "name": "chess-ui-8ff123aa73a44f3e.js",
+        "sha256": "99617edfcfda14d954f1774e764cb1136c6020eaf224b7c101f47b5534c3f806",
+        "raw": 39271,
+        "gzip": 7308,
+        "brotli": 6333
+      },
+      {
+        "name": "chess-ui-a5ccb9587cbece2a_bg.wasm",
+        "sha256": "da76a5b45c5c2355a8c0b94ac4b706b1d01f793150912649a86ea94a5a4a7d9a",
+        "raw": 382841,
+        "gzip": 92309,
+        "brotli": 70331,
+        "imports": [
+          "./chess-ui_bg.js"
+        ]
+      },
+      {
+        "name": "index.html",
+        "sha256": "8089525da18e4ae7ad73a610a2b7984df454d6f6d8d19c0cf7aac367772ea826",
+        "raw": 890,
+        "gzip": 566,
+        "brotli": 435
+      },
+      {
+        "name": "task1-worker.js",
+        "sha256": "a043f4bd7a354af55c67a21808a1cad6c846cb3409ad3a778a49dc5e1ad36906",
+        "raw": 11503,
+        "gzip": 3150,
+        "brotli": 2803
+      },
+      {
+        "name": "task1-worker_bg.wasm",
+        "sha256": "4ea80e3db0e4d90c705cd31097fdca4b274b2c6a6c8f481eab40d091703efaec",
+        "raw": 1801235,
+        "gzip": 184709,
+        "brotli": 104000,
+        "imports": [
+          "./task1-worker_bg.js"
+        ]
+      },
+      {
+        "name": "task1-worker_loader.js",
+        "sha256": "e8e65c8a51e9da729467501f0bd8b359744a8d75399a025a2482eb4b01cdf543",
+        "raw": 50,
+        "gzip": 66,
+        "brotli": 54
+      }
+    ],
+    "wasm": {
+      "raw": 2184076,
+      "gzip": 277018,
+      "brotli": 174331
+    },
+    "install": {
+      "raw": 2235790,
+      "gzip": 288108,
+      "brotli": 183956
+    }
+  },
+  "production_browser_startup": {
+    "production-browser-before": {
+      "cold_ui": {
+        "p50": 101.57500000018626,
+        "p95": 120.48999999975786
+      },
+      "cold_worker": {
+        "p50": 103.4550000000745,
+        "p95": 127.88499999977648
+      },
+      "warm_ui": {
+        "p50": 34.66500000003725,
+        "p95": 40.984999999869615
+      },
+      "warm_worker": {
+        "p50": 63.860000000335276,
+        "p95": 72.0449999999255
+      }
+    },
+    "production-browser": {
+      "cold_ui": {
+        "p50": 98.4199999999255,
+        "p95": 120.19500000029802
+      },
+      "cold_worker": {
+        "p50": 93.82000000029802,
+        "p95": 121.09500000020489
+      },
+      "warm_ui": {
+        "p50": 31.31000000005588,
+        "p95": 35.859999999869615
+      },
+      "warm_worker": {
+        "p50": 59.47999999998137,
+        "p95": 69.2949999999255
+      }
+    }
+  },
+  "tuning": {
+    "python_chess": "1.11.2",
+    "positions": 5679,
+    "duplicate_rows_removed": 0,
+    "excluded_qualification_keys": 8,
+    "malformed_games_skipped": {
+      "chess960": 1
+    },
+    "reference_trajectory_positions_checked": 1268,
+    "scored_positions_sha256": "1715ca674daea36a9704457614b2b716b053d9ed83305747455630d5530d8f52",
+    "train_mse": {
+      "0": 0.17878685490892118,
+      "10": 0.17872846131809803,
+      "20": 0.17872655249306887,
+      "30": 0.17878075657660664,
+      "40": 0.17889047380148757,
+      "50": 0.1790548818907751
+    },
+    "selected_bonus_cp": 20,
+    "splits": [
+      {
+        "variant": "chess960",
+        "split": "test",
+        "games": 268,
+        "positions": 566,
+        "baseline_loss": 0.16582713064792648,
+        "candidate_loss": 0.16598735118947966,
+        "relative_gain": -0.000966190157950389
+      },
+      {
+        "variant": "chess960",
+        "split": "train",
+        "games": 819,
+        "positions": 1726,
+        "baseline_loss": 0.17071543759170568,
+        "candidate_loss": 0.17028383948775816,
+        "relative_gain": 0.002528172671646492
+      },
+      {
+        "variant": "chess960",
+        "split": "validation",
+        "games": 264,
+        "positions": 558,
+        "baseline_loss": 0.18444711879235604,
+        "candidate_loss": 0.18347020533221534,
+        "relative_gain": 0.005296441964162495
+      },
+      {
+        "variant": "standard",
+        "split": "test",
+        "games": 273,
+        "positions": 562,
+        "baseline_loss": 0.17130819501205655,
+        "candidate_loss": 0.17103124457310875,
+        "relative_gain": 0.0016166794526572487
+      },
+      {
+        "variant": "standard",
+        "split": "train",
+        "games": 792,
+        "positions": 1656,
+        "baseline_loss": 0.18719945532529436,
+        "candidate_loss": 0.18752614346357993,
+        "relative_gain": -0.0017451340214526096
+      },
+      {
+        "variant": "standard",
+        "split": "validation",
+        "games": 294,
+        "positions": 611,
+        "baseline_loss": 0.17590513597429888,
+        "candidate_loss": 0.1760625500824311,
+        "relative_gain": -0.0008948806824788756
+      }
+    ],
+    "paired_game_bootstrap_95_mse_gain": [
+      -0.0006013520763689369,
+      0.0006892410603925163
+    ],
+    "passed": false
+  },
+  "reference": {
+    "tactics_correct": 8,
+    "matches": {
+      "fixed-node": {
+        "colors_reversed_opening_pairs": 6,
+        "by_variant_WDLU": {
+          "standard": {
+            "U": 4,
+            "L": 2
+          },
+          "chess960": {
+            "L": 5,
+            "U": 1
+          }
+        },
+        "all_games_WDLU": {
+          "U": 5,
+          "L": 7
+        },
+        "conservative_paired_95_score_interval": [
+          0,
+          0.9711092887441557
+        ]
+      },
+      "fixed-time": {
+        "colors_reversed_opening_pairs": 6,
+        "by_variant_WDLU": {
+          "standard": {
+            "L": 2,
+            "U": 4
+          },
+          "chess960": {
+            "U": 3,
+            "W": 1,
+            "L": 2
+          }
+        },
+        "all_games_WDLU": {
+          "L": 4,
+          "U": 7,
+          "W": 1
+        },
+        "conservative_paired_95_score_interval": [
+          0,
+          1
+        ]
+      }
+    }
+  }
+}

@@ -8,8 +8,11 @@ import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
 function measure(directory) {
   const files = readdirSync(directory).sort();
   assert(files.includes('index.html'));
-  assert(files.includes('task1-worker_loader.js'));
-  assert(files.every(name => /^(index\.html|chess-ui[-_][\w-]+\.(js|wasm)|task1-worker(?:_loader|_bg)?\.(js|wasm))$/.test(name)), files.join(', '));
+  const workerName = files.includes('compat-worker_loader.js') ? 'compat-worker' : 'task1-worker';
+  assert(files.includes(`${workerName}_loader.js`));
+  const workerFiles = new Set([`${workerName}.js`, `${workerName}_loader.js`, `${workerName}_bg.wasm`]);
+  assert(files.every(name => /^(index\.html|chess-ui[-_][\w-]+\.(js|wasm)|opponents-[a-f0-9]+\.css)$/.test(name)
+    || workerFiles.has(name)), files.join(', '));
   const measurements = files.map(name => {
     const bytes = readFileSync(join(directory, name));
     const result = {
@@ -30,7 +33,7 @@ function measure(directory) {
   const wasm = measurements.filter(file => file.name.endsWith('.wasm'));
   assert.equal(wasm.length, 2);
   const ui = wasm.find(file => file.name.startsWith('chess-ui'));
-  const worker = wasm.find(file => file.name.startsWith('task1-worker'));
+  const worker = wasm.find(file => file.name.startsWith(workerName));
   assert(ui && worker);
   assert(ui.brotli <= 850 * 1024 && worker.brotli <= 750 * 1024);
   const sum = files => Object.fromEntries(['raw', 'gzip', 'brotli'].map(

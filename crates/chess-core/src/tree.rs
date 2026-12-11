@@ -110,6 +110,10 @@ pub struct AnalysisTree {
 }
 
 impl AnalysisTree {
+    pub fn belongs_to(&self, record: &RecordedGame) -> bool {
+        self.game_id == record.id() && self.game_hash == record.hash()
+    }
+
     pub fn from_record(record: &RecordedGame) -> Result<Self, TreeError> {
         let mut tree = Self::unbound(record.id(), record.initial_position().clone());
         let mut current = ROOT_NODE;

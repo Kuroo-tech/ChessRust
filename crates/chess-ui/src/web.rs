@@ -1,77 +1,194 @@
+use chess_core::{Position, Rating, Variant, worker};
 use leptos::{mount::mount_to_body, prelude::*, task::spawn_local};
-use wasm_bindgen::{JsCast, JsValue, closure::Closure};
-use web_sys::{ErrorEvent, MessageEvent, Worker, WorkerOptions, WorkerType};
 
-const POSITIVE: &str = "task1:ready:standard+chess960:pgn+rav";
+use crate::worker_client::{Client, Notice, Priority};
 
 pub fn mount() {
     mount_to_body(|| {
         let storage = RwSignal::new("opening");
-        let worker = RwSignal::new("starting");
-        let worker_ms = RwSignal::new(0.0);
-        let ready_at = now();
+        let worker_state = RwSignal::new("starting");
+        let status = RwSignal::new("Idle".to_owned());
+        let result = RwSignal::new(String::new());
+        let elapsed = RwSignal::new(0.0);
+        let clock = web_sys::window().and_then(|window| window.performance());
+        let ready_at = clock.as_ref().map_or(0.0, |clock| clock.now());
 
         spawn_local(async move {
             storage.set(chess_store::web::probe().await.unwrap_or("error"));
         });
-        if start_worker(worker, worker_ms).is_err() {
-            worker.set("error");
+        let arena_active = RwSignal::new(false);
+        let opponent_decision = RwSignal::new(None);
+        let handle = clock.and_then(|clock| {
+            Client::mount(clock, move |event| match event {
+                Notice::Ready(ms) => {
+                    worker_state.set("compat");
+                    elapsed.set(ms);
+                }
+                Notice::Started(priority, progress) => {
+                    status.set(format!(
+                        "{} · Depth {} · {} nodes",
+                        label(priority),
+                        progress.completed_depth,
+                        progress.nodes
+                    ));
+                }
+                Notice::Finished(priority, search) => {
+                    status.set(format!("{} complete", label(priority)));
+                    result.set(
+                        search
+                            .best_move
+                            .unwrap_or_else(|| "Terminal position".into()),
+                    );
+                }
+                Notice::Practice(id, decision) if id != "local-position" => {
+                    opponent_decision.set(Some((id, decision)));
+                }
+                Notice::Practice(_, decision) => {
+                    status.set("Practice decision".into());
+                    result.set(match decision.action {
+                        worker::BotAction::Play { r#move } => r#move,
+                        worker::BotAction::ClaimDraw { .. } => "Claim draw".into(),
+                        worker::BotAction::AcceptDraw {} => "Accept draw".into(),
+                        worker::BotAction::Resign {} => "Resign".into(),
+                        worker::BotAction::Terminal {} => "Terminal position".into(),
+                    });
+                }
+                Notice::Cancelled => {
+                    status.set("Cancelled".into());
+                    result.set(String::new());
+                }
+                Notice::Failed(reason) => {
+                    status.set(reason.into());
+                    result.set(String::new());
+                }
+            })
+        });
+        if handle.is_none() {
+            worker_state.set("Worker unavailable");
         }
+
+        let fen = RwSignal::new(Position::default().to_string());
+        let variant = RwSignal::new(Variant::Standard);
+        let start = {
+            let handle = handle.clone();
+            move |priority, practice: bool| {
+                if arena_active.get_untracked() {
+                    return;
+                }
+                let Some(handle) = handle.as_ref() else {
+                    return;
+                };
+                let Ok(root) =
+                    Position::from_variant_fen(variant.get_untracked(), &fen.get_untracked())
+                else {
+                    status.set("Invalid position".into());
+                    return;
+                };
+                let request = worker::Search {
+                    variant: root.variant().into(),
+                    initial_fen: root.to_string(),
+                    history: Vec::new(),
+                    budget: worker::Budget {
+                        max_nodes: if practice {
+                            20_000
+                        } else if priority == Priority::Play {
+                            4000
+                        } else {
+                            1_500_000
+                        },
+                        max_depth: if practice {
+                            5
+                        } else if priority == Priority::Play {
+                            4
+                        } else {
+                            12
+                        },
+                        deadline_ms: None,
+                        multi_pv: if practice { 3 } else { 1 },
+                        memory_cap_bytes: (1 << 20) + (1 << 18),
+                        thread_cap: 1,
+                    },
+                };
+                result.set(String::new());
+                status.set("Queued".into());
+                let bot = practice.then_some(worker::BotOptions {
+                    policy_version: worker::BOT_POLICY_VERSION,
+                    target: Rating::INITIAL,
+                    style: worker::PlayStyle::Balanced,
+                    seed: 1,
+                    turn_started_ms: 0,
+                    flag_at_ms: None,
+                    opponent_ms: None,
+                    offered_draw: false,
+                    previous: None,
+                });
+                Client::enqueue(
+                    handle,
+                    priority,
+                    "local-position".into(),
+                    root,
+                    request,
+                    bot,
+                );
+            }
+        };
+        let arena_worker = handle.clone();
+        let invalidate = move || {
+            if arena_active.get_untracked() {
+                return;
+            }
+            if let Some(handle) = &handle {
+                Client::stop(handle);
+            }
+        };
+        let review = start.clone();
+        let practice = start.clone();
+        let edit_fen = invalidate.clone();
+        let edit_variant = invalidate.clone();
 
         view! {
             <main>
-                <h1>"ChessRust Task 1 feasibility"</h1>
+                <h1>"ChessRust"</h1>
                 <dl>
-                    <dt>"IndexedDB"</dt><dd id="storage">{storage}</dd>
-                    <dt>"WASM worker"</dt><dd id="worker">{worker}</dd>
+                    <dt>"Local storage"</dt><dd id="storage">{storage}</dd>
+                    <dt>"Engine worker"</dt><dd id="worker">{worker_state}</dd>
                 </dl>
+                <label for="variant">"Variant"</label>
+                <select id="variant" on:change=move |event| {
+                    variant.set(if event_target_value(&event) == "chess960" {
+                        Variant::Chess960
+                    } else {
+                        Variant::Standard
+                    });
+                    edit_variant();
+                }>
+                    <option value="standard">"Standard"</option>
+                    <option value="chess960">"Chess960"</option>
+                </select>
+                <label for="position">"Position (FEN)"</label>
+                <input id="position" maxlength="256" prop:value=move || fen.get() on:input=move |event| {
+                    fen.set(event_target_value(&event));
+                    edit_fen();
+                }/>
+                <div>
+                    <button id="play" on:click=move |_| start(Priority::Play, false)>"Play search"</button>
+                    <button id="review" on:click=move |_| review(Priority::Review, false)>"Review search"</button>
+                    <button id="practice" on:click=move |_| practice(Priority::Play, true)>"AI practice move"</button>
+                    <button id="stop" on:click=move |_| invalidate()>"Stop"</button>
+                </div>
+                <p id="search-status" aria-live="polite">{status}</p>
+                <output id="search-result">{result}</output>
                 <output id="ui-ms" hidden>{ready_at}</output>
-                <output id="worker-ms" hidden>{worker_ms}</output>
+                <output id="worker-ms" hidden>{elapsed}</output>
+                {crate::opponents::view(arena_worker, arena_active, opponent_decision)}
             </main>
         }
     });
 }
 
-fn now() -> f64 {
-    web_sys::window()
-        .and_then(|window| window.performance())
-        .map_or(0.0, |clock| clock.now())
-}
-
-fn start_worker(status: RwSignal<&'static str>, duration: RwSignal<f64>) -> Result<(), JsValue> {
-    let started = now();
-    let options = WorkerOptions::new();
-    options.set_type(WorkerType::Module);
-    let worker = Worker::new_with_options("./task1-worker_loader.js", &options)?;
-    let handle = worker.clone();
-    let mut positive_seen = false;
-    let message = Closure::<dyn FnMut(MessageEvent)>::new(move |event: MessageEvent| {
-        let send = |message| handle.post_message(&JsValue::from_str(message));
-        match event.data().as_string().as_deref() {
-            Some("task1:loaded") if !positive_seen && send("task1:ping:v1").is_ok() => {}
-            Some(POSITIVE) if !positive_seen && send("task1:ping:v2").is_ok() => {
-                positive_seen = true;
-                duration.set(now() - started);
-            }
-            Some("task1:reject") if positive_seen => {
-                status.set("standard+chess960+pgn+rav; rejected unknown version");
-                handle.terminate();
-            }
-            _ => {
-                status.set("error");
-                handle.terminate();
-            }
-        }
-    });
-    worker.set_onmessage(Some(message.as_ref().unchecked_ref()));
-    message.forget();
-
-    let handle = worker.clone();
-    let error = Closure::<dyn FnMut(ErrorEvent)>::new(move |_: ErrorEvent| {
-        status.set("error");
-        handle.terminate();
-    });
-    worker.set_onerror(Some(error.as_ref().unchecked_ref()));
-    error.forget();
-    Ok(())
+fn label(priority: Priority) -> &'static str {
+    match priority {
+        Priority::Play => "Play",
+        Priority::Review => "Review",
+    }
 }

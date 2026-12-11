@@ -1,5 +1,8 @@
 //! Seeded AI opponent and color selection. This policy has no rating writes.
 
+use std::collections::BTreeSet;
+
+use crate::Evaluator;
 use chess_core::{BotAnchor, BotId, Color, Rating, RealtimePreset, Variant};
 use rand_chacha::{
     ChaCha8Rng,
@@ -119,6 +122,15 @@ pub fn select_ai(
     roster: &[AiCandidate<'_>],
     seed: [u8; 32],
 ) -> Result<AiSelection, AiMatchError> {
+    select_ai_with_favorites(request, roster, &BTreeSet::new(), seed)
+}
+
+pub(crate) fn select_ai_with_favorites(
+    request: AiRequest,
+    roster: &[AiCandidate<'_>],
+    favorites: &BTreeSet<BotId>,
+    seed: [u8; 32],
+) -> Result<AiSelection, AiMatchError> {
     let mut rng = ChaCha8Rng::from_seed(seed);
     let target = match request.play {
         AiPlay::Practice { last_confirmed } => last_confirmed.unwrap_or(Rating::INITIAL),
@@ -138,7 +150,7 @@ pub fn select_ai(
         _ => AiSelection::Unavailable,
     };
     let result = if let Some(band) = requested_band {
-        find_in_bands(request, &eligible, band, &mut rng)?
+        find_in_bands(request, &eligible, band, favorites, &mut rng)?
     } else if let AiChoice::Challenge(id) = request.choice {
         eligible
             .into_iter()
@@ -191,7 +203,9 @@ fn eligible_bots(
             AiPlay::Practice { .. } => (candidate.practice_target, None),
             AiPlay::Ranked { preset, .. } => {
                 let mut anchors = candidate.anchors.iter().filter(|anchor| {
-                    anchor.id() == candidate.id && anchor.qualifies_for(request.variant, preset)
+                    anchor.id() == candidate.id
+                        && anchor.qualifies_for(request.variant, preset)
+                        && Evaluator::for_anchor(**anchor).is_some()
                 });
                 let Some(&anchor) = anchors.next() else {
                     continue;
@@ -219,6 +233,7 @@ fn find_in_bands(
     request: AiRequest,
     eligible: &[Eligible],
     band: AiBand,
+    favorites: &BTreeSet<BotId>,
     rng: &mut ChaCha8Rng,
 ) -> Result<Option<(Eligible, AiRoute)>, AiMatchError> {
     for (band, route) in [
@@ -231,7 +246,8 @@ fn find_in_bands(
             .filter(|bot| AiBand::for_gap(bot.gap) == Some(band))
             .collect();
         if !entries.is_empty() {
-            return pick(entries, request.previous_bot, rng).map(|bot| Some((bot, route)));
+            return pick(entries, request.previous_bot, favorites, rng)
+                .map(|bot| Some((bot, route)));
         }
     }
     if matches!(request.play, AiPlay::Practice { .. })
@@ -242,7 +258,7 @@ fn find_in_bands(
             .copied()
             .filter(|bot| bot.gap == nearest)
             .collect();
-        return pick(entries, request.previous_bot, rng)
+        return pick(entries, request.previous_bot, favorites, rng)
             .map(|bot| Some((bot, AiRoute::WidenedPractice)));
     }
     Ok(None)
@@ -251,13 +267,33 @@ fn find_in_bands(
 fn pick(
     mut entries: Vec<Eligible>,
     previous_bot: Option<BotId>,
+    favorites: &BTreeSet<BotId>,
     rng: &mut ChaCha8Rng,
 ) -> Result<Eligible, AiMatchError> {
     if entries.len() > 1 {
         entries.retain(|bot| Some(bot.id) != previous_bot);
     }
-    let bound = u32::try_from(entries.len()).map_err(|_| AiMatchError::RandomExhausted)?;
-    Ok(entries[uniform(rng, bound)? as usize])
+    let extra = entries
+        .iter()
+        .filter(|entry| favorites.contains(&entry.id))
+        .count();
+    let bound = entries
+        .len()
+        .checked_add(extra)
+        .and_then(|len| u32::try_from(len).ok())
+        .ok_or(AiMatchError::RandomExhausted)?;
+    let ticket = uniform(rng, bound)? as usize;
+    entries
+        .get(ticket)
+        .copied()
+        .or_else(|| {
+            entries
+                .iter()
+                .copied()
+                .filter(|entry| favorites.contains(&entry.id))
+                .nth(ticket.saturating_sub(entries.len()))
+        })
+        .ok_or(AiMatchError::RandomExhausted)
 }
 
 fn uniform(rng: &mut ChaCha8Rng, bound: u32) -> Result<u32, AiMatchError> {

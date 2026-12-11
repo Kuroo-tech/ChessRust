@@ -1,0 +1,3 @@
+   Compiling chess-core v0.1.0 (/home/ubuntu/Projects/ChessRust/crates/chess-core)
+   Compiling chess-bot v0.1.0 (/home/ubuntu/Projects/ChessRust/crates/chess-bot)
+    Finished `release` profile [optimized] target(s) in 5.44s
