@@ -1,0 +1,81 @@
+{
+  "python_chess": "1.11.2",
+  "positions": 5679,
+  "duplicate_rows_removed": 0,
+  "excluded_qualification_keys": 8,
+  "malformed_games_skipped": {
+    "chess960": 1
+  },
+  "reference_trajectory_positions_checked": 1268,
+  "scored_positions_sha256": "1715ca674daea36a9704457614b2b716b053d9ed83305747455630d5530d8f52",
+  "train_mse": {
+    "0": 0.17878685490892118,
+    "10": 0.17872846131809803,
+    "20": 0.17872655249306887,
+    "30": 0.17878075657660664,
+    "40": 0.17889047380148757,
+    "50": 0.1790548818907751
+  },
+  "selected_bonus_cp": 20,
+  "splits": [
+    {
+      "variant": "chess960",
+      "split": "test",
+      "games": 268,
+      "positions": 566,
+      "baseline_loss": 0.16582713064792648,
+      "candidate_loss": 0.16598735118947966,
+      "relative_gain": -0.000966190157950389
+    },
+    {
+      "variant": "chess960",
+      "split": "train",
+      "games": 819,
+      "positions": 1726,
+      "baseline_loss": 0.17071543759170568,
+      "candidate_loss": 0.17028383948775816,
+      "relative_gain": 0.002528172671646492
+    },
+    {
+      "variant": "chess960",
+      "split": "validation",
+      "games": 264,
+      "positions": 558,
+      "baseline_loss": 0.18444711879235604,
+      "candidate_loss": 0.18347020533221534,
+      "relative_gain": 0.005296441964162495
+    },
+    {
+      "variant": "standard",
+      "split": "test",
+      "games": 273,
+      "positions": 562,
+      "baseline_loss": 0.17130819501205655,
+      "candidate_loss": 0.17103124457310875,
+      "relative_gain": 0.0016166794526572487
+    },
+    {
+      "variant": "standard",
+      "split": "train",
+      "games": 792,
+      "positions": 1656,
+      "baseline_loss": 0.18719945532529436,
+      "candidate_loss": 0.18752614346357993,
+      "relative_gain": -0.0017451340214526096
+    },
+    {
+      "variant": "standard",
+      "split": "validation",
+      "games": 294,
+      "positions": 611,
+      "baseline_loss": 0.17590513597429888,
+      "candidate_loss": 0.1760625500824311,
+      "relative_gain": -0.0008948806824788756
+    }
+  ],
+  "paired_game_bootstrap_95_mse_gain": [
+    -0.0006013520763689369,
+    0.0006892410603925163
+  ],
+  "passed": false
+}

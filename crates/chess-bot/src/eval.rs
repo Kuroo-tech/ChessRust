@@ -1,14 +1,78 @@
 //! Scalar, integer-only evaluation. Positional terms are in centipawns.
 
-use chess_core::{BitBoard, Color, Piece, PieceSquare, PositionDelta, SearchPosition};
+use chess_core::{
+    AnchorQualification, BitBoard, BotAnchor, Color, Piece, PieceSquare, PositionDelta,
+    RankedSnapshot, SearchPosition,
+};
+use std::num::NonZeroU32;
 
 pub const SCALAR_EVAL_VERSION: &str = "scalar-hce-1";
+// This is the scalar-hce-1 revision in the authoritative BotPolicyVersions.
+const SCALAR_POLICY_REVISION: NonZeroU32 = NonZeroU32::MIN;
 const PHASE_MAX: i32 = 24;
 const PHASE: [i32; 6] = [0, 1, 1, 2, 4, 0];
 const MIDGAME: [i32; 6] = [100, 320, 335, 500, 950, 0];
 const ENDGAME: [i32; 6] = [120, 305, 330, 520, 940, 0];
 const MOBILITY: [i32; 6] = [0, 4, 4, 2, 1, 0];
 const FILE_A: u64 = 0x0101_0101_0101_0101;
+
+/// An evaluator selected before allocating a search job.
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+pub enum Evaluator {
+    #[default]
+    ScalarHce,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum EvaluationFallback {
+    UnqualifiedModel,
+    UnavailableEvaluator,
+}
+
+impl Evaluator {
+    /// Resolve a local preference before searching. Only registered, qualified
+    /// versions may consume model bytes. Scalar HCE has no asset to load.
+    pub fn for_practice(
+        version: Option<&str>,
+        model: Option<&[u8]>,
+    ) -> (Self, Option<EvaluationFallback>) {
+        let fallback = match (version, model) {
+            (_, Some(_)) => Some(EvaluationFallback::UnqualifiedModel),
+            (None | Some(SCALAR_EVAL_VERSION), None) => None,
+            (Some(_), None) => Some(EvaluationFallback::UnavailableEvaluator),
+        };
+        (Self::ScalarHce, fallback)
+    }
+
+    /// Recover the same evaluator from the immutable server match snapshot on
+    /// every turn. A ranked match with an unavailable pin cannot fall back.
+    pub fn for_ranked(snapshot: &RankedSnapshot) -> Option<Self> {
+        snapshot.bot_anchor().and_then(Self::for_anchor)
+    }
+
+    pub(super) fn for_anchor(anchor: BotAnchor) -> Option<Self> {
+        match anchor.qualification() {
+            AnchorQualification::Qualified(versions)
+                if versions.evaluator == SCALAR_POLICY_REVISION && versions.model.is_none() =>
+            {
+                Some(Self::ScalarHce)
+            }
+            _ => None,
+        }
+    }
+
+    pub fn version(self) -> &'static str {
+        match self {
+            Self::ScalarHce => SCALAR_EVAL_VERSION,
+        }
+    }
+
+    pub(super) fn centipawns(self, position: &SearchPosition) -> i32 {
+        match self {
+            Self::ScalarHce => scalar_centipawns(position),
+        }
+    }
+}
 
 /// Additive material, piece-square and phase terms, maintained with a delta when needed.
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]

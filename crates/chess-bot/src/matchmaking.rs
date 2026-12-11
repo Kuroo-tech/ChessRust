@@ -1,5 +1,6 @@
 //! Seeded AI opponent and color selection. This policy has no rating writes.
 
+use crate::Evaluator;
 use chess_core::{BotAnchor, BotId, Color, Rating, RealtimePreset, Variant};
 use rand_chacha::{
     ChaCha8Rng,
@@ -191,7 +192,9 @@ fn eligible_bots(
             AiPlay::Practice { .. } => (candidate.practice_target, None),
             AiPlay::Ranked { preset, .. } => {
                 let mut anchors = candidate.anchors.iter().filter(|anchor| {
-                    anchor.id() == candidate.id && anchor.qualifies_for(request.variant, preset)
+                    anchor.id() == candidate.id
+                        && anchor.qualifies_for(request.variant, preset)
+                        && Evaluator::for_anchor(**anchor).is_some()
                 });
                 let Some(&anchor) = anchors.next() else {
                     continue;

@@ -10,7 +10,7 @@ use chess_core::{
     Position, PositionError, SearchPosition, TerminationReason,
 };
 
-use crate::eval::{SCALAR_EVAL_VERSION, piece_value, scalar_centipawns};
+use crate::eval::{Evaluator, piece_value};
 use tt::{Entry, Key, Table};
 
 pub const SCALAR_ENGINE_VERSION: &str = "scalar-search-1";
@@ -141,7 +141,9 @@ pub enum RuntimeProfile {
     CompatScalar,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+/// Include this complete tuple in a shared Review cache key alongside position,
+/// history and budget. Exact equality is required even when the model is absent.
+#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 pub struct SearchVersions {
     pub engine: &'static str,
     pub evaluator: &'static str,
@@ -489,6 +491,7 @@ impl From<PositionError> for Abort {
 
 struct Search<'a, F> {
     budget: SearchBudget,
+    evaluator: Evaluator,
     history: &'a SearchHistory,
     sample: F,
     initial: MonotonicMs,
@@ -603,7 +606,7 @@ impl<F: FnMut() -> SearchSignal> Search<'_, F> {
         let mut window = original;
         let mut best = if path.claim().is_some() { 0 } else { -INF };
         if qsearch && !in_check {
-            best = best.max(scalar_centipawns(position));
+            best = best.max(self.evaluator.centipawns(position));
         }
         if best >= window.beta {
             if !qsearch {
@@ -676,6 +679,35 @@ impl<F: FnMut() -> SearchSignal> Search<'_, F> {
 pub fn search(
     history: &SearchHistory,
     budget: SearchBudget,
+    sample: impl FnMut() -> SearchSignal,
+) -> Result<SearchResult, SearchError> {
+    Evaluator::default().search(history, budget, sample)
+}
+
+impl Evaluator {
+    pub fn versions(self) -> SearchVersions {
+        SearchVersions {
+            engine: SCALAR_ENGINE_VERSION,
+            evaluator: self.version(),
+            book: None,
+            network: None,
+        }
+    }
+
+    pub fn search(
+        self,
+        history: &SearchHistory,
+        budget: SearchBudget,
+        sample: impl FnMut() -> SearchSignal,
+    ) -> Result<SearchResult, SearchError> {
+        run_search(self, history, budget, sample)
+    }
+}
+
+fn run_search(
+    evaluator: Evaluator,
+    history: &SearchHistory,
+    budget: SearchBudget,
     mut sample: impl FnMut() -> SearchSignal,
 ) -> Result<SearchResult, SearchError> {
     if budget.max_depth > MAX_SEARCH_PLY
@@ -734,12 +766,7 @@ pub fn search(
         } else {
             RuntimeProfile::NativeScalar
         },
-        versions: SearchVersions {
-            engine: SCALAR_ENGINE_VERSION,
-            evaluator: SCALAR_EVAL_VERSION,
-            book: None,
-            network: None,
-        },
+        versions: evaluator.versions(),
         status: SearchStatus::Complete,
     };
     if terminal.is_some() {
@@ -750,6 +777,7 @@ pub fn search(
 
     let mut engine = Search {
         budget,
+        evaluator,
         history,
         sample,
         initial: initial.now,
@@ -846,6 +874,7 @@ const _: () =
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::scalar_centipawns;
 
     fn test_search(history: &SearchHistory) -> Search<'_, impl FnMut() -> SearchSignal> {
         Search {
@@ -853,6 +882,7 @@ mod tests {
                 max_nodes: 30_000,
                 ..SearchBudget::default()
             },
+            evaluator: Evaluator::default(),
             history,
             sample: || SearchSignal {
                 now: MonotonicMs(0),
