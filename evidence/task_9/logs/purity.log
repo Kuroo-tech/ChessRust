@@ -1,0 +1,3 @@
+Reviewed 50 owned Rust probes and the local Tauri capability declaration.
+Owned HTML has no script or external URL. Worker bootstrap is a wasm-bindgen initialization.
+Cargo profile audit and bundle manifest cover actual graph, import and distribution inputs.

@@ -312,7 +312,9 @@ dependencies = [
 name = "chess-ui"
 version = "0.1.0"
 dependencies = [
+ "chess-core",
  "chess-store",
+ "js-sys",
  "leptos",
  "wasm-bindgen",
  "web-sys",

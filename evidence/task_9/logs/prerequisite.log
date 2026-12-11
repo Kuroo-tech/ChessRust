@@ -1,0 +1,12 @@
+Clean work checkout at b33045cbabdd14005c32099175f217f8d012ada3da6e9eb8b50c01fc1bf496e7
+Task 1 report, schema, dependency links and 30 retained artifacts verified; 6 historical generated files unavailable.
+Task 2 report, schema, dependency links and 91 retained artifacts verified; 11 historical generated files unavailable.
+Task 3 report, schema, dependency links and 66 retained artifacts verified; 16 historical generated files unavailable.
+Task 4 report, schema, dependency links and 73 retained artifacts verified; 16 historical generated files unavailable.
+Task 5 report, schema, dependency links and 136 retained artifacts verified; 26 historical generated files unavailable.
+Task 6 report, schema, dependency links and 118 retained artifacts verified; 0 historical generated files unavailable.
+Task 6 source scope d687c9a134a34efecbc5f67c8b00d2acf967120f8bbd371217736b2971132d02, spec dc81e638a158adcbe3f5b42223bd6306f7b90a347c31c7ff7fea48e02bc0f8a9. Subsequent changes: ['crates/chess-bot/src/eval.rs', 'crates/chess-bot/src/matchmaking.rs', 'crates/chess-bot/src/search/mod.rs']
+Task 7 report, schema, dependency links and 66 retained artifacts verified; 0 historical generated files unavailable.
+Task 7 source scope 519844cc49aad4c91cab18610bbd29d2288cb45c35c54f56316ea7565e98e991, spec 21032b0b0e3b774cb6a0b9528f02133031541504ab05f401359a02c3633c9ec7. Subsequent changes: ['crates/chess-bot/src/eval.rs', 'crates/chess-bot/src/matchmaking.rs', 'crates/chess-bot/src/search/mod.rs']
+Task 8 report, schema, dependency links and 45 retained artifacts verified; 0 historical generated files unavailable.
+Task 8 source scope a57ad77ee21d6e538bbf76da4c08156a1308c7915f2bbb06d28c12a9f54d1b8f, spec 21032b0b0e3b774cb6a0b9528f02133031541504ab05f401359a02c3633c9ec7. Subsequent changes: []

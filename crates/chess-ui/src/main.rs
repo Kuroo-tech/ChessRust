@@ -2,6 +2,8 @@
 
 #[cfg(all(feature = "web", target_arch = "wasm32"))]
 mod web;
+#[cfg(all(feature = "web", target_arch = "wasm32"))]
+mod worker_client;
 
 #[cfg(all(feature = "web", target_arch = "wasm32"))]
 fn main() {

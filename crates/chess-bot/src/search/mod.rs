@@ -13,7 +13,7 @@ use chess_core::{
 use crate::eval::{Evaluator, piece_value};
 use tt::{Entry, Key, Table};
 
-pub const SCALAR_ENGINE_VERSION: &str = "scalar-search-1";
+pub const SCALAR_ENGINE_VERSION: &str = chess_core::worker::ENGINE_VERSION;
 pub const MAX_SEARCH_PLY: u8 = 128;
 pub const MAX_MULTI_PV: u8 = 5;
 pub const MIN_SEARCH_MEMORY_BYTES: usize = 1 << 20;
@@ -255,6 +255,14 @@ impl SearchHistory {
                 .take(remaining)
                 .filter(|old| position.same_for_repetition(old))
                 .count() as u8
+    }
+
+    pub(crate) fn is_terminal(&self) -> bool {
+        let path = self.root_path();
+        self.finalized.is_some()
+            || path
+                .terminal(path.position.visit_legal_moves(|_| true))
+                .is_some()
     }
 
     fn root_path(&self) -> Path<'_> {
@@ -700,8 +708,17 @@ impl Evaluator {
         budget: SearchBudget,
         sample: impl FnMut() -> SearchSignal,
     ) -> Result<SearchResult, SearchError> {
-        run_search(self, history, budget, sample)
+        run_search(self, history, budget, sample, |_, _| {})
     }
+}
+
+pub(crate) fn search_observed(
+    history: &SearchHistory,
+    budget: SearchBudget,
+    sample: impl FnMut() -> SearchSignal,
+    report: impl FnMut(u64, u8),
+) -> Result<SearchResult, SearchError> {
+    run_search(Evaluator::default(), history, budget, sample, report)
 }
 
 fn run_search(
@@ -709,6 +726,7 @@ fn run_search(
     history: &SearchHistory,
     budget: SearchBudget,
     mut sample: impl FnMut() -> SearchSignal,
+    mut report: impl FnMut(u64, u8),
 ) -> Result<SearchResult, SearchError> {
     if budget.max_depth > MAX_SEARCH_PLY
         || !(1..=MAX_MULTI_PV).contains(&budget.multi_pv)
@@ -813,6 +831,7 @@ fn run_search(
             let iteration = engine.root_iteration(&path, depth, count)?;
             completed = Some(iteration);
             result.completed_depth = depth;
+            report(engine.nodes, depth);
         }
         Ok(())
     })();

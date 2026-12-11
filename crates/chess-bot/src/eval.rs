@@ -6,7 +6,7 @@ use chess_core::{
 };
 use std::num::NonZeroU32;
 
-pub const SCALAR_EVAL_VERSION: &str = "scalar-hce-1";
+pub const SCALAR_EVAL_VERSION: &str = chess_core::worker::EVAL_VERSION;
 // This is the scalar-hce-1 revision in the authoritative BotPolicyVersions.
 const SCALAR_POLICY_REVISION: NonZeroU32 = NonZeroU32::MIN;
 const PHASE_MAX: i32 = 24;

@@ -3,6 +3,7 @@
 mod eval;
 mod matchmaking;
 mod search;
+pub mod worker;
 
 pub use eval::*;
 pub use matchmaking::*;

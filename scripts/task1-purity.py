@@ -1,10 +1,14 @@
 """Check the Task 1 source inventory and its generated artifact boundaries."""
+import argparse
 import json
 import re
 from pathlib import Path
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dist", type=Path, default=Path("dist"))
+    distribution = parser.parse_args().dist
     rust_sources = sorted([*Path("crates").rglob("*.rs"), *Path("src-tauri/src").rglob("*.rs"),
                            Path("src-tauri/build.rs")])
     for root in (Path("crates"), Path("src-tauri/src")):
@@ -24,9 +28,9 @@ def main():
 
     index = Path("index.html").read_text()
     assert not any(tag in index for tag in ("<script", "https://", "http://"))
-    distribution = Path("dist")
-    loader = (distribution / "task1-worker_loader.js").read_text()
-    assert re.fullmatch(r"""\s*import init from ['"]\./task1-worker\.js['"];\s*await init\(\);\s*""",
+    worker = "compat-worker" if (distribution / "compat-worker_loader.js").exists() else "task1-worker"
+    loader = (distribution / f"{worker}_loader.js").read_text()
+    assert re.fullmatch(rf"""\s*import init from ['"]\./{worker}\.js['"];\s*await init\(\);\s*""",
                         loader), loader
 
     print(f"Reviewed {len(rust_sources)} owned Rust probes and the local Tauri capability declaration.")

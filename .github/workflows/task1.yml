@@ -12,3 +12,6 @@ jobs:
           "$RUNNER_TEMP/chessrust-spec/bin/python" -m pip install jsonschema==4.26.0
           "$RUNNER_TEMP/chessrust-spec/bin/python" tools/check_spec.py
       - run: bash scripts/task1-gates.sh
+      - run: |
+          cargo build --locked -p chess-bot --example task9_wire
+          "$RUNNER_TEMP/chessrust-spec/bin/python" scripts/task9-wire.py target/debug/examples/task9_wire

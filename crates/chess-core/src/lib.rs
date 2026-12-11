@@ -11,6 +11,7 @@ mod record;
 mod search_position;
 mod tree;
 mod variant;
+pub mod worker;
 
 pub use clock::*;
 use cozy_chess::{Board, Move as ProbeMove, util};
