@@ -1,0 +1,12 @@
+chess-core v0.1.0 (/workspace/ChessRust/crates/chess-core)
+├── cozy-chess feature "default"
+│   └── cozy-chess v0.3.4
+│       └── cozy-chess-types feature "default"
+│           └── cozy-chess-types v0.2.2
+│       [build-dependencies]
+│       └── cozy-chess-types feature "default"
+│           └── cozy-chess-types v0.2.2
+└── rusty-chess-notation feature "default"
+    └── rusty-chess-notation v0.10.0
+        └── bitflags feature "default"
+            └── bitflags v2.13.2

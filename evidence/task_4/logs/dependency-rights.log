@@ -1,0 +1,7 @@
+/workspace/.chessrust-tools/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.10.9/Cargo.toml:39:license = "MIT OR Apache-2.0"
+/workspace/.chessrust-tools/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.157/Cargo.toml:36:license = "MIT OR Apache-2.0"
+/workspace/.chessrust-tools/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/Cargo.toml:41:license = "MIT OR Apache-2.0"
+/workspace/.chessrust-tools/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cozy-chess-0.3.4/Cargo.toml:28:license = "MIT"
+2:Name: chess
+3:Version: 1.11.2
+8:License: GPL-3.0+

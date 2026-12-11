@@ -1,0 +1,10 @@
+warning: unused dependency `chess-core`
+  --> crates/chess-store/Cargo.toml:16:1
+   |
+16 | chess-core.workspace = true
+   | ^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `chess-core`
+warning: `chess-store` (manifest) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s

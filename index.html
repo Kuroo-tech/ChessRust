@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChessRust Task 1 feasibility</title>
+  <link data-trunk rel="rust" href="crates/chess-ui/Cargo.toml" data-bin="chess-ui"
+        data-cargo-no-default-features data-cargo-features="web" data-wasm-opt="0">
+  <link data-trunk rel="rust" href="crates/chess-bot/Cargo.toml" data-bin="task1-worker"
+        data-type="worker" data-bindgen-target="web" data-loader-shim
+        data-cargo-no-default-features data-cargo-features="web-worker,pgn-spike" data-wasm-opt="0">
+</head>
+<body></body>
+</html>

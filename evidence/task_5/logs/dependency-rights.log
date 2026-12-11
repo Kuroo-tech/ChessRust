@@ -1,0 +1,4 @@
+/workspace/.chessrust-tools/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zerocopy-0.8.66/Cargo.toml:43:license = "BSD-2-Clause OR Apache-2.0 OR MIT"
+/workspace/.chessrust-tools/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ppv-lite86-0.2.21/Cargo.toml:34:license = "MIT OR Apache-2.0"
+/workspace/.chessrust-tools/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rand_core-0.6.4/Cargo.toml:34:license = "MIT OR Apache-2.0"
+/workspace/.chessrust-tools/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rand_chacha-0.3.1/Cargo.toml:24:license = "MIT OR Apache-2.0"

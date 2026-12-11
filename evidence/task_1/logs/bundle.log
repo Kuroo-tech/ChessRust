@@ -1,0 +1,132 @@
+{
+  "node": "v24.22.3",
+  "full": {
+    "files": [
+      {
+        "name": "chess-ui-cd398fe6810cef7e.js",
+        "sha256": "99617edfcfda14d954f1774e764cb1136c6020eaf224b7c101f47b5534c3f806",
+        "raw": 39271,
+        "gzip": 7308,
+        "brotli": 6333
+      },
+      {
+        "name": "chess-ui-cd398fe6810cef7e_bg.wasm",
+        "sha256": "629da70fe034ec90b76b04276e9f16ebf8014253b146397b379542e6984f4438",
+        "raw": 382525,
+        "gzip": 93277,
+        "brotli": 71003,
+        "imports": [
+          "./chess-ui_bg.js"
+        ]
+      },
+      {
+        "name": "index.html",
+        "sha256": "98958a1989b552b485d36286b3abe775ff55878c4e03c31eb81bf03de72760c5",
+        "raw": 889,
+        "gzip": 552,
+        "brotli": 421
+      },
+      {
+        "name": "task1-worker.js",
+        "sha256": "75333ef398f5ef598212b4ceb226a01b34c08b387aaa22e9aeeec0cd251a1c1a",
+        "raw": 11503,
+        "gzip": 3150,
+        "brotli": 2803
+      },
+      {
+        "name": "task1-worker_bg.wasm",
+        "sha256": "b141b6cd6a9430b5161104be006d3c8f06eb82104e0a6bd1887827a907e2f0ef",
+        "raw": 1799720,
+        "gzip": 184817,
+        "brotli": 104024,
+        "imports": [
+          "./task1-worker_bg.js"
+        ]
+      },
+      {
+        "name": "task1-worker_loader.js",
+        "sha256": "e8e65c8a51e9da729467501f0bd8b359744a8d75399a025a2482eb4b01cdf543",
+        "raw": 50,
+        "gzip": 66,
+        "brotli": 54
+      }
+    ],
+    "wasm": {
+      "raw": 2182245,
+      "gzip": 278094,
+      "brotli": 175027
+    },
+    "install": {
+      "raw": 2233958,
+      "gzip": 289170,
+      "brotli": 184638
+    }
+  },
+  "ablation": {
+    "files": [
+      {
+        "name": "chess-ui-cd398fe6810cef7e.js",
+        "sha256": "99617edfcfda14d954f1774e764cb1136c6020eaf224b7c101f47b5534c3f806",
+        "raw": 39271,
+        "gzip": 7308,
+        "brotli": 6333
+      },
+      {
+        "name": "chess-ui-cd398fe6810cef7e_bg.wasm",
+        "sha256": "629da70fe034ec90b76b04276e9f16ebf8014253b146397b379542e6984f4438",
+        "raw": 382525,
+        "gzip": 93277,
+        "brotli": 71003,
+        "imports": [
+          "./chess-ui_bg.js"
+        ]
+      },
+      {
+        "name": "index.html",
+        "sha256": "98958a1989b552b485d36286b3abe775ff55878c4e03c31eb81bf03de72760c5",
+        "raw": 889,
+        "gzip": 552,
+        "brotli": 421
+      },
+      {
+        "name": "task1-worker.js",
+        "sha256": "6efd69ce2683a58174f2ce53de1c2f1b958270f31763631f5916325db3c7a861",
+        "raw": 11502,
+        "gzip": 3149,
+        "brotli": 2802
+      },
+      {
+        "name": "task1-worker_bg.wasm",
+        "sha256": "9390df7fd8734179f5f9033908d5b30aadb53874eb22f20a08f43219e701f818",
+        "raw": 1587957,
+        "gzip": 125473,
+        "brotli": 56694,
+        "imports": [
+          "./task1-worker_bg.js"
+        ]
+      },
+      {
+        "name": "task1-worker_loader.js",
+        "sha256": "e8e65c8a51e9da729467501f0bd8b359744a8d75399a025a2482eb4b01cdf543",
+        "raw": 50,
+        "gzip": 66,
+        "brotli": 54
+      }
+    ],
+    "wasm": {
+      "raw": 1970482,
+      "gzip": 218750,
+      "brotli": 127697
+    },
+    "install": {
+      "raw": 2022194,
+      "gzip": 229825,
+      "brotli": 137307
+    }
+  },
+  "pgnDelta": {
+    "raw": 211763,
+    "gzip": 59344,
+    "brotli": 47330
+  }
+}

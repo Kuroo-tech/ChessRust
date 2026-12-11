@@ -1,0 +1,17 @@
+   Compiling chess-core v0.1.0 (/workspace/ChessRust/crates/chess-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.11s
+     Running tests/records.rs (target/task4-build/debug/build/chess-core/6a72271cfea32aaa/out/records-6a72271cfea32aaa)
+
+running 8 tests
+test invalid_tree_payloads_and_notes_leave_existing_tree_untouched ... ok
+test dto_negative_metadata_unknown_keys_and_tampered_raw ... ok
+test indexed_chess960_and_en_passant_round_trip ... ok
+test official_provenance_is_preserved_without_rating_authority ... ok
+test malformed_pgn_has_game_ply_and_byte_context ... ok
+test path_identity_dedup_delete_and_promote ... ok
+test raw_multigame_utf8_escapes_nested_rav_and_canonical_exports ... ok
+seed d8452f3f01a49bb2: 4096 mutations, 80 valid imports
+test bounded_input_depth_count_and_seeded_mutation_fuzz ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+

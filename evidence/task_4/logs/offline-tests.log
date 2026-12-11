@@ -1,0 +1,125 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.09s
+     Running unittests src/lib.rs (target/task4-build/debug/build/chess-bot/fb7974fbb3dd1dc7/out/chess_bot-fb7974fbb3dd1dc7)
+
+running 1 test
+test tests::rejects_unsupported_command ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/task4-build/debug/build/chess-connect/68aeccca772b68a5/out/chess_connect-68aeccca772b68a5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/task4-build/debug/build/chess-core/188937cd2d0ea615/out/chess_core-188937cd2d0ea615)
+
+running 2 tests
+test tests::variants_and_castling ... ok
+test tests::pgn_nested_variation ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/chess960.rs (target/task4-build/debug/build/chess-core/33f6db66fa5ef930/out/chess960-33f6db66fa5ef930)
+
+running 8 tests
+test chess960_ep_underpromotion_and_long_counters ... ok
+test castles_with_blockers_check_and_rook_pins_and_lost_rights ... ok
+test atomic_castles_cover_both_wings_and_both_colors ... ok
+test uci_san_and_xfen_boundaries_resolve_intent ... ok
+test unbiased_injected_random_selection_and_record_provenance ... ok
+test published_chess960_perft ... ok
+test all_starts_bijective_legal_and_index_roundtrip ... ok
+test variant_keys_history_and_random_legal_replay ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/records.rs (target/task4-build/debug/build/chess-core/7348092a635dd1ef/out/records-7348092a635dd1ef)
+
+running 8 tests
+test invalid_tree_payloads_and_notes_leave_existing_tree_untouched ... ok
+test dto_negative_metadata_unknown_keys_and_tampered_raw ... ok
+test indexed_chess960_and_en_passant_round_trip ... ok
+test malformed_pgn_has_game_ply_and_byte_context ... ok
+test path_identity_dedup_delete_and_promote ... ok
+test official_provenance_is_preserved_without_rating_authority ... ok
+test raw_multigame_utf8_escapes_nested_rav_and_canonical_exports ... ok
+test bounded_input_depth_count_and_seeded_mutation_fuzz ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running tests/standard.rs (target/task4-build/debug/build/chess-core/017d2bac084a622c/out/standard-017d2bac084a622c)
+
+running 12 tests
+test fifty_and_seventy_five_move_and_mate_precedence ... ok
+test current_proposed_and_automatic_repetition ... ok
+test malformed_and_oversize_inputs_and_checked_counters ... ok
+test offer_accept_resign_abort_and_ranked_guards ... ok
+test promotion_ep_and_san_boundaries ... ok
+test repetition_uses_legal_ep_and_castling_rights ... ok
+test clock_command_failures_undo_and_recovery ... ok
+test standard_castling_both_sides_and_invalid_rights ... ok
+test terminal_and_dead_positions ... ok
+test flag_no_mate_possible_mate_and_uncertainty_both_colors ... ok
+test published_golden_perft ... ok
+test seeded_legal_replay_notation_hash_history_and_counters ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+     Running unittests src/main.rs (target/task4-build/debug/build/chess-server/10ca1209999ff96b/out/chess_server-10ca1209999ff96b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/postgres.rs (target/task4-build/debug/build/chess-server/5c1a9c838225fe7d/out/postgres-5c1a9c838225fe7d)
+
+running 1 test
+test commit_and_rollback ... ignored, requires a disposable PostgreSQL database
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/task4-build/debug/build/chess-store/e7865a32f8fb7a4d/out/chess_store-e7865a32f8fb7a4d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/process_kill.rs (target/task4-build/debug/build/chess-store/db79f659aa823d95/out/process_kill-db79f659aa823d95)
+
+running 2 tests
+test writer_process_entry ... ok
+test killed_before_and_after_commit ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/main.rs (target/task4-build/debug/build/chess-ui/535f12d747db3b31/out/chess_ui-535f12d747db3b31)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests chess_bot
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests chess_connect
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests chess_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests chess_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

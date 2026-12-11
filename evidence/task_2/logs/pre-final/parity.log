@@ -1,0 +1,34 @@
+127.0.0.1 - - [10/Dec/2026 21:00:53] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 21:00:53] "GET /task2_parity.js HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 21:00:53] "GET /task2_parity_bg.wasm HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 21:00:53] code 404, message File not found
+127.0.0.1 - - [10/Dec/2026 21:00:53] "GET /favicon.ico HTTP/1.1" 404 -
+Chromium 156.0.8078.79 | wasm32-unknown-unknown | loopback requests only
+27 identical trace lines | sha256 a9769641ba8ae759ae14150da21b589b3591bd62509128abc7633273129d1cad
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 | 3723145570203037199 | 197281
+r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1 | 16766058675461601447 | 97862
+e1g1 | O-O | r3k2r/8/8/8/8/8/8/R4RK1 b kq - 1 1 | 3997989747809144242 | Some([101, 100]) | 1
+e8c8 | O-O-O | 2kr3r/8/8/8/8/8/8/R4RK1 w - - 2 2 | 14607303080305667896 | Some([101, 101]) | 1
+stale=Err(StaleRevision) | result=Ok(GameTransition { revision: Revision(3), event: Finished(Outcome { result: Unfinished, reason: Aborted }), status: Finished(Outcome { result: Unfinished, reason: Aborted }) }) | status=Finished(Outcome { result: Unfinished, reason: Aborted }) | 2kr3r/8/8/8/8/8/8/R4RK1 w - - 2 2
+e5d6 | exd6 | 4k3/8/3P4/8/8/8/8/4K3 b - - 0 2 | 3902693888636254514 | Some([101, 100]) | 1
+e8d7 | Kd7 | 8/3k4/3P4/8/8/8/8/4K3 w - - 1 3 | 14906919951110064532 | Some([101, 101]) | 1
+stale=Err(StaleRevision) | result=Ok(GameTransition { revision: Revision(3), event: Finished(Outcome { result: Unfinished, reason: Aborted }), status: Finished(Outcome { result: Unfinished, reason: Aborted }) }) | status=Finished(Outcome { result: Unfinished, reason: Aborted }) | 8/3k4/3P4/8/8/8/8/4K3 w - - 1 3
+a7b8n | axb8=N | 1N2k3/8/8/8/8/8/8/4K3 b - - 0 1 | 3490001423802526492 | Some([101, 100]) | 1
+stale=Err(StaleRevision) | result=Err(Terminal) | status=Finished(Outcome { result: Draw, reason: DeadPosition }) | 1N2k3/8/8/8/8/8/8/4K3 b - - 0 1
+g1f3 | Nf3 | rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1 | 4229488410776700207 | Some([101, 100]) | 1
+g8f6 | Nf6 | rnbqkb1r/pppppppp/5n2/8/8/5N2/PPPPPPPP/RNBQKB1R w KQkq - 2 2 | 3878557718609051005 | Some([101, 101]) | 1
+f3g1 | Ng1 | rnbqkb1r/pppppppp/5n2/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 3 2 | 4380326595222951517 | Some([102, 101]) | 1
+f6g8 | Ng8 | rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 4 3 | 3723145570203037199 | Some([102, 102]) | 2
+g1f3 | Nf3 | rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 5 3 | 4229488410776700207 | Some([103, 102]) | 2
+g8f6 | Nf6 | rnbqkb1r/pppppppp/5n2/8/8/5N2/PPPPPPPP/RNBQKB1R w KQkq - 6 4 | 3878557718609051005 | Some([103, 103]) | 2
+f3g1 | Ng1 | rnbqkb1r/pppppppp/5n2/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 7 4 | 4380326595222951517 | Some([104, 103]) | 2
+stale=Err(StaleRevision) | result=Ok(GameTransition { revision: Revision(8), event: Finished(Outcome { result: Draw, reason: Claimed(ThreefoldRepetition) }), status: Finished(Outcome { result: Draw, reason: Claimed(ThreefoldRepetition) }) }) | status=Finished(Outcome { result: Draw, reason: Claimed(ThreefoldRepetition) }) | rnbqkb1r/pppppppp/5n2/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 7 4
+g6g7 | Qg7# | 7k/6Q1/5K2/8/8/8/8/8 b - - 150 1 | 14660048205942370949 | Some([101, 100]) | 1
+stale=Err(StaleRevision) | result=Err(Terminal) | status=Finished(Outcome { result: Win(White), reason: Checkmate }) | 7k/6Q1/5K2/8/8/8/8/8 b - - 150 1
+stale=Err(StaleRevision) | result=Ok(GameTransition { revision: Revision(1), event: Finished(Outcome { result: Unfinished, reason: AdjudicationUncertain { flagged: White } }), status: Finished(Outcome { result: Unfinished, reason: AdjudicationUncertain { flagged: White } }) }) | status=Finished(Outcome { result: Unfinished, reason: AdjudicationUncertain { flagged: White } }) | k7/8/K7/8/8/8/7b/6R1 w - - 0 1
+stale=Err(StaleRevision) | result=Ok(GameTransition { revision: Revision(1), event: Finished(Outcome { result: Win(White), reason: Timeout { flagged: Black } }), status: Finished(Outcome { result: Win(White), reason: Timeout { flagged: Black } }) }) | status=Finished(Outcome { result: Win(White), reason: Timeout { flagged: Black } }) | 8/8/8/8/8/5n2/5K2/5B1k b - - 0 1
+stale=Err(StaleRevision) | result=Ok(GameTransition { revision: Revision(1), event: Finished(Outcome { result: Draw, reason: Timeout { flagged: Black } }), status: Finished(Outcome { result: Draw, reason: Timeout { flagged: Black } }) }) | status=Finished(Outcome { result: Draw, reason: Timeout { flagged: Black } }) | r3k3/8/8/8/8/8/8/4K3 b - - 0 1
+stale=Err(StaleRevision) | result=Ok(GameTransition { revision: Revision(1), event: Finished(Outcome { result: Win(Black), reason: Timeout { flagged: White } }), status: Finished(Outcome { result: Win(Black), reason: Timeout { flagged: White } }) }) | status=Finished(Outcome { result: Win(Black), reason: Timeout { flagged: White } }) | rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+Err(InvalidFen)
+Err(InvalidFen)
+Err(InputTooLong)

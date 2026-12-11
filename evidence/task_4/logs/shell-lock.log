@@ -1,0 +1,13 @@
+{
+  "workspace": [
+    "path+file:///workspace/ChessRust/src-tauri#chessrust-native@0.1.0"
+  ],
+  "package_count": 407,
+  "rules_dependencies": [
+    "cozy-chess",
+    "rusty-chess-notation",
+    "serde",
+    "serde_json",
+    "sha2"
+  ]
+}

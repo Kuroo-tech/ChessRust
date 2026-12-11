@@ -1,0 +1,49 @@
+PASS schema, manifest, negative duplicate ID, source identity and artifact hashes. Task 2 is verified-local. Eligible tasks: [3].
+PASS previous report and result hashes, original artifacts, unchanged spec and normalized Task 1 scope.
+Task 1 path impacted by module wiring: crates/chess-core/src/lib.rs
+Task 2 scope additions:
+  crates/chess-bot/examples/task2_parity.rs
+  crates/chess-core/src/adjudication.rs
+  crates/chess-core/src/game.rs
+  crates/chess-core/src/position.rs
+  crates/chess-core/tests/standard.rs
+  scripts/task2-evidence.py
+  scripts/task2-parity.py
+  scripts/task2-reference.py
+d73a23e059f3c62e91f5d5ce4f801cbfdd1dfd1fd403e81ae89296abd802381c  evidence/task_1/result.json
+76ea6aba4bba73c7e5b5eb03800103dcc5ae955338c33612d7da1269fc9b8209  evidence/task_1/report.md
+35b9c6888805749bb26dc2f1494af3cbb29c9ac12e508fe20fdddc21d3ac370b  evidence/task_2/result.json
+c59a32a66035716c812e933a1f29473632e74397ea0ce7aac5776ff432281c9f  evidence/task_2/report.md
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.09s
+     Running unittests src/lib.rs (target/debug/build/chess-core/c7170dd19bb46569/out/chess_core-c7170dd19bb46569)
+
+running 2 tests
+test tests::variants_and_castling ... ok
+test tests::pgn_nested_variation ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/standard.rs (target/debug/build/chess-core/d7c6da363acca42f/out/standard-d7c6da363acca42f)
+
+running 12 tests
+test fifty_and_seventy_five_move_and_mate_precedence ... ok
+test current_proposed_and_automatic_repetition ... ok
+test malformed_and_oversize_inputs_and_checked_counters ... ok
+test offer_accept_resign_abort_and_ranked_guards ... ok
+test promotion_ep_and_san_boundaries ... ok
+test repetition_uses_legal_ep_and_castling_rights ... ok
+test clock_command_failures_undo_and_recovery ... ok
+test standard_castling_both_sides_and_invalid_rights ... ok
+test terminal_and_dead_positions ... ok
+test flag_no_mate_possible_mate_and_uncertainty_both_colors ... ok
+test published_golden_perft ... ok
+test seeded_legal_replay_notation_hash_history_and_counters ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+   Doc-tests chess_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,2145 @@
+chess-ui v0.1.0 (/workspace/ChessRust/crates/chess-ui)
+├── chess-store v0.1.0 (/workspace/ChessRust/crates/chess-store)
+│   ├── chess-core feature "default"
+│   │   └── chess-core v0.1.0 (/workspace/ChessRust/crates/chess-core)
+│   │       └── cozy-chess feature "default"
+│   │           └── cozy-chess v0.3.4
+│   │               └── cozy-chess-types feature "default"
+│   │                   └── cozy-chess-types v0.2.2
+│   │               [build-dependencies]
+│   │               └── cozy-chess-types feature "default"
+│   │                   └── cozy-chess-types v0.2.2
+│   ├── rexie feature "default"
+│   │   └── rexie v0.6.2
+│   │       ├── idb feature "builder"
+│   │       │   ├── idb v0.6.5
+│   │       │   │   ├── indexmap feature "default"
+│   │       │   │   │   ├── indexmap v2.14.2
+│   │       │   │   │   │   ├── equivalent v1.0.3
+│   │       │   │   │   │   └── hashbrown v0.17.2
+│   │       │   │   │   └── indexmap feature "std"
+│   │       │   │   │       └── indexmap v2.14.2 (*)
+│   │       │   │   ├── js-sys feature "default"
+│   │       │   │   │   ├── js-sys v0.3.107
+│   │       │   │   │   │   ├── futures-util v0.3.34
+│   │       │   │   │   │   │   ├── futures-core v0.3.34
+│   │       │   │   │   │   │   ├── futures-macro v0.3.34 (proc-macro)
+│   │       │   │   │   │   │   │   ├── proc-macro2 feature "default"
+│   │       │   │   │   │   │   │   │   ├── proc-macro2 v1.0.107
+│   │       │   │   │   │   │   │   │   │   └── unicode-ident feature "default"
+│   │       │   │   │   │   │   │   │   │       └── unicode-ident v1.0.27
+│   │       │   │   │   │   │   │   │   └── proc-macro2 feature "proc-macro"
+│   │       │   │   │   │   │   │   │       └── proc-macro2 v1.0.107 (*)
+│   │       │   │   │   │   │   │   ├── quote feature "default"
+│   │       │   │   │   │   │   │   │   ├── quote v1.0.47
+│   │       │   │   │   │   │   │   │   │   └── proc-macro2 v1.0.107 (*)
+│   │       │   │   │   │   │   │   │   └── quote feature "proc-macro"
+│   │       │   │   │   │   │   │   │       ├── quote v1.0.47 (*)
+│   │       │   │   │   │   │   │   │       └── proc-macro2 feature "proc-macro" (*)
+│   │       │   │   │   │   │   │   ├── syn feature "default"
+│   │       │   │   │   │   │   │   │   ├── syn v3.0.10
+│   │       │   │   │   │   │   │   │   │   ├── proc-macro2 v1.0.107 (*)
+│   │       │   │   │   │   │   │   │   │   ├── quote v1.0.47 (*)
+│   │       │   │   │   │   │   │   │   │   └── unicode-ident feature "default" (*)
+│   │       │   │   │   │   │   │   │   ├── syn feature "clone-impls"
+│   │       │   │   │   │   │   │   │   │   └── syn v3.0.10 (*)
+│   │       │   │   │   │   │   │   │   ├── syn feature "derive"
+│   │       │   │   │   │   │   │   │   │   └── syn v3.0.10 (*)
+│   │       │   │   │   │   │   │   │   ├── syn feature "parsing"
+│   │       │   │   │   │   │   │   │   │   └── syn v3.0.10 (*)
+│   │       │   │   │   │   │   │   │   ├── syn feature "printing"
+│   │       │   │   │   │   │   │   │   │   └── syn v3.0.10 (*)
+│   │       │   │   │   │   │   │   │   └── syn feature "proc-macro"
+│   │       │   │   │   │   │   │   │       ├── syn v3.0.10 (*)
+│   │       │   │   │   │   │   │   │       ├── proc-macro2 feature "proc-macro" (*)
+│   │       │   │   │   │   │   │   │       └── quote feature "proc-macro" (*)
+│   │       │   │   │   │   │   │   └── syn feature "full"
+│   │       │   │   │   │   │   │       └── syn v3.0.10 (*)
+│   │       │   │   │   │   │   ├── futures-sink v0.3.34
+│   │       │   │   │   │   │   ├── futures-task v0.3.34
+│   │       │   │   │   │   │   ├── slab v0.4.12
+│   │       │   │   │   │   │   ├── futures-channel feature "std"
+│   │       │   │   │   │   │   │   ├── futures-channel v0.3.34
+│   │       │   │   │   │   │   │   │   ├── futures-core v0.3.34
+│   │       │   │   │   │   │   │   │   └── futures-sink v0.3.34
+│   │       │   │   │   │   │   │   ├── futures-channel feature "alloc"
+│   │       │   │   │   │   │   │   │   ├── futures-channel v0.3.34 (*)
+│   │       │   │   │   │   │   │   │   └── futures-core feature "alloc"
+│   │       │   │   │   │   │   │   │       └── futures-core v0.3.34
+│   │       │   │   │   │   │   │   └── futures-core feature "std"
+│   │       │   │   │   │   │   │       ├── futures-core v0.3.34
+│   │       │   │   │   │   │   │       └── futures-core feature "alloc" (*)
+│   │       │   │   │   │   │   ├── futures-io feature "std"
+│   │       │   │   │   │   │   │   └── futures-io v0.3.34
+│   │       │   │   │   │   │   ├── memchr feature "default"
+│   │       │   │   │   │   │   │   ├── memchr v2.8.4
+│   │       │   │   │   │   │   │   └── memchr feature "std"
+│   │       │   │   │   │   │   │       ├── memchr v2.8.4
+│   │       │   │   │   │   │   │       └── memchr feature "alloc"
+│   │       │   │   │   │   │   │           └── memchr v2.8.4
+│   │       │   │   │   │   │   └── pin-project-lite feature "default"
+│   │       │   │   │   │   │       └── pin-project-lite v0.2.19
+│   │       │   │   │   │   ├── wasm-bindgen v0.2.130
+│   │       │   │   │   │   │   ├── cfg-if feature "default"
+│   │       │   │   │   │   │   │   └── cfg-if v1.0.5
+│   │       │   │   │   │   │   ├── wasm-bindgen-macro feature "default"
+│   │       │   │   │   │   │   │   └── wasm-bindgen-macro v0.2.130 (proc-macro)
+│   │       │   │   │   │   │   │       ├── quote feature "default" (*)
+│   │       │   │   │   │   │   │       └── wasm-bindgen-macro-support feature "default"
+│   │       │   │   │   │   │   │           └── wasm-bindgen-macro-support v0.2.130
+│   │       │   │   │   │   │   │               ├── proc-macro2 feature "default" (*)
+│   │       │   │   │   │   │   │               ├── quote feature "default" (*)
+│   │       │   │   │   │   │   │               ├── syn feature "default" (*)
+│   │       │   │   │   │   │   │               ├── syn feature "extra-traits"
+│   │       │   │   │   │   │   │               │   └── syn v3.0.10 (*)
+│   │       │   │   │   │   │   │               ├── syn feature "full" (*)
+│   │       │   │   │   │   │   │               ├── syn feature "visit"
+│   │       │   │   │   │   │   │               │   └── syn v3.0.10 (*)
+│   │       │   │   │   │   │   │               ├── syn feature "visit-mut"
+│   │       │   │   │   │   │   │               │   └── syn v3.0.10 (*)
+│   │       │   │   │   │   │   │               ├── bumpalo feature "default"
+│   │       │   │   │   │   │   │               │   └── bumpalo v3.20.4
+│   │       │   │   │   │   │   │               └── wasm-bindgen-shared feature "default"
+│   │       │   │   │   │   │   │                   └── wasm-bindgen-shared v0.2.130
+│   │       │   │   │   │   │   │                       └── unicode-ident feature "default" (*)
+│   │       │   │   │   │   │   └── wasm-bindgen-shared feature "default"
+│   │       │   │   │   │   │       └── wasm-bindgen-shared v0.2.130
+│   │       │   │   │   │   │           └── unicode-ident feature "default"
+│   │       │   │   │   │   │               └── unicode-ident v1.0.27
+│   │       │   │   │   │   │   [build-dependencies]
+│   │       │   │   │   │   │   └── rustversion feature "default"
+│   │       │   │   │   │   │       └── rustversion v1.0.23 (proc-macro)
+│   │       │   │   │   │   └── cfg-if feature "default" (*)
+│   │       │   │   │   ├── js-sys feature "std"
+│   │       │   │   │   │   ├── js-sys v0.3.107 (*)
+│   │       │   │   │   │   ├── js-sys feature "futures-util"
+│   │       │   │   │   │   │   └── js-sys v0.3.107 (*)
+│   │       │   │   │   │   ├── futures-util feature "std"
+│   │       │   │   │   │   │   ├── futures-util v0.3.34 (*)
+│   │       │   │   │   │   │   ├── futures-util feature "alloc"
+│   │       │   │   │   │   │   │   ├── futures-util v0.3.34 (*)
+│   │       │   │   │   │   │   │   ├── futures-util feature "slab"
+│   │       │   │   │   │   │   │   │   └── futures-util v0.3.34 (*)
+│   │       │   │   │   │   │   │   ├── futures-core feature "alloc" (*)
+│   │       │   │   │   │   │   │   └── futures-task feature "alloc"
+│   │       │   │   │   │   │   │       └── futures-task v0.3.34
+│   │       │   │   │   │   │   ├── futures-util feature "slab" (*)
+│   │       │   │   │   │   │   ├── futures-core feature "std" (*)
+│   │       │   │   │   │   │   ├── futures-task feature "std"
+│   │       │   │   │   │   │   │   ├── futures-task v0.3.34
+│   │       │   │   │   │   │   │   └── futures-task feature "alloc" (*)
+│   │       │   │   │   │   │   └── slab feature "std"
+│   │       │   │   │   │   │       └── slab v0.4.12
+│   │       │   │   │   │   └── wasm-bindgen feature "std"
+│   │       │   │   │   │       └── wasm-bindgen v0.2.130 (*)
+│   │       │   │   │   └── js-sys feature "unsafe-eval"
+│   │       │   │   │       └── js-sys v0.3.107 (*)
+│   │       │   │   ├── wasm-bindgen feature "default"
+│   │       │   │   │   ├── wasm-bindgen v0.2.130 (*)
+│   │       │   │   │   └── wasm-bindgen feature "std" (*)
+│   │       │   │   ├── num-traits feature "default"
+│   │       │   │   │   ├── num-traits v0.2.19
+│   │       │   │   │   │   [build-dependencies]
+│   │       │   │   │   │   └── autocfg feature "default"
+│   │       │   │   │   │       └── autocfg v1.5.1
+│   │       │   │   │   └── num-traits feature "std"
+│   │       │   │   │       └── num-traits v0.2.19 (*)
+│   │       │   │   ├── thiserror feature "default"
+│   │       │   │   │   ├── thiserror v2.0.21
+│   │       │   │   │   │   └── thiserror-impl feature "default"
+│   │       │   │   │   │       └── thiserror-impl v2.0.21 (proc-macro)
+│   │       │   │   │   │           ├── proc-macro2 feature "default" (*)
+│   │       │   │   │   │           ├── quote feature "default" (*)
+│   │       │   │   │   │           └── syn feature "default" (*)
+│   │       │   │   │   └── thiserror feature "std"
+│   │       │   │   │       └── thiserror v2.0.21 (*)
+│   │       │   │   ├── tokio feature "default"
+│   │       │   │   │   └── tokio v1.54.1
+│   │       │   │   │       └── pin-project-lite feature "default" (*)
+│   │       │   │   ├── tokio feature "sync"
+│   │       │   │   │   └── tokio v1.54.1 (*)
+│   │       │   │   ├── web-sys feature "DomException"
+│   │       │   │   │   └── web-sys v0.3.107
+│   │       │   │   │       ├── js-sys v0.3.107 (*)
+│   │       │   │   │       └── wasm-bindgen v0.2.130 (*)
+│   │       │   │   ├── web-sys feature "DomStringList"
+│   │       │   │   │   └── web-sys v0.3.107 (*)
+│   │       │   │   ├── web-sys feature "Event"
+│   │       │   │   │   └── web-sys v0.3.107 (*)
+│   │       │   │   ├── web-sys feature "IdbCursor"
+│   │       │   │   │   └── web-sys v0.3.107 (*)
+│   │       │   │   ├── web-sys feature "IdbCursorDirection"
+│   │       │   │   │   └── web-sys v0.3.107 (*)
+│   │       │   │   ├── web-sys feature "IdbCursorWithValue"
+│   │       │   │   │   ├── web-sys v0.3.107 (*)
+│   │       │   │   │   └── web-sys feature "IdbCursor" (*)
+│   │       │   │   ├── web-sys feature "IdbDatabase"
+│   │       │   │   │   ├── web-sys v0.3.107 (*)
+│   │       │   │   │   └── web-sys feature "EventTarget"
+│   │       │   │   │       └── web-sys v0.3.107 (*)
+│   │       │   │   ├── web-sys feature "IdbFactory"
+│   │       │   │   │   └── web-sys v0.3.107 (*)
+│   │       │   │   ├── web-sys feature "IdbIndex"
+│   │       │   │   │   └── web-sys v0.3.107 (*)
+│   │       │   │   ├── web-sys feature "IdbIndexParameters"
+│   │       │   │   │   └── web-sys v0.3.107 (*)
+│   │       │   │   ├── web-sys feature "IdbKeyRange"
+│   │       │   │   │   └── web-sys v0.3.107 (*)
+│   │       │   │   ├── web-sys feature "IdbObjectStore"
+│   │       │   │   │   └── web-sys v0.3.107 (*)
+│   │       │   │   ├── web-sys feature "IdbObjectStoreParameters"
+│   │       │   │   │   └── web-sys v0.3.107 (*)
+│   │       │   │   ├── web-sys feature "IdbOpenDbOptions"
+│   │       │   │   │   └── web-sys v0.3.107 (*)
+│   │       │   │   ├── web-sys feature "IdbOpenDbRequest"
+│   │       │   │   │   ├── web-sys v0.3.107 (*)
+│   │       │   │   │   ├── web-sys feature "EventTarget" (*)
+│   │       │   │   │   └── web-sys feature "IdbRequest"
+│   │       │   │   │       ├── web-sys v0.3.107 (*)
+│   │       │   │   │       └── web-sys feature "EventTarget" (*)
+│   │       │   │   ├── web-sys feature "IdbRequestReadyState"
+│   │       │   │   │   └── web-sys v0.3.107 (*)
+│   │       │   │   ├── web-sys feature "IdbTransaction"
+│   │       │   │   │   ├── web-sys v0.3.107 (*)
+│   │       │   │   │   └── web-sys feature "EventTarget" (*)
+│   │       │   │   ├── web-sys feature "IdbTransactionMode"
+│   │       │   │   │   └── web-sys v0.3.107 (*)
+│   │       │   │   ├── web-sys feature "IdbVersionChangeEvent"
+│   │       │   │   │   ├── web-sys v0.3.107 (*)
+│   │       │   │   │   └── web-sys feature "Event" (*)
+│   │       │   │   ├── web-sys feature "StorageType"
+│   │       │   │   │   └── web-sys v0.3.107 (*)
+│   │       │   │   └── web-sys feature "default"
+│   │       │   │       ├── web-sys v0.3.107 (*)
+│   │       │   │       └── web-sys feature "std"
+│   │       │   │           ├── web-sys v0.3.107 (*)
+│   │       │   │           ├── js-sys feature "std" (*)
+│   │       │   │           └── wasm-bindgen feature "std" (*)
+│   │       │   └── idb feature "futures"
+│   │       │       ├── idb v0.6.5 (*)
+│   │       │       └── idb feature "tokio"
+│   │       │           └── idb v0.6.5 (*)
+│   │       ├── idb feature "default"
+│   │       │   ├── idb v0.6.5 (*)
+│   │       │   └── idb feature "builder" (*)
+│   │       ├── wasm-bindgen feature "default" (*)
+│   │       └── thiserror feature "default"
+│   │           └── thiserror v1.0.69
+│   │               └── thiserror-impl feature "default"
+│   │                   └── thiserror-impl v1.0.69 (proc-macro)
+│   │                       ├── proc-macro2 feature "default" (*)
+│   │                       ├── quote feature "default" (*)
+│   │                       └── syn feature "default"
+│   │                           ├── syn v2.0.119
+│   │                           │   ├── proc-macro2 v1.0.107 (*)
+│   │                           │   ├── quote v1.0.47 (*)
+│   │                           │   └── unicode-ident feature "default" (*)
+│   │                           ├── syn feature "clone-impls"
+│   │                           │   └── syn v2.0.119 (*)
+│   │                           ├── syn feature "derive"
+│   │                           │   └── syn v2.0.119 (*)
+│   │                           ├── syn feature "parsing"
+│   │                           │   └── syn v2.0.119 (*)
+│   │                           ├── syn feature "printing"
+│   │                           │   └── syn v2.0.119 (*)
+│   │                           └── syn feature "proc-macro"
+│   │                               ├── syn v2.0.119 (*)
+│   │                               ├── proc-macro2 feature "proc-macro" (*)
+│   │                               └── quote feature "proc-macro" (*)
+│   └── wasm-bindgen feature "default" (*)
+├── wasm-bindgen feature "default" (*)
+├── web-sys feature "ErrorEvent"
+│   ├── web-sys v0.3.107 (*)
+│   └── web-sys feature "Event" (*)
+├── web-sys feature "MessageEvent"
+│   ├── web-sys v0.3.107 (*)
+│   └── web-sys feature "Event" (*)
+├── web-sys feature "Performance"
+│   ├── web-sys v0.3.107 (*)
+│   └── web-sys feature "EventTarget" (*)
+├── web-sys feature "Window"
+│   ├── web-sys v0.3.107 (*)
+│   └── web-sys feature "EventTarget" (*)
+├── web-sys feature "Worker"
+│   ├── web-sys v0.3.107 (*)
+│   └── web-sys feature "EventTarget" (*)
+├── web-sys feature "WorkerOptions"
+│   └── web-sys v0.3.107 (*)
+├── web-sys feature "WorkerType"
+│   └── web-sys v0.3.107 (*)
+├── web-sys feature "default" (*)
+└── leptos feature "csr"
+    ├── leptos v0.8.23
+    │   ├── cfg-if feature "default" (*)
+    │   ├── wasm-bindgen feature "default" (*)
+    │   ├── thiserror feature "default" (*)
+    │   ├── web-sys feature "ShadowRoot"
+    │   │   ├── web-sys v0.3.107 (*)
+    │   │   ├── web-sys feature "DocumentFragment"
+    │   │   │   ├── web-sys v0.3.107 (*)
+    │   │   │   ├── web-sys feature "EventTarget" (*)
+    │   │   │   └── web-sys feature "Node"
+    │   │   │       ├── web-sys v0.3.107 (*)
+    │   │   │       └── web-sys feature "EventTarget" (*)
+    │   │   ├── web-sys feature "EventTarget" (*)
+    │   │   └── web-sys feature "Node" (*)
+    │   ├── web-sys feature "ShadowRootInit"
+    │   │   └── web-sys v0.3.107 (*)
+    │   ├── web-sys feature "ShadowRootMode"
+    │   │   └── web-sys v0.3.107 (*)
+    │   ├── web-sys feature "default" (*)
+    │   ├── any_spawner feature "default"
+    │   │   └── any_spawner v0.3.0
+    │   │       ├── thiserror feature "default" (*)
+    │   │       ├── futures feature "default"
+    │   │       │   ├── futures v0.3.34
+    │   │       │   │   ├── futures-core v0.3.34
+    │   │       │   │   ├── futures-executor v0.3.34
+    │   │       │   │   │   ├── futures-core v0.3.34
+    │   │       │   │   │   ├── futures-task v0.3.34
+    │   │       │   │   │   └── futures-util v0.3.34 (*)
+    │   │       │   │   ├── futures-io v0.3.34
+    │   │       │   │   ├── futures-sink v0.3.34
+    │   │       │   │   ├── futures-task v0.3.34
+    │   │       │   │   ├── futures-util feature "sink"
+    │   │       │   │   │   ├── futures-util v0.3.34 (*)
+    │   │       │   │   │   └── futures-util feature "futures-sink"
+    │   │       │   │   │       └── futures-util v0.3.34 (*)
+    │   │       │   │   └── futures-channel feature "sink"
+    │   │       │   │       ├── futures-channel v0.3.34 (*)
+    │   │       │   │       └── futures-channel feature "futures-sink"
+    │   │       │   │           └── futures-channel v0.3.34 (*)
+    │   │       │   ├── futures feature "async-await"
+    │   │       │   │   ├── futures v0.3.34 (*)
+    │   │       │   │   ├── futures-util feature "async-await"
+    │   │       │   │   │   └── futures-util v0.3.34 (*)
+    │   │       │   │   └── futures-util feature "async-await-macro"
+    │   │       │   │       ├── futures-util v0.3.34 (*)
+    │   │       │   │       ├── futures-util feature "async-await" (*)
+    │   │       │   │       └── futures-util feature "futures-macro"
+    │   │       │   │           └── futures-util v0.3.34 (*)
+    │   │       │   ├── futures feature "executor"
+    │   │       │   │   ├── futures v0.3.34 (*)
+    │   │       │   │   ├── futures feature "futures-executor"
+    │   │       │   │   │   └── futures v0.3.34 (*)
+    │   │       │   │   ├── futures feature "std"
+    │   │       │   │   │   ├── futures v0.3.34 (*)
+    │   │       │   │   │   ├── futures-util feature "channel"
+    │   │       │   │   │   │   ├── futures-util v0.3.34 (*)
+    │   │       │   │   │   │   ├── futures-util feature "futures-channel"
+    │   │       │   │   │   │   │   └── futures-util v0.3.34 (*)
+    │   │       │   │   │   │   └── futures-util feature "std" (*)
+    │   │       │   │   │   ├── futures-util feature "io"
+    │   │       │   │   │   │   ├── futures-util v0.3.34 (*)
+    │   │       │   │   │   │   ├── futures-util feature "futures-io"
+    │   │       │   │   │   │   │   └── futures-util v0.3.34 (*)
+    │   │       │   │   │   │   ├── futures-util feature "memchr"
+    │   │       │   │   │   │   │   └── futures-util v0.3.34 (*)
+    │   │       │   │   │   │   └── futures-util feature "std" (*)
+    │   │       │   │   │   ├── futures-util feature "std" (*)
+    │   │       │   │   │   ├── futures-core feature "std" (*)
+    │   │       │   │   │   ├── futures-sink feature "std"
+    │   │       │   │   │   │   ├── futures-sink v0.3.34
+    │   │       │   │   │   │   └── futures-sink feature "alloc"
+    │   │       │   │   │   │       └── futures-sink v0.3.34
+    │   │       │   │   │   ├── futures-io feature "std" (*)
+    │   │       │   │   │   ├── futures-task feature "std" (*)
+    │   │       │   │   │   └── futures feature "alloc"
+    │   │       │   │   │       ├── futures v0.3.34 (*)
+    │   │       │   │   │       ├── futures-util feature "alloc" (*)
+    │   │       │   │   │       ├── futures-channel feature "alloc" (*)
+    │   │       │   │   │       ├── futures-core feature "alloc" (*)
+    │   │       │   │   │       ├── futures-sink feature "alloc" (*)
+    │   │       │   │   │       └── futures-task feature "alloc" (*)
+    │   │       │   │   └── futures-executor feature "std"
+    │   │       │   │       ├── futures-executor v0.3.34 (*)
+    │   │       │   │       ├── futures-util feature "std" (*)
+    │   │       │   │       ├── futures-core feature "std" (*)
+    │   │       │   │       └── futures-task feature "std" (*)
+    │   │       │   └── futures feature "std" (*)
+    │   │       └── wasm-bindgen-futures feature "default"
+    │   │           ├── wasm-bindgen-futures v0.4.80
+    │   │           │   ├── js-sys v0.3.107 (*)
+    │   │           │   └── wasm-bindgen v0.2.130 (*)
+    │   │           └── wasm-bindgen-futures feature "std"
+    │   │               ├── wasm-bindgen-futures v0.4.80 (*)
+    │   │               ├── js-sys feature "std" (*)
+    │   │               └── wasm-bindgen feature "std" (*)
+    │   ├── any_spawner feature "futures-executor"
+    │   │   ├── any_spawner v0.3.0 (*)
+    │   │   ├── futures feature "executor" (*)
+    │   │   └── futures feature "thread-pool"
+    │   │       ├── futures v0.3.34 (*)
+    │   │       ├── futures feature "executor" (*)
+    │   │       ├── futures feature "futures-executor" (*)
+    │   │       └── futures-executor feature "thread-pool"
+    │   │           ├── futures-executor v0.3.34 (*)
+    │   │           └── futures-executor feature "std" (*)
+    │   ├── any_spawner feature "wasm-bindgen"
+    │   │   └── any_spawner v0.3.0 (*)
+    │   ├── futures feature "default" (*)
+    │   ├── wasm-bindgen-futures feature "default" (*)
+    │   ├── either_of feature "default"
+    │   │   ├── either_of v0.1.9
+    │   │   │   ├── pin-project-lite feature "default" (*)
+    │   │   │   └── paste feature "default"
+    │   │   │       └── paste v1.0.15 (proc-macro)
+    │   │   └── either_of feature "no_std"
+    │   │       └── either_of v0.1.9 (*)
+    │   ├── paste feature "default" (*)
+    │   ├── hydration_context feature "default"
+    │   │   └── hydration_context v0.3.2
+    │   │       ├── pin-project-lite feature "default" (*)
+    │   │       ├── futures feature "default" (*)
+    │   │       ├── or_poisoned feature "default"
+    │   │       │   └── or_poisoned v0.1.0
+    │   │       ├── serde feature "default"
+    │   │       │   ├── serde v1.0.230
+    │   │       │   │   ├── serde_core feature "result"
+    │   │       │   │   │   └── serde_core v1.0.230
+    │   │       │   │   └── serde_derive feature "default"
+    │   │       │   │       └── serde_derive v1.0.230 (proc-macro)
+    │   │       │   │           ├── proc-macro2 feature "proc-macro" (*)
+    │   │       │   │           ├── quote feature "proc-macro" (*)
+    │   │       │   │           ├── syn feature "clone-impls" (*)
+    │   │       │   │           ├── syn feature "derive" (*)
+    │   │       │   │           ├── syn feature "parsing" (*)
+    │   │       │   │           ├── syn feature "printing" (*)
+    │   │       │   │           └── syn feature "proc-macro" (*)
+    │   │       │   └── serde feature "std"
+    │   │       │       ├── serde v1.0.230 (*)
+    │   │       │       └── serde_core feature "std"
+    │   │       │           └── serde_core v1.0.230
+    │   │       ├── serde feature "derive"
+    │   │       │   ├── serde v1.0.230 (*)
+    │   │       │   └── serde feature "serde_derive"
+    │   │       │       └── serde v1.0.230 (*)
+    │   │       └── throw_error feature "default"
+    │   │           └── throw_error v0.3.1
+    │   │               └── pin-project-lite feature "default" (*)
+    │   ├── or_poisoned feature "default" (*)
+    │   ├── serde feature "default" (*)
+    │   ├── throw_error feature "default" (*)
+    │   ├── leptos_config feature "default"
+    │   │   └── leptos_config v0.8.10
+    │   │       ├── thiserror feature "default" (*)
+    │   │       ├── serde feature "default" (*)
+    │   │       ├── serde feature "derive" (*)
+    │   │       ├── serde feature "rc"
+    │   │       │   ├── serde v1.0.230 (*)
+    │   │       │   └── serde_core feature "rc"
+    │   │       │       └── serde_core v1.0.230
+    │   │       ├── config feature "convert-case"
+    │   │       │   ├── config v0.15.27
+    │   │       │   │   ├── serde_core feature "default"
+    │   │       │   │   │   ├── serde_core v1.0.230
+    │   │       │   │   │   ├── serde_core feature "result" (*)
+    │   │       │   │   │   └── serde_core feature "std" (*)
+    │   │       │   │   ├── convert_case feature "default"
+    │   │       │   │   │   └── convert_case v0.6.0
+    │   │       │   │   │       └── unicode-segmentation feature "default"
+    │   │       │   │   │           └── unicode-segmentation v1.14.0
+    │   │       │   │   ├── pathdiff feature "default"
+    │   │       │   │   │   └── pathdiff v0.2.3
+    │   │       │   │   ├── toml feature "parse"
+    │   │       │   │   │   └── toml v1.2.3+spec-1.1.0
+    │   │       │   │   │       ├── winnow v1.0.5
+    │   │       │   │   │       ├── serde_spanned feature "alloc"
+    │   │       │   │   │       │   └── serde_spanned v1.1.3
+    │   │       │   │   │       ├── toml_datetime feature "alloc"
+    │   │       │   │   │       │   └── toml_datetime v1.1.3+spec-1.1.0
+    │   │       │   │   │       └── toml_parser feature "alloc"
+    │   │       │   │   │           └── toml_parser v1.1.7+spec-1.1.0
+    │   │       │   │   │               └── winnow v1.0.5
+    │   │       │   │   ├── toml feature "std"
+    │   │       │   │   │   ├── toml v1.2.3+spec-1.1.0 (*)
+    │   │       │   │   │   ├── serde_spanned feature "std"
+    │   │       │   │   │   │   ├── serde_spanned v1.1.3
+    │   │       │   │   │   │   └── serde_spanned feature "alloc" (*)
+    │   │       │   │   │   ├── toml_datetime feature "std"
+    │   │       │   │   │   │   ├── toml_datetime v1.1.3+spec-1.1.0
+    │   │       │   │   │   │   └── toml_datetime feature "alloc" (*)
+    │   │       │   │   │   └── toml_parser feature "std"
+    │   │       │   │   │       ├── toml_parser v1.1.7+spec-1.1.0 (*)
+    │   │       │   │   │       └── toml_parser feature "alloc" (*)
+    │   │       │   │   └── winnow feature "default"
+    │   │       │   │       ├── winnow v1.0.5
+    │   │       │   │       ├── winnow feature "ascii"
+    │   │       │   │       │   ├── winnow v1.0.5
+    │   │       │   │       │   └── winnow feature "parser"
+    │   │       │   │       │       └── winnow v1.0.5
+    │   │       │   │       ├── winnow feature "binary"
+    │   │       │   │       │   ├── winnow v1.0.5
+    │   │       │   │       │   └── winnow feature "parser" (*)
+    │   │       │   │       └── winnow feature "std"
+    │   │       │   │           ├── winnow v1.0.5
+    │   │       │   │           └── winnow feature "alloc"
+    │   │       │   │               └── winnow v1.0.5
+    │   │       │   └── config feature "convert_case"
+    │   │       │       └── config v0.15.27 (*)
+    │   │       ├── config feature "toml"
+    │   │       │   └── config v0.15.27 (*)
+    │   │       ├── regex feature "default"
+    │   │       │   ├── regex v1.13.2
+    │   │       │   │   ├── aho-corasick v1.1.5
+    │   │       │   │   │   └── memchr v2.8.4
+    │   │       │   │   ├── memchr v2.8.4
+    │   │       │   │   ├── regex-syntax v0.8.12
+    │   │       │   │   ├── regex-automata feature "alloc"
+    │   │       │   │   │   └── regex-automata v0.4.19
+    │   │       │   │   │       ├── aho-corasick v1.1.5 (*)
+    │   │       │   │   │       ├── memchr v2.8.4
+    │   │       │   │   │       └── regex-syntax v0.8.12
+    │   │       │   │   ├── regex-automata feature "meta"
+    │   │       │   │   │   ├── regex-automata v0.4.19 (*)
+    │   │       │   │   │   ├── regex-automata feature "nfa-pikevm"
+    │   │       │   │   │   │   ├── regex-automata v0.4.19 (*)
+    │   │       │   │   │   │   └── regex-automata feature "nfa-thompson"
+    │   │       │   │   │   │       ├── regex-automata v0.4.19 (*)
+    │   │       │   │   │   │       └── regex-automata feature "alloc" (*)
+    │   │       │   │   │   └── regex-automata feature "syntax"
+    │   │       │   │   │       ├── regex-automata v0.4.19 (*)
+    │   │       │   │   │       └── regex-automata feature "alloc" (*)
+    │   │       │   │   ├── regex-automata feature "nfa-pikevm" (*)
+    │   │       │   │   └── regex-automata feature "syntax" (*)
+    │   │       │   ├── regex feature "perf"
+    │   │       │   │   ├── regex v1.13.2 (*)
+    │   │       │   │   ├── regex feature "perf-backtrack"
+    │   │       │   │   │   ├── regex v1.13.2 (*)
+    │   │       │   │   │   └── regex-automata feature "nfa-backtrack"
+    │   │       │   │   │       ├── regex-automata v0.4.19 (*)
+    │   │       │   │   │       └── regex-automata feature "nfa-thompson" (*)
+    │   │       │   │   ├── regex feature "perf-cache"
+    │   │       │   │   │   └── regex v1.13.2 (*)
+    │   │       │   │   ├── regex feature "perf-dfa"
+    │   │       │   │   │   ├── regex v1.13.2 (*)
+    │   │       │   │   │   └── regex-automata feature "hybrid"
+    │   │       │   │   │       ├── regex-automata v0.4.19 (*)
+    │   │       │   │   │       ├── regex-automata feature "alloc" (*)
+    │   │       │   │   │       └── regex-automata feature "nfa-thompson" (*)
+    │   │       │   │   ├── regex feature "perf-inline"
+    │   │       │   │   │   ├── regex v1.13.2 (*)
+    │   │       │   │   │   └── regex-automata feature "perf-inline"
+    │   │       │   │   │       └── regex-automata v0.4.19 (*)
+    │   │       │   │   ├── regex feature "perf-literal"
+    │   │       │   │   │   ├── regex v1.13.2 (*)
+    │   │       │   │   │   └── regex-automata feature "perf-literal"
+    │   │       │   │   │       ├── regex-automata v0.4.19 (*)
+    │   │       │   │   │       ├── regex-automata feature "perf-literal-multisubstring"
+    │   │       │   │   │       │   └── regex-automata v0.4.19 (*)
+    │   │       │   │   │       └── regex-automata feature "perf-literal-substring"
+    │   │       │   │   │           ├── regex-automata v0.4.19 (*)
+    │   │       │   │   │           └── aho-corasick feature "perf-literal"
+    │   │       │   │   │               └── aho-corasick v1.1.5 (*)
+    │   │       │   │   └── regex feature "perf-onepass"
+    │   │       │   │       ├── regex v1.13.2 (*)
+    │   │       │   │       └── regex-automata feature "dfa-onepass"
+    │   │       │   │           ├── regex-automata v0.4.19 (*)
+    │   │       │   │           └── regex-automata feature "nfa-thompson" (*)
+    │   │       │   ├── regex feature "std"
+    │   │       │   │   ├── regex v1.13.2 (*)
+    │   │       │   │   ├── memchr feature "std" (*)
+    │   │       │   │   ├── aho-corasick feature "std"
+    │   │       │   │   │   ├── aho-corasick v1.1.5 (*)
+    │   │       │   │   │   └── memchr feature "std" (*)
+    │   │       │   │   ├── regex-automata feature "std"
+    │   │       │   │   │   ├── regex-automata v0.4.19 (*)
+    │   │       │   │   │   ├── memchr feature "std" (*)
+    │   │       │   │   │   ├── aho-corasick feature "std" (*)
+    │   │       │   │   │   ├── regex-automata feature "alloc" (*)
+    │   │       │   │   │   └── regex-syntax feature "std"
+    │   │       │   │   │       └── regex-syntax v0.8.12
+    │   │       │   │   └── regex-syntax feature "std" (*)
+    │   │       │   ├── regex feature "unicode"
+    │   │       │   │   ├── regex v1.13.2 (*)
+    │   │       │   │   ├── regex feature "unicode-age"
+    │   │       │   │   │   ├── regex v1.13.2 (*)
+    │   │       │   │   │   ├── regex-automata feature "unicode-age"
+    │   │       │   │   │   │   ├── regex-automata v0.4.19 (*)
+    │   │       │   │   │   │   └── regex-syntax feature "unicode-age"
+    │   │       │   │   │   │       └── regex-syntax v0.8.12
+    │   │       │   │   │   └── regex-syntax feature "unicode-age" (*)
+    │   │       │   │   ├── regex feature "unicode-bool"
+    │   │       │   │   │   ├── regex v1.13.2 (*)
+    │   │       │   │   │   ├── regex-automata feature "unicode-bool"
+    │   │       │   │   │   │   ├── regex-automata v0.4.19 (*)
+    │   │       │   │   │   │   └── regex-syntax feature "unicode-bool"
+    │   │       │   │   │   │       └── regex-syntax v0.8.12
+    │   │       │   │   │   └── regex-syntax feature "unicode-bool" (*)
+    │   │       │   │   ├── regex feature "unicode-case"
+    │   │       │   │   │   ├── regex v1.13.2 (*)
+    │   │       │   │   │   ├── regex-automata feature "unicode-case"
+    │   │       │   │   │   │   ├── regex-automata v0.4.19 (*)
+    │   │       │   │   │   │   └── regex-syntax feature "unicode-case"
+    │   │       │   │   │   │       └── regex-syntax v0.8.12
+    │   │       │   │   │   └── regex-syntax feature "unicode-case" (*)
+    │   │       │   │   ├── regex feature "unicode-gencat"
+    │   │       │   │   │   ├── regex v1.13.2 (*)
+    │   │       │   │   │   ├── regex-automata feature "unicode-gencat"
+    │   │       │   │   │   │   ├── regex-automata v0.4.19 (*)
+    │   │       │   │   │   │   └── regex-syntax feature "unicode-gencat"
+    │   │       │   │   │   │       └── regex-syntax v0.8.12
+    │   │       │   │   │   └── regex-syntax feature "unicode-gencat" (*)
+    │   │       │   │   ├── regex feature "unicode-perl"
+    │   │       │   │   │   ├── regex v1.13.2 (*)
+    │   │       │   │   │   ├── regex-automata feature "unicode-perl"
+    │   │       │   │   │   │   ├── regex-automata v0.4.19 (*)
+    │   │       │   │   │   │   └── regex-syntax feature "unicode-perl"
+    │   │       │   │   │   │       └── regex-syntax v0.8.12
+    │   │       │   │   │   ├── regex-automata feature "unicode-word-boundary"
+    │   │       │   │   │   │   └── regex-automata v0.4.19 (*)
+    │   │       │   │   │   └── regex-syntax feature "unicode-perl" (*)
+    │   │       │   │   ├── regex feature "unicode-script"
+    │   │       │   │   │   ├── regex v1.13.2 (*)
+    │   │       │   │   │   ├── regex-automata feature "unicode-script"
+    │   │       │   │   │   │   ├── regex-automata v0.4.19 (*)
+    │   │       │   │   │   │   └── regex-syntax feature "unicode-script"
+    │   │       │   │   │   │       └── regex-syntax v0.8.12
+    │   │       │   │   │   └── regex-syntax feature "unicode-script" (*)
+    │   │       │   │   ├── regex feature "unicode-segment"
+    │   │       │   │   │   ├── regex v1.13.2 (*)
+    │   │       │   │   │   ├── regex-automata feature "unicode-segment"
+    │   │       │   │   │   │   ├── regex-automata v0.4.19 (*)
+    │   │       │   │   │   │   └── regex-syntax feature "unicode-segment"
+    │   │       │   │   │   │       └── regex-syntax v0.8.12
+    │   │       │   │   │   └── regex-syntax feature "unicode-segment" (*)
+    │   │       │   │   ├── regex-automata feature "unicode"
+    │   │       │   │   │   ├── regex-automata v0.4.19 (*)
+    │   │       │   │   │   ├── regex-automata feature "unicode-age" (*)
+    │   │       │   │   │   ├── regex-automata feature "unicode-bool" (*)
+    │   │       │   │   │   ├── regex-automata feature "unicode-case" (*)
+    │   │       │   │   │   ├── regex-automata feature "unicode-gencat" (*)
+    │   │       │   │   │   ├── regex-automata feature "unicode-perl" (*)
+    │   │       │   │   │   ├── regex-automata feature "unicode-script" (*)
+    │   │       │   │   │   ├── regex-automata feature "unicode-segment" (*)
+    │   │       │   │   │   ├── regex-automata feature "unicode-word-boundary" (*)
+    │   │       │   │   │   └── regex-syntax feature "unicode"
+    │   │       │   │   │       ├── regex-syntax v0.8.12
+    │   │       │   │   │       ├── regex-syntax feature "unicode-age" (*)
+    │   │       │   │   │       ├── regex-syntax feature "unicode-bool" (*)
+    │   │       │   │   │       ├── regex-syntax feature "unicode-case" (*)
+    │   │       │   │   │       ├── regex-syntax feature "unicode-gencat" (*)
+    │   │       │   │   │       ├── regex-syntax feature "unicode-perl" (*)
+    │   │       │   │   │       ├── regex-syntax feature "unicode-script" (*)
+    │   │       │   │   │       └── regex-syntax feature "unicode-segment" (*)
+    │   │       │   │   └── regex-syntax feature "unicode" (*)
+    │   │       │   └── regex-syntax feature "default"
+    │   │       │       ├── regex-syntax v0.8.12
+    │   │       │       ├── regex-syntax feature "std" (*)
+    │   │       │       └── regex-syntax feature "unicode" (*)
+    │   │       └── typed-builder feature "default"
+    │   │           └── typed-builder v0.23.2
+    │   │               └── typed-builder-macro feature "default"
+    │   │                   └── typed-builder-macro v0.23.2 (proc-macro)
+    │   │                       ├── proc-macro2 feature "default" (*)
+    │   │                       ├── quote feature "default" (*)
+    │   │                       ├── syn feature "default" (*)
+    │   │                       ├── syn feature "extra-traits"
+    │   │                       │   └── syn v2.0.119 (*)
+    │   │                       └── syn feature "full"
+    │   │                           └── syn v2.0.119 (*)
+    │   ├── typed-builder feature "default" (*)
+    │   ├── typed-builder-macro feature "default" (*)
+    │   ├── leptos_dom feature "default"
+    │   │   └── leptos_dom v0.8.8
+    │   │       ├── js-sys feature "default" (*)
+    │   │       ├── wasm-bindgen feature "default" (*)
+    │   │       ├── web-sys feature "Location"
+    │   │       │   └── web-sys v0.3.107 (*)
+    │   │       ├── web-sys feature "default" (*)
+    │   │       ├── or_poisoned feature "default" (*)
+    │   │       ├── reactive_graph feature "default"
+    │   │       │   └── reactive_graph v0.2.16
+    │   │       │       ├── indexmap feature "default" (*)
+    │   │       │       ├── pin-project-lite feature "default" (*)
+    │   │       │       ├── thiserror feature "default" (*)
+    │   │       │       ├── web-sys feature "console"
+    │   │       │       │   └── web-sys v0.3.107 (*)
+    │   │       │       ├── any_spawner feature "default" (*)
+    │   │       │       ├── futures feature "default" (*)
+    │   │       │       ├── paste feature "default" (*)
+    │   │       │       ├── hydration_context feature "default" (*)
+    │   │       │       ├── or_poisoned feature "default" (*)
+    │   │       │       ├── serde feature "default" (*)
+    │   │       │       ├── serde feature "derive" (*)
+    │   │       │       ├── async-lock feature "default"
+    │   │       │       │   ├── async-lock v3.5.0
+    │   │       │       │   │   ├── event-listener v5.4.2
+    │   │       │       │   │   │   └── pin-project-lite feature "default" (*)
+    │   │       │       │   │   ├── event-listener-strategy v0.5.4
+    │   │       │       │   │   │   ├── event-listener v5.4.2 (*)
+    │   │       │       │   │   │   └── pin-project-lite feature "default" (*)
+    │   │       │       │   │   └── pin-project-lite feature "default" (*)
+    │   │       │       │   └── async-lock feature "std"
+    │   │       │       │       ├── async-lock v3.5.0 (*)
+    │   │       │       │       ├── event-listener feature "std"
+    │   │       │       │       │   ├── event-listener v5.4.2 (*)
+    │   │       │       │       │   └── event-listener feature "parking"
+    │   │       │       │       │       └── event-listener v5.4.2 (*)
+    │   │       │       │       └── event-listener-strategy feature "std"
+    │   │       │       │           ├── event-listener-strategy v0.5.4 (*)
+    │   │       │       │           └── event-listener feature "std" (*)
+    │   │       │       ├── guardian feature "default"
+    │   │       │       │   └── guardian v1.3.0
+    │   │       │       ├── rustc-hash feature "default"
+    │   │       │       │   ├── rustc-hash v2.1.4
+    │   │       │       │   └── rustc-hash feature "std"
+    │   │       │       │       └── rustc-hash v2.1.4
+    │   │       │       ├── send_wrapper feature "default"
+    │   │       │       │   └── send_wrapper v0.6.0
+    │   │       │       │       └── futures-core feature "default"
+    │   │       │       │           ├── futures-core v0.3.34
+    │   │       │       │           └── futures-core feature "std" (*)
+    │   │       │       ├── send_wrapper feature "futures"
+    │   │       │       │   ├── send_wrapper v0.6.0 (*)
+    │   │       │       │   └── send_wrapper feature "futures-core"
+    │   │       │       │       └── send_wrapper v0.6.0 (*)
+    │   │       │       └── slotmap feature "default"
+    │   │       │           ├── slotmap v1.1.1
+    │   │       │           │   [build-dependencies]
+    │   │       │           │   └── version_check feature "default"
+    │   │       │           │       └── version_check v0.9.5
+    │   │       │           └── slotmap feature "std"
+    │   │       │               └── slotmap v1.1.1 (*)
+    │   │       │       [build-dependencies]
+    │   │       │       └── rustc_version feature "default"
+    │   │       │           └── rustc_version v0.4.1
+    │   │       │               └── semver feature "default"
+    │   │       │                   ├── semver v1.0.28
+    │   │       │                   └── semver feature "std"
+    │   │       │                       └── semver v1.0.28
+    │   │       ├── send_wrapper feature "default" (*)
+    │   │       └── tachys feature "default"
+    │   │           ├── tachys v0.2.19
+    │   │           │   ├── indexmap feature "default" (*)
+    │   │           │   ├── js-sys feature "default" (*)
+    │   │           │   ├── wasm-bindgen feature "default" (*)
+    │   │           │   ├── web-sys feature "AddEventListenerOptions"
+    │   │           │   │   └── web-sys v0.3.107 (*)
+    │   │           │   ├── web-sys feature "AnimationEvent"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   └── web-sys feature "Event" (*)
+    │   │           │   ├── web-sys feature "BeforeUnloadEvent"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   └── web-sys feature "Event" (*)
+    │   │           │   ├── web-sys feature "ClipboardEvent"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   └── web-sys feature "Event" (*)
+    │   │           │   ├── web-sys feature "Comment"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "CharacterData"
+    │   │           │   │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   │   └── web-sys feature "Node" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "CompositionEvent"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Event" (*)
+    │   │           │   │   └── web-sys feature "UiEvent"
+    │   │           │   │       ├── web-sys v0.3.107 (*)
+    │   │           │   │       └── web-sys feature "Event" (*)
+    │   │           │   ├── web-sys feature "CssStyleDeclaration"
+    │   │           │   │   └── web-sys v0.3.107 (*)
+    │   │           │   ├── web-sys feature "CustomEvent"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   └── web-sys feature "Event" (*)
+    │   │           │   ├── web-sys feature "DeviceMotionEvent"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   └── web-sys feature "Event" (*)
+    │   │           │   ├── web-sys feature "DeviceOrientationEvent"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   └── web-sys feature "Event" (*)
+    │   │           │   ├── web-sys feature "Document"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "DocumentFragment" (*)
+    │   │           │   ├── web-sys feature "DomStringMap"
+    │   │           │   │   └── web-sys v0.3.107 (*)
+    │   │           │   ├── web-sys feature "DomTokenList"
+    │   │           │   │   └── web-sys v0.3.107 (*)
+    │   │           │   ├── web-sys feature "DragEvent"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Event" (*)
+    │   │           │   │   ├── web-sys feature "MouseEvent"
+    │   │           │   │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   │   ├── web-sys feature "Event" (*)
+    │   │           │   │   │   └── web-sys feature "UiEvent" (*)
+    │   │           │   │   └── web-sys feature "UiEvent" (*)
+    │   │           │   ├── web-sys feature "Element"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "ErrorEvent" (*)
+    │   │           │   ├── web-sys feature "Event" (*)
+    │   │           │   ├── web-sys feature "FocusEvent"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Event" (*)
+    │   │           │   │   └── web-sys feature "UiEvent" (*)
+    │   │           │   ├── web-sys feature "GamepadEvent"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   └── web-sys feature "Event" (*)
+    │   │           │   ├── web-sys feature "HashChangeEvent"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   └── web-sys feature "Event" (*)
+    │   │           │   ├── web-sys feature "HtmlAnchorElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement"
+    │   │           │   │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   │   └── web-sys feature "Node" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlAreaElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlAudioElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   ├── web-sys feature "HtmlMediaElement"
+    │   │           │   │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   │   └── web-sys feature "Node" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlBaseElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlBodyElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlBrElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlButtonElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlCanvasElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlCollection"
+    │   │           │   │   └── web-sys v0.3.107 (*)
+    │   │           │   ├── web-sys feature "HtmlDListElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlDataElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlDataListElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlDetailsElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlDialogElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlDivElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   ├── web-sys feature "HtmlEmbedElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlFieldSetElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlFormElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlHeadElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlHeadingElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlHrElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlHtmlElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlIFrameElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlImageElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlInputElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlLabelElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlLegendElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlLiElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlLinkElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlMapElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlMenuElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlMetaElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlMeterElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlModElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlOListElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlObjectElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlOptGroupElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlOptionElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlOutputElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlParagraphElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlParamElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlPictureElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlPreElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlProgressElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlQuoteElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlScriptElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlSelectElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlSlotElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlSourceElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlSpanElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlStyleElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlTableCaptionElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlTableCellElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlTableColElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlTableElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlTableRowElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlTableSectionElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlTemplateElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlTextAreaElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlTimeElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlTitleElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlTrackElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlUListElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "HtmlVideoElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │           │   │   ├── web-sys feature "HtmlMediaElement" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "InputEvent"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Event" (*)
+    │   │           │   │   └── web-sys feature "UiEvent" (*)
+    │   │           │   ├── web-sys feature "KeyboardEvent"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Event" (*)
+    │   │           │   │   └── web-sys feature "UiEvent" (*)
+    │   │           │   ├── web-sys feature "MessageEvent" (*)
+    │   │           │   ├── web-sys feature "MouseEvent" (*)
+    │   │           │   ├── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "PageTransitionEvent"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   └── web-sys feature "Event" (*)
+    │   │           │   ├── web-sys feature "PointerEvent"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Event" (*)
+    │   │           │   │   ├── web-sys feature "MouseEvent" (*)
+    │   │           │   │   └── web-sys feature "UiEvent" (*)
+    │   │           │   ├── web-sys feature "PopStateEvent"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   └── web-sys feature "Event" (*)
+    │   │           │   ├── web-sys feature "ProgressEvent"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   └── web-sys feature "Event" (*)
+    │   │           │   ├── web-sys feature "PromiseRejectionEvent"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   └── web-sys feature "Event" (*)
+    │   │           │   ├── web-sys feature "SecurityPolicyViolationEvent"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   └── web-sys feature "Event" (*)
+    │   │           │   ├── web-sys feature "ShadowRoot" (*)
+    │   │           │   ├── web-sys feature "StorageEvent"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   └── web-sys feature "Event" (*)
+    │   │           │   ├── web-sys feature "SubmitEvent"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   └── web-sys feature "Event" (*)
+    │   │           │   ├── web-sys feature "SvgElement"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Element" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "Text"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "CharacterData" (*)
+    │   │           │   │   ├── web-sys feature "EventTarget" (*)
+    │   │           │   │   └── web-sys feature "Node" (*)
+    │   │           │   ├── web-sys feature "TouchEvent"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Event" (*)
+    │   │           │   │   └── web-sys feature "UiEvent" (*)
+    │   │           │   ├── web-sys feature "TransitionEvent"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   └── web-sys feature "Event" (*)
+    │   │           │   ├── web-sys feature "UiEvent" (*)
+    │   │           │   ├── web-sys feature "WheelEvent"
+    │   │           │   │   ├── web-sys v0.3.107 (*)
+    │   │           │   │   ├── web-sys feature "Event" (*)
+    │   │           │   │   ├── web-sys feature "MouseEvent" (*)
+    │   │           │   │   └── web-sys feature "UiEvent" (*)
+    │   │           │   ├── web-sys feature "Window" (*)
+    │   │           │   ├── web-sys feature "console" (*)
+    │   │           │   ├── web-sys feature "default" (*)
+    │   │           │   ├── any_spawner feature "default" (*)
+    │   │           │   ├── futures feature "default" (*)
+    │   │           │   ├── either_of feature "default" (*)
+    │   │           │   ├── paste feature "default" (*)
+    │   │           │   ├── or_poisoned feature "default" (*)
+    │   │           │   ├── throw_error feature "default" (*)
+    │   │           │   ├── reactive_graph feature "default" (*)
+    │   │           │   ├── rustc-hash feature "default" (*)
+    │   │           │   ├── send_wrapper feature "default" (*)
+    │   │           │   ├── slotmap feature "default" (*)
+    │   │           │   ├── async-trait feature "default"
+    │   │           │   │   └── async-trait v0.1.92 (proc-macro)
+    │   │           │   │       ├── proc-macro2 feature "default" (*)
+    │   │           │   │       ├── quote feature "default" (*)
+    │   │           │   │       ├── syn feature "clone-impls" (*)
+    │   │           │   │       ├── syn feature "full" (*)
+    │   │           │   │       ├── syn feature "parsing" (*)
+    │   │           │   │       ├── syn feature "printing" (*)
+    │   │           │   │       ├── syn feature "proc-macro" (*)
+    │   │           │   │       └── syn feature "visit-mut" (*)
+    │   │           │   ├── const_str_slice_concat feature "default"
+    │   │           │   │   └── const_str_slice_concat v0.1.0
+    │   │           │   ├── drain_filter_polyfill feature "default"
+    │   │           │   │   └── drain_filter_polyfill v0.1.3
+    │   │           │   ├── erased feature "default"
+    │   │           │   │   └── erased v0.1.2
+    │   │           │   ├── html-escape feature "default"
+    │   │           │   │   ├── html-escape v0.2.15
+    │   │           │   │   └── html-escape feature "std"
+    │   │           │   │       └── html-escape v0.2.15
+    │   │           │   ├── itertools feature "default"
+    │   │           │   │   ├── itertools v0.14.0
+    │   │           │   │   │   └── either v1.19.0
+    │   │           │   │   └── itertools feature "use_std"
+    │   │           │   │       ├── itertools v0.14.0 (*)
+    │   │           │   │       ├── itertools feature "use_alloc"
+    │   │           │   │       │   └── itertools v0.14.0 (*)
+    │   │           │   │       └── either feature "use_std"
+    │   │           │   │           ├── either v1.19.0
+    │   │           │   │           └── either feature "std"
+    │   │           │   │               └── either v1.19.0
+    │   │           │   ├── next_tuple feature "default"
+    │   │           │   │   └── next_tuple v0.1.0
+    │   │           │   ├── oco_ref feature "default"
+    │   │           │   │   └── oco_ref v0.2.1
+    │   │           │   │       ├── thiserror feature "default" (*)
+    │   │           │   │       └── serde feature "default" (*)
+    │   │           │   └── reactive_stores feature "default"
+    │   │           │       └── reactive_stores v0.4.4
+    │   │           │           ├── indexmap feature "default" (*)
+    │   │           │           ├── paste feature "default" (*)
+    │   │           │           ├── or_poisoned feature "default" (*)
+    │   │           │           ├── reactive_graph feature "default" (*)
+    │   │           │           ├── guardian feature "default" (*)
+    │   │           │           ├── rustc-hash feature "default" (*)
+    │   │           │           ├── send_wrapper feature "default" (*)
+    │   │           │           ├── itertools feature "default" (*)
+    │   │           │           └── reactive_stores_macro feature "default"
+    │   │           │               └── reactive_stores_macro v0.4.4 (proc-macro)
+    │   │           │                   ├── proc-macro2 feature "default" (*)
+    │   │           │                   ├── quote feature "default" (*)
+    │   │           │                   ├── syn feature "default" (*)
+    │   │           │                   ├── syn feature "full" (*)
+    │   │           │                   └── convert_case feature "default"
+    │   │           │                       └── convert_case v0.11.0
+    │   │           │                           └── unicode-segmentation feature "default"
+    │   │           │                               └── unicode-segmentation v1.14.0
+    │   │           │   [build-dependencies]
+    │   │           │   └── rustc_version feature "default" (*)
+    │   │           └── tachys feature "testing"
+    │   │               └── tachys v0.2.19 (*)
+    │   ├── reactive_graph feature "default" (*)
+    │   ├── reactive_graph feature "serde"
+    │   │   └── reactive_graph v0.2.16 (*)
+    │   ├── rustc-hash feature "default" (*)
+    │   ├── send_wrapper feature "default" (*)
+    │   ├── slotmap feature "default" (*)
+    │   ├── tachys feature "default" (*)
+    │   ├── tachys feature "oco"
+    │   │   └── tachys v0.2.19 (*)
+    │   ├── tachys feature "reactive_graph"
+    │   │   └── tachys v0.2.19 (*)
+    │   ├── tachys feature "reactive_stores"
+    │   │   ├── tachys v0.2.19 (*)
+    │   │   └── tachys feature "reactive_graph" (*)
+    │   ├── oco_ref feature "default" (*)
+    │   ├── leptos_hot_reload feature "default"
+    │   │   └── leptos_hot_reload v0.8.7
+    │   │       ├── indexmap feature "default" (*)
+    │   │       ├── or_poisoned feature "default" (*)
+    │   │       ├── serde feature "default" (*)
+    │   │       ├── serde feature "derive" (*)
+    │   │       ├── anyhow feature "default"
+    │   │       │   ├── anyhow v1.0.105
+    │   │       │   └── anyhow feature "std"
+    │   │       │       └── anyhow v1.0.105
+    │   │       ├── camino feature "default"
+    │   │       │   └── camino v1.2.6
+    │   │       ├── proc-macro2 feature "default"
+    │   │       │   ├── proc-macro2 v1.0.107
+    │   │       │   │   └── unicode-ident feature "default" (*)
+    │   │       │   └── proc-macro2 feature "proc-macro"
+    │   │       │       └── proc-macro2 v1.0.107 (*)
+    │   │       ├── proc-macro2 feature "nightly"
+    │   │       │   └── proc-macro2 v1.0.107 (*)
+    │   │       ├── proc-macro2 feature "span-locations"
+    │   │       │   └── proc-macro2 v1.0.107 (*)
+    │   │       ├── quote feature "default"
+    │   │       │   ├── quote v1.0.47
+    │   │       │   │   └── proc-macro2 v1.0.107 (*)
+    │   │       │   └── quote feature "proc-macro"
+    │   │       │       ├── quote v1.0.47 (*)
+    │   │       │       └── proc-macro2 feature "proc-macro" (*)
+    │   │       ├── rstml feature "default"
+    │   │       │   └── rstml v0.13.1
+    │   │       │       ├── thiserror feature "default" (*)
+    │   │       │       ├── proc-macro2 feature "default" (*)
+    │   │       │       ├── proc-macro2 feature "span-locations" (*)
+    │   │       │       ├── quote feature "default" (*)
+    │   │       │       ├── derive-where feature "default"
+    │   │       │       │   └── derive-where v1.7.0 (proc-macro)
+    │   │       │       │       ├── quote v1.0.47 (*)
+    │   │       │       │       ├── proc-macro2 feature "proc-macro" (*)
+    │   │       │       │       ├── syn feature "clone-impls" (*)
+    │   │       │       │       ├── syn feature "derive" (*)
+    │   │       │       │       ├── syn feature "extra-traits" (*)
+    │   │       │       │       ├── syn feature "full" (*)
+    │   │       │       │       ├── syn feature "parsing" (*)
+    │   │       │       │       └── syn feature "printing" (*)
+    │   │       │       ├── proc-macro2-diagnostics feature "nightly"
+    │   │       │       │   └── proc-macro2-diagnostics v0.11.0
+    │   │       │       │       ├── proc-macro2 feature "default" (*)
+    │   │       │       │       ├── quote feature "default" (*)
+    │   │       │       │       ├── syn feature "parsing"
+    │   │       │       │       │   └── syn v3.0.10
+    │   │       │       │       │       ├── proc-macro2 v1.0.107 (*)
+    │   │       │       │       │       ├── quote v1.0.47 (*)
+    │   │       │       │       │       └── unicode-ident feature "default" (*)
+    │   │       │       │       └── syn feature "printing"
+    │   │       │       │           └── syn v3.0.10 (*)
+    │   │       │       │       [build-dependencies]
+    │   │       │       │       └── version_check feature "default" (*)
+    │   │       │       ├── syn feature "default"
+    │   │       │       │   ├── syn v3.0.10 (*)
+    │   │       │       │   ├── syn feature "clone-impls"
+    │   │       │       │   │   └── syn v3.0.10 (*)
+    │   │       │       │   ├── syn feature "derive"
+    │   │       │       │   │   └── syn v3.0.10 (*)
+    │   │       │       │   ├── syn feature "parsing" (*)
+    │   │       │       │   ├── syn feature "printing" (*)
+    │   │       │       │   └── syn feature "proc-macro"
+    │   │       │       │       ├── syn v3.0.10 (*)
+    │   │       │       │       ├── proc-macro2 feature "proc-macro" (*)
+    │   │       │       │       └── quote feature "proc-macro" (*)
+    │   │       │       ├── syn feature "extra-traits"
+    │   │       │       │   └── syn v3.0.10 (*)
+    │   │       │       ├── syn feature "full"
+    │   │       │       │   └── syn v3.0.10 (*)
+    │   │       │       ├── syn feature "parsing" (*)
+    │   │       │       └── syn feature "visit-mut"
+    │   │       │           └── syn v3.0.10 (*)
+    │   │       ├── syn feature "default" (*)
+    │   │       ├── syn feature "extra-traits" (*)
+    │   │       ├── syn feature "full" (*)
+    │   │       ├── syn feature "parsing" (*)
+    │   │       ├── syn feature "printing" (*)
+    │   │       ├── syn feature "visit"
+    │   │       │   └── syn v3.0.10 (*)
+    │   │       └── walkdir feature "default"
+    │   │           └── walkdir v2.5.1
+    │   │               └── same-file feature "default"
+    │   │                   └── same-file v1.0.6
+    │   ├── leptos_macro feature "default"
+    │   │   └── leptos_macro v0.8.20 (proc-macro)
+    │   │       ├── proc-macro2 feature "default" (*)
+    │   │       ├── quote feature "default" (*)
+    │   │       ├── syn feature "default" (*)
+    │   │       ├── syn feature "full" (*)
+    │   │       ├── convert_case feature "default" (*)
+    │   │       ├── attribute-derive feature "default"
+    │   │       │   └── attribute-derive v0.11.0
+    │   │       │       ├── proc-macro2 feature "default" (*)
+    │   │       │       ├── quote feature "default" (*)
+    │   │       │       ├── syn feature "default" (*)
+    │   │       │       ├── attribute-derive-macro feature "default"
+    │   │       │       │   └── attribute-derive-macro v0.11.0 (proc-macro)
+    │   │       │       │       ├── proc-macro2 feature "default" (*)
+    │   │       │       │       ├── quote feature "default" (*)
+    │   │       │       │       ├── syn feature "default" (*)
+    │   │       │       │       ├── collection_literals feature "default"
+    │   │       │       │       │   └── collection_literals v1.0.3
+    │   │       │       │       ├── interpolator feature "default"
+    │   │       │       │       │   └── interpolator v0.5.0
+    │   │       │       │       ├── interpolator feature "iter"
+    │   │       │       │       │   └── interpolator v0.5.0
+    │   │       │       │       ├── manyhow feature "default"
+    │   │       │       │       │   ├── manyhow v0.14.1
+    │   │       │       │       │   │   ├── proc-macro2 feature "default" (*)
+    │   │       │       │       │   │   ├── quote feature "default" (*)
+    │   │       │       │       │   │   ├── syn feature "parsing" (*)
+    │   │       │       │       │   │   ├── syn feature "printing" (*)
+    │   │       │       │       │   │   └── manyhow-macros feature "default"
+    │   │       │       │       │   │       └── manyhow-macros v0.14.1 (proc-macro)
+    │   │       │       │       │   │           ├── proc-macro2 feature "default" (*)
+    │   │       │       │       │   │           ├── quote feature "default" (*)
+    │   │       │       │       │   │           └── proc-macro-utils feature "default"
+    │   │       │       │       │   │               ├── proc-macro-utils v0.10.0
+    │   │       │       │       │   │               │   ├── proc-macro2 feature "default" (*)
+    │   │       │       │       │   │               │   ├── quote feature "default" (*)
+    │   │       │       │       │   │               │   ├── smallvec feature "const_generics"
+    │   │       │       │       │   │               │   │   └── smallvec v1.16.6
+    │   │       │       │       │   │               │   └── smallvec feature "default"
+    │   │       │       │       │   │               │       └── smallvec v1.16.6
+    │   │       │       │       │   │               ├── proc-macro-utils feature "parser"
+    │   │       │       │       │   │               │   ├── proc-macro-utils v0.10.0 (*)
+    │   │       │       │       │   │               │   ├── proc-macro-utils feature "proc-macro2"
+    │   │       │       │       │   │               │   │   └── proc-macro-utils v0.10.0 (*)
+    │   │       │       │       │   │               │   └── proc-macro-utils feature "smallvec"
+    │   │       │       │       │   │               │       └── proc-macro-utils v0.10.0 (*)
+    │   │       │       │       │   │               ├── proc-macro-utils feature "proc-macro"
+    │   │       │       │       │   │               │   └── proc-macro-utils v0.10.0 (*)
+    │   │       │       │       │   │               ├── proc-macro-utils feature "proc-macro2" (*)
+    │   │       │       │       │   │               └── proc-macro-utils feature "quote"
+    │   │       │       │       │   │                   └── proc-macro-utils v0.10.0 (*)
+    │   │       │       │       │   ├── manyhow feature "macros"
+    │   │       │       │       │   │   └── manyhow v0.14.1 (*)
+    │   │       │       │       │   └── manyhow feature "syn"
+    │   │       │       │       │       └── manyhow v0.14.1 (*)
+    │   │       │       │       ├── proc-macro-utils feature "default" (*)
+    │   │       │       │       └── quote-use feature "default"
+    │   │       │       │           └── quote-use v0.9.0
+    │   │       │       │               ├── quote feature "default" (*)
+    │   │       │       │               └── quote-use-macros feature "default"
+    │   │       │       │                   └── quote-use-macros v0.9.0 (proc-macro)
+    │   │       │       │                       ├── proc-macro2 feature "default" (*)
+    │   │       │       │                       ├── quote feature "default" (*)
+    │   │       │       │                       ├── syn feature "clone-impls" (*)
+    │   │       │       │                       ├── syn feature "extra-traits" (*)
+    │   │       │       │                       ├── syn feature "parsing" (*)
+    │   │       │       │                       ├── syn feature "printing" (*)
+    │   │       │       │                       └── proc-macro-utils feature "default" (*)
+    │   │       │       └── manyhow feature "default" (*)
+    │   │       ├── attribute-derive feature "syn-full"
+    │   │       │   ├── attribute-derive v0.11.0 (*)
+    │   │       │   └── syn feature "full" (*)
+    │   │       ├── cfg-if feature "default"
+    │   │       │   └── cfg-if v1.0.5
+    │   │       ├── convert_case_extras feature "default"
+    │   │       │   └── convert_case_extras v0.2.0
+    │   │       │       └── convert_case feature "default" (*)
+    │   │       ├── html-escape feature "default"
+    │   │       │   ├── html-escape v0.2.15
+    │   │       │   └── html-escape feature "std"
+    │   │       │       └── html-escape v0.2.15
+    │   │       ├── itertools feature "default"
+    │   │       │   ├── itertools v0.14.0
+    │   │       │   │   └── either v1.19.0
+    │   │       │   └── itertools feature "use_std"
+    │   │       │       ├── itertools v0.14.0 (*)
+    │   │       │       ├── itertools feature "use_alloc"
+    │   │       │       │   └── itertools v0.14.0 (*)
+    │   │       │       └── either feature "use_std"
+    │   │       │           ├── either v1.19.0
+    │   │       │           └── either feature "std"
+    │   │       │               └── either v1.19.0
+    │   │       ├── leptos_hot_reload feature "default"
+    │   │       │   └── leptos_hot_reload v0.8.7
+    │   │       │       ├── proc-macro2 feature "default" (*)
+    │   │       │       ├── proc-macro2 feature "nightly"
+    │   │       │       │   └── proc-macro2 v1.0.107 (*)
+    │   │       │       ├── proc-macro2 feature "span-locations"
+    │   │       │       │   └── proc-macro2 v1.0.107 (*)
+    │   │       │       ├── quote feature "default" (*)
+    │   │       │       ├── syn feature "default" (*)
+    │   │       │       ├── syn feature "extra-traits" (*)
+    │   │       │       ├── syn feature "full" (*)
+    │   │       │       ├── syn feature "parsing" (*)
+    │   │       │       ├── syn feature "printing" (*)
+    │   │       │       ├── syn feature "visit" (*)
+    │   │       │       ├── anyhow feature "default"
+    │   │       │       │   ├── anyhow v1.0.105
+    │   │       │       │   └── anyhow feature "std"
+    │   │       │       │       └── anyhow v1.0.105
+    │   │       │       ├── camino feature "default"
+    │   │       │       │   └── camino v1.2.6
+    │   │       │       ├── indexmap feature "default"
+    │   │       │       │   ├── indexmap v2.14.2
+    │   │       │       │   │   ├── equivalent v1.0.3
+    │   │       │       │   │   └── hashbrown v0.17.2
+    │   │       │       │   └── indexmap feature "std"
+    │   │       │       │       └── indexmap v2.14.2 (*)
+    │   │       │       ├── or_poisoned feature "default"
+    │   │       │       │   └── or_poisoned v0.1.0
+    │   │       │       ├── rstml feature "default"
+    │   │       │       │   └── rstml v0.13.1
+    │   │       │       │       ├── proc-macro2 feature "default" (*)
+    │   │       │       │       ├── proc-macro2 feature "span-locations" (*)
+    │   │       │       │       ├── quote feature "default" (*)
+    │   │       │       │       ├── syn feature "default" (*)
+    │   │       │       │       ├── syn feature "extra-traits" (*)
+    │   │       │       │       ├── syn feature "full" (*)
+    │   │       │       │       ├── syn feature "parsing" (*)
+    │   │       │       │       ├── syn feature "visit-mut" (*)
+    │   │       │       │       ├── derive-where feature "default" (*)
+    │   │       │       │       ├── proc-macro2-diagnostics feature "nightly"
+    │   │       │       │       │   └── proc-macro2-diagnostics v0.11.0
+    │   │       │       │       │       ├── proc-macro2 feature "default" (*)
+    │   │       │       │       │       ├── quote feature "default" (*)
+    │   │       │       │       │       ├── syn feature "parsing" (*)
+    │   │       │       │       │       └── syn feature "printing" (*)
+    │   │       │       │       │       [build-dependencies]
+    │   │       │       │       │       └── version_check feature "default" (*)
+    │   │       │       │       └── thiserror feature "default"
+    │   │       │       │           ├── thiserror v2.0.21
+    │   │       │       │           │   └── thiserror-impl feature "default" (*)
+    │   │       │       │           └── thiserror feature "std"
+    │   │       │       │               └── thiserror v2.0.21 (*)
+    │   │       │       ├── serde feature "default"
+    │   │       │       │   ├── serde v1.0.230
+    │   │       │       │   │   ├── serde_derive feature "default" (*)
+    │   │       │       │   │   └── serde_core feature "result"
+    │   │       │       │   │       └── serde_core v1.0.230
+    │   │       │       │   └── serde feature "std"
+    │   │       │       │       ├── serde v1.0.230 (*)
+    │   │       │       │       └── serde_core feature "std"
+    │   │       │       │           └── serde_core v1.0.230
+    │   │       │       ├── serde feature "derive"
+    │   │       │       │   ├── serde v1.0.230 (*)
+    │   │       │       │   └── serde feature "serde_derive"
+    │   │       │       │       └── serde v1.0.230 (*)
+    │   │       │       └── walkdir feature "default"
+    │   │       │           └── walkdir v2.5.1
+    │   │       │               └── same-file feature "default"
+    │   │       │                   └── same-file v1.0.6
+    │   │       ├── rstml feature "default" (*)
+    │   │       ├── prettyplease feature "default"
+    │   │       │   └── prettyplease v0.3.0
+    │   │       │       ├── proc-macro2 v1.0.107 (*)
+    │   │       │       └── syn feature "full" (*)
+    │   │       ├── server_fn_macro feature "default"
+    │   │       │   └── server_fn_macro v0.8.12
+    │   │       │       ├── proc-macro2 feature "default" (*)
+    │   │       │       ├── quote feature "default" (*)
+    │   │       │       ├── syn feature "default" (*)
+    │   │       │       ├── syn feature "extra-traits" (*)
+    │   │       │       ├── syn feature "full" (*)
+    │   │       │       ├── syn feature "parsing" (*)
+    │   │       │       ├── convert_case feature "default" (*)
+    │   │       │       ├── const_format feature "default"
+    │   │       │       │   └── const_format v0.2.37
+    │   │       │       │       ├── const_format_proc_macros feature "default"
+    │   │       │       │       │   └── const_format_proc_macros v0.2.37 (proc-macro)
+    │   │       │       │       │       ├── proc-macro2 feature "default" (*)
+    │   │       │       │       │       ├── quote feature "default" (*)
+    │   │       │       │       │       └── unicode-xid feature "default"
+    │   │       │       │       │           └── unicode-xid v0.2.6
+    │   │       │       │       └── konst feature "rust_1_64"
+    │   │       │       │           ├── konst v0.2.20
+    │   │       │       │           │   └── konst_macro_rules feature "default"
+    │   │       │       │           │       └── konst_macro_rules v0.2.19
+    │   │       │       │           └── konst feature "rust_1_61"
+    │   │       │       │               ├── konst v0.2.20 (*)
+    │   │       │       │               ├── konst feature "rust_1_57"
+    │   │       │       │               │   ├── konst v0.2.20 (*)
+    │   │       │       │               │   ├── konst feature "rust_1_56"
+    │   │       │       │               │   │   ├── konst v0.2.20 (*)
+    │   │       │       │               │   │   ├── konst feature "rust_1_55"
+    │   │       │       │               │   │   │   ├── konst v0.2.20 (*)
+    │   │       │       │               │   │   │   ├── konst feature "rust_1_51"
+    │   │       │       │               │   │   │   │   ├── konst v0.2.20 (*)
+    │   │       │       │               │   │   │   │   └── konst_macro_rules feature "rust_1_51"
+    │   │       │       │               │   │   │   │       └── konst_macro_rules v0.2.19
+    │   │       │       │               │   │   │   └── konst_macro_rules feature "rust_1_55"
+    │   │       │       │               │   │   │       └── konst_macro_rules v0.2.19
+    │   │       │       │               │   │   └── konst_macro_rules feature "rust_1_56"
+    │   │       │       │               │   │       └── konst_macro_rules v0.2.19
+    │   │       │       │               │   └── konst_macro_rules feature "rust_1_57"
+    │   │       │       │               │       └── konst_macro_rules v0.2.19
+    │   │       │       │               └── konst_macro_rules feature "rust_1_61"
+    │   │       │       │                   └── konst_macro_rules v0.2.19
+    │   │       │       ├── xxhash-rust feature "const_xxh64"
+    │   │       │       │   └── xxhash-rust v0.8.21
+    │   │       │       └── xxhash-rust feature "default"
+    │   │       │           └── xxhash-rust v0.8.21
+    │   │       │       [build-dependencies]
+    │   │       │       └── rustc_version feature "default" (*)
+    │   │       ├── uuid feature "default"
+    │   │       │   ├── uuid v1.29.3
+    │   │       │   │   └── getrandom feature "default"
+    │   │       │   │       └── getrandom v0.4.4
+    │   │       │   │           ├── libc v0.2.191
+    │   │       │   │           └── cfg-if feature "default" (*)
+    │   │       │   └── uuid feature "std"
+    │   │       │       └── uuid v1.29.3 (*)
+    │   │       └── uuid feature "v4"
+    │   │           ├── uuid v1.29.3 (*)
+    │   │           └── uuid feature "rng"
+    │   │               └── uuid v1.29.3 (*)
+    │   │       [build-dependencies]
+    │   │       └── rustc_version feature "default" (*)
+    │   ├── leptos_server feature "default"
+    │   │   └── leptos_server v0.8.8
+    │   │       ├── any_spawner feature "default" (*)
+    │   │       ├── futures feature "default" (*)
+    │   │       ├── hydration_context feature "default" (*)
+    │   │       ├── or_poisoned feature "default" (*)
+    │   │       ├── serde feature "default" (*)
+    │   │       ├── reactive_graph feature "default" (*)
+    │   │       ├── reactive_graph feature "hydration"
+    │   │       │   └── reactive_graph v0.2.16 (*)
+    │   │       ├── send_wrapper feature "default" (*)
+    │   │       ├── tachys feature "default" (*)
+    │   │       ├── tachys feature "reactive_graph" (*)
+    │   │       ├── base64 feature "default"
+    │   │       │   ├── base64 v0.22.1
+    │   │       │   └── base64 feature "std"
+    │   │       │       ├── base64 v0.22.1
+    │   │       │       └── base64 feature "alloc"
+    │   │       │           └── base64 v0.22.1
+    │   │       ├── codee feature "default"
+    │   │       │   └── codee v0.3.5
+    │   │       │       ├── thiserror feature "default" (*)
+    │   │       │       ├── serde feature "default" (*)
+    │   │       │       └── serde_json feature "default"
+    │   │       │           ├── serde_json v1.0.157
+    │   │       │           │   ├── memchr v2.8.4
+    │   │       │           │   ├── serde_core v1.0.230
+    │   │       │           │   ├── itoa feature "default"
+    │   │       │           │   │   └── itoa v1.0.19
+    │   │       │           │   └── zmij feature "default"
+    │   │       │           │       └── zmij v1.0.23
+    │   │       │           └── serde_json feature "std"
+    │   │       │               ├── serde_json v1.0.157 (*)
+    │   │       │               ├── memchr feature "std" (*)
+    │   │       │               └── serde_core feature "std" (*)
+    │   │       ├── codee feature "json_serde"
+    │   │       │   └── codee v0.3.5 (*)
+    │   │       ├── serde_json feature "default" (*)
+    │   │       └── server_fn feature "default"
+    │   │           └── server_fn v0.8.13
+    │   │               ├── js-sys feature "default" (*)
+    │   │               ├── pin-project-lite feature "default" (*)
+    │   │               ├── wasm-bindgen feature "default" (*)
+    │   │               ├── rustversion feature "default" (*)
+    │   │               ├── thiserror feature "default" (*)
+    │   │               ├── web-sys feature "AbortController"
+    │   │               │   └── web-sys v0.3.107 (*)
+    │   │               ├── web-sys feature "AbortSignal"
+    │   │               │   ├── web-sys v0.3.107 (*)
+    │   │               │   └── web-sys feature "EventTarget" (*)
+    │   │               ├── web-sys feature "ReadableStream"
+    │   │               │   └── web-sys v0.3.107 (*)
+    │   │               ├── web-sys feature "ReadableStreamDefaultReader"
+    │   │               │   └── web-sys v0.3.107 (*)
+    │   │               ├── web-sys feature "console" (*)
+    │   │               ├── web-sys feature "default" (*)
+    │   │               ├── futures feature "default" (*)
+    │   │               ├── wasm-bindgen-futures feature "default" (*)
+    │   │               ├── or_poisoned feature "default" (*)
+    │   │               ├── serde feature "default" (*)
+    │   │               ├── serde feature "derive" (*)
+    │   │               ├── throw_error feature "default" (*)
+    │   │               ├── send_wrapper feature "default" (*)
+    │   │               ├── send_wrapper feature "futures" (*)
+    │   │               ├── base64 feature "default" (*)
+    │   │               ├── serde_json feature "default" (*)
+    │   │               ├── bytes feature "default"
+    │   │               │   ├── bytes v1.12.2
+    │   │               │   └── bytes feature "std"
+    │   │               │       └── bytes v1.12.2
+    │   │               ├── const-str feature "default"
+    │   │               │   └── const-str v1.1.0
+    │   │               ├── const_format feature "default"
+    │   │               │   └── const_format v0.2.37
+    │   │               │       ├── const_format_proc_macros feature "default" (*)
+    │   │               │       └── konst feature "rust_1_64"
+    │   │               │           ├── konst v0.2.20
+    │   │               │           │   └── konst_macro_rules feature "default"
+    │   │               │           │       └── konst_macro_rules v0.2.19
+    │   │               │           └── konst feature "rust_1_61"
+    │   │               │               ├── konst v0.2.20 (*)
+    │   │               │               ├── konst feature "rust_1_57"
+    │   │               │               │   ├── konst v0.2.20 (*)
+    │   │               │               │   ├── konst feature "rust_1_56"
+    │   │               │               │   │   ├── konst v0.2.20 (*)
+    │   │               │               │   │   ├── konst feature "rust_1_55"
+    │   │               │               │   │   │   ├── konst v0.2.20 (*)
+    │   │               │               │   │   │   ├── konst feature "rust_1_51"
+    │   │               │               │   │   │   │   ├── konst v0.2.20 (*)
+    │   │               │               │   │   │   │   └── konst_macro_rules feature "rust_1_51"
+    │   │               │               │   │   │   │       └── konst_macro_rules v0.2.19
+    │   │               │               │   │   │   └── konst_macro_rules feature "rust_1_55"
+    │   │               │               │   │   │       └── konst_macro_rules v0.2.19
+    │   │               │               │   │   └── konst_macro_rules feature "rust_1_56"
+    │   │               │               │   │       └── konst_macro_rules v0.2.19
+    │   │               │               │   └── konst_macro_rules feature "rust_1_57"
+    │   │               │               │       └── konst_macro_rules v0.2.19
+    │   │               │               └── konst_macro_rules feature "rust_1_61"
+    │   │               │                   └── konst_macro_rules v0.2.19
+    │   │               ├── gloo-net feature "default"
+    │   │               │   ├── gloo-net v0.6.0
+    │   │               │   │   ├── gloo-utils v0.2.0
+    │   │               │   │   │   ├── js-sys feature "default" (*)
+    │   │               │   │   │   ├── wasm-bindgen feature "default" (*)
+    │   │               │   │   │   ├── web-sys feature "Document" (*)
+    │   │               │   │   │   ├── web-sys feature "Element" (*)
+    │   │               │   │   │   ├── web-sys feature "History"
+    │   │               │   │   │   │   └── web-sys v0.3.107 (*)
+    │   │               │   │   │   ├── web-sys feature "HtmlElement" (*)
+    │   │               │   │   │   ├── web-sys feature "HtmlHeadElement" (*)
+    │   │               │   │   │   ├── web-sys feature "Location" (*)
+    │   │               │   │   │   ├── web-sys feature "Window" (*)
+    │   │               │   │   │   ├── web-sys feature "default" (*)
+    │   │               │   │   │   ├── serde feature "default" (*)
+    │   │               │   │   │   └── serde_json feature "default" (*)
+    │   │               │   │   ├── js-sys feature "default" (*)
+    │   │               │   │   ├── futures-channel feature "default"
+    │   │               │   │   │   ├── futures-channel v0.3.34 (*)
+    │   │               │   │   │   └── futures-channel feature "std" (*)
+    │   │               │   │   ├── futures-core feature "default" (*)
+    │   │               │   │   ├── futures-sink feature "default"
+    │   │               │   │   │   ├── futures-sink v0.3.34
+    │   │               │   │   │   └── futures-sink feature "std" (*)
+    │   │               │   │   ├── wasm-bindgen feature "default" (*)
+    │   │               │   │   ├── web-sys feature "default" (*)
+    │   │               │   │   ├── thiserror feature "default" (*)
+    │   │               │   │   ├── wasm-bindgen-futures feature "default" (*)
+    │   │               │   │   ├── serde feature "default" (*)
+    │   │               │   │   ├── serde_json feature "default" (*)
+    │   │               │   │   ├── http feature "default"
+    │   │               │   │   │   ├── http v1.6.0
+    │   │               │   │   │   │   ├── itoa feature "default" (*)
+    │   │               │   │   │   │   └── bytes feature "default" (*)
+    │   │               │   │   │   └── http feature "std"
+    │   │               │   │   │       └── http v1.6.0 (*)
+    │   │               │   │   └── pin-project feature "default"
+    │   │               │   │       └── pin-project v1.2.0
+    │   │               │   │           └── pin-project-internal feature "default"
+    │   │               │   │               └── pin-project-internal v1.2.0 (proc-macro)
+    │   │               │   │                   ├── proc-macro2 feature "default" (*)
+    │   │               │   │                   ├── quote feature "default" (*)
+    │   │               │   │                   ├── syn feature "clone-impls" (*)
+    │   │               │   │                   ├── syn feature "full" (*)
+    │   │               │   │                   ├── syn feature "parsing" (*)
+    │   │               │   │                   ├── syn feature "printing" (*)
+    │   │               │   │                   ├── syn feature "proc-macro" (*)
+    │   │               │   │                   └── syn feature "visit-mut" (*)
+    │   │               │   ├── gloo-net feature "eventsource"
+    │   │               │   │   ├── gloo-net v0.6.0 (*)
+    │   │               │   │   ├── web-sys feature "Event" (*)
+    │   │               │   │   ├── web-sys feature "EventSource"
+    │   │               │   │   │   ├── web-sys v0.3.107 (*)
+    │   │               │   │   │   └── web-sys feature "EventTarget" (*)
+    │   │               │   │   ├── web-sys feature "EventTarget" (*)
+    │   │               │   │   ├── web-sys feature "MessageEvent" (*)
+    │   │               │   │   ├── gloo-net feature "futures-channel"
+    │   │               │   │   │   └── gloo-net v0.6.0 (*)
+    │   │               │   │   ├── gloo-net feature "futures-core"
+    │   │               │   │   │   └── gloo-net v0.6.0 (*)
+    │   │               │   │   └── gloo-net feature "pin-project"
+    │   │               │   │       └── gloo-net v0.6.0 (*)
+    │   │               │   ├── gloo-net feature "http"
+    │   │               │   │   ├── gloo-net v0.6.0 (*)
+    │   │               │   │   ├── web-sys feature "AbortSignal" (*)
+    │   │               │   │   ├── web-sys feature "Blob"
+    │   │               │   │   │   └── web-sys v0.3.107 (*)
+    │   │               │   │   ├── web-sys feature "FormData"
+    │   │               │   │   │   └── web-sys v0.3.107 (*)
+    │   │               │   │   ├── web-sys feature "Headers"
+    │   │               │   │   │   └── web-sys v0.3.107 (*)
+    │   │               │   │   ├── web-sys feature "ObserverCallback"
+    │   │               │   │   │   └── web-sys v0.3.107 (*)
+    │   │               │   │   ├── web-sys feature "ReadableStream" (*)
+    │   │               │   │   ├── web-sys feature "ReferrerPolicy"
+    │   │               │   │   │   └── web-sys v0.3.107 (*)
+    │   │               │   │   ├── web-sys feature "Request"
+    │   │               │   │   │   └── web-sys v0.3.107 (*)
+    │   │               │   │   ├── web-sys feature "RequestCache"
+    │   │               │   │   │   └── web-sys v0.3.107 (*)
+    │   │               │   │   ├── web-sys feature "RequestCredentials"
+    │   │               │   │   │   └── web-sys v0.3.107 (*)
+    │   │               │   │   ├── web-sys feature "RequestInit"
+    │   │               │   │   │   └── web-sys v0.3.107 (*)
+    │   │               │   │   ├── web-sys feature "RequestMode"
+    │   │               │   │   │   └── web-sys v0.3.107 (*)
+    │   │               │   │   ├── web-sys feature "RequestRedirect"
+    │   │               │   │   │   └── web-sys v0.3.107 (*)
+    │   │               │   │   ├── web-sys feature "Response"
+    │   │               │   │   │   └── web-sys v0.3.107 (*)
+    │   │               │   │   ├── web-sys feature "ResponseInit"
+    │   │               │   │   │   └── web-sys v0.3.107 (*)
+    │   │               │   │   ├── web-sys feature "ResponseType"
+    │   │               │   │   │   └── web-sys v0.3.107 (*)
+    │   │               │   │   ├── web-sys feature "Url"
+    │   │               │   │   │   └── web-sys v0.3.107 (*)
+    │   │               │   │   └── web-sys feature "UrlSearchParams"
+    │   │               │   │       └── web-sys v0.3.107 (*)
+    │   │               │   ├── gloo-net feature "json"
+    │   │               │   │   ├── gloo-net v0.6.0 (*)
+    │   │               │   │   ├── gloo-net feature "serde"
+    │   │               │   │   │   └── gloo-net v0.6.0 (*)
+    │   │               │   │   ├── gloo-net feature "serde_json"
+    │   │               │   │   │   └── gloo-net v0.6.0 (*)
+    │   │               │   │   └── gloo-utils feature "serde"
+    │   │               │   │       └── gloo-utils v0.2.0 (*)
+    │   │               │   └── gloo-net feature "websocket"
+    │   │               │       ├── gloo-net v0.6.0 (*)
+    │   │               │       ├── web-sys feature "AddEventListenerOptions" (*)
+    │   │               │       ├── web-sys feature "BinaryType"
+    │   │               │       │   └── web-sys v0.3.107 (*)
+    │   │               │       ├── web-sys feature "Blob" (*)
+    │   │               │       ├── web-sys feature "CloseEvent"
+    │   │               │       │   ├── web-sys v0.3.107 (*)
+    │   │               │       │   └── web-sys feature "Event" (*)
+    │   │               │       ├── web-sys feature "CloseEventInit"
+    │   │               │       │   └── web-sys v0.3.107 (*)
+    │   │               │       ├── web-sys feature "ErrorEvent" (*)
+    │   │               │       ├── web-sys feature "FileReader"
+    │   │               │       │   ├── web-sys v0.3.107 (*)
+    │   │               │       │   └── web-sys feature "EventTarget" (*)
+    │   │               │       ├── web-sys feature "MessageEvent" (*)
+    │   │               │       ├── web-sys feature "ProgressEvent" (*)
+    │   │               │       ├── web-sys feature "WebSocket"
+    │   │               │       │   ├── web-sys v0.3.107 (*)
+    │   │               │       │   └── web-sys feature "EventTarget" (*)
+    │   │               │       ├── gloo-net feature "futures-channel" (*)
+    │   │               │       ├── gloo-net feature "futures-core" (*)
+    │   │               │       ├── gloo-net feature "futures-sink"
+    │   │               │       │   └── gloo-net v0.6.0 (*)
+    │   │               │       └── gloo-net feature "pin-project" (*)
+    │   │               ├── http feature "default" (*)
+    │   │               ├── serde_qs feature "default"
+    │   │               │   └── serde_qs v0.15.0
+    │   │               │       ├── thiserror feature "default" (*)
+    │   │               │       ├── serde feature "default" (*)
+    │   │               │       ├── serde feature "derive" (*)
+    │   │               │       └── percent-encoding feature "default"
+    │   │               │           ├── percent-encoding v2.3.2
+    │   │               │           └── percent-encoding feature "std"
+    │   │               │               ├── percent-encoding v2.3.2
+    │   │               │               └── percent-encoding feature "alloc"
+    │   │               │                   └── percent-encoding v2.3.2
+    │   │               ├── server_fn_macro_default feature "default"
+    │   │               │   └── server_fn_macro_default v0.8.6 (proc-macro)
+    │   │               │       ├── syn feature "default" (*)
+    │   │               │       └── server_fn_macro feature "default" (*)
+    │   │               ├── url feature "default"
+    │   │               │   ├── url v2.5.9
+    │   │               │   │   ├── percent-encoding feature "alloc" (*)
+    │   │               │   │   ├── form_urlencoded feature "alloc"
+    │   │               │   │   │   ├── form_urlencoded v1.2.3
+    │   │               │   │   │   │   └── percent-encoding v2.3.2
+    │   │               │   │   │   └── percent-encoding feature "alloc" (*)
+    │   │               │   │   ├── idna feature "alloc"
+    │   │               │   │   │   └── idna v1.1.0
+    │   │               │   │   │       ├── idna_adapter feature "default"
+    │   │               │   │   │       │   └── idna_adapter v1.2.2
+    │   │               │   │   │       │       ├── icu_normalizer v2.4.0
+    │   │               │   │   │       │       │   ├── icu_collections v2.4.0
+    │   │               │   │   │       │       │   │   ├── displaydoc v0.2.7 (proc-macro)
+    │   │               │   │   │       │       │   │   │   ├── proc-macro2 feature "default" (*)
+    │   │               │   │   │       │       │   │   │   ├── quote feature "default" (*)
+    │   │               │   │   │       │       │   │   │   └── syn feature "default" (*)
+    │   │               │   │   │       │       │   │   ├── utf8_iter v1.1.0
+    │   │               │   │   │       │       │   │   │   └── utf_types feature "default"
+    │   │               │   │   │       │       │   │   │       └── utf_types v1.0.0
+    │   │               │   │   │       │       │   │   ├── potential_utf feature "zerovec"
+    │   │               │   │   │       │       │   │   │   └── potential_utf v0.1.6
+    │   │               │   │   │       │       │   │   │       └── zerovec v0.11.9
+    │   │               │   │   │       │       │   │   │           ├── yoke v0.8.4
+    │   │               │   │   │       │       │   │   │           │   ├── stable_deref_trait v1.2.1
+    │   │               │   │   │       │       │   │   │           │   ├── yoke-derive v0.8.4 (proc-macro)
+    │   │               │   │   │       │       │   │   │           │   │   ├── proc-macro2 feature "default" (*)
+    │   │               │   │   │       │       │   │   │           │   │   ├── quote feature "default" (*)
+    │   │               │   │   │       │       │   │   │           │   │   ├── syn feature "default" (*)
+    │   │               │   │   │       │       │   │   │           │   │   ├── syn feature "fold"
+    │   │               │   │   │       │       │   │   │           │   │   │   └── syn v3.0.10 (*)
+    │   │               │   │   │       │       │   │   │           │   │   ├── syn feature "visit" (*)
+    │   │               │   │   │       │       │   │   │           │   │   └── synstructure feature "default"
+    │   │               │   │   │       │       │   │   │           │   │       ├── synstructure v0.14.0
+    │   │               │   │   │       │       │   │   │           │   │       │   ├── proc-macro2 v1.0.107 (*)
+    │   │               │   │   │       │       │   │   │           │   │       │   ├── quote v1.0.47 (*)
+    │   │               │   │   │       │       │   │   │           │   │       │   ├── syn feature "clone-impls" (*)
+    │   │               │   │   │       │       │   │   │           │   │       │   ├── syn feature "derive" (*)
+    │   │               │   │   │       │       │   │   │           │   │       │   ├── syn feature "extra-traits" (*)
+    │   │               │   │   │       │       │   │   │           │   │       │   ├── syn feature "parsing" (*)
+    │   │               │   │   │       │       │   │   │           │   │       │   ├── syn feature "printing" (*)
+    │   │               │   │   │       │       │   │   │           │   │       │   └── syn feature "visit" (*)
+    │   │               │   │   │       │       │   │   │           │   │       └── synstructure feature "proc-macro"
+    │   │               │   │   │       │       │   │   │           │   │           ├── synstructure v0.14.0 (*)
+    │   │               │   │   │       │       │   │   │           │   │           ├── proc-macro2 feature "proc-macro" (*)
+    │   │               │   │   │       │       │   │   │           │   │           ├── quote feature "proc-macro" (*)
+    │   │               │   │   │       │       │   │   │           │   │           └── syn feature "proc-macro" (*)
+    │   │               │   │   │       │       │   │   │           │   └── zerofrom v0.1.8
+    │   │               │   │   │       │       │   │   │           │       └── zerofrom-derive v0.1.8 (proc-macro)
+    │   │               │   │   │       │       │   │   │           │           ├── proc-macro2 feature "default" (*)
+    │   │               │   │   │       │       │   │   │           │           ├── quote feature "default" (*)
+    │   │               │   │   │       │       │   │   │           │           ├── syn feature "default" (*)
+    │   │               │   │   │       │       │   │   │           │           ├── syn feature "fold" (*)
+    │   │               │   │   │       │       │   │   │           │           ├── syn feature "visit" (*)
+    │   │               │   │   │       │       │   │   │           │           └── synstructure feature "default" (*)
+    │   │               │   │   │       │       │   │   │           ├── zerofrom v0.1.8 (*)
+    │   │               │   │   │       │       │   │   │           └── zerovec-derive v0.11.7 (proc-macro)
+    │   │               │   │   │       │       │   │   │               ├── proc-macro2 feature "default" (*)
+    │   │               │   │   │       │       │   │   │               ├── quote feature "default" (*)
+    │   │               │   │   │       │       │   │   │               ├── syn feature "default" (*)
+    │   │               │   │   │       │       │   │   │               └── syn feature "extra-traits" (*)
+    │   │               │   │   │       │       │   │   ├── zerovec feature "derive"
+    │   │               │   │   │       │       │   │   │   └── zerovec v0.11.9 (*)
+    │   │               │   │   │       │       │   │   ├── zerovec feature "yoke"
+    │   │               │   │   │       │       │   │   │   └── zerovec v0.11.9 (*)
+    │   │               │   │   │       │       │   │   ├── yoke feature "derive"
+    │   │               │   │   │       │       │   │   │   ├── yoke v0.8.4 (*)
+    │   │               │   │   │       │       │   │   │   ├── yoke feature "zerofrom"
+    │   │               │   │   │       │       │   │   │   │   └── yoke v0.8.4 (*)
+    │   │               │   │   │       │       │   │   │   └── zerofrom feature "derive"
+    │   │               │   │   │       │       │   │   │       └── zerofrom v0.1.8 (*)
+    │   │               │   │   │       │       │   │   └── zerofrom feature "derive" (*)
+    │   │               │   │   │       │       │   ├── icu_normalizer_data v2.4.0
+    │   │               │   │   │       │       │   ├── icu_provider v2.4.0
+    │   │               │   │   │       │       │   │   ├── displaydoc v0.2.7 (proc-macro) (*)
+    │   │               │   │   │       │       │   │   ├── icu_locale_core v2.4.0
+    │   │               │   │   │       │       │   │   │   ├── displaydoc v0.2.7 (proc-macro) (*)
+    │   │               │   │   │       │       │   │   │   ├── litemap v0.8.3
+    │   │               │   │   │       │       │   │   │   ├── tinystr v0.8.5
+    │   │               │   │   │       │       │   │   │   │   ├── displaydoc v0.2.7 (proc-macro) (*)
+    │   │               │   │   │       │       │   │   │   │   └── zerovec v0.11.9 (*)
+    │   │               │   │   │       │       │   │   │   ├── writeable v0.6.4
+    │   │               │   │   │       │       │   │   │   └── zerovec v0.11.9 (*)
+    │   │               │   │   │       │       │   │   ├── writeable v0.6.4
+    │   │               │   │   │       │       │   │   ├── zerotrie v0.2.5
+    │   │               │   │   │       │       │   │   │   ├── displaydoc v0.2.7 (proc-macro) (*)
+    │   │               │   │   │       │       │   │   │   ├── zerofrom v0.1.8 (*)
+    │   │               │   │   │       │       │   │   │   └── yoke feature "derive" (*)
+    │   │               │   │   │       │       │   │   ├── zerovec feature "derive" (*)
+    │   │               │   │   │       │       │   │   ├── yoke feature "derive" (*)
+    │   │               │   │   │       │       │   │   └── zerofrom feature "derive" (*)
+    │   │               │   │   │       │       │   ├── smallvec v1.16.6
+    │   │               │   │   │       │       │   └── zerovec v0.11.9 (*)
+    │   │               │   │   │       │       └── icu_properties v2.4.0
+    │   │               │   │   │       │           ├── displaydoc v0.2.7 (proc-macro) (*)
+    │   │               │   │   │       │           ├── icu_collections v2.4.0 (*)
+    │   │               │   │   │       │           ├── icu_properties_data v2.4.0
+    │   │               │   │   │       │           ├── icu_provider v2.4.0 (*)
+    │   │               │   │   │       │           ├── zerovec feature "derive" (*)
+    │   │               │   │   │       │           ├── zerovec feature "yoke" (*)
+    │   │               │   │   │       │           ├── icu_locale_core feature "zerovec"
+    │   │               │   │   │       │           │   ├── icu_locale_core v2.4.0 (*)
+    │   │               │   │   │       │           │   └── tinystr feature "zerovec"
+    │   │               │   │   │       │           │       └── tinystr v0.8.5 (*)
+    │   │               │   │   │       │           ├── zerotrie feature "yoke"
+    │   │               │   │   │       │           │   └── zerotrie v0.2.5 (*)
+    │   │               │   │   │       │           └── zerotrie feature "zerofrom"
+    │   │               │   │   │       │               └── zerotrie v0.2.5 (*)
+    │   │               │   │   │       ├── utf8_iter feature "default"
+    │   │               │   │   │       │   └── utf8_iter v1.1.0 (*)
+    │   │               │   │   │       ├── smallvec feature "const_generics"
+    │   │               │   │   │       │   └── smallvec v1.16.6
+    │   │               │   │   │       └── smallvec feature "default"
+    │   │               │   │   │           └── smallvec v1.16.6
+    │   │               │   │   └── idna feature "compiled_data"
+    │   │               │   │       ├── idna v1.1.0 (*)
+    │   │               │   │       └── idna_adapter feature "compiled_data"
+    │   │               │   │           ├── idna_adapter v1.2.2 (*)
+    │   │               │   │           ├── icu_normalizer feature "compiled_data"
+    │   │               │   │           │   ├── icu_normalizer v2.4.0 (*)
+    │   │               │   │           │   └── icu_provider feature "baked"
+    │   │               │   │           │       └── icu_provider v2.4.0 (*)
+    │   │               │   │           └── icu_properties feature "compiled_data"
+    │   │               │   │               ├── icu_properties v2.4.0 (*)
+    │   │               │   │               └── icu_provider feature "baked" (*)
+    │   │               │   └── url feature "std"
+    │   │               │       ├── url v2.5.9 (*)
+    │   │               │       ├── percent-encoding feature "std" (*)
+    │   │               │       ├── form_urlencoded feature "std"
+    │   │               │       │   ├── form_urlencoded v1.2.3 (*)
+    │   │               │       │   ├── percent-encoding feature "std" (*)
+    │   │               │       │   └── form_urlencoded feature "alloc" (*)
+    │   │               │       └── idna feature "std"
+    │   │               │           ├── idna v1.1.0 (*)
+    │   │               │           └── idna feature "alloc" (*)
+    │   │               ├── wasm-streams feature "default"
+    │   │               │   └── wasm-streams v0.5.0
+    │   │               │       ├── js-sys feature "default" (*)
+    │   │               │       ├── futures-util feature "default"
+    │   │               │       │   ├── futures-util v0.3.34 (*)
+    │   │               │       │   ├── futures-util feature "async-await" (*)
+    │   │               │       │   ├── futures-util feature "async-await-macro" (*)
+    │   │               │       │   └── futures-util feature "std" (*)
+    │   │               │       ├── futures-util feature "io" (*)
+    │   │               │       ├── futures-util feature "sink" (*)
+    │   │               │       ├── wasm-bindgen feature "default" (*)
+    │   │               │       ├── web-sys feature "AbortSignal" (*)
+    │   │               │       ├── web-sys feature "QueuingStrategy"
+    │   │               │       │   └── web-sys v0.3.107 (*)
+    │   │               │       ├── web-sys feature "ReadableByteStreamController"
+    │   │               │       │   └── web-sys v0.3.107 (*)
+    │   │               │       ├── web-sys feature "ReadableStream" (*)
+    │   │               │       ├── web-sys feature "ReadableStreamByobReader"
+    │   │               │       │   └── web-sys v0.3.107 (*)
+    │   │               │       ├── web-sys feature "ReadableStreamByobRequest"
+    │   │               │       │   └── web-sys v0.3.107 (*)
+    │   │               │       ├── web-sys feature "ReadableStreamDefaultController"
+    │   │               │       │   └── web-sys v0.3.107 (*)
+    │   │               │       ├── web-sys feature "ReadableStreamDefaultReader" (*)
+    │   │               │       ├── web-sys feature "ReadableStreamGetReaderOptions"
+    │   │               │       │   └── web-sys v0.3.107 (*)
+    │   │               │       ├── web-sys feature "ReadableStreamReadResult"
+    │   │               │       │   └── web-sys v0.3.107 (*)
+    │   │               │       ├── web-sys feature "ReadableStreamReaderMode"
+    │   │               │       │   └── web-sys v0.3.107 (*)
+    │   │               │       ├── web-sys feature "ReadableStreamType"
+    │   │               │       │   └── web-sys v0.3.107 (*)
+    │   │               │       ├── web-sys feature "ReadableWritablePair"
+    │   │               │       │   └── web-sys v0.3.107 (*)
+    │   │               │       ├── web-sys feature "StreamPipeOptions"
+    │   │               │       │   └── web-sys v0.3.107 (*)
+    │   │               │       ├── web-sys feature "TransformStream"
+    │   │               │       │   └── web-sys v0.3.107 (*)
+    │   │               │       ├── web-sys feature "TransformStreamDefaultController"
+    │   │               │       │   └── web-sys v0.3.107 (*)
+    │   │               │       ├── web-sys feature "Transformer"
+    │   │               │       │   └── web-sys v0.3.107 (*)
+    │   │               │       ├── web-sys feature "UnderlyingSink"
+    │   │               │       │   └── web-sys v0.3.107 (*)
+    │   │               │       ├── web-sys feature "UnderlyingSource"
+    │   │               │       │   └── web-sys v0.3.107 (*)
+    │   │               │       ├── web-sys feature "WritableStream"
+    │   │               │       │   └── web-sys v0.3.107 (*)
+    │   │               │       ├── web-sys feature "WritableStreamDefaultController"
+    │   │               │       │   └── web-sys v0.3.107 (*)
+    │   │               │       ├── web-sys feature "WritableStreamDefaultWriter"
+    │   │               │       │   └── web-sys v0.3.107 (*)
+    │   │               │       ├── web-sys feature "default" (*)
+    │   │               │       └── wasm-bindgen-futures feature "default" (*)
+    │   │               ├── xxhash-rust feature "const_xxh64"
+    │   │               │   └── xxhash-rust v0.8.21
+    │   │               └── xxhash-rust feature "default"
+    │   │                   └── xxhash-rust v0.8.21
+    │   │               [build-dependencies]
+    │   │               └── rustc_version feature "default" (*)
+    │   ├── leptos_server feature "tachys"
+    │   │   └── leptos_server v0.8.8 (*)
+    │   ├── serde_json feature "default" (*)
+    │   ├── server_fn feature "browser"
+    │   │   └── server_fn v0.8.13 (*)
+    │   ├── server_fn feature "default" (*)
+    │   ├── server_fn feature "form-redirects"
+    │   │   └── server_fn v0.8.13 (*)
+    │   ├── serde_qs feature "default" (*)
+    │   └── wasm_split_helpers feature "default"
+    │       └── wasm_split_helpers v0.2.3
+    │           ├── async-once-cell feature "default"
+    │           │   └── async-once-cell v0.5.4
+    │           └── wasm_split_macros feature "default"
+    │               └── wasm_split_macros v0.2.2 (proc-macro)
+    │                   ├── quote feature "default" (*)
+    │                   ├── syn feature "default" (*)
+    │                   ├── syn feature "full" (*)
+    │                   ├── base16 feature "default"
+    │                   │   ├── base16 v0.2.1
+    │                   │   └── base16 feature "std"
+    │                   │       ├── base16 v0.2.1
+    │                   │       └── base16 feature "alloc"
+    │                   │           └── base16 v0.2.1
+    │                   └── sha2 feature "default"
+    │                       ├── sha2 v0.10.9
+    │                       │   ├── cfg-if feature "default" (*)
+    │                       │   ├── cpufeatures feature "default"
+    │                       │   │   └── cpufeatures v0.2.17
+    │                       │   └── digest feature "default"
+    │                       │       ├── digest v0.10.7
+    │                       │       │   ├── block-buffer feature "default"
+    │                       │       │   │   └── block-buffer v0.10.4
+    │                       │       │   │       └── generic-array feature "default"
+    │                       │       │   │           └── generic-array v0.14.7
+    │                       │       │   │               └── typenum feature "default"
+    │                       │       │   │                   └── typenum v1.20.1
+    │                       │       │   │               [build-dependencies]
+    │                       │       │   │               └── version_check feature "default" (*)
+    │                       │       │   └── crypto-common feature "default"
+    │                       │       │       └── crypto-common v0.1.7
+    │                       │       │           ├── generic-array feature "default" (*)
+    │                       │       │           ├── generic-array feature "more_lengths"
+    │                       │       │           │   └── generic-array v0.14.7 (*)
+    │                       │       │           └── typenum feature "default" (*)
+    │                       │       └── digest feature "core-api"
+    │                       │           ├── digest v0.10.7 (*)
+    │                       │           └── digest feature "block-buffer"
+    │                       │               └── digest v0.10.7 (*)
+    │                       └── sha2 feature "std"
+    │                           ├── sha2 v0.10.9 (*)
+    │                           └── digest feature "std"
+    │                               ├── digest v0.10.7 (*)
+    │                               ├── digest feature "alloc"
+    │                               │   └── digest v0.10.7 (*)
+    │                               └── crypto-common feature "std"
+    │                                   └── crypto-common v0.1.7 (*)
+    │   [build-dependencies]
+    │   └── rustc_version feature "default" (*)
+    ├── reactive_graph feature "effects"
+    │   └── reactive_graph v0.2.16 (*)
+    └── leptos_macro feature "csr"
+        └── leptos_macro v0.8.20 (proc-macro) (*)

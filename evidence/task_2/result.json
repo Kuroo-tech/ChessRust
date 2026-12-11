@@ -1,0 +1,1022 @@
+{
+  "schema_version": 1,
+  "spec_id": "chessrust",
+  "task_id": 2,
+  "prerequisite_evidence": [
+    {
+      "task_id": 1,
+      "path": "evidence/task_1/result.json",
+      "sha256": "d73a23e059f3c62e91f5d5ce4f801cbfdd1dfd1fd403e81ae89296abd802381c"
+    }
+  ],
+  "source_identity": {
+    "git_commit": null,
+    "tree_sha256": "04c366ff4c0b0c7bff35b9a0ff3a33e79a2aa5e87241f9a73d1f208c7cf5f2b9",
+    "diff_sha256": null,
+    "spec_sha256": "dc81e638a158adcbe3f5b42223bd6306f7b90a347c31c7ff7fea48e02bc0f8a9",
+    "scope_sha256": "ce96dfb39032465320abed189f8ef1de4c5176f185752a7608f6226015a993d1",
+    "scope_paths": [
+      ".github/workflows/task1.yml",
+      ".gitignore",
+      "AGENTS.md",
+      "CONTRACTS/01-product.md",
+      "CONTRACTS/02-architecture.md",
+      "CONTRACTS/03-chess-rules.md",
+      "CONTRACTS/04-unified-elo.md",
+      "CONTRACTS/05-engine.md",
+      "CONTRACTS/06-review-training.md",
+      "CONTRACTS/07-gameplay-ux.md",
+      "CONTRACTS/08-storage.md",
+      "CONTRACTS/09-universe-study.md",
+      "CONTRACTS/10-online-private.md",
+      "CONTRACTS/11-runtime-distribution.md",
+      "CONTRACTS/12-quality-release.md",
+      "Cargo.lock",
+      "Cargo.toml",
+      "SCHEMAS/README.md",
+      "SCHEMAS/export-bundle.v1.schema.json",
+      "SCHEMAS/match-receipt.v1.schema.json",
+      "SCHEMAS/online-protocol.v1.schema.json",
+      "SCHEMAS/signed-envelope.v1.schema.json",
+      "SCHEMAS/task-manifest.schema.json",
+      "SCHEMAS/task-result.v1.schema.json",
+      "SCHEMAS/worker-protocol.v1.schema.json",
+      "TASKS/tasks_1.md",
+      "TASKS/tasks_10.md",
+      "TASKS/tasks_11.md",
+      "TASKS/tasks_12.md",
+      "TASKS/tasks_13.md",
+      "TASKS/tasks_14.md",
+      "TASKS/tasks_15.md",
+      "TASKS/tasks_16.md",
+      "TASKS/tasks_17.md",
+      "TASKS/tasks_18.md",
+      "TASKS/tasks_19.md",
+      "TASKS/tasks_2.md",
+      "TASKS/tasks_20.md",
+      "TASKS/tasks_21.md",
+      "TASKS/tasks_22.md",
+      "TASKS/tasks_23.md",
+      "TASKS/tasks_24.md",
+      "TASKS/tasks_25.md",
+      "TASKS/tasks_26.md",
+      "TASKS/tasks_27.md",
+      "TASKS/tasks_28.md",
+      "TASKS/tasks_29.md",
+      "TASKS/tasks_3.md",
+      "TASKS/tasks_30.md",
+      "TASKS/tasks_4.md",
+      "TASKS/tasks_5.md",
+      "TASKS/tasks_6.md",
+      "TASKS/tasks_7.md",
+      "TASKS/tasks_8.md",
+      "TASKS/tasks_9.md",
+      "TASKS/tasks_manifest.json",
+      "TASKS/tasks_roadmap.md",
+      "Trunk.toml",
+      "crates/chess-bot/Cargo.toml",
+      "crates/chess-bot/examples/task2_parity.rs",
+      "crates/chess-bot/src/bin/task1-worker.rs",
+      "crates/chess-bot/src/lib.rs",
+      "crates/chess-connect/Cargo.toml",
+      "crates/chess-connect/src/lib.rs",
+      "crates/chess-core/Cargo.toml",
+      "crates/chess-core/src/adjudication.rs",
+      "crates/chess-core/src/game.rs",
+      "crates/chess-core/src/lib.rs",
+      "crates/chess-core/src/position.rs",
+      "crates/chess-core/tests/standard.rs",
+      "crates/chess-server/Cargo.toml",
+      "crates/chess-server/src/main.rs",
+      "crates/chess-server/tests/postgres.rs",
+      "crates/chess-store/Cargo.toml",
+      "crates/chess-store/src/lib.rs",
+      "crates/chess-store/src/native.rs",
+      "crates/chess-store/src/web.rs",
+      "crates/chess-store/tests/process_kill.rs",
+      "crates/chess-ui/Cargo.toml",
+      "crates/chess-ui/src/main.rs",
+      "crates/chess-ui/src/web.rs",
+      "docs.md",
+      "docs/purity-exceptions.md",
+      "docs/task-1-adr.md",
+      "docs/task-1-reproduction.md",
+      "index.html",
+      "rust-toolchain.toml",
+      "scripts/task1-ablation.sh",
+      "scripts/task1-browser.py",
+      "scripts/task1-bundles.mjs",
+      "scripts/task1-deps.py",
+      "scripts/task1-diff.py",
+      "scripts/task1-env.sh",
+      "scripts/task1-evidence.py",
+      "scripts/task1-gates.sh",
+      "scripts/task1-postgres.sh",
+      "scripts/task1-purity.py",
+      "scripts/task1-record.py",
+      "scripts/task1-server.py",
+      "scripts/task2-evidence.py",
+      "scripts/task2-parity.py",
+      "scripts/task2-reference.py",
+      "src-tauri/Cargo.lock",
+      "src-tauri/Cargo.toml",
+      "src-tauri/build.rs",
+      "src-tauri/capabilities/task1-local.json",
+      "src-tauri/icons/icon.png",
+      "src-tauri/src/lib.rs",
+      "src-tauri/src/main.rs",
+      "src-tauri/tauri.conf.json",
+      "tools/README.md",
+      "tools/check_spec.py"
+    ]
+  },
+  "status": "verified-local",
+  "commands": [
+    {
+      "command": "cargo audit --file Cargo.lock --json --no-fetch",
+      "exit_code": 0,
+      "duration_ms": 736,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_2/logs/audit.log",
+      "reason": ""
+    },
+    {
+      "command": "python3 scripts/task1-browser.py --dist target/task2-dist --samples 3",
+      "exit_code": 0,
+      "duration_ms": 3494,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_2/logs/browser-regression.log",
+      "reason": ""
+    },
+    {
+      "command": "node scripts/task1-bundles.mjs target/task2-dist",
+      "exit_code": 0,
+      "duration_ms": 2189,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_2/logs/bundle.log",
+      "reason": ""
+    },
+    {
+      "command": "cargo check --workspace --all-targets --locked",
+      "exit_code": 0,
+      "duration_ms": 1124,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_2/logs/check.log",
+      "reason": ""
+    },
+    {
+      "command": "cargo clippy --workspace --all-targets --locked -- -D warnings",
+      "exit_code": 0,
+      "duration_ms": 848,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_2/logs/clippy.log",
+      "reason": ""
+    },
+    {
+      "command": "python3 scripts/task1-diff.py",
+      "exit_code": 0,
+      "duration_ms": 141,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_2/logs/diff.log",
+      "reason": ""
+    },
+    {
+      "command": "bash -c 'uname -srmo; rustc -Vv; cargo -V; node --version; chromium --version; trunk --version; lscpu | sed -n \"1,21p\"; nproc'",
+      "exit_code": 0,
+      "duration_ms": 732,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_2/logs/environment.log",
+      "reason": ""
+    },
+    {
+      "command": "python3 scripts/task1-diff.py",
+      "exit_code": 0,
+      "duration_ms": 92,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_2/logs/final-diff.log",
+      "reason": ""
+    },
+    {
+      "command": "cargo fmt --all -- --check",
+      "exit_code": 0,
+      "duration_ms": 113,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_2/logs/fmt.log",
+      "reason": ""
+    },
+    {
+      "command": "cargo test --workspace --features chess-core/pgn-spike,chess-store/native,chess-server/postgres-spike --locked --offline",
+      "exit_code": 0,
+      "duration_ms": 438,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_2/logs/offline-tests.log",
+      "reason": ""
+    },
+    {
+      "command": "/workspace/.chessrust-tools/cache/trunk/wasm-bindgen-0.2.130/wasm-bindgen --target web --out-dir target/task2-parity /workspace/ChessRust/target/task2-release-build/wasm32-unknown-unknown/release/examples/task2_parity.wasm",
+      "exit_code": 0,
+      "duration_ms": 46,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_2/logs/parity-bindings.log",
+      "reason": ""
+    },
+    {
+      "command": "cargo build --release --locked -p chess-bot --example task2_parity",
+      "exit_code": 0,
+      "duration_ms": 5877,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_2/logs/parity-build-native.log",
+      "reason": ""
+    },
+    {
+      "command": "cargo build --release --locked -p chess-bot --example task2_parity --features web-worker --target wasm32-unknown-unknown",
+      "exit_code": 0,
+      "duration_ms": 2159,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_2/logs/parity-build-wasm.log",
+      "reason": ""
+    },
+    {
+      "command": "python3 scripts/task2-parity.py /workspace/ChessRust/target/task2-release-build/release/examples/task2_parity target/task2-parity",
+      "exit_code": 0,
+      "duration_ms": 1074,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_2/logs/parity.log",
+      "reason": ""
+    },
+    {
+      "command": "/workspace/ChessRust/target/task2-release-build/release/examples/task2_parity --benchmark",
+      "exit_code": 0,
+      "duration_ms": 84,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_2/logs/perft-timing.log",
+      "reason": ""
+    },
+    {
+      "command": "python3 scripts/task2-evidence.py prerequisite",
+      "exit_code": 0,
+      "duration_ms": 180,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_2/logs/prerequisite-integrity.log",
+      "reason": ""
+    },
+    {
+      "command": "bash scripts/task1-gates.sh",
+      "exit_code": 0,
+      "duration_ms": 40421,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_2/logs/profile-gates.log",
+      "reason": ""
+    },
+    {
+      "command": "python3 scripts/task1-purity.py",
+      "exit_code": 0,
+      "duration_ms": 30,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_2/logs/purity.log",
+      "reason": ""
+    },
+    {
+      "command": "python3 scripts/task2-reference.py /workspace/ChessRust/target/task2-release-build/release/examples/task2_parity",
+      "exit_code": 0,
+      "duration_ms": 1428,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_2/logs/reference.log",
+      "reason": ""
+    },
+    {
+      "command": "cargo fmt --manifest-path src-tauri/Cargo.toml -- --check",
+      "exit_code": 0,
+      "duration_ms": 51,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_2/logs/shell-fmt.log",
+      "reason": ""
+    },
+    {
+      "command": "python3 tools/check_spec.py",
+      "exit_code": 0,
+      "duration_ms": 600,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_2/logs/spec.log",
+      "reason": ""
+    },
+    {
+      "command": "cargo test -p chess-core --locked --test standard -- --nocapture",
+      "exit_code": 0,
+      "duration_ms": 280,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_2/logs/standard.log",
+      "reason": ""
+    },
+    {
+      "command": "cargo test -p chess-core --features pgn-spike --locked --lib",
+      "exit_code": 0,
+      "duration_ms": 2968,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_2/logs/task1-smoke.log",
+      "reason": ""
+    },
+    {
+      "command": "cargo test --workspace --locked",
+      "exit_code": 0,
+      "duration_ms": 5806,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_2/logs/test.log",
+      "reason": ""
+    },
+    {
+      "command": "trunk build --release --locked --dist target/task2-dist",
+      "exit_code": 0,
+      "duration_ms": 1359,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_2/logs/trunk.log",
+      "reason": ""
+    },
+    {
+      "command": "cargo check -p chess-core -p chess-bot -p chess-store -p chess-connect -p chess-ui --target wasm32-unknown-unknown --locked",
+      "exit_code": 0,
+      "duration_ms": 1317,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_2/logs/wasm-check.log",
+      "reason": ""
+    },
+    {
+      "command": "bash -ec 'cargo tree -p chess-core --target x86_64-unknown-linux-gnu --locked -e normal,build; cargo tree -p chess-core --target wasm32-unknown-unknown --locked -e normal,build; cargo metadata --locked --no-deps --format-version 1'",
+      "exit_code": 0,
+      "duration_ms": 144,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_2/logs/wasm-feature-tree.log",
+      "reason": ""
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "02-A",
+      "status": "pass",
+      "reason": "Golden Perft, independently compared move generation, Standard castling, promotion, en passant and notation.",
+      "evidence_paths": [
+        "evidence/task_2/logs/standard.log",
+        "evidence/task_2/logs/reference.log",
+        "evidence/task_2/logs/perft-timing.log"
+      ]
+    },
+    {
+      "id": "02-B",
+      "status": "pass",
+      "reason": "Terminal state, draw claims, automatic draws, injected clocks, no-mate and uncertain flags, and failed-command atomicity.",
+      "evidence_paths": [
+        "evidence/task_2/logs/standard.log"
+      ]
+    },
+    {
+      "id": "02-C",
+      "status": "pass",
+      "reason": "Seeded legal replay, FEN/SAN/UCI, counters, repetition, stale revisions and bounded malformed input.",
+      "evidence_paths": [
+        "evidence/task_2/logs/standard.log",
+        "evidence/task_2/logs/reference.log"
+      ]
+    },
+    {
+      "id": "02-D",
+      "status": "pass",
+      "reason": "Identical native and Chromium WASM traces, independent test-only reference and locked pure core graph.",
+      "evidence_paths": [
+        "evidence/task_2/logs/parity.log",
+        "evidence/task_2/logs/reference.log",
+        "evidence/task_2/logs/purity.log",
+        "evidence/task_2/logs/wasm-feature-tree.log"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "standard-legality",
+      "tier": "Core",
+      "reason": "Golden Perft, independently compared move generation, Standard castling, promotion, en passant and notation.",
+      "evidence_paths": [
+        "evidence/task_2/logs/standard.log",
+        "evidence/task_2/logs/reference.log",
+        "evidence/task_2/logs/perft-timing.log"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "standard-game-and-clock",
+      "tier": "Core",
+      "reason": "Terminal state, draw claims, automatic draws, injected clocks, no-mate and uncertain flags, and failed-command atomicity.",
+      "evidence_paths": [
+        "evidence/task_2/logs/standard.log"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "validated-standard-notation",
+      "tier": "Core",
+      "reason": "Seeded legal replay, FEN/SAN/UCI, counters, repetition, stale revisions and bounded malformed input.",
+      "evidence_paths": [
+        "evidence/task_2/logs/standard.log",
+        "evidence/task_2/logs/reference.log"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "native-browser-rules-parity",
+      "tier": "Core",
+      "reason": "Identical native and Chromium WASM traces, independent test-only reference and locked pure core graph.",
+      "evidence_paths": [
+        "evidence/task_2/logs/parity.log",
+        "evidence/task_2/logs/reference.log",
+        "evidence/task_2/logs/purity.log",
+        "evidence/task_2/logs/wasm-feature-tree.log"
+      ],
+      "status": "verified"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "evidence/task_2/logs/audit.command",
+      "sha256": "c88ac347290a1a8d17f6c1b2b5437a42c5b8c041042166556ee4f040b1eb4ebb",
+      "bytes": 249
+    },
+    {
+      "path": "evidence/task_2/logs/audit.log",
+      "sha256": "0ef874ccdf089f970995bba76a164ccc409f6254aadda2e4e408e19cfee5fd1c",
+      "bytes": 1732
+    },
+    {
+      "path": "evidence/task_2/logs/browser-regression.command",
+      "sha256": "c99c3d0454817eb3a7fde97470a0fea07af7ed9d7497e598ce97209939bd5db3",
+      "bytes": 285
+    },
+    {
+      "path": "evidence/task_2/logs/browser-regression.log",
+      "sha256": "ed307c82c5f9fe10e10f78f6b61cdcbde359497db89d1824e01388b5aff50f55",
+      "bytes": 1108
+    },
+    {
+      "path": "evidence/task_2/logs/bundle.command",
+      "sha256": "5ad934a3d606f23651cccbc114992d3f33912d85cff83787e366006e3d9e5ca3",
+      "bytes": 252
+    },
+    {
+      "path": "evidence/task_2/logs/bundle.log",
+      "sha256": "6c57aa3e202c705d9b4847d9f49e4106ae26dd01fafec934614d15b3026bdbc5",
+      "bytes": 1673
+    },
+    {
+      "path": "evidence/task_2/logs/check.command",
+      "sha256": "d415ddc087bc223bdf07f9113732993ca5f38573563e87c39427f768c98ec25c",
+      "bytes": 249
+    },
+    {
+      "path": "evidence/task_2/logs/check.log",
+      "sha256": "8eec7213931d426e3ba641e427db3939153625ce28f5842005c02dae97a63de4",
+      "bytes": 889
+    },
+    {
+      "path": "evidence/task_2/logs/clippy.command",
+      "sha256": "9fb2a3040f043bbd896a5efd51a50b68dcf11d2dbd8b68bda10dea12dfbcd9a3",
+      "bytes": 265
+    },
+    {
+      "path": "evidence/task_2/logs/clippy.log",
+      "sha256": "03a14ea91e8847f7faa8c7f17d714fb609c31cbacb8409456855dfd6093e027c",
+      "bytes": 681
+    },
+    {
+      "path": "evidence/task_2/logs/diff.command",
+      "sha256": "8dca7ba710fee5e0539d25ec63726d5df48862699f58f2851b0d755e62df9478",
+      "bytes": 230
+    },
+    {
+      "path": "evidence/task_2/logs/diff.log",
+      "sha256": "fdb6c2251b9d6427faa35919e3b3c28f2bc1b62d68f089658e8e3677fcaefdf1",
+      "bytes": 75
+    },
+    {
+      "path": "evidence/task_2/logs/environment.command",
+      "sha256": "7318e090d3641fb0f5f55ad39b9575231b1d1f2b94d12845056201be6e7bd3e7",
+      "bytes": 336
+    },
+    {
+      "path": "evidence/task_2/logs/environment.log",
+      "sha256": "4bc0201ce64ab8d32912cecae8c01883aea840c3f90ce473079f091456a5fc62",
+      "bytes": 2322
+    },
+    {
+      "path": "evidence/task_2/logs/final-diff.command",
+      "sha256": "39098111374f956409a737411de6a6460b733081cf84e2574e8e7c7fea5e59dd",
+      "bytes": 235
+    },
+    {
+      "path": "evidence/task_2/logs/final-diff.log",
+      "sha256": "fdb6c2251b9d6427faa35919e3b3c28f2bc1b62d68f089658e8e3677fcaefdf1",
+      "bytes": 75
+    },
+    {
+      "path": "evidence/task_2/logs/fmt.command",
+      "sha256": "91d61183333fc4a415e08c783da3f4ed85ad1df80266c56a6ad3078b211d8df6",
+      "bytes": 226
+    },
+    {
+      "path": "evidence/task_2/logs/fmt.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/task_2/logs/offline-tests.command",
+      "sha256": "c24d3893736366de9b5c39faa8967a0cb0236e9901dffafc39fae2e9a6ff9cb7",
+      "bytes": 330
+    },
+    {
+      "path": "evidence/task_2/logs/offline-tests.log",
+      "sha256": "d93b883e4d1e55401e7402fda2389e38df541468e00f25e872588d6f04536625",
+      "bytes": 3728
+    },
+    {
+      "path": "evidence/task_2/logs/parity-bindings.command",
+      "sha256": "ce3743149a33e559004c191532d1d95d2cf66acd035cdab93795fc6a91ae4097",
+      "bytes": 433
+    },
+    {
+      "path": "evidence/task_2/logs/parity-bindings.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/task_2/logs/parity-build-native.command",
+      "sha256": "a89cd15246917d2c27b337506c2a86df08ef7828f55f3287b5801f1574ac887c",
+      "bytes": 283
+    },
+    {
+      "path": "evidence/task_2/logs/parity-build-native.log",
+      "sha256": "6e58efe1046028d4abaf3297e04173e90149fb84feb5b2b7a49a12179cf7090a",
+      "bytes": 256
+    },
+    {
+      "path": "evidence/task_2/logs/parity-build-wasm.command",
+      "sha256": "7fb63f24c70787c71d728bae77896b92e037fba230b3d4711bdb4cfd59142da8",
+      "bytes": 335
+    },
+    {
+      "path": "evidence/task_2/logs/parity-build-wasm.log",
+      "sha256": "9b0a43a1bd6c096ce7a09eb870af66b5341b04757e507c5f60bf69d55187d497",
+      "bytes": 204
+    },
+    {
+      "path": "evidence/task_2/logs/parity.command",
+      "sha256": "7e26bfc9dd4891a26341e36a40eb1e143d6db5b65d7ed05f01ab57d542faf8ad",
+      "bytes": 333
+    },
+    {
+      "path": "evidence/task_2/logs/parity.log",
+      "sha256": "7fc2d521748a14fd6d05b06bd13472d6d6e3185cdf3a5118c5747e40fec5fc02",
+      "bytes": 4963
+    },
+    {
+      "path": "evidence/task_2/logs/perft-timing.command",
+      "sha256": "8442d866f588e1cd1c8c0cb8a5e30a8ee4935726a886590431edb13b4f5439d4",
+      "bytes": 297
+    },
+    {
+      "path": "evidence/task_2/logs/perft-timing.log",
+      "sha256": "67a6be5c37004bda98fba60e18a257a31f21ddfd200255667dd5c5e73cacd304",
+      "bytes": 1662
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/browser-regression.command",
+      "sha256": "58f563db886f7d6484c84a4817f9b05d4b25647192a8ee9f2850f77b8236b7e7",
+      "bytes": 285
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/browser-regression.log",
+      "sha256": "614db47d8f4d2fe3baf74b16797d61d722d0e2c3c7e60fa7d2a4a679b0c92954",
+      "bytes": 1109
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/bundle.command",
+      "sha256": "9cb0fdf37c1449d695f8c742de509c0d4ad051650f0a5d9cfc9438bdc23a7b42",
+      "bytes": 252
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/bundle.log",
+      "sha256": "6c57aa3e202c705d9b4847d9f49e4106ae26dd01fafec934614d15b3026bdbc5",
+      "bytes": 1673
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/check.command",
+      "sha256": "4e0b2c23e18f2b9e602837a53ee87eed827f5d759dd467300d9f1e64bea5a358",
+      "bytes": 250
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/check.log",
+      "sha256": "9d13ec080c7ce0d33e6aceb5a0d851a7eaee428e5907004883d61c926c94c65f",
+      "bytes": 6267
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/clippy.command",
+      "sha256": "78a189e4cefbd90690ab1e6f45c8bd50f49e73b1196a242595eafc2c3dcda0ed",
+      "bytes": 265
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/clippy.log",
+      "sha256": "88f18d457c651906ca523ab57a0a757ad349ff2bbfc43639ac08ebe9311d4e59",
+      "bytes": 827
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/diff.command",
+      "sha256": "833278eb054a99dea9122a7b0298d86dc41782b89f1222800795143fe456fe32",
+      "bytes": 230
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/diff.log",
+      "sha256": "fdb6c2251b9d6427faa35919e3b3c28f2bc1b62d68f089658e8e3677fcaefdf1",
+      "bytes": 75
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/fmt.command",
+      "sha256": "4150373603ee87fdd5852bca179ff821ce088b73c016e4a4199748f7a95500b8",
+      "bytes": 225
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/fmt.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/parity-bindings.command",
+      "sha256": "a7da29037f19edc4f58844e5dcd14b34a2b1844829255a84a2149249ae967b15",
+      "bytes": 434
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/parity-bindings.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/parity-build-native.command",
+      "sha256": "01900e9cbde65c66d6c3a2736e96e302ee41c6d09ae5a3e3e8f5ab51f272a60d",
+      "bytes": 284
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/parity-build-native.log",
+      "sha256": "2ff0c4289eb44330a4f9fcd6e888cf166847340fea0eae0c41359f1012ae8097",
+      "bytes": 429
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/parity-build-wasm.command",
+      "sha256": "ef0b353d348984566dab729f556930d8ea5b7a2df819dcb84f2dc145801294e0",
+      "bytes": 336
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/parity-build-wasm.log",
+      "sha256": "50625319d2812f3f505c4de56d23602398e471c19771d71808554420a821e020",
+      "bytes": 875
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/parity.command",
+      "sha256": "8531844da2287928515c6ddeb9b90126a3abe4e79e20dca61796190d36e61819",
+      "bytes": 333
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/parity.log",
+      "sha256": "245810b0c6ea86492b0f2fc1f5fd7c00e8dcd047f5aa080b76e554768dd96ba7",
+      "bytes": 4985
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/perft-timing.command",
+      "sha256": "e3b02916e88d21d8957d5f5ab246dbcf2b503262ca61aa90efa752acce5fc561",
+      "bytes": 298
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/perft-timing.log",
+      "sha256": "ad244edf1acefdeff0d9a22f6bd83e4bdff50f59753298d1e1b5bb3e20c547d5",
+      "bytes": 1668
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/purity.command",
+      "sha256": "f4f39663bca2d1866d291bd80633e32acb1a0f7e284b083c544d56a79c57fb9e",
+      "bytes": 233
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/purity.log",
+      "sha256": "83d0ba7cd700a0179a1720af8503464ddc7c11ad8f1ade0023dd5b7a01feda02",
+      "bytes": 259
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/reference.command",
+      "sha256": "4c78c6f7596c03c4ccbabb51771849cb42697e620948e647546281321480b736",
+      "bytes": 319
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/reference.log",
+      "sha256": "d25d560522da9b2f8e74159b86b44c10c98e80b196f9783b7655ac53c8758a1c",
+      "bytes": 516
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/shell-fmt.command",
+      "sha256": "8e9fed61e3cbe6b0bc62ee23462ab2079a30308db301b4cd74012428f9fd772f",
+      "bytes": 262
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/shell-fmt.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/spec.command",
+      "sha256": "f3827117c69958d053bf3b29d87c7a4562091b3bc4f2b61dbdd34de3ea8f9cb9",
+      "bytes": 228
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/spec.log",
+      "sha256": "41c2f8fc03998dda5426262f4b9a5e659bcae272b34ee8df460e3ea626ecd68f",
+      "bytes": 300
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/test.command",
+      "sha256": "06da75df9c1c25754e2f566b96c7cd859689ba9395d09502692c918d5ce434e4",
+      "bytes": 255
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/test.log",
+      "sha256": "39d5a17c2ea8e574011d7018f3bd69a8d8003a05f41140dc1a29b0ef55b74391",
+      "bytes": 6523
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/trunk.command",
+      "sha256": "35ee085e047a97cefcbed57c0fce7217c4c2a8a3e087c16fdd77b3d11149dc25",
+      "bytes": 259
+    },
+    {
+      "path": "evidence/task_2/logs/pre-final/trunk.log",
+      "sha256": "ad788f388ceec644c67341972bd523f94af299eff6f3fa0e8761c6e6675e9e52",
+      "bytes": 7238
+    },
+    {
+      "path": "evidence/task_2/logs/prerequisite-integrity.command",
+      "sha256": "c0e9ceaf3e6152a925317f1c97d3c4007eba18c1eb5c2d7e97a2922ba610ebf5",
+      "bytes": 265
+    },
+    {
+      "path": "evidence/task_2/logs/prerequisite-integrity.log",
+      "sha256": "0020318df2d08806fd48e341ea56439ae2b785c925eebfa0656445317130db7c",
+      "bytes": 469
+    },
+    {
+      "path": "evidence/task_2/logs/prerequisite.log",
+      "sha256": "aa81fcf7df51e9ea8b6926a681d3229027271a6a15b6d8b8fc590e61684e92ed",
+      "bytes": 323
+    },
+    {
+      "path": "evidence/task_2/logs/profile-gates.command",
+      "sha256": "262f2d9b3a0f0644d0b2497eed9bf73543f3352138cb7d28c6b68050ab297acd",
+      "bytes": 239
+    },
+    {
+      "path": "evidence/task_2/logs/profile-gates.log",
+      "sha256": "077029e857e317698a395fce0f0ed5389d81301bcfcfcfd37fc56d57292f7351",
+      "bytes": 11575
+    },
+    {
+      "path": "evidence/task_2/logs/purity.command",
+      "sha256": "54c7af561867c63cbbfbd9a4fb2ea5eba609751c6785df68cce3e801f6b188c2",
+      "bytes": 233
+    },
+    {
+      "path": "evidence/task_2/logs/purity.log",
+      "sha256": "83d0ba7cd700a0179a1720af8503464ddc7c11ad8f1ade0023dd5b7a01feda02",
+      "bytes": 259
+    },
+    {
+      "path": "evidence/task_2/logs/reference.command",
+      "sha256": "b947fd2420d73b3899671f3b62b9f3689dec8dc39188cdb2774e68809b787fda",
+      "bytes": 319
+    },
+    {
+      "path": "evidence/task_2/logs/reference.log",
+      "sha256": "d25d560522da9b2f8e74159b86b44c10c98e80b196f9783b7655ac53c8758a1c",
+      "bytes": 516
+    },
+    {
+      "path": "evidence/task_2/logs/shell-fmt.command",
+      "sha256": "a280ffffaaf9d1d6df57c4bdfa52ca5f244a1f3fa2e242bc126e561dcae3d3f3",
+      "bytes": 262
+    },
+    {
+      "path": "evidence/task_2/logs/shell-fmt.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/task_2/logs/spec.command",
+      "sha256": "7a68a5755884bcd4d8065787175440f8fc38e8903b94db0428d639009610bf28",
+      "bytes": 228
+    },
+    {
+      "path": "evidence/task_2/logs/spec.log",
+      "sha256": "41c2f8fc03998dda5426262f4b9a5e659bcae272b34ee8df460e3ea626ecd68f",
+      "bytes": 300
+    },
+    {
+      "path": "evidence/task_2/logs/standard.command",
+      "sha256": "6e44c0027763638be26589c78b9d9da09ce87c49589c96c6b23163a739cc0dd8",
+      "bytes": 269
+    },
+    {
+      "path": "evidence/task_2/logs/standard.log",
+      "sha256": "ef512627b87eb3ee225fbdbef7512497c14569432006a10e7a4163475a3cbac0",
+      "bytes": 1951
+    },
+    {
+      "path": "evidence/task_2/logs/task1-smoke.command",
+      "sha256": "9f9e3e19fa6ffcb75f2e0fa23a828d4adc204d609029db206a6bcb945418f93e",
+      "bytes": 269
+    },
+    {
+      "path": "evidence/task_2/logs/task1-smoke.log",
+      "sha256": "0ecc3b2a77b0af1d33a1bc4474e6c8bea0bc452f1907f986e40a642e3d6a7695",
+      "bytes": 592
+    },
+    {
+      "path": "evidence/task_2/logs/test.command",
+      "sha256": "31e1dfad91cda19d45ab0062c6a86e4d32f2cb30636692adf88a16034524fb68",
+      "bytes": 233
+    },
+    {
+      "path": "evidence/task_2/logs/test.log",
+      "sha256": "7d4cd56229adc6f192cb14206df6cc5a50c29c73382e5f22ddddabdbb79fbc24",
+      "bytes": 4366
+    },
+    {
+      "path": "evidence/task_2/logs/trunk.command",
+      "sha256": "9b577b0658054c949a934dff31b25408199857871e48f9bc9d1c3df6a73e3460",
+      "bytes": 258
+    },
+    {
+      "path": "evidence/task_2/logs/trunk.log",
+      "sha256": "d38486c8d6afc8356c4aa880066c7b016a8065ad64583bb94fa0ab1cfc4d5f24",
+      "bytes": 332
+    },
+    {
+      "path": "evidence/task_2/logs/wasm-check.command",
+      "sha256": "5c8bd374baa1d083fc4796d3d2c366416d23a08997eb4557535dd47db7c2b7aa",
+      "bytes": 331
+    },
+    {
+      "path": "evidence/task_2/logs/wasm-check.log",
+      "sha256": "a917e36211d667ac7ea4ee712d766c7600bb269819e91eebe93be2fa3444dd5f",
+      "bytes": 819
+    },
+    {
+      "path": "evidence/task_2/logs/wasm-feature-tree.command",
+      "sha256": "be6b259fabd067bb4a4dea967b15ad561752d1910eba06c8bed8d9c1fa93cc67",
+      "bytes": 445
+    },
+    {
+      "path": "evidence/task_2/logs/wasm-feature-tree.log",
+      "sha256": "6644b19723ce9188e93e949e87ba6d80dccdcf30b0fca2eaa85489fa332cdddc",
+      "bytes": 11546
+    },
+    {
+      "path": "evidence/task_2/report.md",
+      "sha256": "c59a32a66035716c812e933a1f29473632e74397ea0ce7aac5776ff432281c9f",
+      "bytes": 9394
+    },
+    {
+      "path": "evidence/task_1/report.md",
+      "sha256": "76ea6aba4bba73c7e5b5eb03800103dcc5ae955338c33612d7da1269fc9b8209",
+      "bytes": 5949
+    },
+    {
+      "path": "target/task2-dist/chess-ui-cd398fe6810cef7e.js",
+      "sha256": "99617edfcfda14d954f1774e764cb1136c6020eaf224b7c101f47b5534c3f806",
+      "bytes": 39271
+    },
+    {
+      "path": "target/task2-dist/chess-ui-cd398fe6810cef7e_bg.wasm",
+      "sha256": "629da70fe034ec90b76b04276e9f16ebf8014253b146397b379542e6984f4438",
+      "bytes": 382525
+    },
+    {
+      "path": "target/task2-dist/index.html",
+      "sha256": "98958a1989b552b485d36286b3abe775ff55878c4e03c31eb81bf03de72760c5",
+      "bytes": 889
+    },
+    {
+      "path": "target/task2-dist/task1-worker.js",
+      "sha256": "a043f4bd7a354af55c67a21808a1cad6c846cb3409ad3a778a49dc5e1ad36906",
+      "bytes": 11503
+    },
+    {
+      "path": "target/task2-dist/task1-worker_bg.wasm",
+      "sha256": "1e54cad281d7df43f12a3c3447c91ed4b693947d2b42daec328103e0f14911eb",
+      "bytes": 1801497
+    },
+    {
+      "path": "target/task2-dist/task1-worker_loader.js",
+      "sha256": "e8e65c8a51e9da729467501f0bd8b359744a8d75399a025a2482eb4b01cdf543",
+      "bytes": 50
+    },
+    {
+      "path": "target/task2-parity/index.html",
+      "sha256": "8901c3932c6c093fbff41ef72c870fde69989886c75cfba48db5cc588219a125",
+      "bytes": 189
+    },
+    {
+      "path": "target/task2-parity/task2_parity.d.ts",
+      "sha256": "a5aef6bffb5d03fa93de8e7b4f2bc63c3f609a2ee5de95fe4692474481db74d5",
+      "bytes": 1372
+    },
+    {
+      "path": "target/task2-parity/task2_parity.js",
+      "sha256": "45a58caf511586aaab390a6577ca5078a06eb04d3e0bc296d7b7c44ddb1f49fc",
+      "bytes": 5356
+    },
+    {
+      "path": "target/task2-parity/task2_parity_bg.wasm",
+      "sha256": "2d4d56b4dcbcd72a5cd35e0dd3a4509aab450e318339c252151e0f74c4a50713",
+      "bytes": 3201695
+    },
+    {
+      "path": "target/task2-parity/task2_parity_bg.wasm.d.ts",
+      "sha256": "8e630511ffd8a0bf48099bb0b786eb1f18ff7d17d6213513db9bc219373a9f33",
+      "bytes": 352
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "Standard start Perft",
+      "configuration": {
+        "target": "x86_64-unknown-linux-gnu",
+        "profile": "release thin LTO",
+        "rust": "1.100.1",
+        "cpu": "AMD EPYC 9V45 96-Core Processor",
+        "threads": 1,
+        "depth": 4,
+        "first_samples": 1,
+        "warm_samples": 30,
+        "nodes_per_sample": 197281
+      },
+      "evidence_path": "evidence/task_2/logs/perft-timing.log",
+      "summary": "First 2.773 ms. Warm p50 1.937 ms, p95 2.203 ms. Throughput at p50 101,833,910 nodes/s."
+    },
+    {
+      "name": "Standard kiwipete Perft",
+      "configuration": {
+        "target": "x86_64-unknown-linux-gnu",
+        "profile": "release thin LTO",
+        "rust": "1.100.1",
+        "cpu": "AMD EPYC 9V45 96-Core Processor",
+        "threads": 1,
+        "depth": 3,
+        "first_samples": 1,
+        "warm_samples": 30,
+        "nodes_per_sample": 97862
+      },
+      "evidence_path": "evidence/task_2/logs/perft-timing.log",
+      "summary": "First 1.842 ms. Warm p50 0.641 ms, p95 0.717 ms. Throughput at p50 152,772,596 nodes/s."
+    }
+  ],
+  "blockers": [],
+  "branch_blockers": [],
+  "rollback": "Remove Task 2 source, example, tooling and evidence paths. Revert only the Task 2 module declarations and probe import alias in chess-core/src/lib.rs. Generated Task 2 builds and browser fixtures are isolated under target/task2-*.",
+  "purity": {
+    "status": "pass",
+    "evidence_path": "evidence/task_2/logs/purity.log",
+    "reason": "Rust-only board/reducer; independent Python reference and browser harness are dev-only."
+  },
+  "offline_egress": {
+    "status": "pass",
+    "evidence_path": "evidence/task_2/logs/browser-regression.log",
+    "reason": "Existing browser release smoke observed only local-origin UI/worker assets."
+  }
+}

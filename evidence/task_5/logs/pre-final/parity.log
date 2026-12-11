@@ -1,0 +1,21 @@
+127.0.0.1 - - [10/Dec/2026 21:56:21] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 21:56:21] "GET /task5_parity.js HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 21:56:21] "GET /task5_parity_bg.wasm HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 21:56:21] "GET /favicon.ico HTTP/1.1" 204 -
+Chromium 156.0.8078.79 | wasm32-unknown-unknown | loopback requests only
+15 identical lines | sha256 fec0c6da319fca49397c6a8b6c789befb551c7207555f00e4ea402ac57294da1
+2053 ranked proposals | 0e7b0ff854bcd182
+1200 1200 0 2 (32, 16, -16)
+2100 1200 30 0 (16, -16, 24)
+100 100 30 0 (24, 0, 12)
+3999 3999 30 2 (16, 1, -8)
+9999 Ok(100) Ok(None)
+10000 Ok(200) Ok(Some(HumanPair { requester: TicketRef { id: TicketId([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]), generation: 8 }, opponent: TicketRef { id: TicketId([2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]), generation: 8 }, opponent_identity: Account(AccountId([2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2])) }))
+29999 Ok(200) Ok(Some(HumanPair { requester: TicketRef { id: TicketId([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]), generation: 8 }, opponent: TicketRef { id: TicketId([2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]), generation: 8 }, opponent_identity: Account(AccountId([2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2])) }))
+30000 Ok(400) Ok(Some(HumanPair { requester: TicketRef { id: TicketId([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]), generation: 8 }, opponent: TicketRef { id: TicketId([2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]), generation: 8 }, opponent_identity: Account(AccountId([2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2])) }))
+60000 Err(StaleTicket) Err(StaleTicket)
+commit Ok(Committed(GameTransition { revision: Revision(1), event: MovePlayed(PlyIndex(1)), status: Ongoing }))
+retry Ok(Duplicate(GameTransition { revision: Revision(1), event: MovePlayed(PlyIndex(1)), status: Ongoing }))
+view Ok(Some(ClockView { remaining_ms: [750, 950], active_side: Some(Black), deadline: Some(MonotonicMs(1500)) }))
+recovered Paused(ClockContinuityLost) Ok(Some(ClockView { remaining_ms: [750, 1000], active_side: None, deadline: None }))
+AI bands and colors [9058, 942, 4988]

@@ -1,0 +1,3 @@
+evidence/task_5/logs/standard-parity.log:28 identical trace lines | sha256 152f30a1f3fa61104eceb5f1a2049dd30a78be15d5f09b995f78ddb6b42ee0c9
+evidence/task_5/logs/prior-parity.log:34 identical lines | sha256 bca7ace9d150df345193e5597d6b70b0c73987b8bd09bc86394b370a13a5dac6
+evidence/task_5/logs/chess960-parity.log:972 identical lines | sha256 4913b7a9f1c912dff87d0a9cf295dc73a48095c87be30e3819e2c20654f0cfc0

@@ -1,0 +1,60 @@
+Linux 6.18.64 x86_64
+rustc 1.100.1 (20ddd0171 2026-11-25)
+binary: rustc
+commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+commit-date: 2026-11-25
+host: x86_64-unknown-linux-gnu
+release: 1.100.1
+LLVM version: 23.1.5
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+wasm32-unknown-unknown
+x86_64-unknown-linux-gnu
+trunk 0.21.14
+Python 3.12.14
+v24.22.3
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+{'jsonschema': '4.26.0', 'playwright': '1.62.0', 'websockets': '16.0'}
+CPU(s):                                  5
+Model name:                              AMD EPYC 9V74 80-Core Processor
+Package gtk+-3.0 was not found in the pkg-config search path.
+Perhaps you should add the directory containing `gtk+-3.0.pc'
+to the PKG_CONFIG_PATH environment variable
+Package 'gtk+-3.0', required by 'virtual:world', not found
+gtk+-3.0 unavailable
+Package webkit2gtk-4.1 was not found in the pkg-config search path.
+Perhaps you should add the directory containing `webkit2gtk-4.1.pc'
+to the PKG_CONFIG_PATH environment variable
+Package 'webkit2gtk-4.1', required by 'virtual:world', not found
+webkit2gtk-4.1 unavailable
+Package libsoup-3.0 was not found in the pkg-config search path.
+Perhaps you should add the directory containing `libsoup-3.0.pc'
+to the PKG_CONFIG_PATH environment variable
+Package 'libsoup-3.0', required by 'virtual:world', not found
+libsoup-3.0 unavailable
+adb unavailable
+sdkmanager unavailable
+avdmanager unavailable
+emulator unavailable
+ANDROID_HOME unset
+ANDROID_SDK_ROOT unset
+ANDROID_NDK_HOME unset
+KVM unavailable
+## No commits yet on work
+?? .github/
+?? .gitignore
+?? AGENTS.md
+?? CONTRACTS/
+?? Cargo.lock
+?? Cargo.toml
+?? README.md
+?? SCHEMAS/
+?? TASKS/
+?? Trunk.toml
+?? crates/
+?? docs.md
+?? evidence/
+?? index.html
+?? rust-toolchain.toml
+?? scripts/
+?? src-tauri/
+?? tools/

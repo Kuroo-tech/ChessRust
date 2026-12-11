@@ -1,0 +1,16 @@
+    Checking chess-core v0.1.0 (/workspace/ChessRust/crates/chess-core)
+    Checking chess-connect v0.1.0 (/workspace/ChessRust/crates/chess-connect)
+    Checking chess-ui v0.1.0 (/workspace/ChessRust/crates/chess-ui)
+    Checking chess-bot v0.1.0 (/workspace/ChessRust/crates/chess-bot)
+    Checking chess-store v0.1.0 (/workspace/ChessRust/crates/chess-store)
+    Checking chess-server v0.1.0 (/workspace/ChessRust/crates/chess-server)
+warning: unused dependency `chess-core`
+  --> crates/chess-store/Cargo.toml:16:1
+   |
+16 | chess-core.workspace = true
+   | ^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `chess-core`
+warning: `chess-store` (manifest) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.24s

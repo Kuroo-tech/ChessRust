@@ -1,0 +1,9 @@
+HTTPS health 200 with trusted loopback fixture certificate
+WSS accepted correct origin, echoed valid probe and rejected invalid message
+WSS upgrade rejected missing and wrong Origin with HTTP 403
+HTTPS health 200 with trusted loopback fixture certificate
+WSS accepted correct origin, echoed valid probe and rejected invalid message
+WSS upgrade rejected missing and wrong Origin with HTTP 403
+HTTPS health 200 with trusted loopback fixture certificate
+WSS accepted correct origin, echoed valid probe and rejected invalid message
+WSS upgrade rejected missing and wrong Origin with HTTP 403

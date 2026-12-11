@@ -1,0 +1,17 @@
+   Compiling chess-core v0.1.0 (/workspace/ChessRust/crates/chess-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.42s
+     Running tests/task5_policy.rs (target/task5-build/debug/build/chess-core/a72002aa921ee118/out/task5_policy-a72002aa921ee118)
+
+running 8 tests
+test human_queue_exact_expansion_and_closest_oldest_selection ... ok
+test all_presets_custom_wire_bounds_and_correspondence_deadline ... ok
+test exact_flag_priority_mate_and_duplicate_receipts ... ok
+test increment_once_projection_recovery_and_draw_race ... ok
+test ranked_locks_all_or_nothing_admission_and_source_rejection ... ok
+test rating_overflow_and_seat_provenance_leave_proposals_atomic ... ok
+test rating_wire_shape_and_seeded_properties ... ok
+15 independently fixed Elo vectors across 4 ranked formats and 2 variants (120 proposals)
+test independent_elo_vectors_same_delta_in_every_format ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,11 @@
+PASS previous report and result hashes, original artifacts, unchanged spec and normalized Task 1 scope.
+Task 1 path impacted by module wiring: crates/chess-core/src/lib.rs
+Task 2 scope additions:
+  crates/chess-bot/examples/task2_parity.rs
+  crates/chess-core/src/adjudication.rs
+  crates/chess-core/src/game.rs
+  crates/chess-core/src/position.rs
+  crates/chess-core/tests/standard.rs
+  scripts/task2-evidence.py
+  scripts/task2-parity.py
+  scripts/task2-reference.py

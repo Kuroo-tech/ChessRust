@@ -1,0 +1,601 @@
+chess-server v0.1.0 (/workspace/ChessRust/crates/chess-server)
+├── axum feature "http1"
+│   ├── axum v0.8.9
+│   │   ├── axum-core feature "default"
+│   │   │   └── axum-core v0.5.6
+│   │   │       ├── bytes feature "default"
+│   │   │       │   ├── bytes v1.12.2
+│   │   │       │   └── bytes feature "std"
+│   │   │       │       └── bytes v1.12.2
+│   │   │       ├── futures-core feature "default"
+│   │   │       │   ├── futures-core v0.3.34
+│   │   │       │   └── futures-core feature "std"
+│   │   │       │       ├── futures-core v0.3.34
+│   │   │       │       └── futures-core feature "alloc"
+│   │   │       │           └── futures-core v0.3.34
+│   │   │       ├── http feature "default"
+│   │   │       │   ├── http v1.6.0
+│   │   │       │   │   ├── bytes feature "default" (*)
+│   │   │       │   │   └── itoa feature "default"
+│   │   │       │   │       └── itoa v1.0.19
+│   │   │       │   └── http feature "std"
+│   │   │       │       └── http v1.6.0 (*)
+│   │   │       ├── http-body feature "default"
+│   │   │       │   └── http-body v1.1.0
+│   │   │       │       ├── bytes feature "default" (*)
+│   │   │       │       └── http feature "default" (*)
+│   │   │       ├── http-body-util feature "default"
+│   │   │       │   └── http-body-util v0.1.5
+│   │   │       │       ├── futures-core v0.3.34
+│   │   │       │       ├── bytes feature "default" (*)
+│   │   │       │       ├── http feature "default" (*)
+│   │   │       │       ├── http-body feature "default" (*)
+│   │   │       │       └── pin-project-lite feature "default"
+│   │   │       │           └── pin-project-lite v0.2.19
+│   │   │       ├── pin-project-lite feature "default" (*)
+│   │   │       ├── mime feature "default"
+│   │   │       │   └── mime v0.3.18
+│   │   │       ├── sync_wrapper feature "default"
+│   │   │       │   └── sync_wrapper v1.0.3
+│   │   │       ├── tower-layer feature "default"
+│   │   │       │   └── tower-layer v0.3.3
+│   │   │       └── tower-service feature "default"
+│   │   │           └── tower-service v0.3.3
+│   │   ├── bytes feature "default" (*)
+│   │   ├── http feature "default" (*)
+│   │   ├── itoa feature "default" (*)
+│   │   ├── http-body feature "default" (*)
+│   │   ├── http-body-util feature "default" (*)
+│   │   ├── pin-project-lite feature "default" (*)
+│   │   ├── mime feature "default" (*)
+│   │   ├── sync_wrapper feature "default" (*)
+│   │   ├── tower-layer feature "default" (*)
+│   │   ├── tower-service feature "default" (*)
+│   │   ├── base64 feature "default"
+│   │   │   ├── base64 v0.22.1
+│   │   │   └── base64 feature "std"
+│   │   │       ├── base64 v0.22.1
+│   │   │       └── base64 feature "alloc"
+│   │   │           └── base64 v0.22.1
+│   │   ├── futures-util feature "alloc"
+│   │   │   ├── futures-util v0.3.34
+│   │   │   │   ├── futures-core v0.3.34
+│   │   │   │   ├── futures-sink v0.3.34
+│   │   │   │   ├── futures-task v0.3.34
+│   │   │   │   ├── slab v0.4.12
+│   │   │   │   └── pin-project-lite feature "default" (*)
+│   │   │   ├── futures-core feature "alloc" (*)
+│   │   │   ├── futures-util feature "slab"
+│   │   │   │   └── futures-util v0.3.34 (*)
+│   │   │   └── futures-task feature "alloc"
+│   │   │       └── futures-task v0.3.34
+│   │   ├── hyper feature "default"
+│   │   │   └── hyper v1.13.1
+│   │   │       ├── bytes feature "default" (*)
+│   │   │       ├── futures-core feature "default" (*)
+│   │   │       ├── http feature "default" (*)
+│   │   │       ├── itoa feature "default" (*)
+│   │   │       ├── http-body feature "default" (*)
+│   │   │       ├── pin-project-lite feature "default" (*)
+│   │   │       ├── atomic-waker feature "default"
+│   │   │       │   └── atomic-waker v1.1.2
+│   │   │       ├── futures-channel feature "default"
+│   │   │       │   ├── futures-channel v0.3.34
+│   │   │       │   │   └── futures-core v0.3.34
+│   │   │       │   └── futures-channel feature "std"
+│   │   │       │       ├── futures-channel v0.3.34 (*)
+│   │   │       │       ├── futures-core feature "std" (*)
+│   │   │       │       └── futures-channel feature "alloc"
+│   │   │       │           ├── futures-channel v0.3.34 (*)
+│   │   │       │           └── futures-core feature "alloc" (*)
+│   │   │       ├── h2 feature "default"
+│   │   │       │   └── h2 v0.4.21
+│   │   │       │       ├── futures-core v0.3.34
+│   │   │       │       ├── futures-sink v0.3.34
+│   │   │       │       ├── bytes feature "default" (*)
+│   │   │       │       ├── http feature "default" (*)
+│   │   │       │       ├── slab feature "default"
+│   │   │       │       │   ├── slab v0.4.12
+│   │   │       │       │   └── slab feature "std"
+│   │   │       │       │       └── slab v0.4.12
+│   │   │       │       ├── atomic-waker feature "default" (*)
+│   │   │       │       ├── fnv feature "default"
+│   │   │       │       │   ├── fnv v1.0.7
+│   │   │       │       │   └── fnv feature "std"
+│   │   │       │       │       └── fnv v1.0.7
+│   │   │       │       ├── indexmap feature "default"
+│   │   │       │       │   ├── indexmap v2.14.2
+│   │   │       │       │   │   ├── equivalent v1.0.3
+│   │   │       │       │   │   └── hashbrown v0.17.2
+│   │   │       │       │   └── indexmap feature "std"
+│   │   │       │       │       └── indexmap v2.14.2 (*)
+│   │   │       │       ├── indexmap feature "std" (*)
+│   │   │       │       ├── tokio feature "default"
+│   │   │       │       │   └── tokio v1.54.1
+│   │   │       │       │       ├── mio v1.2.5
+│   │   │       │       │       │   └── libc feature "default"
+│   │   │       │       │       │       ├── libc v0.2.191
+│   │   │       │       │       │       └── libc feature "std"
+│   │   │       │       │       │           └── libc v0.2.191
+│   │   │       │       │       ├── bytes feature "default" (*)
+│   │   │       │       │       ├── pin-project-lite feature "default" (*)
+│   │   │       │       │       ├── libc feature "default" (*)
+│   │   │       │       │       ├── signal-hook-registry feature "default"
+│   │   │       │       │       │   └── signal-hook-registry v1.4.9
+│   │   │       │       │       │       ├── libc feature "default" (*)
+│   │   │       │       │       │       └── errno feature "default"
+│   │   │       │       │       │           ├── errno v0.3.15
+│   │   │       │       │       │           │   └── libc v0.2.191
+│   │   │       │       │       │           └── errno feature "std"
+│   │   │       │       │       │               ├── errno v0.3.15 (*)
+│   │   │       │       │       │               └── libc feature "std" (*)
+│   │   │       │       │       ├── socket2 feature "all"
+│   │   │       │       │       │   └── socket2 v0.6.5
+│   │   │       │       │       │       └── libc feature "default" (*)
+│   │   │       │       │       ├── socket2 feature "default"
+│   │   │       │       │       │   └── socket2 v0.6.5 (*)
+│   │   │       │       │       └── tokio-macros feature "default"
+│   │   │       │       │           └── tokio-macros v2.7.2 (proc-macro)
+│   │   │       │       │               ├── proc-macro2 feature "default"
+│   │   │       │       │               │   ├── proc-macro2 v1.0.107
+│   │   │       │       │               │   │   └── unicode-ident feature "default"
+│   │   │       │       │               │   │       └── unicode-ident v1.0.27
+│   │   │       │       │               │   └── proc-macro2 feature "proc-macro"
+│   │   │       │       │               │       └── proc-macro2 v1.0.107 (*)
+│   │   │       │       │               ├── quote feature "default"
+│   │   │       │       │               │   ├── quote v1.0.47
+│   │   │       │       │               │   │   └── proc-macro2 v1.0.107 (*)
+│   │   │       │       │               │   └── quote feature "proc-macro"
+│   │   │       │       │               │       ├── quote v1.0.47 (*)
+│   │   │       │       │               │       └── proc-macro2 feature "proc-macro" (*)
+│   │   │       │       │               ├── syn feature "default"
+│   │   │       │       │               │   ├── syn v3.0.10
+│   │   │       │       │               │   │   ├── proc-macro2 v1.0.107 (*)
+│   │   │       │       │               │   │   ├── quote v1.0.47 (*)
+│   │   │       │       │               │   │   └── unicode-ident feature "default" (*)
+│   │   │       │       │               │   ├── syn feature "clone-impls"
+│   │   │       │       │               │   │   └── syn v3.0.10 (*)
+│   │   │       │       │               │   ├── syn feature "derive"
+│   │   │       │       │               │   │   └── syn v3.0.10 (*)
+│   │   │       │       │               │   ├── syn feature "parsing"
+│   │   │       │       │               │   │   └── syn v3.0.10 (*)
+│   │   │       │       │               │   ├── syn feature "printing"
+│   │   │       │       │               │   │   └── syn v3.0.10 (*)
+│   │   │       │       │               │   └── syn feature "proc-macro"
+│   │   │       │       │               │       ├── syn v3.0.10 (*)
+│   │   │       │       │               │       ├── proc-macro2 feature "proc-macro" (*)
+│   │   │       │       │               │       └── quote feature "proc-macro" (*)
+│   │   │       │       │               └── syn feature "full"
+│   │   │       │       │                   └── syn v3.0.10 (*)
+│   │   │       │       ├── tokio feature "io-util"
+│   │   │       │       │   ├── tokio v1.54.1 (*)
+│   │   │       │       │   └── tokio feature "bytes"
+│   │   │       │       │       └── tokio v1.54.1 (*)
+│   │   │       │       ├── tokio-util feature "codec"
+│   │   │       │       │   ├── tokio-util v0.7.20
+│   │   │       │       │   │   ├── bytes feature "default" (*)
+│   │   │       │       │   │   ├── futures-core feature "default" (*)
+│   │   │       │       │   │   ├── pin-project-lite feature "default" (*)
+│   │   │       │       │   │   ├── futures-sink feature "default"
+│   │   │       │       │   │   │   ├── futures-sink v0.3.34
+│   │   │       │       │   │   │   └── futures-sink feature "std"
+│   │   │       │       │   │   │       ├── futures-sink v0.3.34
+│   │   │       │       │   │   │       └── futures-sink feature "alloc"
+│   │   │       │       │   │   │           └── futures-sink v0.3.34
+│   │   │       │       │   │   ├── tokio feature "default" (*)
+│   │   │       │       │   │   ├── tokio feature "sync"
+│   │   │       │       │   │   │   └── tokio v1.54.1 (*)
+│   │   │       │       │   │   └── libc feature "default" (*)
+│   │   │       │       │   └── tokio-util feature "libc"
+│   │   │       │       │       └── tokio-util v0.7.20 (*)
+│   │   │       │       ├── tokio-util feature "default"
+│   │   │       │       │   └── tokio-util v0.7.20 (*)
+│   │   │       │       ├── tokio-util feature "io"
+│   │   │       │       │   └── tokio-util v0.7.20 (*)
+│   │   │       │       └── tracing feature "std"
+│   │   │       │           ├── tracing v0.1.44
+│   │   │       │           │   ├── tracing-core v0.1.36
+│   │   │       │           │   │   └── once_cell feature "default"
+│   │   │       │           │   │       ├── once_cell v1.21.4
+│   │   │       │           │   │       └── once_cell feature "std"
+│   │   │       │           │   │           ├── once_cell v1.21.4
+│   │   │       │           │   │           └── once_cell feature "alloc"
+│   │   │       │           │   │               ├── once_cell v1.21.4
+│   │   │       │           │   │               └── once_cell feature "race"
+│   │   │       │           │   │                   └── once_cell v1.21.4
+│   │   │       │           │   └── pin-project-lite feature "default" (*)
+│   │   │       │           └── tracing-core feature "std"
+│   │   │       │               ├── tracing-core v0.1.36 (*)
+│   │   │       │               └── tracing-core feature "once_cell"
+│   │   │       │                   └── tracing-core v0.1.36 (*)
+│   │   │       ├── tokio feature "default" (*)
+│   │   │       ├── tokio feature "sync" (*)
+│   │   │       ├── httparse feature "default"
+│   │   │       │   ├── httparse v1.10.1
+│   │   │       │   └── httparse feature "std"
+│   │   │       │       └── httparse v1.10.1
+│   │   │       ├── httpdate feature "default"
+│   │   │       │   └── httpdate v1.0.3
+│   │   │       ├── smallvec feature "const_generics"
+│   │   │       │   └── smallvec v1.16.6
+│   │   │       ├── smallvec feature "const_new"
+│   │   │       │   ├── smallvec v1.16.6
+│   │   │       │   └── smallvec feature "const_generics" (*)
+│   │   │       └── smallvec feature "default"
+│   │   │           └── smallvec v1.16.6
+│   │   ├── tokio feature "default" (*)
+│   │   ├── tokio feature "time"
+│   │   │   └── tokio v1.54.1 (*)
+│   │   ├── hyper-util feature "default"
+│   │   │   └── hyper-util v0.1.22
+│   │   │       ├── tokio v1.54.1 (*)
+│   │   │       ├── bytes feature "default" (*)
+│   │   │       ├── http feature "default" (*)
+│   │   │       ├── http-body feature "default" (*)
+│   │   │       ├── pin-project-lite feature "default" (*)
+│   │   │       ├── tower-service feature "default" (*)
+│   │   │       ├── hyper feature "default" (*)
+│   │   │       └── tokio feature "net"
+│   │   │           ├── tokio v1.54.1 (*)
+│   │   │           ├── tokio feature "libc"
+│   │   │           │   └── tokio v1.54.1 (*)
+│   │   │           ├── tokio feature "mio"
+│   │   │           │   └── tokio v1.54.1 (*)
+│   │   │           ├── tokio feature "socket2"
+│   │   │           │   └── tokio v1.54.1 (*)
+│   │   │           ├── mio feature "net"
+│   │   │           │   └── mio v1.2.5 (*)
+│   │   │           ├── mio feature "os-ext"
+│   │   │           │   ├── mio v1.2.5 (*)
+│   │   │           │   └── mio feature "os-poll"
+│   │   │           │       └── mio v1.2.5 (*)
+│   │   │           └── mio feature "os-poll" (*)
+│   │   ├── hyper-util feature "server"
+│   │   │   ├── hyper-util v0.1.22 (*)
+│   │   │   └── hyper feature "server"
+│   │   │       └── hyper v1.13.1 (*)
+│   │   ├── hyper-util feature "service"
+│   │   │   └── hyper-util v0.1.22 (*)
+│   │   ├── hyper-util feature "tokio"
+│   │   │   ├── hyper-util v0.1.22 (*)
+│   │   │   ├── tokio feature "rt"
+│   │   │   │   └── tokio v1.54.1 (*)
+│   │   │   ├── tokio feature "time" (*)
+│   │   │   └── hyper-util feature "tokio" (*)
+│   │   ├── matchit feature "default"
+│   │   │   └── matchit v0.8.4
+│   │   ├── memchr feature "default"
+│   │   │   ├── memchr v2.8.4
+│   │   │   └── memchr feature "std"
+│   │   │       ├── memchr v2.8.4
+│   │   │       └── memchr feature "alloc"
+│   │   │           └── memchr v2.8.4
+│   │   ├── percent-encoding feature "default"
+│   │   │   ├── percent-encoding v2.3.2
+│   │   │   └── percent-encoding feature "std"
+│   │   │       ├── percent-encoding v2.3.2
+│   │   │       └── percent-encoding feature "alloc"
+│   │   │           └── percent-encoding v2.3.2
+│   │   ├── serde_core feature "default"
+│   │   │   ├── serde_core v1.0.230
+│   │   │   ├── serde_core feature "result"
+│   │   │   │   └── serde_core v1.0.230
+│   │   │   └── serde_core feature "std"
+│   │   │       └── serde_core v1.0.230
+│   │   ├── sha1 feature "default"
+│   │   │   ├── sha1 v0.10.7
+│   │   │   │   ├── cfg-if feature "default"
+│   │   │   │   │   └── cfg-if v1.0.5
+│   │   │   │   ├── cpufeatures feature "default"
+│   │   │   │   │   └── cpufeatures v0.2.17
+│   │   │   │   └── digest feature "default"
+│   │   │   │       ├── digest v0.10.7
+│   │   │   │       │   ├── block-buffer feature "default"
+│   │   │   │       │   │   └── block-buffer v0.10.4
+│   │   │   │       │   │       └── generic-array feature "default"
+│   │   │   │       │   │           └── generic-array v0.14.7
+│   │   │   │       │   │               └── typenum feature "default"
+│   │   │   │       │   │                   └── typenum v1.20.1
+│   │   │   │       │   │               [build-dependencies]
+│   │   │   │       │   │               └── version_check feature "default"
+│   │   │   │       │   │                   └── version_check v0.9.5
+│   │   │   │       │   └── crypto-common feature "default"
+│   │   │   │       │       └── crypto-common v0.1.7
+│   │   │   │       │           ├── generic-array feature "default" (*)
+│   │   │   │       │           ├── generic-array feature "more_lengths"
+│   │   │   │       │           │   └── generic-array v0.14.7 (*)
+│   │   │   │       │           └── typenum feature "default" (*)
+│   │   │   │       └── digest feature "core-api"
+│   │   │   │           ├── digest v0.10.7 (*)
+│   │   │   │           └── digest feature "block-buffer"
+│   │   │   │               └── digest v0.10.7 (*)
+│   │   │   └── sha1 feature "std"
+│   │   │       ├── sha1 v0.10.7 (*)
+│   │   │       └── digest feature "std"
+│   │   │           ├── digest v0.10.7 (*)
+│   │   │           ├── digest feature "alloc"
+│   │   │           │   └── digest v0.10.7 (*)
+│   │   │           └── crypto-common feature "std"
+│   │   │               └── crypto-common v0.1.7 (*)
+│   │   ├── tokio-tungstenite feature "default"
+│   │   │   ├── tokio-tungstenite v0.29.0
+│   │   │   │   ├── tungstenite v0.29.0
+│   │   │   │   │   ├── bytes feature "default" (*)
+│   │   │   │   │   ├── http feature "default" (*)
+│   │   │   │   │   ├── httparse feature "default" (*)
+│   │   │   │   │   ├── sha1 feature "default" (*)
+│   │   │   │   │   ├── log feature "default"
+│   │   │   │   │   │   └── log v0.4.35
+│   │   │   │   │   ├── data-encoding feature "default"
+│   │   │   │   │   │   ├── data-encoding v2.11.1
+│   │   │   │   │   │   └── data-encoding feature "std"
+│   │   │   │   │   │       ├── data-encoding v2.11.1
+│   │   │   │   │   │       └── data-encoding feature "alloc"
+│   │   │   │   │   │           └── data-encoding v2.11.1
+│   │   │   │   │   ├── rand feature "default"
+│   │   │   │   │   │   ├── rand v0.9.5
+│   │   │   │   │   │   │   ├── rand_chacha v0.9.0
+│   │   │   │   │   │   │   │   ├── ppv-lite86 feature "simd"
+│   │   │   │   │   │   │   │   │   └── ppv-lite86 v0.2.21
+│   │   │   │   │   │   │   │   │       ├── zerocopy feature "default"
+│   │   │   │   │   │   │   │   │       │   └── zerocopy v0.8.66
+│   │   │   │   │   │   │   │   │       └── zerocopy feature "simd"
+│   │   │   │   │   │   │   │   │           └── zerocopy v0.8.66
+│   │   │   │   │   │   │   │   └── rand_core feature "default"
+│   │   │   │   │   │   │   │       └── rand_core v0.9.5
+│   │   │   │   │   │   │   │           └── getrandom feature "default"
+│   │   │   │   │   │   │   │               └── getrandom v0.3.4
+│   │   │   │   │   │   │   │                   ├── libc v0.2.191
+│   │   │   │   │   │   │   │                   └── cfg-if feature "default" (*)
+│   │   │   │   │   │   │   └── rand_core v0.9.5 (*)
+│   │   │   │   │   │   ├── rand feature "os_rng"
+│   │   │   │   │   │   │   ├── rand v0.9.5 (*)
+│   │   │   │   │   │   │   └── rand_core feature "os_rng"
+│   │   │   │   │   │   │       └── rand_core v0.9.5 (*)
+│   │   │   │   │   │   ├── rand feature "small_rng"
+│   │   │   │   │   │   │   └── rand v0.9.5 (*)
+│   │   │   │   │   │   ├── rand feature "std"
+│   │   │   │   │   │   │   ├── rand v0.9.5 (*)
+│   │   │   │   │   │   │   ├── rand feature "alloc"
+│   │   │   │   │   │   │   │   └── rand v0.9.5 (*)
+│   │   │   │   │   │   │   ├── rand_chacha feature "std"
+│   │   │   │   │   │   │   │   ├── rand_chacha v0.9.0 (*)
+│   │   │   │   │   │   │   │   ├── ppv-lite86 feature "std"
+│   │   │   │   │   │   │   │   │   └── ppv-lite86 v0.2.21 (*)
+│   │   │   │   │   │   │   │   └── rand_core feature "std"
+│   │   │   │   │   │   │   │       ├── rand_core v0.9.5 (*)
+│   │   │   │   │   │   │   │       └── getrandom feature "std"
+│   │   │   │   │   │   │   │           └── getrandom v0.3.4 (*)
+│   │   │   │   │   │   │   └── rand_core feature "std" (*)
+│   │   │   │   │   │   ├── rand feature "std_rng"
+│   │   │   │   │   │   │   └── rand v0.9.5 (*)
+│   │   │   │   │   │   └── rand feature "thread_rng"
+│   │   │   │   │   │       ├── rand v0.9.5 (*)
+│   │   │   │   │   │       ├── rand feature "os_rng" (*)
+│   │   │   │   │   │       ├── rand feature "std" (*)
+│   │   │   │   │   │       └── rand feature "std_rng" (*)
+│   │   │   │   │   └── thiserror feature "default"
+│   │   │   │   │       ├── thiserror v2.0.21
+│   │   │   │   │       │   └── thiserror-impl feature "default"
+│   │   │   │   │       │       └── thiserror-impl v2.0.21 (proc-macro)
+│   │   │   │   │       │           ├── proc-macro2 feature "default" (*)
+│   │   │   │   │       │           ├── quote feature "default" (*)
+│   │   │   │   │       │           └── syn feature "default" (*)
+│   │   │   │   │       └── thiserror feature "std"
+│   │   │   │   │           └── thiserror v2.0.21 (*)
+│   │   │   │   ├── futures-util feature "sink"
+│   │   │   │   │   ├── futures-util v0.3.34 (*)
+│   │   │   │   │   └── futures-util feature "futures-sink"
+│   │   │   │   │       └── futures-util v0.3.34 (*)
+│   │   │   │   ├── futures-util feature "std"
+│   │   │   │   │   ├── futures-util v0.3.34 (*)
+│   │   │   │   │   ├── futures-core feature "std" (*)
+│   │   │   │   │   ├── futures-util feature "alloc" (*)
+│   │   │   │   │   ├── futures-util feature "slab" (*)
+│   │   │   │   │   ├── futures-task feature "std"
+│   │   │   │   │   │   ├── futures-task v0.3.34
+│   │   │   │   │   │   └── futures-task feature "alloc" (*)
+│   │   │   │   │   └── slab feature "std" (*)
+│   │   │   │   ├── tokio feature "io-util" (*)
+│   │   │   │   └── log feature "default" (*)
+│   │   │   ├── tokio-tungstenite feature "connect"
+│   │   │   │   ├── tokio-tungstenite v0.29.0 (*)
+│   │   │   │   ├── tokio feature "net" (*)
+│   │   │   │   ├── tokio-tungstenite feature "handshake"
+│   │   │   │   │   ├── tokio-tungstenite v0.29.0 (*)
+│   │   │   │   │   └── tungstenite feature "handshake"
+│   │   │   │   │       ├── tungstenite v0.29.0 (*)
+│   │   │   │   │       ├── tungstenite feature "data-encoding"
+│   │   │   │   │       │   └── tungstenite v0.29.0 (*)
+│   │   │   │   │       ├── tungstenite feature "http"
+│   │   │   │   │       │   └── tungstenite v0.29.0 (*)
+│   │   │   │   │       ├── tungstenite feature "httparse"
+│   │   │   │   │       │   └── tungstenite v0.29.0 (*)
+│   │   │   │   │       └── tungstenite feature "sha1"
+│   │   │   │   │           └── tungstenite v0.29.0 (*)
+│   │   │   │   └── tokio-tungstenite feature "stream"
+│   │   │   │       └── tokio-tungstenite v0.29.0 (*)
+│   │   │   └── tokio-tungstenite feature "handshake" (*)
+│   │   └── tower feature "util"
+│   │       ├── tower v0.5.3
+│   │       │   ├── futures-core feature "default" (*)
+│   │       │   ├── pin-project-lite feature "default" (*)
+│   │       │   ├── sync_wrapper feature "default" (*)
+│   │       │   ├── tower-layer feature "default" (*)
+│   │       │   ├── tower-service feature "default" (*)
+│   │       │   ├── futures-util feature "alloc" (*)
+│   │       │   └── tokio feature "default" (*)
+│   │       ├── tower feature "futures-core"
+│   │       │   └── tower v0.5.3 (*)
+│   │       ├── tower feature "futures-util"
+│   │       │   └── tower v0.5.3 (*)
+│   │       ├── tower feature "pin-project-lite"
+│   │       │   └── tower v0.5.3 (*)
+│   │       └── tower feature "sync_wrapper"
+│   │           └── tower v0.5.3 (*)
+│   ├── hyper feature "http1"
+│   │   └── hyper v1.13.1 (*)
+│   └── hyper-util feature "http1"
+│       ├── hyper-util v0.1.22 (*)
+│       └── hyper feature "http1" (*)
+├── axum feature "tokio"
+│   ├── axum v0.8.9 (*)
+│   ├── axum feature "tokio" (*)
+│   ├── tokio feature "macros"
+│   │   ├── tokio v1.54.1 (*)
+│   │   └── tokio feature "tokio-macros"
+│   │       └── tokio v1.54.1 (*)
+│   ├── tokio feature "net" (*)
+│   ├── tokio feature "rt" (*)
+│   └── tower feature "make"
+│       ├── tower v0.5.3 (*)
+│       ├── tower feature "pin-project-lite" (*)
+│       └── tower feature "tokio"
+│           └── tower v0.5.3 (*)
+├── axum feature "ws"
+│   ├── axum v0.8.9 (*)
+│   └── axum feature "tokio" (*)
+├── tokio feature "default" (*)
+├── tokio feature "macros" (*)
+├── tokio feature "rt-multi-thread"
+│   ├── tokio v1.54.1 (*)
+│   └── tokio feature "rt" (*)
+├── tokio feature "signal"
+│   ├── tokio v1.54.1 (*)
+│   ├── tokio feature "libc" (*)
+│   ├── tokio feature "mio" (*)
+│   ├── tokio feature "signal-hook-registry"
+│   │   └── tokio v1.54.1 (*)
+│   ├── mio feature "net" (*)
+│   ├── mio feature "os-ext" (*)
+│   └── mio feature "os-poll" (*)
+├── axum-server feature "tls-rustls-ring"
+│   ├── axum-server v0.9.2
+│   │   ├── rustls v0.23.48
+│   │   │   ├── subtle v2.6.1
+│   │   │   ├── once_cell feature "alloc" (*)
+│   │   │   ├── once_cell feature "race" (*)
+│   │   │   ├── ring feature "default"
+│   │   │   │   ├── ring v0.17.14
+│   │   │   │   │   ├── cfg-if v1.0.5
+│   │   │   │   │   ├── getrandom feature "default"
+│   │   │   │   │   │   └── getrandom v0.2.17
+│   │   │   │   │   │       ├── libc v0.2.191
+│   │   │   │   │   │       └── cfg-if feature "default" (*)
+│   │   │   │   │   └── untrusted feature "default"
+│   │   │   │   │       └── untrusted v0.9.0
+│   │   │   │   │   [build-dependencies]
+│   │   │   │   │   └── cc v1.13.0
+│   │   │   │   │       ├── find-msvc-tools feature "default"
+│   │   │   │   │       │   └── find-msvc-tools v0.1.17
+│   │   │   │   │       └── shlex feature "default"
+│   │   │   │   │           ├── shlex v2.0.1
+│   │   │   │   │           └── shlex feature "std"
+│   │   │   │   │               └── shlex v2.0.1
+│   │   │   │   ├── ring feature "alloc"
+│   │   │   │   │   └── ring v0.17.14 (*)
+│   │   │   │   └── ring feature "dev_urandom_fallback"
+│   │   │   │       └── ring v0.17.14 (*)
+│   │   │   ├── rustls-pki-types feature "alloc"
+│   │   │   │   └── rustls-pki-types v1.16.0
+│   │   │   │       └── zeroize feature "default"
+│   │   │   │           ├── zeroize v1.9.2
+│   │   │   │           └── zeroize feature "alloc"
+│   │   │   │               └── zeroize v1.9.2
+│   │   │   ├── rustls-pki-types feature "default"
+│   │   │   │   ├── rustls-pki-types v1.16.0 (*)
+│   │   │   │   └── rustls-pki-types feature "alloc" (*)
+│   │   │   ├── zeroize feature "default" (*)
+│   │   │   └── rustls-webpki feature "alloc"
+│   │   │       ├── rustls-webpki v0.103.17
+│   │   │       │   ├── ring v0.17.14 (*)
+│   │   │       │   ├── rustls-pki-types v1.16.0 (*)
+│   │   │       │   └── untrusted feature "default" (*)
+│   │   │       ├── ring feature "alloc" (*)
+│   │   │       └── rustls-pki-types feature "alloc" (*)
+│   │   ├── tokio-rustls v0.26.6
+│   │   │   ├── tokio feature "default" (*)
+│   │   │   └── rustls feature "std"
+│   │   │       ├── rustls v0.23.48 (*)
+│   │   │       ├── once_cell feature "std" (*)
+│   │   │       ├── rustls-pki-types feature "std"
+│   │   │       │   ├── rustls-pki-types v1.16.0 (*)
+│   │   │       │   └── rustls-pki-types feature "alloc" (*)
+│   │   │       └── rustls-webpki feature "std"
+│   │   │           ├── rustls-webpki v0.103.17 (*)
+│   │   │           ├── rustls-pki-types feature "std" (*)
+│   │   │           └── rustls-webpki feature "alloc" (*)
+│   │   ├── bytes feature "default" (*)
+│   │   ├── http feature "default" (*)
+│   │   ├── http-body feature "default" (*)
+│   │   ├── pin-project-lite feature "default" (*)
+│   │   ├── tower-service feature "default" (*)
+│   │   ├── hyper feature "default" (*)
+│   │   ├── hyper feature "http1" (*)
+│   │   ├── hyper feature "http2"
+│   │   │   └── hyper v1.13.1 (*)
+│   │   ├── hyper feature "server" (*)
+│   │   ├── tokio feature "default" (*)
+│   │   ├── tokio feature "macros" (*)
+│   │   ├── tokio feature "net" (*)
+│   │   ├── tokio feature "sync" (*)
+│   │   ├── tokio feature "time" (*)
+│   │   ├── socket2 feature "all" (*)
+│   │   ├── socket2 feature "default" (*)
+│   │   ├── hyper-util feature "default" (*)
+│   │   ├── hyper-util feature "server-auto"
+│   │   │   ├── hyper-util v0.1.22 (*)
+│   │   │   ├── hyper-util feature "http1" (*)
+│   │   │   ├── hyper-util feature "http2"
+│   │   │   │   ├── hyper-util v0.1.22 (*)
+│   │   │   │   └── hyper feature "http2" (*)
+│   │   │   └── hyper-util feature "server" (*)
+│   │   ├── hyper-util feature "service" (*)
+│   │   ├── hyper-util feature "tokio" (*)
+│   │   ├── arc-swap feature "default"
+│   │   │   └── arc-swap v1.9.5
+│   │   │       └── rustversion feature "default"
+│   │   │           └── rustversion v1.0.23 (proc-macro)
+│   │   ├── either feature "default"
+│   │   │   ├── either v1.19.0
+│   │   │   └── either feature "std"
+│   │   │       └── either v1.19.0
+│   │   ├── fs-err feature "default"
+│   │   │   └── fs-err v3.3.2
+│   │   │       └── tokio feature "fs"
+│   │   │           └── tokio v1.54.1 (*)
+│   │   │       [build-dependencies]
+│   │   │       └── autocfg feature "default"
+│   │   │           └── autocfg v1.5.1
+│   │   ├── fs-err feature "tokio"
+│   │   │   └── fs-err v3.3.2 (*)
+│   │   ├── rustls-pki-types feature "default" (*)
+│   │   └── rustls-pki-types feature "std" (*)
+│   ├── axum-server feature "rustls"
+│   │   └── axum-server v0.9.2 (*)
+│   ├── axum-server feature "tls-rustls-no-provider"
+│   │   ├── axum-server v0.9.2 (*)
+│   │   ├── tokio feature "fs" (*)
+│   │   ├── tokio feature "time" (*)
+│   │   ├── axum-server feature "arc-swap"
+│   │   │   └── axum-server v0.9.2 (*)
+│   │   ├── axum-server feature "rustls" (*)
+│   │   ├── axum-server feature "rustls-pki-types"
+│   │   │   └── axum-server v0.9.2 (*)
+│   │   └── axum-server feature "tokio-rustls"
+│   │       └── axum-server v0.9.2 (*)
+│   ├── rustls feature "ring"
+│   │   ├── rustls v0.23.48 (*)
+│   │   └── rustls-webpki feature "ring"
+│   │       └── rustls-webpki v0.103.17 (*)
+│   └── rustls feature "tls12"
+│       └── rustls v0.23.48 (*)
+└── chess-core feature "default"
+    └── chess-core v0.1.0 (/workspace/ChessRust/crates/chess-core)
+        └── cozy-chess feature "default"
+            └── cozy-chess v0.3.4
+                └── cozy-chess-types feature "default"
+                    └── cozy-chess-types v0.2.2
+                [build-dependencies]
+                └── cozy-chess-types feature "default"
+                    └── cozy-chess-types v0.2.2

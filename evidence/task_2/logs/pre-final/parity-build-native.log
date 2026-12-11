@@ -1,0 +1,8 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling cozy-chess-types v0.2.2
+   Compiling cozy-chess v0.3.4
+   Compiling chess-core v0.1.0 (/workspace/ChessRust/crates/chess-core)
+   Compiling chess-bot v0.1.0 (/workspace/ChessRust/crates/chess-bot)
+    Finished `release` profile [optimized] target(s) in 10.00s

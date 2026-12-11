@@ -1,0 +1,131 @@
+chess-bot v0.1.0 (/workspace/ChessRust/crates/chess-bot)
+├── chess-core feature "default"
+│   └── chess-core v0.1.0 (/workspace/ChessRust/crates/chess-core)
+│       ├── cozy-chess feature "default"
+│       │   └── cozy-chess v0.3.4
+│       │       └── cozy-chess-types feature "default"
+│       │           └── cozy-chess-types v0.2.2
+│       │       [build-dependencies]
+│       │       └── cozy-chess-types feature "default"
+│       │           └── cozy-chess-types v0.2.2
+│       └── rusty-chess-notation feature "default"
+│           └── rusty-chess-notation v0.10.0
+│               └── bitflags feature "default"
+│                   └── bitflags v2.13.2
+├── js-sys feature "default"
+│   ├── js-sys v0.3.107
+│   │   ├── futures-util v0.3.34
+│   │   │   ├── futures-core v0.3.34
+│   │   │   ├── futures-task v0.3.34
+│   │   │   ├── slab v0.4.12
+│   │   │   └── pin-project-lite feature "default"
+│   │   │       └── pin-project-lite v0.2.19
+│   │   ├── wasm-bindgen v0.2.130
+│   │   │   ├── cfg-if feature "default"
+│   │   │   │   └── cfg-if v1.0.5
+│   │   │   ├── wasm-bindgen-macro feature "default"
+│   │   │   │   └── wasm-bindgen-macro v0.2.130 (proc-macro)
+│   │   │   │       ├── quote feature "default"
+│   │   │   │       │   ├── quote v1.0.47
+│   │   │   │       │   │   └── proc-macro2 v1.0.107
+│   │   │   │       │   │       └── unicode-ident feature "default"
+│   │   │   │       │   │           └── unicode-ident v1.0.27
+│   │   │   │       │   └── quote feature "proc-macro"
+│   │   │   │       │       ├── quote v1.0.47 (*)
+│   │   │   │       │       └── proc-macro2 feature "proc-macro"
+│   │   │   │       │           └── proc-macro2 v1.0.107 (*)
+│   │   │   │       └── wasm-bindgen-macro-support feature "default"
+│   │   │   │           └── wasm-bindgen-macro-support v0.2.130
+│   │   │   │               ├── quote feature "default" (*)
+│   │   │   │               ├── proc-macro2 feature "default"
+│   │   │   │               │   ├── proc-macro2 v1.0.107 (*)
+│   │   │   │               │   └── proc-macro2 feature "proc-macro" (*)
+│   │   │   │               ├── bumpalo feature "default"
+│   │   │   │               │   └── bumpalo v3.20.4
+│   │   │   │               ├── syn feature "default"
+│   │   │   │               │   ├── syn v3.0.10
+│   │   │   │               │   │   ├── proc-macro2 v1.0.107 (*)
+│   │   │   │               │   │   ├── quote v1.0.47 (*)
+│   │   │   │               │   │   └── unicode-ident feature "default" (*)
+│   │   │   │               │   ├── syn feature "clone-impls"
+│   │   │   │               │   │   └── syn v3.0.10 (*)
+│   │   │   │               │   ├── syn feature "derive"
+│   │   │   │               │   │   └── syn v3.0.10 (*)
+│   │   │   │               │   ├── syn feature "parsing"
+│   │   │   │               │   │   └── syn v3.0.10 (*)
+│   │   │   │               │   ├── syn feature "printing"
+│   │   │   │               │   │   └── syn v3.0.10 (*)
+│   │   │   │               │   └── syn feature "proc-macro"
+│   │   │   │               │       ├── syn v3.0.10 (*)
+│   │   │   │               │       ├── quote feature "proc-macro" (*)
+│   │   │   │               │       └── proc-macro2 feature "proc-macro" (*)
+│   │   │   │               ├── syn feature "extra-traits"
+│   │   │   │               │   └── syn v3.0.10 (*)
+│   │   │   │               ├── syn feature "full"
+│   │   │   │               │   └── syn v3.0.10 (*)
+│   │   │   │               ├── syn feature "visit"
+│   │   │   │               │   └── syn v3.0.10 (*)
+│   │   │   │               ├── syn feature "visit-mut"
+│   │   │   │               │   └── syn v3.0.10 (*)
+│   │   │   │               └── wasm-bindgen-shared feature "default"
+│   │   │   │                   └── wasm-bindgen-shared v0.2.130
+│   │   │   │                       └── unicode-ident feature "default" (*)
+│   │   │   └── wasm-bindgen-shared feature "default"
+│   │   │       └── wasm-bindgen-shared v0.2.130
+│   │   │           └── unicode-ident feature "default"
+│   │   │               └── unicode-ident v1.0.27
+│   │   │   [build-dependencies]
+│   │   │   └── rustversion feature "default"
+│   │   │       └── rustversion v1.0.23 (proc-macro)
+│   │   └── cfg-if feature "default" (*)
+│   ├── js-sys feature "std"
+│   │   ├── js-sys v0.3.107 (*)
+│   │   ├── js-sys feature "futures-util"
+│   │   │   └── js-sys v0.3.107 (*)
+│   │   ├── futures-util feature "std"
+│   │   │   ├── futures-util v0.3.34 (*)
+│   │   │   ├── futures-util feature "alloc"
+│   │   │   │   ├── futures-util v0.3.34 (*)
+│   │   │   │   ├── futures-util feature "slab"
+│   │   │   │   │   └── futures-util v0.3.34 (*)
+│   │   │   │   ├── futures-core feature "alloc"
+│   │   │   │   │   └── futures-core v0.3.34
+│   │   │   │   └── futures-task feature "alloc"
+│   │   │   │       └── futures-task v0.3.34
+│   │   │   ├── futures-util feature "slab" (*)
+│   │   │   ├── futures-core feature "std"
+│   │   │   │   ├── futures-core v0.3.34
+│   │   │   │   └── futures-core feature "alloc" (*)
+│   │   │   ├── futures-task feature "std"
+│   │   │   │   ├── futures-task v0.3.34
+│   │   │   │   └── futures-task feature "alloc" (*)
+│   │   │   └── slab feature "std"
+│   │   │       └── slab v0.4.12
+│   │   └── wasm-bindgen feature "std"
+│   │       └── wasm-bindgen v0.2.130 (*)
+│   └── js-sys feature "unsafe-eval"
+│       └── js-sys v0.3.107 (*)
+├── wasm-bindgen feature "default"
+│   ├── wasm-bindgen v0.2.130 (*)
+│   └── wasm-bindgen feature "std" (*)
+├── web-sys feature "DedicatedWorkerGlobalScope"
+│   ├── web-sys v0.3.107
+│   │   ├── js-sys v0.3.107 (*)
+│   │   └── wasm-bindgen v0.2.130 (*)
+│   ├── web-sys feature "EventTarget"
+│   │   └── web-sys v0.3.107 (*)
+│   └── web-sys feature "WorkerGlobalScope"
+│       ├── web-sys v0.3.107 (*)
+│       └── web-sys feature "EventTarget" (*)
+├── web-sys feature "MessageEvent"
+│   ├── web-sys v0.3.107 (*)
+│   └── web-sys feature "Event"
+│       └── web-sys v0.3.107 (*)
+├── web-sys feature "console"
+│   └── web-sys v0.3.107 (*)
+└── web-sys feature "default"
+    ├── web-sys v0.3.107 (*)
+    └── web-sys feature "std"
+        ├── web-sys v0.3.107 (*)
+        ├── js-sys feature "std" (*)
+        └── wasm-bindgen feature "std" (*)

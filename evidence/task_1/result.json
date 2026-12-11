@@ -1,0 +1,684 @@
+{
+  "schema_version": 1,
+  "spec_id": "chessrust",
+  "task_id": 1,
+  "prerequisite_evidence": [],
+  "source_identity": {
+    "git_commit": null,
+    "tree_sha256": "4cdf24ef5b8dbbfae370d85c1c18d86ea6a6db36b70664e79171ce6288f68bc4",
+    "diff_sha256": null,
+    "spec_sha256": "dc81e638a158adcbe3f5b42223bd6306f7b90a347c31c7ff7fea48e02bc0f8a9",
+    "scope_sha256": "62fc56f3616ffb40454c309f3cf583a94b0fbf586bd974d9a68e0332ac87e886",
+    "scope_paths": [
+      ".github/workflows/task1.yml",
+      ".gitignore",
+      "AGENTS.md",
+      "CONTRACTS/01-product.md",
+      "CONTRACTS/02-architecture.md",
+      "CONTRACTS/03-chess-rules.md",
+      "CONTRACTS/04-unified-elo.md",
+      "CONTRACTS/05-engine.md",
+      "CONTRACTS/06-review-training.md",
+      "CONTRACTS/07-gameplay-ux.md",
+      "CONTRACTS/08-storage.md",
+      "CONTRACTS/09-universe-study.md",
+      "CONTRACTS/10-online-private.md",
+      "CONTRACTS/11-runtime-distribution.md",
+      "CONTRACTS/12-quality-release.md",
+      "Cargo.lock",
+      "Cargo.toml",
+      "SCHEMAS/README.md",
+      "SCHEMAS/export-bundle.v1.schema.json",
+      "SCHEMAS/match-receipt.v1.schema.json",
+      "SCHEMAS/online-protocol.v1.schema.json",
+      "SCHEMAS/signed-envelope.v1.schema.json",
+      "SCHEMAS/task-manifest.schema.json",
+      "SCHEMAS/task-result.v1.schema.json",
+      "SCHEMAS/worker-protocol.v1.schema.json",
+      "TASKS/tasks_1.md",
+      "TASKS/tasks_10.md",
+      "TASKS/tasks_11.md",
+      "TASKS/tasks_12.md",
+      "TASKS/tasks_13.md",
+      "TASKS/tasks_14.md",
+      "TASKS/tasks_15.md",
+      "TASKS/tasks_16.md",
+      "TASKS/tasks_17.md",
+      "TASKS/tasks_18.md",
+      "TASKS/tasks_19.md",
+      "TASKS/tasks_2.md",
+      "TASKS/tasks_20.md",
+      "TASKS/tasks_21.md",
+      "TASKS/tasks_22.md",
+      "TASKS/tasks_23.md",
+      "TASKS/tasks_24.md",
+      "TASKS/tasks_25.md",
+      "TASKS/tasks_26.md",
+      "TASKS/tasks_27.md",
+      "TASKS/tasks_28.md",
+      "TASKS/tasks_29.md",
+      "TASKS/tasks_3.md",
+      "TASKS/tasks_30.md",
+      "TASKS/tasks_4.md",
+      "TASKS/tasks_5.md",
+      "TASKS/tasks_6.md",
+      "TASKS/tasks_7.md",
+      "TASKS/tasks_8.md",
+      "TASKS/tasks_9.md",
+      "TASKS/tasks_manifest.json",
+      "TASKS/tasks_roadmap.md",
+      "Trunk.toml",
+      "crates/chess-bot/Cargo.toml",
+      "crates/chess-bot/src/bin/task1-worker.rs",
+      "crates/chess-bot/src/lib.rs",
+      "crates/chess-connect/Cargo.toml",
+      "crates/chess-connect/src/lib.rs",
+      "crates/chess-core/Cargo.toml",
+      "crates/chess-core/src/lib.rs",
+      "crates/chess-server/Cargo.toml",
+      "crates/chess-server/src/main.rs",
+      "crates/chess-server/tests/postgres.rs",
+      "crates/chess-store/Cargo.toml",
+      "crates/chess-store/src/lib.rs",
+      "crates/chess-store/src/native.rs",
+      "crates/chess-store/src/web.rs",
+      "crates/chess-store/tests/process_kill.rs",
+      "crates/chess-ui/Cargo.toml",
+      "crates/chess-ui/src/main.rs",
+      "crates/chess-ui/src/web.rs",
+      "docs.md",
+      "docs/purity-exceptions.md",
+      "docs/task-1-adr.md",
+      "docs/task-1-reproduction.md",
+      "index.html",
+      "rust-toolchain.toml",
+      "scripts/task1-ablation.sh",
+      "scripts/task1-browser.py",
+      "scripts/task1-bundles.mjs",
+      "scripts/task1-deps.py",
+      "scripts/task1-diff.py",
+      "scripts/task1-env.sh",
+      "scripts/task1-evidence.py",
+      "scripts/task1-gates.sh",
+      "scripts/task1-postgres.sh",
+      "scripts/task1-purity.py",
+      "scripts/task1-record.py",
+      "scripts/task1-server.py",
+      "src-tauri/Cargo.lock",
+      "src-tauri/Cargo.toml",
+      "src-tauri/build.rs",
+      "src-tauri/capabilities/task1-local.json",
+      "src-tauri/icons/icon.png",
+      "src-tauri/src/lib.rs",
+      "src-tauri/src/main.rs",
+      "src-tauri/tauri.conf.json",
+      "tools/README.md",
+      "tools/check_spec.py"
+    ]
+  },
+  "status": "verified-local",
+  "commands": [
+    {
+      "command": "bash scripts/task1-ablation.sh",
+      "exit_code": 0,
+      "duration_ms": 788,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_1/logs/ablation.log",
+      "reason": ""
+    },
+    {
+      "command": "python3 scripts/task1-browser.py --samples 30",
+      "exit_code": 0,
+      "duration_ms": 14014,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_1/logs/browser.log",
+      "reason": ""
+    },
+    {
+      "command": "node scripts/task1-bundles.mjs dist target/task1-ablation",
+      "exit_code": 0,
+      "duration_ms": 4070,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_1/logs/bundle.log",
+      "reason": ""
+    },
+    {
+      "command": "python3 scripts/task1-deps.py",
+      "exit_code": 0,
+      "duration_ms": 8473,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_1/logs/dependency-audit.log",
+      "reason": ""
+    },
+    {
+      "command": "python3 scripts/task1-diff.py",
+      "exit_code": 0,
+      "duration_ms": 118,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_1/logs/difference.log",
+      "reason": ""
+    },
+    {
+      "command": "bash scripts/task1-env.sh",
+      "exit_code": 0,
+      "duration_ms": 241,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_1/logs/environment.log",
+      "reason": ""
+    },
+    {
+      "command": "python3 scripts/task1-evidence.py validate",
+      "exit_code": 0,
+      "duration_ms": 183,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_1/logs/evidence-validate.log",
+      "reason": ""
+    },
+    {
+      "command": "bash scripts/task1-gates.sh",
+      "exit_code": 0,
+      "duration_ms": 5222,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_1/logs/gates.log",
+      "reason": ""
+    },
+    {
+      "command": "cargo build --workspace --locked --features chess-core/pgn-spike,chess-store/native,chess-server/postgres-spike",
+      "exit_code": 0,
+      "duration_ms": 2916,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_1/logs/native-build.log",
+      "reason": ""
+    },
+    {
+      "command": "cargo check --manifest-path src-tauri/Cargo.toml --target x86_64-unknown-linux-gnu --locked",
+      "exit_code": 101,
+      "duration_ms": 20711,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "fail",
+      "evidence_path": "evidence/task_1/logs/native-sdk.log",
+      "reason": "Cargo stopped at the missing glib-2.0 pkg-config development dependency."
+    },
+    {
+      "command": "bash scripts/task1-postgres.sh",
+      "exit_code": 0,
+      "duration_ms": 6914,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_1/logs/postgres.log",
+      "reason": ""
+    },
+    {
+      "command": "python3 scripts/task1-purity.py",
+      "exit_code": 0,
+      "duration_ms": 46,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_1/logs/purity.log",
+      "reason": ""
+    },
+    {
+      "command": "cargo test -p chess-store --features native --locked --test process_kill -- --nocapture",
+      "exit_code": 0,
+      "duration_ms": 1137,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_1/logs/redb.log",
+      "reason": ""
+    },
+    {
+      "command": "trunk build --release --locked",
+      "exit_code": 0,
+      "duration_ms": 1099,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_1/logs/release.log",
+      "reason": ""
+    },
+    {
+      "command": "cargo audit --file src-tauri/Cargo.lock --json --no-fetch",
+      "exit_code": 0,
+      "duration_ms": 266,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_1/logs/rustsec-shell.log",
+      "reason": ""
+    },
+    {
+      "command": "cargo audit --file Cargo.lock --json",
+      "exit_code": 0,
+      "duration_ms": 10701,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_1/logs/rustsec-workspace.log",
+      "reason": ""
+    },
+    {
+      "command": "bash -c 'set -e; for run in 1 2 3; do python3 scripts/task1-server.py; done'",
+      "exit_code": 0,
+      "duration_ms": 892,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_1/logs/server-runtime.log",
+      "reason": ""
+    },
+    {
+      "command": "python3 tools/check_spec.py",
+      "exit_code": 0,
+      "duration_ms": 474,
+      "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+      "status": "pass",
+      "evidence_path": "evidence/task_1/logs/spec.log",
+      "reason": ""
+    },
+    {
+      "command": "cargo run --manifest-path src-tauri/Cargo.toml --locked; verify local IPC and AppImage offline",
+      "environment": "Linux x86_64 Tauri host",
+      "reason": "GTK3/GLib, WebKitGTK 4.1 and libsoup development SDK unavailable in the Cloud host.",
+      "status": "not-run",
+      "exit_code": null,
+      "duration_ms": null,
+      "evidence_path": "evidence/task_1/logs/environment.log"
+    },
+    {
+      "command": "cargo check --manifest-path src-tauri/Cargo.toml --target x86_64-pc-windows-msvc --locked; run package on Windows",
+      "environment": "Windows x86_64 MSVC and WebView2",
+      "reason": "The current executor is Linux and has no Windows runtime or MSVC SDK.",
+      "status": "not-run",
+      "exit_code": null,
+      "duration_ms": null,
+      "evidence_path": "evidence/task_1/logs/environment.log"
+    },
+    {
+      "command": "Build aarch64-linux-android and x86_64-linux-android APKs; use adb on each for IPC and process-death checks",
+      "environment": "Android SDK/NDK, arm64 device and x86_64 emulator",
+      "reason": "No Android SDK/NDK, adb, emulator, KVM or attached qualifying device.",
+      "status": "not-run",
+      "exit_code": null,
+      "duration_ms": null,
+      "evidence_path": "evidence/task_1/logs/environment.log"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "01-A",
+      "status": "pass",
+      "reason": "Canonical spec, locked greenfield host/client compile, Clippy and tests.",
+      "evidence_paths": [
+        "evidence/task_1/logs/spec.log",
+        "evidence/task_1/logs/difference.log",
+        "evidence/task_1/logs/gates.log",
+        "evidence/task_1/logs/native-build.log",
+        "evidence/task_1/logs/purity.log"
+      ]
+    },
+    {
+      "id": "01-B",
+      "status": "pass",
+      "reason": "Independent UI and worker WASM, native and browser fixtures for both variants and nested PGN.",
+      "evidence_paths": [
+        "evidence/task_1/logs/gates.log",
+        "evidence/task_1/logs/release.log",
+        "evidence/task_1/logs/browser.log",
+        "evidence/task_1/logs/dependency-audit.log"
+      ]
+    },
+    {
+      "id": "01-C",
+      "status": "pass",
+      "reason": "Browser reload, host kill at both redb boundaries, and local server/DB. Native targets are scoped branch blockers.",
+      "evidence_paths": [
+        "evidence/task_1/logs/redb.log",
+        "evidence/task_1/logs/browser.log",
+        "evidence/task_1/logs/postgres.log",
+        "evidence/task_1/logs/server-runtime.log"
+      ]
+    },
+    {
+      "id": "01-D",
+      "status": "pass",
+      "reason": "Manifest/ADR, profile and FFI inventory, rights, actual sizes and startup samples.",
+      "evidence_paths": [
+        "evidence/task_1/logs/spec.log",
+        "evidence/task_1/logs/purity.log",
+        "evidence/task_1/logs/dependency-audit.log",
+        "evidence/task_1/logs/ablation.log",
+        "evidence/task_1/logs/bundle.log",
+        "evidence/task_1/logs/browser.log",
+        "evidence/task_1/logs/rustsec-workspace.log",
+        "evidence/task_1/logs/rustsec-shell.log",
+        "docs/task-1-adr.md",
+        "docs/purity-exceptions.md"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "shared-native-rules",
+      "tier": "Core",
+      "reason": "Task 1 fixed Standard and Chess960 fixtures.",
+      "status": "verified",
+      "evidence_paths": [
+        "evidence/task_1/logs/gates.log"
+      ]
+    },
+    {
+      "id": "pgn-codec-candidate",
+      "tier": "Core",
+      "reason": "Fixed RAV round trip verified, production codec selected later.",
+      "status": "verified",
+      "evidence_paths": [
+        "evidence/task_1/logs/browser.log"
+      ]
+    },
+    {
+      "id": "browser-worker-idb",
+      "tier": "Core",
+      "reason": "Independent CSR/Worker WASM and IndexedDB reload on Chromium.",
+      "status": "verified",
+      "evidence_paths": [
+        "evidence/task_1/logs/browser.log"
+      ]
+    },
+    {
+      "id": "host-redb",
+      "tier": "Core",
+      "reason": "Host process killed before and after commit, then database reopened.",
+      "status": "verified",
+      "evidence_paths": [
+        "evidence/task_1/logs/redb.log"
+      ]
+    },
+    {
+      "id": "local-axum-https-wss",
+      "tier": "Core",
+      "reason": "Loopback health, WSS handshake and negative Origin.",
+      "status": "verified",
+      "evidence_paths": [
+        "evidence/task_1/logs/server-runtime.log"
+      ]
+    },
+    {
+      "id": "local-postgres",
+      "tier": "Core",
+      "reason": "Disposable PostgreSQL commit/rollback test.",
+      "status": "verified",
+      "evidence_paths": [
+        "evidence/task_1/logs/postgres.log"
+      ]
+    },
+    {
+      "id": "tauri-linux",
+      "tier": "Core",
+      "reason": "GTK3/GLib, WebKitGTK 4.1 and libsoup development SDK unavailable in the Cloud host.",
+      "status": "blocked",
+      "evidence_paths": [
+        "evidence/task_1/logs/environment.log"
+      ]
+    },
+    {
+      "id": "tauri-windows",
+      "tier": "Core",
+      "reason": "The current executor is Linux and has no Windows runtime or MSVC SDK.",
+      "status": "blocked",
+      "evidence_paths": [
+        "evidence/task_1/logs/environment.log"
+      ]
+    },
+    {
+      "id": "tauri-android",
+      "tier": "Core",
+      "reason": "No Android SDK/NDK, adb, emulator, KVM or attached qualifying device.",
+      "status": "blocked",
+      "evidence_paths": [
+        "evidence/task_1/logs/environment.log"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "evidence/task_1/logs/ablation.log",
+      "sha256": "1e0098ab9ec3b9da81ecc2411f74f7e8c943c9c1c3a053ccae4e6bd4a07409e2",
+      "bytes": 332
+    },
+    {
+      "path": "evidence/task_1/logs/browser.log",
+      "sha256": "980361427ca65faf607a4ab4b69d82cdf358b98beab040a97da35d97d23a1477",
+      "bytes": 5321
+    },
+    {
+      "path": "evidence/task_1/logs/bundle.log",
+      "sha256": "02243a10bf6697836ca7a695ced1b905f3325dc8fd604418c09080a537f5d5a3",
+      "bytes": 3323
+    },
+    {
+      "path": "evidence/task_1/logs/dependency-audit.log",
+      "sha256": "0ec5fefcc0ac5b0700358d80b7fdb813f8bcd762d1417ef65a4b1ceae923011c",
+      "bytes": 743
+    },
+    {
+      "path": "evidence/task_1/logs/difference.log",
+      "sha256": "fdb6c2251b9d6427faa35919e3b3c28f2bc1b62d68f089658e8e3677fcaefdf1",
+      "bytes": 75
+    },
+    {
+      "path": "evidence/task_1/logs/environment.log",
+      "sha256": "78ba56d2b70705fe1a4f542c411d72860827c4bad9880dbef017b61687ad6970",
+      "bytes": 1798
+    },
+    {
+      "path": "evidence/task_1/logs/evidence-validate.log",
+      "sha256": "2175f5c8405c1ea9d23a73e024f9abcbbdae85c873ff7db6490fac211c23e658",
+      "bytes": 137
+    },
+    {
+      "path": "evidence/task_1/logs/gates.log",
+      "sha256": "6aeedd5186c1be0b1ae320198f6c2362beb4a5e32998a6b60ed31035b729cdc1",
+      "bytes": 3411
+    },
+    {
+      "path": "evidence/task_1/logs/native-build.log",
+      "sha256": "0852153b13f5b6efd2c0b6d7bb0ffa66b425569394723d08d7e460a78e6bff93",
+      "bytes": 304
+    },
+    {
+      "path": "evidence/task_1/logs/native-sdk.log",
+      "sha256": "cab0f8bcb6b161cd22c7e32c3ccb14b0d401e708b00051b7f4c0b9d5a83de630",
+      "bytes": 7861
+    },
+    {
+      "path": "evidence/task_1/logs/postgres.log",
+      "sha256": "37123c9629b5542db414d36f6e05b04fedc3063c4b8c2f066ba692a73f448772",
+      "bytes": 472
+    },
+    {
+      "path": "evidence/task_1/logs/purity.log",
+      "sha256": "69fa01e2f50b37c6c403cb339501c0b189c9a1d4eb70cf3316b23e26da8916a5",
+      "bytes": 259
+    },
+    {
+      "path": "evidence/task_1/logs/redb.log",
+      "sha256": "be25cf6f5a0c87d356858882280824dda7c112527ca8574d601be82f7bcf3281",
+      "bytes": 604
+    },
+    {
+      "path": "evidence/task_1/logs/release.log",
+      "sha256": "d46a9ace13b37a0a30da0c38805bd69f0bbb8de47424c91c3cca9f2922ca754c",
+      "bytes": 490
+    },
+    {
+      "path": "evidence/task_1/logs/rustsec-shell.log",
+      "sha256": "bb28656d393769cf07e3c524e4f243f2ff3c7f89ce4147a4488528b5e1cbfd6e",
+      "bytes": 1627
+    },
+    {
+      "path": "evidence/task_1/logs/rustsec-workspace.log",
+      "sha256": "ffaeb0b0462175582d1d7111ec05c53d38593478cfca2d0938fd45b61a76b51d",
+      "bytes": 1793
+    },
+    {
+      "path": "evidence/task_1/logs/server-runtime.log",
+      "sha256": "afa4b70a8616b0e57cd56215f33216275cf755a53e88d1e6dc7edfcce36cf4cd",
+      "bytes": 588
+    },
+    {
+      "path": "evidence/task_1/logs/spec.log",
+      "sha256": "71194c2a800f9865602c3600656b4f6ba620b7fa04631459092a280d63bd5803",
+      "bytes": 300
+    },
+    {
+      "path": "evidence/task_1/deps/inventory.json",
+      "sha256": "fac1be39cae4186fefe8f3a814f9e93d80eb610a5ddc713b056309ed7519e10d",
+      "bytes": 477017
+    },
+    {
+      "path": "evidence/task_1/deps/native-redb.txt",
+      "sha256": "6ff88364aca33e2eef9cea191efc52e7cffed7649eb301c8f951ea98d2c11cf6",
+      "bytes": 3014
+    },
+    {
+      "path": "evidence/task_1/deps/native-rules.txt",
+      "sha256": "2d16da0cd7b0e93d9d6ce36c4b0924732eb6cd7b2886c9e8afceec2f8c47bac7",
+      "bytes": 545
+    },
+    {
+      "path": "evidence/task_1/deps/server-postgres.txt",
+      "sha256": "1ff0f35866165edc6ab486cc0fe0aaa9bfc51b6214376fce5f59a6705adf368f",
+      "bytes": 74244
+    },
+    {
+      "path": "evidence/task_1/deps/server-tls.txt",
+      "sha256": "d5f3b6b00a4345dbb62915c845d698038230fceaec7bd42e57c91f247d70bb88",
+      "bytes": 38213
+    },
+    {
+      "path": "evidence/task_1/deps/shell-android-arm.txt",
+      "sha256": "5734ae008f837498cca42453d3de63e7cdac7fffc26c726dcef08e045669e2bd",
+      "bytes": 191485
+    },
+    {
+      "path": "evidence/task_1/deps/shell-android-emulator.txt",
+      "sha256": "e9d66a1640cca729ecb9316f53ef5f612af147e9e1f9a955d11e2b75c0864c96",
+      "bytes": 191411
+    },
+    {
+      "path": "evidence/task_1/deps/shell-linux.txt",
+      "sha256": "ed26ec0a3293fda07d7cfc1dd140201b99c929b97f35c10d54820adc031e3776",
+      "bytes": 219769
+    },
+    {
+      "path": "evidence/task_1/deps/shell-windows.txt",
+      "sha256": "f3d5d07ae6ea121d5e1921c624b4840bdb108580431c59a3b3bf543172eb7ff8",
+      "bytes": 187563
+    },
+    {
+      "path": "evidence/task_1/deps/wasm-ui.txt",
+      "sha256": "df9a2f3222da34aa5970e0641e9535d601d0efaae8212515bb9276456cb9245b",
+      "bytes": 163430
+    },
+    {
+      "path": "evidence/task_1/deps/wasm-worker.txt",
+      "sha256": "8dd1c86b55fd5e37b7754c8039a2c3bd77c5efb0dd8488b85e4a719b32bda2a8",
+      "bytes": 7745
+    },
+    {
+      "path": "dist/chess-ui-cd398fe6810cef7e.js",
+      "sha256": "99617edfcfda14d954f1774e764cb1136c6020eaf224b7c101f47b5534c3f806",
+      "bytes": 39271
+    },
+    {
+      "path": "dist/chess-ui-cd398fe6810cef7e_bg.wasm",
+      "sha256": "629da70fe034ec90b76b04276e9f16ebf8014253b146397b379542e6984f4438",
+      "bytes": 382525
+    },
+    {
+      "path": "dist/index.html",
+      "sha256": "98958a1989b552b485d36286b3abe775ff55878c4e03c31eb81bf03de72760c5",
+      "bytes": 889
+    },
+    {
+      "path": "dist/task1-worker.js",
+      "sha256": "75333ef398f5ef598212b4ceb226a01b34c08b387aaa22e9aeeec0cd251a1c1a",
+      "bytes": 11503
+    },
+    {
+      "path": "dist/task1-worker_bg.wasm",
+      "sha256": "b141b6cd6a9430b5161104be006d3c8f06eb82104e0a6bd1887827a907e2f0ef",
+      "bytes": 1799720
+    },
+    {
+      "path": "dist/task1-worker_loader.js",
+      "sha256": "e8e65c8a51e9da729467501f0bd8b359744a8d75399a025a2482eb4b01cdf543",
+      "bytes": 50
+    },
+    {
+      "path": "target/debug/chess-server",
+      "sha256": "4b983637789feeef9370bf6d182a1140655a9e86edb7e3bef227fd690d0a2e8c",
+      "bytes": 62790320
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "Chromium cold/warm fixture latency",
+      "configuration": {
+        "browser": "156.0.8078.79",
+        "cold_samples": 30,
+        "warm_samples": 30,
+        "profile": "Trunk release"
+      },
+      "evidence_path": "evidence/task_1/logs/browser.log",
+      "summary": "{\"cold_ui\":{\"p50\":68.28999999980442,\"p95\":84.64999999990687},\"cold_worker\":{\"p50\":75.31499999994412,\"p95\":124.17500000004657},\"warm_ui\":{\"p50\":25.270000000018626,\"p95\":38.44500000006519},\"warm_worker\":{\"p50\":45.06499999994412,\"p95\":85.69999999995343}}"
+    },
+    {
+      "name": "UI and worker WASM size and PGN ablation",
+      "configuration": {
+        "profile": "Trunk release thin LTO without wasm-opt",
+        "gzip": 9,
+        "brotli": 11
+      },
+      "evidence_path": "evidence/task_1/logs/bundle.log",
+      "summary": "{\"wasm_bytes\": {\"raw\": 2182245, \"gzip\": 278094, \"brotli\": 175027}, \"pgn_delta_bytes\": {\"raw\": 211763, \"gzip\": 59344, \"brotli\": 47330}}"
+    }
+  ],
+  "blockers": [],
+  "branch_blockers": [
+    {
+      "owner_task": 29,
+      "environment": "Linux x86_64 Tauri host",
+      "reason": "GTK3/GLib, WebKitGTK 4.1 and libsoup development SDK unavailable in the Cloud host.",
+      "required_verification": "Build and run the app, confirm its window-scoped bridge and private redb, then smoke-test the AppImage offline."
+    },
+    {
+      "owner_task": 29,
+      "environment": "Windows x86_64 MSVC and WebView2",
+      "reason": "The current executor is Linux and has no Windows runtime or MSVC SDK.",
+      "required_verification": "Build and run the Windows package with WebView2, then validate offline launch, IPC and storage."
+    },
+    {
+      "owner_task": 29,
+      "environment": "Android SDK/NDK, arm64 device and x86_64 emulator",
+      "reason": "No Android SDK/NDK, adb, emulator, KVM or attached qualifying device.",
+      "required_verification": "Build APKs, verify scoped IPC and app-private redb on emulator and physical arm64, and kill/relaunch the process to check durability."
+    }
+  ],
+  "rollback": "Remove the Task 1 implementation paths and generated artifacts while preserving the imported spec. Close the test browser and remove its temporary origin data. Tests stop the loopback service and disposable DB.",
+  "purity": {
+    "status": "pass",
+    "evidence_path": "docs/purity-exceptions.md",
+    "reason": "Rust owns fixture behavior. Generated JS and ring TLS platform code have narrowed boundaries."
+  },
+  "offline_egress": {
+    "status": "pass",
+    "evidence_path": "evidence/task_1/logs/browser.log",
+    "reason": "Observed only same-origin static requests in the browser fixture. Product offline egress is a later gate."
+  }
+}

@@ -1,0 +1,14 @@
+   Compiling once_cell v1.21.4
+   Compiling chess-store v0.1.0 (/workspace/ChessRust/crates/chess-store)
+   Compiling tempfile v3.27.0
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.05s
+     Running tests/process_kill.rs (target/debug/build/chess-store/3def2bf565aeaadd/out/process_kill-3def2bf565aeaadd)
+
+running 2 tests
+test writer_process_entry ... ok
+before-commit: signal 9; reopened baseline
+after-commit: signal 9; reopened replacement
+test killed_before_and_after_commit ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+

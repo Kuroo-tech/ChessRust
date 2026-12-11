@@ -1,0 +1,51 @@
+// Development-only analysis of the actual Trunk outputs.
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
+
+function measure(directory) {
+  const files = readdirSync(directory).sort();
+  assert(files.includes('index.html'));
+  assert(files.includes('task1-worker_loader.js'));
+  assert(files.every(name => /^(index\.html|chess-ui[-_][\w-]+\.(js|wasm)|task1-worker(?:_loader|_bg)?\.(js|wasm))$/.test(name)), files.join(', '));
+  const measurements = files.map(name => {
+    const bytes = readFileSync(join(directory, name));
+    const result = {
+      name,
+      sha256: createHash('sha256').update(bytes).digest('hex'),
+      raw: bytes.length,
+      gzip: gzipSync(bytes, { level: 9 }).length,
+      brotli: brotliCompressSync(bytes, { params: { [constants.BROTLI_PARAM_QUALITY]: 11 } }).length,
+    };
+    if (name.endsWith('.wasm')) {
+      const module = new WebAssembly.Module(bytes);
+      result.imports = [...new Set(WebAssembly.Module.imports(module).map(item => item.module))].sort();
+      assert.equal(result.imports.length, 1);
+      assert.match(result.imports[0], /^\.\/.*\.js$/);
+    }
+    return result;
+  });
+  const wasm = measurements.filter(file => file.name.endsWith('.wasm'));
+  assert.equal(wasm.length, 2);
+  const ui = wasm.find(file => file.name.startsWith('chess-ui'));
+  const worker = wasm.find(file => file.name.startsWith('task1-worker'));
+  assert(ui && worker);
+  assert(ui.brotli <= 850 * 1024 && worker.brotli <= 750 * 1024);
+  const sum = files => Object.fromEntries(['raw', 'gzip', 'brotli'].map(
+    type => [type, files.reduce((bytes, file) => bytes + file[type], 0)]));
+  const totalWasm = sum(wasm);
+  assert(totalWasm.brotli <= 2 * 1024 * 1024);
+  return { files: measurements, wasm: totalWasm, install: sum(measurements) };
+}
+
+const full = measure(process.argv[2] ?? 'dist');
+const ablation = process.argv[3] ? measure(process.argv[3]) : null;
+if (ablation) {
+  const uiHashes = bundle => bundle.files.filter(file => file.name.startsWith('chess-ui')).map(file => file.sha256);
+  assert.deepEqual(uiHashes(full), uiHashes(ablation));
+}
+const pgnDelta = ablation ? Object.fromEntries(Object.entries(full.wasm).map(
+  ([key, bytes]) => [key, bytes - ablation.wasm[key]])) : null;
+console.log(JSON.stringify({ node: process.version, full, ablation, pgnDelta }, null, 2));

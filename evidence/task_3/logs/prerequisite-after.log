@@ -1,0 +1,13 @@
+PASS original Task 2 scope reconstructed, prior artifacts and chain verified, spec unchanged.
+Impacted previous scope paths:
+  crates/chess-core/src/game.rs
+  crates/chess-core/src/lib.rs
+  crates/chess-core/src/position.rs
+New Task 3 scope paths:
+  crates/chess-bot/examples/task3_parity.rs
+  crates/chess-core/src/variant.rs
+  crates/chess-core/tests/chess960.rs
+  scripts/task3-evidence.py
+  scripts/task3-parity.py
+  scripts/task3-reference.py
+Impact: rerun Standard legality, reducer, Perft, replay, native/WASM and browser smoke.

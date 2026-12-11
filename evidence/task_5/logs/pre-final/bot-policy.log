@@ -1,0 +1,14 @@
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_core v0.6.4
+   Compiling rand_chacha v0.3.1
+   Compiling chess-bot v0.1.0 (/workspace/ChessRust/crates/chess-bot)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.54s
+     Running tests/task5_matchmaking.rs (target/task5-build/debug/build/chess-bot/cd4846b65137a41d/out/task5_matchmaking-cd4846b65137a41d)
+
+running 2 tests
+test fallback_rematch_challenge_and_qualified_anchor_filters ... ok
+10,000 distinct seeds | near=9058, outer=942, White=4988, Black=5012
+test seeded_10000_selection_distribution_disjoint_bands_and_roster_order ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+

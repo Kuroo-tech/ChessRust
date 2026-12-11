@@ -1,0 +1,9 @@
+{
+  "command": "cargo build --release --locked -p chess-bot --example task2_parity",
+  "exit_code": 0,
+  "duration_ms": 5877,
+  "environment": "Linux 6.18.64 x86_64 Codex Cloud",
+  "status": "pass",
+  "evidence_path": "evidence/task_2/logs/parity-build-native.log",
+  "reason": ""
+}

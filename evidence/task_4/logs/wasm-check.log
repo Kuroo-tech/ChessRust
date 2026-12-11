@@ -1,0 +1,36 @@
+   Compiling version_check v0.9.5
+   Compiling proc-macro2 v1.0.107
+    Checking typenum v1.20.1
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.230
+   Compiling generic-array v0.14.7
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.10
+   Compiling cozy-chess v0.3.4
+    Checking block-buffer v0.10.4
+    Checking crypto-common v0.1.7
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+    Checking digest v0.10.7
+    Checking cfg-if v1.0.5
+    Checking itoa v1.0.19
+    Checking cozy-chess-types v0.2.2
+    Checking memchr v2.8.4
+    Checking sha2 v0.10.9
+    Checking chess-connect v0.1.0 (/workspace/ChessRust/crates/chess-connect)
+    Checking chess-ui v0.1.0 (/workspace/ChessRust/crates/chess-ui)
+   Compiling serde_derive v1.0.230
+    Checking chess-core v0.1.0 (/workspace/ChessRust/crates/chess-core)
+    Checking chess-store v0.1.0 (/workspace/ChessRust/crates/chess-store)
+    Checking chess-bot v0.1.0 (/workspace/ChessRust/crates/chess-bot)
+warning: unused dependency `chess-core`
+  --> crates/chess-store/Cargo.toml:16:1
+   |
+16 | chess-core.workspace = true
+   | ^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `chess-core`
+warning: `chess-store` (manifest) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.82s

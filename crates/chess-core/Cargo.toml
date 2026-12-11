@@ -1,0 +1,19 @@
+[package]
+name = "chess-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+pgn-spike = ["dep:rusty-chess-notation"]
+
+[dependencies]
+cozy-chess = "=0.3.4"
+rusty-chess-notation = { version = "=0.10.0", optional = true }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+sha2 = "=0.10.9"

@@ -1,0 +1,11 @@
+localhost:5432 - accepting connections
+postgres (PostgreSQL) 17.12
+   Compiling chess-server v0.1.0 (/workspace/ChessRust/crates/chess-server)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.86s
+     Running tests/postgres.rs (target/debug/build/chess-server/59d7088ac9a43dd6/out/postgres-59d7088ac9a43dd6)
+
+running 1 test
+test commit_and_rollback ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

@@ -1,0 +1,110 @@
+    Blocking waiting for file lock on build directory
+   Compiling chess-core v0.1.0 (/workspace/ChessRust/crates/chess-core)
+   Compiling sqlx v0.8.6
+   Compiling chess-ui v0.1.0 (/workspace/ChessRust/crates/chess-ui)
+   Compiling chess-connect v0.1.0 (/workspace/ChessRust/crates/chess-connect)
+   Compiling chess-bot v0.1.0 (/workspace/ChessRust/crates/chess-bot)
+   Compiling chess-store v0.1.0 (/workspace/ChessRust/crates/chess-store)
+   Compiling chess-server v0.1.0 (/workspace/ChessRust/crates/chess-server)
+warning: unused dependency `chess-core`
+  --> crates/chess-store/Cargo.toml:16:1
+   |
+16 | chess-core.workspace = true
+   | ^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `chess-core`
+warning: `chess-store` (manifest) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.40s
+     Running unittests src/lib.rs (target/task2-build/debug/build/chess-bot/31d2ef86d63e5083/out/chess_bot-31d2ef86d63e5083)
+
+running 1 test
+test tests::rejects_unsupported_command ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/task2-build/debug/build/chess-connect/68aeccca772b68a5/out/chess_connect-68aeccca772b68a5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/task2-build/debug/build/chess-core/94c88b6a5f605561/out/chess_core-94c88b6a5f605561)
+
+running 1 test
+test tests::variants_and_castling ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/standard.rs (target/task2-build/debug/build/chess-core/a7788c4310edabf0/out/standard-a7788c4310edabf0)
+
+running 12 tests
+test fifty_and_seventy_five_move_and_mate_precedence ... ok
+test current_proposed_and_automatic_repetition ... ok
+test malformed_and_oversize_inputs_and_checked_counters ... ok
+test offer_accept_resign_abort_and_ranked_guards ... ok
+test promotion_ep_and_san_boundaries ... ok
+test repetition_uses_legal_ep_and_castling_rights ... ok
+test clock_command_failures_undo_and_recovery ... ok
+test standard_castling_both_sides_and_invalid_rights ... ok
+test terminal_and_dead_positions ... ok
+test flag_no_mate_possible_mate_and_uncertainty_both_colors ... ok
+test published_golden_perft ... ok
+test seeded_legal_replay_notation_hash_history_and_counters ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+     Running unittests src/main.rs (target/task2-build/debug/build/chess-server/f7b843485a7c8080/out/chess_server-f7b843485a7c8080)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/postgres.rs (target/task2-build/debug/build/chess-server/b8b3660f9cdfc4d4/out/postgres-b8b3660f9cdfc4d4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/task2-build/debug/build/chess-store/0054c9abe72da024/out/chess_store-0054c9abe72da024)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/process_kill.rs (target/task2-build/debug/build/chess-store/c04cbe7a062e7b04/out/process_kill-c04cbe7a062e7b04)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/task2-build/debug/build/chess-ui/535f12d747db3b31/out/chess_ui-535f12d747db3b31)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests chess_bot
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests chess_connect
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests chess_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests chess_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

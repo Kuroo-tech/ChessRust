@@ -1,0 +1,20 @@
+[package]
+name = "chessrust-native"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+[lib]
+name = "chessrust_native"
+crate-type = ["lib", "cdylib", "staticlib"]
+
+[dependencies]
+tauri = { version = "=2.13.0", default-features = false, features = ["wry", "x11", "custom-protocol"] }
+chess-store = { path = "../crates/chess-store", features = ["native"] }
+
+[build-dependencies]
+tauri-build = "=2.8.0"
+
+[lints.rust]
+unsafe_code = "forbid"

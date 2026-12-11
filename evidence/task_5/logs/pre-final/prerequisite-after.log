@@ -1,0 +1,19 @@
+PASS original Task 4 scope reconstructed and Task 2–4 prerequisite artifacts and chain verified.
+Task 2 and Task 3 historical scopes were verified by the Task 4 prerequisite audit.
+Impacted prior paths:
+  Cargo.lock
+  crates/chess-bot/Cargo.toml
+  crates/chess-bot/src/lib.rs
+  crates/chess-core/src/game.rs
+  crates/chess-core/src/lib.rs
+Task 5 scope additions:
+  crates/chess-bot/examples/task5_parity.rs
+  crates/chess-bot/src/matchmaking.rs
+  crates/chess-bot/tests/task5_matchmaking.rs
+  crates/chess-core/src/clock.rs
+  crates/chess-core/src/queue.rs
+  crates/chess-core/src/rating.rs
+  crates/chess-core/tests/task5_policy.rs
+  scripts/task5-evidence.py
+  scripts/task5-parity.py
+  scripts/task5-reference.py

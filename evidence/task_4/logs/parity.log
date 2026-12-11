@@ -1,0 +1,40 @@
+127.0.0.1 - - [10/Dec/2026 21:35:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 21:35:30] "GET /task4_parity.js HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 21:35:30] "GET /task4_parity_bg.wasm HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 21:35:30] "GET /favicon.ico HTTP/1.1" 204 -
+Chromium 156.0.8078.79 | wasm32-unknown-unknown | loopback requests only
+34 identical lines | sha256 bca7ace9d150df345193e5597d6b70b0c73987b8bd09bc86394b370a13a5dac6
+Standard | a03d8cf30262e98ddd46935fe322bfa763b09c46c9cc58b27a8e5e36426ad207 | rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2 | 7
+[Event "Café thử"]
+[Date "2024.03.??"]
+[Result "*"]
+
+1. e4  $1 (1. d4  {main branch} 1... d5 (1... Nf6  $6 ) ) 1... e5 2. Nf3 *
+
+promoted d2d4 | record unchanged a03d8cf30262e98ddd46935fe322bfa763b09c46c9cc58b27a8e5e36426ad207
+Chess960 | b44ba2e79fa7ec09cb7969d1b41302eaf2e58aa119b882b4b15df42d4b8c0ef9 | N7/3k4/8/8/8/8/8/5RK1 b - - 0 6 | 5
+[Variant "Chess960"]
+[SetUp "1"]
+[FEN "4k3/P7/8/8/8/8/8/5KR1 w G - 0 5"]
+[Result "*"]
+
+5. O-O (5. a8=N  $3 ) 5... Kd7 6. a8=N *
+
+promoted a7a8n | record unchanged b44ba2e79fa7ec09cb7969d1b41302eaf2e58aa119b882b4b15df42d4b8c0ef9
+PgnError { game: 1, ply: 2, offset: 20, kind: ResultMismatch }
+PgnError { game: 1, ply: 1, offset: 8, kind: InvalidSan }
+PgnError { game: 1, ply: 2, offset: 5, kind: InvalidNag }
+depth PgnError { game: 1, ply: 2, offset: 773, kind: Limit }
+PgnError { game: 1, ply: 3, offset: 99, kind: InvalidNag }
+PgnError { game: 1, ply: 0, offset: 224, kind: Utf8 }
+PgnError { game: 2, ply: 0, offset: 140, kind: InvalidTag }
+PgnError { game: 2, ply: 0, offset: 118, kind: InvalidTag }
+PgnError { game: 2, ply: 3, offset: 239, kind: InvalidVariation }
+PgnError { game: 1, ply: 0, offset: 187, kind: Utf8 }
+PgnError { game: 1, ply: 0, offset: 107, kind: Utf8 }
+PgnError { game: 2, ply: 1, offset: 212, kind: InvalidSan }
+PgnError { game: 1, ply: 0, offset: 156, kind: Utf8 }
+PgnError { game: 1, ply: 0, offset: 129, kind: Utf8 }
+PgnError { game: 1, ply: 0, offset: 62, kind: Utf8 }
+PgnError { game: 2, ply: 3, offset: 232, kind: InvalidSan }
+Mutation summary 48 accepted | 464 rejected

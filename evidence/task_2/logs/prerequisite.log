@@ -1,0 +1,3 @@
+PASS: task schema, manifest IDs, negative acceptance mutation, artifact hashes and scope. Task 1 is verified-local. Eligible tasks: [2].
+d73a23e059f3c62e91f5d5ce4f801cbfdd1dfd1fd403e81ae89296abd802381c  evidence/task_1/result.json
+76ea6aba4bba73c7e5b5eb03800103dcc5ae955338c33612d7da1269fc9b8209  evidence/task_1/report.md
