@@ -191,6 +191,17 @@ impl BotPolicy {
         self,
         game: &ChessGame,
         previous: Option<&BotGameDecision>,
+        sample: impl FnMut() -> SearchSignal,
+    ) -> Result<BotGameDecision, BotError> {
+        self.decide_bounded(game, previous, u64::MAX, sample)
+    }
+
+    /// Apply an additional deterministic node cap while keeping the pinned policy.
+    pub fn decide_bounded(
+        self,
+        game: &ChessGame,
+        previous: Option<&BotGameDecision>,
+        max_nodes: u64,
         mut sample: impl FnMut() -> SearchSignal,
     ) -> Result<BotGameDecision, BotError> {
         let observed = sample();
@@ -231,7 +242,7 @@ impl BotPolicy {
                 prior_streak,
             },
             SearchBudget {
-                max_nodes: u64::MAX,
+                max_nodes,
                 max_depth: u8::MAX,
                 multi_pv: u8::MAX,
                 max_memory_bytes: BOT_MEMORY_BYTES,

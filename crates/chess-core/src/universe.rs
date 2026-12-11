@@ -383,6 +383,23 @@ impl PracticeOpponent {
         (self.policy_version, self.target, self.style, self.seed)
     }
 
+    pub(crate) fn valid_corpus_snapshot(&self, game: GameId) -> bool {
+        // Historical pins retain their own versions and do not consult today's policy.
+        self.game_id == crate::record::game_id_text(game)
+            && self.roster_version > 0
+            && self.policy_version > 0
+            && self.anchor_version.is_none()
+            && !self.handle.is_empty()
+            && self.handle.len() <= 80
+            && !self.handle.chars().any(char::is_control)
+            && self.avatar_sha256.len() == 64
+            && self.avatar_sha256.bytes().all(|c| c.is_ascii_hexdigit())
+            && !self.engine_version.is_empty()
+            && self.engine_version.len() <= 80
+            && !self.evaluator_version.is_empty()
+            && self.evaluator_version.len() <= 80
+    }
+
     fn valid(&self, game: GameId) -> bool {
         // The shipped v1 revision remains resolvable even when a future roster is introduced.
         self.roster_version == ROSTER_VERSION

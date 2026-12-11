@@ -2,6 +2,7 @@
 
 mod adjudication;
 mod clock;
+pub mod corpus;
 mod game;
 mod pgn;
 mod position;

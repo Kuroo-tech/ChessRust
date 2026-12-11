@@ -6,7 +6,7 @@ use chess_bot::{
 };
 use chess_core::{
     Action, BotId, Color, GameCommand, GameId, GameResult, GameStatus, MonotonicMs, MoveProvenance,
-    Piece, RealtimePreset, Square, Variant,
+    Piece, Position, RealtimePreset, Square, Variant,
     universe::{BotProfile, OpponentProfiles, ROSTER},
     worker,
 };
@@ -519,11 +519,12 @@ pub fn view(
                     )}
                 }.into_any(),
             }}
+            {crate::history::view(arena.route, move |slug| arena.open(slug))}
         </section>
     }
 }
 
-fn avatar(bot: &BotProfile) -> String {
+pub(crate) fn avatar(bot: &BotProfile) -> String {
     // The browser encodes only immutable ASCII SVG resources embedded at build time.
     let svg = window().btoa(bot.avatar).unwrap_or_default();
     format!("data:image/svg+xml;base64,{svg}")
@@ -589,39 +590,6 @@ fn game_view(arena: Arena, game: &PracticeGame) -> impl IntoView + use<> {
     } else {
         Vec::new()
     };
-    let rows: Vec<_> = (0..8)
-        .map(|row| {
-            let cells: Vec<_> = (0..8)
-                .map(|col| {
-                    let square = if human == Color::White {
-                        Square::ALL[(7 - row) * 8 + col]
-                    } else {
-                        Square::ALL[row * 8 + (7 - col)]
-                    };
-                    let glyph = board
-                        .position()
-                        .piece_at(square)
-                        .map_or('·', |(side, piece)| {
-                            let glyphs = if side == Color::White {
-                                ['♙', '♘', '♗', '♖', '♕', '♔']
-                            } else {
-                                ['♟', '♞', '♝', '♜', '♛', '♚']
-                            };
-                            glyphs[match piece {
-                                Piece::Pawn => 0,
-                                Piece::Knight => 1,
-                                Piece::Bishop => 2,
-                                Piece::Rook => 3,
-                                Piece::Queen => 4,
-                                Piece::King => 5,
-                            }]
-                        });
-                    view! { <td title=square.to_string()>{glyph}</td> }
-                })
-                .collect();
-            view! { <tr>{cells}</tr> }
-        })
-        .collect();
     let verdict = board
         .finalized_record()
         .map(|record| match record.outcome().result {
@@ -638,7 +606,7 @@ fn game_view(arena: Arena, game: &PracticeGame) -> impl IntoView + use<> {
                 <button on:click=move |_| arena.open(bot.slug)><img src=avatar(bot) alt="" width="32" height="32"/>{handle}" · AI"</button>
             })}
             <output id="opponent-clock">{move || clock_text(arena, !human)}</output>
-            <table aria-label="Current position"><tbody>{rows}</tbody></table>
+            {board_view(board.position(), human)}
             <p><span class="player-avatar" aria-hidden="true">"Y"</span>"You · "{format!("{human:?}")}" "<output id="player-clock">{move || clock_text(arena, human)}</output></p>
             {human_turn.then(|| view! {
                 <label>"Your move "
@@ -658,6 +626,40 @@ fn game_view(arena: Arena, game: &PracticeGame) -> impl IntoView + use<> {
             })}
         </article>
     }
+}
+
+pub(crate) fn board_view(position: &Position, facing: Color) -> impl IntoView + use<> {
+    let rows: Vec<_> = (0..8)
+        .map(|row| {
+            let cells: Vec<_> = (0..8)
+                .map(|col| {
+                    let square = if facing == Color::White {
+                        Square::ALL[(7 - row) * 8 + col]
+                    } else {
+                        Square::ALL[row * 8 + (7 - col)]
+                    };
+                    let glyph = position.piece_at(square).map_or('·', |(side, piece)| {
+                        let glyphs = if side == Color::White {
+                            ['♙', '♘', '♗', '♖', '♕', '♔']
+                        } else {
+                            ['♟', '♞', '♝', '♜', '♛', '♚']
+                        };
+                        glyphs[match piece {
+                            Piece::Pawn => 0,
+                            Piece::Knight => 1,
+                            Piece::Bishop => 2,
+                            Piece::Rook => 3,
+                            Piece::Queen => 4,
+                            Piece::King => 5,
+                        }]
+                    });
+                    view! { <td title=square.to_string()>{glyph}</td> }
+                })
+                .collect();
+            view! { <tr>{cells}</tr> }
+        })
+        .collect();
+    view! { <table aria-label="Current position"><tbody>{rows}</tbody></table> }
 }
 
 fn clock_text(arena: Arena, side: Color) -> String {
