@@ -124,13 +124,15 @@ def acceptance(browser, directory):
             page.locator("#challenge-bot").click()
             expect(page.locator("#practice-move")).to_be_visible()
             first_id = game.get_attribute("data-game-id")
-            initial_board = game.locator("tbody").text_content()
+            read_board = """game => Array.from(game.querySelectorAll('[data-piece]'),
+                tile => [tile.closest('button').dataset.square, tile.dataset.piece])"""
+            initial_board = game.evaluate(read_board)
             page.locator("#practice-move").select_option("e2e4")
-            page.wait_for_function("""initial => {
+            page.wait_for_function(f"""initial => {{
                 const game = document.querySelector('#practice-game');
-                return game.querySelector('tbody').textContent !== initial
+                return JSON.stringify(({read_board})(game)) !== JSON.stringify(initial)
                     && game.querySelector('#practice-move') !== null;
-            }""", arg=initial_board)
+            }}""", arg=initial_board)
             game.get_by_role("button", name="Cinder Kite · AI").click()
             expect(game).to_have_attribute("data-game-id", first_id)
             expect(page.locator("#player-clock")).not_to_have_text("Untimed")
@@ -140,7 +142,8 @@ def acceptance(browser, directory):
             )
             page.locator("#rematch-bot").click()
             expect(game).not_to_have_attribute("data-game-id", first_id)
-            expect(game).to_contain_text("You · Black")
+            you = game.locator(".player-strip").filter(has_text="You")
+            expect(you).to_have_attribute("data-color", "Black")
             expect(page.locator("#practice-move")).to_be_visible()
             assert len(requests) == before_requests, requests[before_requests:]
             context.set_offline(False)

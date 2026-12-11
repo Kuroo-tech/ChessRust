@@ -1597,6 +1597,69 @@
             "value"
           ],
           "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "key": {
+              "const": "display_preferences"
+            },
+            "value": {
+              "type": "object",
+              "properties": {
+                "theme": {
+                  "enum": [
+                    "system",
+                    "light",
+                    "dark"
+                  ]
+                },
+                "palette": {
+                  "enum": [
+                    "sage",
+                    "clay"
+                  ]
+                },
+                "pieces": {
+                  "enum": [
+                    "classic",
+                    "geometric"
+                  ]
+                },
+                "coordinates": {
+                  "type": "boolean"
+                },
+                "highlights": {
+                  "type": "boolean"
+                },
+                "legal_targets": {
+                  "type": "boolean"
+                },
+                "animation": {
+                  "type": "boolean"
+                },
+                "flipped": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "theme",
+                "palette",
+                "pieces",
+                "coordinates",
+                "highlights",
+                "legal_targets",
+                "animation",
+                "flipped"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "key",
+            "value"
+          ],
+          "additionalProperties": false
         }
       ]
     },

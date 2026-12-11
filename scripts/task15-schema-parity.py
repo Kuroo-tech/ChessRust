@@ -74,6 +74,13 @@ for record in records:
             duplicate = "{" + encode(first) + ":" + encode(value) + "," + encode(nested)[1:]
             wire = encode(record).replace(encode(nested), duplicate, 1)
             cases.append((wire, False))
+display = next(record for record in records
+               if record["type"] == "setting" and record["data"]["key"] == "display_preferences")
+for field, value in [("theme", "remote"), ("pieces", "unknown"), ("coordinates", 1)]:
+    modified = copy.deepcopy(display)
+    modified["data"]["value"][field] = value
+    assert not validator.is_valid(modified), field
+    cases.append((encode(modified), False))
 for kind in ("peer_session", "peer_envelope"):
     placeholder = {"type": kind, "id": "future", "revision": 0, "record_version": 1, "data": {}}
     cases.append((encode(placeholder), False))

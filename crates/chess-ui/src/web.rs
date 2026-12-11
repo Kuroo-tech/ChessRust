@@ -2,9 +2,14 @@ use chess_core::{Position, Rating, Variant, worker};
 use leptos::{mount::mount_to_body, prelude::*, task::spawn_local};
 
 use crate::worker_client::{Client, Notice, Priority};
+use crate::{
+    board::{self, Frame},
+    settings::Settings,
+};
 
 pub fn mount() {
     mount_to_body(|| {
+        let settings = Settings::mount();
         let storage = RwSignal::new("opening");
         let worker_state = RwSignal::new("starting");
         let status = RwSignal::new("Idle".to_owned());
@@ -146,13 +151,47 @@ pub fn mount() {
         let edit_fen = invalidate.clone();
         let edit_variant = invalidate.clone();
 
+        let frame = Signal::derive(move || {
+            Position::from_variant_fen(variant.get(), &fen.get())
+                .ok()
+                .map(|position| Frame {
+                    position,
+                    transition: None,
+                    inspect_targets: !arena_active.get(),
+                })
+        });
+        let facing = board::facing(chess_core::Color::White, settings);
         view! {
+            <div class="app" data-theme=move || settings.theme() data-palette=move || settings.palette()>
+            <header class="app-header">
+                <div class="header-inner">
+                    <h1><span aria-hidden="true">"♞"</span>" ChessRust"</h1>
+                    <nav aria-label="Main">
+                        <a href="#opponents">"Practice"</a>
+                        <a href="#analysis">"Position"</a>
+                        <a href="#settings" on:click=move |_| {
+                            if let Some(settings) = document().get_element_by_id("settings") {
+                                let _ = settings.set_attribute("open", "");
+                            }
+                        }>"Settings"</a>
+                    </nav>
+                </div>
+            </header>
             <main>
-                <h1>"ChessRust"</h1>
-                <dl>
+                {crate::opponents::view(arena_worker, arena_active, opponent_decision)}
+                <section id="analysis" aria-labelledby="analysis-title">
+                <h2 id="analysis-title">"Position analysis"</h2>
+                <div class="workspace">
+                <div class="board-column">
+                    {board::board(frame, facing)}
+                    <p role="status">{move || frame.with(|f| f.is_none().then_some("Enter a valid FEN for this variant."))}</p>
+                </div>
+                <div class="side-panel panel analysis-controls">
+                <dl class="system-status">
                     <dt>"Local storage"</dt><dd id="storage">{storage}</dd>
                     <dt>"Engine worker"</dt><dd id="worker">{worker_state}</dd>
                 </dl>
+                {board::flip_button(settings)}
                 <label for="variant">"Variant"</label>
                 <select id="variant" on:change=move |event| {
                     variant.set(if event_target_value(&event) == "chess960" {
@@ -170,7 +209,7 @@ pub fn mount() {
                     fen.set(event_target_value(&event));
                     edit_fen();
                 }/>
-                <div>
+                <div class="button-row">
                     <button id="play" on:click=move |_| start(Priority::Play, false)>"Play search"</button>
                     <button id="review" on:click=move |_| review(Priority::Review, false)>"Review search"</button>
                     <button id="practice" on:click=move |_| practice(Priority::Play, true)>"AI practice move"</button>
@@ -180,8 +219,12 @@ pub fn mount() {
                 <output id="search-result">{result}</output>
                 <output id="ui-ms" hidden>{ready_at}</output>
                 <output id="worker-ms" hidden>{elapsed}</output>
-                {crate::opponents::view(arena_worker, arena_active, opponent_decision)}
+                </div>
+                </div>
+                </section>
+                {settings.controls()}
             </main>
+            </div>
         }
     });
 }

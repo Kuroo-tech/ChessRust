@@ -6,7 +6,7 @@ use chess_bot::{
 };
 use chess_core::{
     Action, BotId, Color, GameCommand, GameId, GameResult, GameStatus, MonotonicMs, MoveProvenance,
-    Piece, Position, RealtimePreset, Square, Variant,
+    RealtimePreset, Variant,
     universe::{BotProfile, OpponentProfiles, ROSTER},
     worker,
 };
@@ -20,6 +20,11 @@ use leptos::{
 use wasm_bindgen::JsValue;
 
 use crate::worker_client::{Client, Handle, Priority};
+use crate::{
+    board::{self, Frame, Material, Player},
+    board_model::record_transition,
+    settings::Settings,
+};
 
 const PAGE_SIZE: usize = 12;
 
@@ -445,10 +450,12 @@ pub fn view(
         }
     });
     let page = RwSignal::new(0);
+    let displayed_game = Memo::new(move |_| arena.game.with(|g| g.as_ref().map(|g| g.game().id())));
+
     view! {
-        <section aria-labelledby="opponents-heading">
+        <section id="opponents" aria-labelledby="opponents-heading">
             <h2 id="opponents-heading">"AI opponents"</h2>
-            <div>
+            <div class="practice-setup panel">
                 <label for="opponent-variant">"Practice variant"</label>
                 <select id="opponent-variant" on:change=move |event| {
                     arena.variant.set(if event_target_value(&event) == "960" { Variant::Chess960 } else { Variant::Standard });
@@ -491,7 +498,10 @@ pub fn view(
             {move || arena.unsaved.get().then(|| view! {
                 <button disabled=move || arena.writing.get() on:click=move |_| arena.save()>"Retry save"</button>
             })}
-            {move || arena.game.with(|game| game.as_ref().map(|game| game_view(arena, game)))}
+            {move || displayed_game.get().and_then(|id| arena.game.with_untracked(|game| {
+                let game = game.as_ref()?;
+                Some(game_view(arena, id, game.human()))
+            }))}
             {move || match arena.route.get() {
                 "" => view! {
                     <ul id="bot-roster">
@@ -561,11 +571,94 @@ fn profile(arena: Arena, bot: &'static BotProfile) -> impl IntoView {
     }
 }
 
-fn game_view(arena: Arena, game: &PracticeGame) -> impl IntoView + use<> {
+fn game_view(arena: Arena, id: GameId, human: Color) -> impl IntoView + use<> {
+    let settings = expect_context::<Settings>();
+    let facing = board::facing(human, settings);
+    let frame = Signal::derive(move || {
+        arena.game.with(|game| {
+            let game = game.as_ref()?;
+            let board = game.game();
+            (board.id() == id).then(|| Frame {
+                position: board.position().clone(),
+                transition: board
+                    .moves()
+                    .last()
+                    .and_then(|mv| record_transition(board.variant(), &mv.fen_before, mv.mv)),
+                inspect_targets: board.status() == GameStatus::Ongoing
+                    && board.position().side_to_move() == human,
+            })
+        })
+    });
+    let material = Signal::derive(move || {
+        arena.game.with(|game| {
+            game.as_ref().map_or_else(Material::default, |game| {
+                let board = game.game();
+                Material::new(
+                    board.position(),
+                    board
+                        .moves()
+                        .filter_map(|mv| record_transition(board.variant(), &mv.fen_before, mv.mv)),
+                )
+            })
+        })
+    });
+    let clock = Memo::new(move |_| {
+        let now = arena.now.get();
+        arena.game.with(|g| {
+            g.as_ref()
+                .and_then(|g| g.game().clock_view(now).ok().flatten())
+        })
+    });
+    let player = move |color| {
+        let profile = arena.game.with_untracked(|g| {
+            let g = g.as_ref()?;
+            let bot = (color != human)
+                .then(|| BotProfile::by_id(g.opponent().id()))
+                .flatten();
+            Some(if color == human {
+                Player {
+                    name: "You".into(),
+                    rating_label: "Unrated",
+                    avatar: None,
+                    open: None,
+                    clock_id: "player-clock",
+                }
+            } else {
+                Player {
+                    name: format!("{} · AI", g.opponent().handle()),
+                    rating_label: "Practice only",
+                    avatar: bot.map(avatar),
+                    open: bot.map(|bot| Callback::new(move |()| arena.open(bot.slug))),
+                    clock_id: "opponent-clock",
+                }
+            })
+        });
+        profile.map(|player| board::strip(color, player, material, clock.into()))
+    };
+    view! {
+        <article id="practice-game" data-game-id=format!("{:032x}", id.0)>
+            <div class="workspace">
+                <div class="board-column">
+                    {move || player(!facing.get())}
+                    {board::board(frame, facing)}
+                    {move || player(facing.get())}
+                </div>
+                <div class="side-panel panel">
+                    <h3>{move || frame.with(|f| f.as_ref().map(|f| format!("{:?} practice", f.position.variant())))}</h3>
+                    {board::flip_button(settings)}
+                    <details>
+                        <summary>"Board keyboard help"</summary>
+                        <p>"Arrow keys move focus. Enter or Space selects a square. Escape clears selection. F flips the focused board."</p>
+                    </details>
+                    {move || arena.game.with(|game| game.as_ref().map(|game| game_actions(arena, game)))}
+                </div>
+            </div>
+        </article>
+    }
+}
+
+fn game_actions(arena: Arena, game: &PracticeGame) -> impl IntoView + use<> {
     let board = game.game();
-    let id = format!("{:032x}", board.id().0);
-    let opponent = BotProfile::by_id(game.opponent().id());
-    let handle = game.opponent().handle().to_owned();
     let human = game.human();
     let route = match game.route() {
         AiRoute::Challenge => "Direct AI challenge",
@@ -598,81 +691,34 @@ fn game_view(arena: Arena, game: &PracticeGame) -> impl IntoView + use<> {
             GameResult::Win(winner) if winner == human => "You won",
             GameResult::Win(_) => "AI won",
         });
+    let history = board
+        .moves()
+        .skip(board.moves().len().saturating_sub(40))
+        .map(|mv| mv.san.clone())
+        .collect::<Vec<_>>();
     view! {
-        <article id="practice-game" data-game-id=id>
-            <h3>{format!("{:?} practice", board.variant())}</h3>
-            <p>{route}</p>
-            {opponent.map(|bot| view! {
-                <button on:click=move |_| arena.open(bot.slug)><img src=avatar(bot) alt="" width="32" height="32"/>{handle}" · AI"</button>
-            })}
-            <output id="opponent-clock">{move || clock_text(arena, !human)}</output>
-            {board_view(board.position(), human)}
-            <p><span class="player-avatar" aria-hidden="true">"Y"</span>"You · "{format!("{human:?}")}" "<output id="player-clock">{move || clock_text(arena, human)}</output></p>
-            {human_turn.then(|| view! {
-                <label>"Your move "
-                    <select id="practice-move" on:change=move |event| arena.human_move(&event_target_value(&event))>
-                        <option value="">"Choose move"</option>
-                        {moves.into_iter().map(|(uci, san)| view! { <option value=uci>{san}</option> }).collect_view()}
-                    </select>
-                </label>
-            })}
-            {ongoing.then(|| view! {
-                <button id="resign-practice" on:click=move |_| { arena.apply(time_now(), Action::Resign { side: human }); }>"Resign"</button>
-            })}
-            {verdict.map(|verdict| view! {
-                <p>{verdict}</p>
-                <button id="rematch-bot" disabled=move || arena.active.get() || arena.unsaved.get()
-                    on:click=move |_| arena.request(StartChoice::Rematch)>"Rematch AI"</button>
-            })}
-        </article>
+        <p class="muted">{route}</p>
+        {human_turn.then(|| view! {
+            <label class="field">"Your move"
+                <select id="practice-move" on:change=move |event| arena.human_move(&event_target_value(&event))>
+                    <option value="">"Choose move"</option>
+                    {moves.into_iter().map(|(uci, san)| view! { <option value=uci>{san}</option> }).collect_view()}
+                </select>
+            </label>
+        })}
+        {ongoing.then(|| view! {
+            <button class="secondary" id="resign-practice" on:click=move |_| { arena.apply(time_now(), Action::Resign { side: human }); }>"Resign"</button>
+        })}
+        {verdict.map(|verdict| view! {
+            <p>{verdict}</p>
+            <button id="rematch-bot" disabled=move || arena.active.get() || arena.unsaved.get()
+                on:click=move |_| arena.request(StartChoice::Rematch)>"Rematch AI"</button>
+        })}
+        <h4>"Recent moves"</h4>
+        {if history.is_empty() {
+            view! { <p class="muted">"No moves yet."</p> }.into_any()
+        } else {
+            view! { <ol class="moves">{history.into_iter().map(|san| view! { <li>{san}</li> }).collect_view()}</ol> }.into_any()
+        }}
     }
-}
-
-pub(crate) fn board_view(position: &Position, facing: Color) -> impl IntoView + use<> {
-    let rows: Vec<_> = (0..8)
-        .map(|row| {
-            let cells: Vec<_> = (0..8)
-                .map(|col| {
-                    let square = if facing == Color::White {
-                        Square::ALL[(7 - row) * 8 + col]
-                    } else {
-                        Square::ALL[row * 8 + (7 - col)]
-                    };
-                    let glyph = position.piece_at(square).map_or('·', |(side, piece)| {
-                        let glyphs = if side == Color::White {
-                            ['♙', '♘', '♗', '♖', '♕', '♔']
-                        } else {
-                            ['♟', '♞', '♝', '♜', '♛', '♚']
-                        };
-                        glyphs[match piece {
-                            Piece::Pawn => 0,
-                            Piece::Knight => 1,
-                            Piece::Bishop => 2,
-                            Piece::Rook => 3,
-                            Piece::Queen => 4,
-                            Piece::King => 5,
-                        }]
-                    });
-                    view! { <td title=square.to_string()>{glyph}</td> }
-                })
-                .collect();
-            view! { <tr>{cells}</tr> }
-        })
-        .collect();
-    view! { <table aria-label="Current position"><tbody>{rows}</tbody></table> }
-}
-
-fn clock_text(arena: Arena, side: Color) -> String {
-    let now = arena.now.get();
-    arena.game.with_untracked(|game| {
-        game.as_ref()
-            .and_then(|g| g.game().clock_view(now).ok().flatten())
-            .map_or_else(
-                || "Untimed".into(),
-                |clock| {
-                    let seconds = clock.remaining_ms[side as usize].div_ceil(1000);
-                    format!("{:02}:{:02}", seconds / 60, seconds % 60)
-                },
-            )
-    })
 }

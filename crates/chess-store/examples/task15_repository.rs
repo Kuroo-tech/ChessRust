@@ -419,6 +419,18 @@ mod suite {
                 revision: 0,
                 data: Data::Setting(Setting::SoundEnabled(true)),
             },
+            Record {
+                id: DisplayPreferences::ID.into(),
+                revision: 0,
+                data: Data::Setting(Setting::DisplayPreferences(DisplayPreferences {
+                    theme: Theme::Dark,
+                    palette: BoardPalette::Clay,
+                    pieces: PieceSet::Geometric,
+                    coordinates: false,
+                    flipped: true,
+                    ..DisplayPreferences::default()
+                })),
+            },
         ]);
         let bot = chess_core::universe::ROSTER[0].id;
         let bot_id: String = bot.0.iter().map(|byte| format!("{byte:02x}")).collect();

@@ -40,8 +40,13 @@ pub enum Request {
 }
 
 #[derive(Serialize, Deserialize)]
-#[serde(tag = "result", content = "data", rename_all = "snake_case")]
-enum Response {
+#[serde(
+    tag = "result",
+    content = "data",
+    rename_all = "snake_case",
+    deny_unknown_fields
+)]
+pub(crate) enum Response {
     Capability(Capability),
     PracticeProfiles(Option<chess_core::universe::PracticeHistory>),
     Record(Option<Box<Record>>),

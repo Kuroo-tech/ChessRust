@@ -7,7 +7,12 @@ use chess_core::{
 };
 use leptos::{ev, leptos_dom::helpers::window_event_listener, prelude::*};
 
-use crate::opponents::{avatar, board_view};
+use crate::{
+    board::{self, Frame, Material, Player},
+    board_model::Transition,
+    opponents::avatar,
+    settings::Settings,
+};
 
 const INDEX: &[u8] = include_bytes!("../../../assets/bot-corpus/v1/manifest.json");
 const MANIFEST_HASH: &str = include_str!("../../../assets/bot-corpus/v1/manifest.sha256");
@@ -152,7 +157,7 @@ fn replay(
     version: u16,
     replay: &Replay,
     ply: u32,
-    open: impl Fn(&'static str) + Copy + Send + 'static,
+    open: impl Fn(&'static str) + Copy + Send + Sync + 'static,
 ) -> AnyView {
     let game = &replay.game;
     let dto = game.record().dto();
@@ -161,34 +166,63 @@ fn replay(
     let Ok(node) = replay.tree.node(NodeId(ply)) else {
         return missing_replay();
     };
-    let players = game
-        .opponents()
-        .iter()
-        .enumerate()
-        .map(|(i, side)| {
-            let label = side.handle().to_owned();
-            let bot = BotProfile::by_id(side.id());
-            let color = if i == 0 { "White" } else { "Black" };
-            let text = format!("{color} · {label}");
-            match bot {
-                None => view! { <span>{text}</span> }.into_any(),
-                Some(bot) => view! {
-                    <button on:click=move |_| open(bot.slug)>
-                        <img src=avatar(bot) alt="" width="32" height="32"/>{text}
-                    </button>
-                }
-                .into_any(),
-            }
+    let settings = expect_context::<Settings>();
+    let facing = board::facing(Color::White, settings);
+    let transitions = || {
+        (0..ply).filter_map(|index| {
+            let before = replay.tree.node(NodeId(index)).ok()?.position();
+            let mv = before.parse_uci(&dto.moves[index as usize].uci).ok()?;
+            Transition::legal(before, mv)
         })
-        .collect_view();
+    };
+    let material = StoredValue::new(Material::new(node.position(), transitions()));
+    let frame = StoredValue::new(Frame {
+        position: node.position().clone(),
+        transition: transitions().next_back(),
+        inspect_targets: false,
+    });
+    let strip = move |color: Color| {
+        let side = &game.opponents()[color as usize];
+        let bot = BotProfile::by_id(side.id());
+        Player {
+            name: format!("{} · AI", side.handle()),
+            rating_label: "Practice only",
+            avatar: bot.map(avatar),
+            open: bot.map(|bot| Callback::new(move |()| open(bot.slug))),
+            clock_id: if color == Color::White {
+                "replay-white-clock"
+            } else {
+                "replay-black-clock"
+            },
+        }
+    };
+    let white = StoredValue::new(strip(Color::White));
+    let black = StoredValue::new(strip(Color::Black));
+    let player = move |color| {
+        let player = if color == Color::White { white } else { black };
+        player.with_value(|player| {
+            board::strip(
+                color,
+                player.clone(),
+                Signal::derive(move || material.get_value()),
+                Signal::derive(|| None),
+            )
+        })
+    };
     view! {
         <article id="simulated-replay">
             <a href="#simulated">"Back to simulated games"</a>
+            <div class="workspace">
+                <div class="board-column">
+                    {move || player(!facing.get())}
+                    {board::board(Signal::derive(move || Some(frame.get_value())), facing)}
+                    {move || player(facing.get())}
+                </div>
+                <div class="side-panel panel">
             <h4>{LABEL}</h4>
-            <p>{players}</p>
+            {board::flip_button(settings)}
             <p>{format!("{:?} · Untimed · {} · {:?} · Practice-only anchor snapshot",
                 dto.variant, result_label(dto.outcome.result), dto.outcome.reason)}</p>
-            {board_view(node.position(), Color::White)}
             <p id="simulated-ply">{format!("Ply {ply} of {total}")}</p>
             {(ply > 0).then(|| view! {
                 <a href=replay_link(version, &dto.id, ply - 1)>"Previous move"</a>
@@ -197,6 +231,8 @@ fn replay(
                 <a href=replay_link(version, &dto.id, ply + 1)>"Next move"</a>
             })}
             <details><summary>"Canonical PGN"</summary><pre>{game.pgn().to_owned()}</pre></details>
+                </div>
+            </div>
         </article>
     }
     .into_any()

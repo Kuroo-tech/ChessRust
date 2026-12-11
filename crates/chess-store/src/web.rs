@@ -133,47 +133,125 @@ async fn native_invoke(
         })
 }
 
+async fn native_repository(
+    bridge: &JsValue,
+    invoke: &Function,
+    request: crate::ipc::Request,
+) -> StoreResult<crate::ipc::Response> {
+    let args = Object::new();
+    let payload = serde_json::to_string(&request).map_err(|_| StorageError::Invalid)?;
+    Reflect::set(
+        &args,
+        &JsValue::from_str("payload"),
+        &JsValue::from_str(&payload),
+    )
+    .map_err(js_error)?;
+    let encoded = native_invoke(bridge, invoke, "local_repository", &args)
+        .await?
+        .as_string()
+        .ok_or(StorageError::Invalid)?;
+    serde_json::from_str(&encoded).map_err(|_| StorageError::Invalid)
+}
+
+pub async fn display_preferences(
+    update: Option<crate::records::DisplayPreferences>,
+) -> StoreResult<crate::records::DisplayPreferences> {
+    use crate::{
+        Key, Repository,
+        ipc::{Request, Response},
+        records::{Data, DisplayPreferences, Kind, Record, Setting},
+    };
+
+    enum Adapter {
+        Native(JsValue, Function),
+        Browser(Repository<IndexedDb>),
+    }
+
+    impl Adapter {
+        async fn read(&self, id: &str) -> StoreResult<Option<Record>> {
+            let key = Key::new(Kind::Setting, id);
+            match self {
+                Self::Native(bridge, invoke) => {
+                    match native_repository(bridge, invoke, Request::Read { key }).await? {
+                        Response::Record(record) => Ok(record.map(|record| *record)),
+                        _ => Err(StorageError::Invalid),
+                    }
+                }
+                Self::Browser(repo) => repo.get(&key).await,
+            }
+        }
+
+        async fn persist(&self, expected_revision: Option<u64>, record: Record) -> StoreResult<()> {
+            match self {
+                Self::Native(bridge, invoke) => match native_repository(
+                    bridge,
+                    invoke,
+                    Request::Persist {
+                        expected_revision,
+                        record: Box::new(record),
+                    },
+                )
+                .await?
+                {
+                    Response::Committed => Ok(()),
+                    _ => Err(StorageError::Invalid),
+                },
+                Self::Browser(repo) => repo.persist(expected_revision, &record).await,
+            }
+        }
+    }
+
+    let adapter = match native_ipc() {
+        Some((bridge, invoke)) => Adapter::Native(bridge, invoke),
+        None => Adapter::Browser(Repository::new(
+            IndexedDb::open().await?,
+            crate::receipt::ReceiptTrust::default(),
+        )),
+    };
+    let id = DisplayPreferences::ID;
+    if let Some(preferences) = update {
+        // A different repository transaction can advance the shared generation.
+        for _ in 0..3 {
+            let revision = adapter.read(id).await?.map(|record| record.revision);
+            let record = Record {
+                id: id.into(),
+                revision: revision.map_or(0, |revision| revision.saturating_add(1)),
+                data: Data::Setting(Setting::DisplayPreferences(preferences)),
+            };
+            match adapter.persist(revision, record).await {
+                Err(StorageError::Conflict) => {}
+                result => return result.map(|()| preferences),
+            }
+        }
+        return Err(StorageError::Conflict);
+    }
+
+    if let Some(Record {
+        data: Data::Setting(Setting::DisplayPreferences(preferences)),
+        ..
+    }) = adapter.read(id).await?
+    {
+        return Ok(preferences);
+    }
+    let flipped = matches!(
+        adapter.read("board_flipped").await?,
+        Some(Record {
+            data: Data::Setting(Setting::BoardFlipped(true)),
+            ..
+        })
+    );
+    Ok(DisplayPreferences {
+        flipped,
+        ..DisplayPreferences::default()
+    })
+}
+
 async fn native_practice(
     bridge: &JsValue,
     invoke: &Function,
     update: Option<crate::PracticeUpdate>,
 ) -> StoreResult<Option<chess_core::universe::PracticeHistory>> {
-    async fn query(
-        bridge: &JsValue,
-        invoke: &Function,
-        request: crate::ipc::Request,
-    ) -> StoreResult<Option<chess_core::universe::PracticeHistory>> {
-        use serde::Deserialize;
-
-        #[derive(Deserialize)]
-        #[serde(
-            tag = "result",
-            content = "data",
-            rename_all = "snake_case",
-            deny_unknown_fields
-        )]
-        enum Response {
-            PracticeProfiles(Option<chess_core::universe::PracticeHistory>),
-        }
-
-        let args = Object::new();
-        let payload = serde_json::to_string(&request).map_err(|_| StorageError::Invalid)?;
-        Reflect::set(
-            &args,
-            &JsValue::from_str("payload"),
-            &JsValue::from_str(&payload),
-        )
-        .map_err(js_error)?;
-        let result = native_invoke(bridge, invoke, "local_repository", &args)
-            .await?
-            .as_string()
-            .ok_or(StorageError::Invalid)?;
-        let Response::PracticeProfiles(profiles) =
-            serde_json::from_str(&result).map_err(|_| StorageError::Invalid)?;
-        Ok(profiles)
-    }
-
-    let current = query(
+    let crate::ipc::Response::PracticeProfiles(current) = native_repository(
         bridge,
         invoke,
         crate::ipc::Request::PracticeProfiles {
@@ -181,7 +259,10 @@ async fn native_practice(
             legacy: None,
         },
     )
-    .await?;
+    .await?
+    else {
+        return Err(StorageError::Invalid);
+    };
     let legacy = if current.is_none() {
         legacy_practice().await?
     } else {
@@ -190,12 +271,16 @@ async fn native_practice(
     if update.is_none() && legacy.is_none() {
         return Ok(current);
     }
-    query(
+    let crate::ipc::Response::PracticeProfiles(profiles) = native_repository(
         bridge,
         invoke,
         crate::ipc::Request::PracticeProfiles { update, legacy },
     )
-    .await
+    .await?
+    else {
+        return Err(StorageError::Invalid);
+    };
+    Ok(profiles)
 }
 
 use std::{cell::Cell, rc::Rc};
