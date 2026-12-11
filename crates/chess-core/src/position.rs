@@ -2,8 +2,8 @@
 
 use std::fmt;
 
+pub use cozy_chess::{BitBoard, Color, Piece, Square};
 use cozy_chess::{Board, File, Move as BackendMove, Rank, get_pawn_attacks, util};
-pub use cozy_chess::{Color, Piece, Square};
 
 use crate::{CastleRooks, CastleSquares, ScharnaglIndex, Variant};
 
@@ -205,12 +205,7 @@ impl Position {
     }
 
     pub fn castle_rooks(&self, color: Color) -> CastleRooks {
-        let rights = self.board.castle_rights(color);
-        let square = |file| Square::new(file, Rank::First.relative_to(color));
-        CastleRooks {
-            king_side: rights.short.map(square),
-            queen_side: rights.long.map(square),
-        }
+        castle_rooks(&self.board, color)
     }
 
     /// Both pieces move atomically. Either pair of endpoints may be identical.
@@ -344,15 +339,7 @@ impl Position {
 
     /// A deterministic accelerator for repetition lookup. Compare positions on a hash hit.
     pub fn repetition_hash(&self) -> u64 {
-        let board_hash = if self.has_legal_en_passant() {
-            self.board.hash()
-        } else {
-            self.board.hash_without_ep()
-        };
-        match self.variant {
-            Variant::Standard => board_hash,
-            Variant::Chess960 => board_hash ^ 0xeac0_3c62_76e7_5a8d,
-        }
+        repetition_hash(&self.board, self.variant)
     }
 
     pub fn same_for_repetition(&self, other: &Self) -> bool {
@@ -361,72 +348,101 @@ impl Position {
             && self.board.same_position(&other.board)
     }
 
-    fn has_legal_en_passant(&self) -> bool {
-        let Some(file) = self.board.en_passant() else {
-            return false;
-        };
-        let side = self.side_to_move();
-        let to = Square::new(file, Rank::Sixth.relative_to(side));
-        let attackers = get_pawn_attacks(to, !side) & self.board.colored_pieces(side, Piece::Pawn);
+    fn decode(&self, mv: BackendMove) -> Move {
+        decode_move(&self.board, mv)
+    }
+
+    fn validate(&self, mv: Move) -> Result<BackendMove, PositionError> {
+        let raw = encode_move(mv);
+        if !self.board.is_legal(raw) || self.decode(raw) != mv {
+            return Err(PositionError::IllegalMove);
+        }
+        Ok(raw)
+    }
+}
+
+pub(crate) fn castle_rooks(board: &Board, color: Color) -> CastleRooks {
+    let rights = board.castle_rights(color);
+    let square = |file| Square::new(file, Rank::First.relative_to(color));
+    CastleRooks {
+        king_side: rights.short.map(square),
+        queen_side: rights.long.map(square),
+    }
+}
+
+pub(crate) fn en_passant_square(board: &Board) -> Option<Square> {
+    let rank = Rank::Sixth.relative_to(board.side_to_move());
+    board.en_passant().map(|file| Square::new(file, rank))
+}
+
+pub(crate) fn repetition_hash(board: &Board, variant: Variant) -> u64 {
+    let side = board.side_to_move();
+    let legal_ep = en_passant_square(board).is_some_and(|to| {
+        let attackers = get_pawn_attacks(to, !side) & board.colored_pieces(side, Piece::Pawn);
         attackers.into_iter().any(|from| {
-            self.board.is_legal(BackendMove {
+            board.is_legal(BackendMove {
                 from,
                 to,
                 promotion: None,
             })
         })
+    });
+    let board_hash = if legal_ep {
+        board.hash()
+    } else {
+        board.hash_without_ep()
+    };
+    match variant {
+        Variant::Standard => board_hash,
+        Variant::Chess960 => board_hash ^ 0xeac0_3c62_76e7_5a8d,
     }
+}
 
-    fn decode(&self, mv: BackendMove) -> Move {
-        let BackendMove {
+pub(crate) fn encode_move(mv: Move) -> BackendMove {
+    let (from, to, promotion) = match mv {
+        Move::Ordinary { from, to } => (from, to, None),
+        Move::Promotion { from, to, piece } => (from, to, Some(piece.into())),
+        Move::Castle { king, rook } => (king, rook, None),
+    };
+    BackendMove {
+        from,
+        to,
+        promotion,
+    }
+}
+
+pub(crate) fn decode_move(board: &Board, mv: BackendMove) -> Move {
+    let BackendMove {
+        from,
+        to,
+        promotion,
+    } = mv;
+    match promotion {
+        Some(Piece::Knight) => Move::Promotion {
             from,
             to,
-            promotion,
-        } = mv;
-        match promotion {
-            Some(Piece::Knight) => Move::Promotion {
-                from,
-                to,
-                piece: Promotion::Knight,
-            },
-            Some(Piece::Bishop) => Move::Promotion {
-                from,
-                to,
-                piece: Promotion::Bishop,
-            },
-            Some(Piece::Rook) => Move::Promotion {
-                from,
-                to,
-                piece: Promotion::Rook,
-            },
-            Some(Piece::Queen) => Move::Promotion {
-                from,
-                to,
-                piece: Promotion::Queen,
-            },
-            _ if self.board.color_on(to) == Some(self.side_to_move()) => Move::Castle {
-                king: from,
-                rook: to,
-            },
-            _ => Move::Ordinary { from, to },
-        }
-    }
-
-    fn validate(&self, mv: Move) -> Result<BackendMove, PositionError> {
-        let (from, to, promotion) = match mv {
-            Move::Ordinary { from, to } => (from, to, None),
-            Move::Promotion { from, to, piece } => (from, to, Some(piece.into())),
-            Move::Castle { king, rook } => (king, rook, None),
-        };
-        let raw = BackendMove {
+            piece: Promotion::Knight,
+        },
+        Some(Piece::Bishop) => Move::Promotion {
             from,
             to,
-            promotion,
-        };
-        if !self.board.is_legal(raw) || self.decode(raw) != mv {
-            return Err(PositionError::IllegalMove);
-        }
-        Ok(raw)
+            piece: Promotion::Bishop,
+        },
+        Some(Piece::Rook) => Move::Promotion {
+            from,
+            to,
+            piece: Promotion::Rook,
+        },
+        Some(Piece::Queen) => Move::Promotion {
+            from,
+            to,
+            piece: Promotion::Queen,
+        },
+        _ if board.color_on(to) == Some(board.side_to_move()) => Move::Castle {
+            king: from,
+            rook: to,
+        },
+        _ => Move::Ordinary { from, to },
     }
 }
 

@@ -8,6 +8,7 @@ mod position;
 mod queue;
 mod rating;
 mod record;
+mod search_position;
 mod tree;
 mod variant;
 
@@ -19,6 +20,7 @@ pub use position::*;
 pub use queue::*;
 pub use rating::*;
 pub use record::*;
+pub use search_position::*;
 pub use tree::*;
 pub use variant::*;
 

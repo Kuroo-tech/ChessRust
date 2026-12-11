@@ -1,0 +1,112 @@
+Specification dc81e638a158adcbe3f5b42223bd6306f7b90a347c31c7ff7fea48e02bc0f8a9 matches after restoring original POSIX mode metadata.
+Task 1 schema, acceptance IDs/status, prerequisite chain, report, and all retained command logs/artifact hashes pass.
+Task 1 historical generated files absent (7):
+  dist/chess-ui-cd398fe6810cef7e.js
+  dist/chess-ui-cd398fe6810cef7e_bg.wasm
+  dist/index.html
+  dist/task1-worker.js
+  dist/task1-worker_bg.wasm
+  dist/task1-worker_loader.js
+  target/debug/chess-server
+Task 2 schema, acceptance IDs/status, prerequisite chain, report, and all retained command logs/artifact hashes pass.
+Task 2 historical generated files absent (11):
+  target/task2-dist/chess-ui-cd398fe6810cef7e.js
+  target/task2-dist/chess-ui-cd398fe6810cef7e_bg.wasm
+  target/task2-dist/index.html
+  target/task2-dist/task1-worker.js
+  target/task2-dist/task1-worker_bg.wasm
+  target/task2-dist/task1-worker_loader.js
+  target/task2-parity/index.html
+  target/task2-parity/task2_parity.d.ts
+  target/task2-parity/task2_parity.js
+  target/task2-parity/task2_parity_bg.wasm
+  target/task2-parity/task2_parity_bg.wasm.d.ts
+Task 2 canonical scope matches ce96dfb39032465320abed189f8ef1de4c5176f185752a7608f6226015a993d1.
+Recorded path changes for the following task:
+  crates/chess-core/src/game.rs
+  crates/chess-core/src/lib.rs
+  crates/chess-core/src/position.rs
+Task 2 native and live Chromium trace reproduces historical SHA-256 152f30a1f3fa61104eceb5f1a2049dd30a78be15d5f09b995f78ddb6b42ee0c9.
+Task 3 schema, acceptance IDs/status, prerequisite chain, report, and all retained command logs/artifact hashes pass.
+Task 3 historical generated files absent (16):
+  target/task3-dist/chess-ui-cd398fe6810cef7e.js
+  target/task3-dist/chess-ui-cd398fe6810cef7e_bg.wasm
+  target/task3-dist/index.html
+  target/task3-dist/task1-worker.js
+  target/task3-dist/task1-worker_bg.wasm
+  target/task3-dist/task1-worker_loader.js
+  target/task3-parity/index.html
+  target/task3-parity/task3_parity.d.ts
+  target/task3-parity/task3_parity.js
+  target/task3-parity/task3_parity_bg.wasm
+  target/task3-parity/task3_parity_bg.wasm.d.ts
+  target/task3-standard-parity/index.html
+  target/task3-standard-parity/task2_parity.d.ts
+  target/task3-standard-parity/task2_parity.js
+  target/task3-standard-parity/task2_parity_bg.wasm
+  target/task3-standard-parity/task2_parity_bg.wasm.d.ts
+Task 3 canonical scope matches 799dc6c70e5a755b8b609c2d054b6a170beaf9a41d40826ff63292fcf29b80e3.
+Recorded path changes for the following task:
+  Cargo.lock
+  crates/chess-core/Cargo.toml
+  crates/chess-core/src/game.rs
+  crates/chess-core/src/lib.rs
+  crates/chess-core/src/variant.rs
+  src-tauri/Cargo.lock
+Task 3 native and live Chromium trace reproduces historical SHA-256 4913b7a9f1c912dff87d0a9cf295dc73a48095c87be30e3819e2c20654f0cfc0.
+Task 4 schema, acceptance IDs/status, prerequisite chain, report, and all retained command logs/artifact hashes pass.
+Task 4 historical generated files absent (16):
+  target/task4-dist/chess-ui-c462938f4bcd6ebd.js
+  target/task4-dist/chess-ui-c462938f4bcd6ebd_bg.wasm
+  target/task4-dist/index.html
+  target/task4-dist/task1-worker.js
+  target/task4-dist/task1-worker_bg.wasm
+  target/task4-dist/task1-worker_loader.js
+  target/task4-parity/index.html
+  target/task4-parity/task4_parity.d.ts
+  target/task4-parity/task4_parity.js
+  target/task4-parity/task4_parity_bg.wasm
+  target/task4-parity/task4_parity_bg.wasm.d.ts
+  target/task4-prior-parity/index.html
+  target/task4-prior-parity/task3_parity.d.ts
+  target/task4-prior-parity/task3_parity.js
+  target/task4-prior-parity/task3_parity_bg.wasm
+  target/task4-prior-parity/task3_parity_bg.wasm.d.ts
+Task 4 canonical scope matches 20dfba20757e50f47a831d5876e254af40535f90855dce64add2b38b4d06d167.
+Recorded path changes for the following task:
+  Cargo.lock
+  crates/chess-bot/Cargo.toml
+  crates/chess-bot/src/lib.rs
+  crates/chess-core/src/game.rs
+  crates/chess-core/src/lib.rs
+Task 4 native and live Chromium trace reproduces historical SHA-256 bca7ace9d150df345193e5597d6b70b0c73987b8bd09bc86394b370a13a5dac6.
+Task 5 schema, acceptance IDs/status, prerequisite chain, report, and all retained command logs/artifact hashes pass.
+Task 5 historical generated files absent (26):
+  target/task5-dist/chess-ui-c462938f4bcd6ebd.js
+  target/task5-dist/chess-ui-c462938f4bcd6ebd_bg.wasm
+  target/task5-dist/index.html
+  target/task5-dist/task1-worker.js
+  target/task5-dist/task1-worker_bg.wasm
+  target/task5-dist/task1-worker_loader.js
+  target/task5-parity/index.html
+  target/task5-parity/task5_parity.d.ts
+  target/task5-parity/task5_parity.js
+  target/task5-parity/task5_parity_bg.wasm
+  target/task5-parity/task5_parity_bg.wasm.d.ts
+  target/task5-prior-parity/index.html
+  target/task5-prior-parity/task4_parity.d.ts
+  target/task5-prior-parity/task4_parity.js
+  target/task5-prior-parity/task4_parity_bg.wasm
+  target/task5-prior-parity/task4_parity_bg.wasm.d.ts
+  target/task5-chess960-parity/index.html
+  target/task5-chess960-parity/task3_parity.d.ts
+  target/task5-chess960-parity/task3_parity.js
+  target/task5-chess960-parity/task3_parity_bg.wasm
+  target/task5-chess960-parity/task3_parity_bg.wasm.d.ts
+  target/task5-standard-parity/index.html
+  target/task5-standard-parity/task2_parity.d.ts
+  target/task5-standard-parity/task2_parity.js
+  target/task5-standard-parity/task2_parity_bg.wasm
+  target/task5-standard-parity/task2_parity_bg.wasm.d.ts
+Task 5 canonical scope matches 4c6cccce0fd695e817c47aaf1ade6615ad0200998fd1766a95299abf978387bc.
+Task 5 native and live Chromium trace reproduces historical SHA-256 fec0c6da319fca49397c6a8b6c789befb551c7207555f00e4ea402ac57294da1.

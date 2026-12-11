@@ -455,6 +455,11 @@ impl ChessGame {
         &self.position
     }
 
+    /// Positions immediately preceding the current one, newest first.
+    pub fn previous_positions(&self) -> impl Iterator<Item = &Position> {
+        self.history.iter().rev().map(|entry| &entry.before)
+    }
+
     pub fn status(&self) -> GameStatus {
         self.status
     }
@@ -768,23 +773,39 @@ fn stopped(clock: Option<ClockState>) -> Option<ClockState> {
 }
 
 fn board_outcome(position: &Position, repetitions: usize) -> GameStatus {
+    let board = &position.board;
+    board_terminal(
+        board,
+        position.halfmove_clock(),
+        repetitions,
+        board.generate_moves(|_| true),
+    )
+    .map_or(GameStatus::Ongoing, GameStatus::Finished)
+}
+
+pub(crate) fn board_terminal(
+    board: &cozy_chess::Board,
+    halfmoves: u64,
+    repetitions: usize,
+    has_legal_moves: bool,
+) -> Option<Outcome> {
     use GameResult::{Draw, Win};
     use TerminationReason::*;
 
-    let (result, reason) = if !position.board.generate_moves(|_| true) {
-        if position.in_check() {
-            (Win(!position.side_to_move()), Checkmate)
-        } else {
+    let (result, reason) = if !has_legal_moves {
+        if board.checkers().is_empty() {
             (Draw, Stalemate)
+        } else {
+            (Win(!board.side_to_move()), Checkmate)
         }
-    } else if dead_position(&position.board) {
+    } else if dead_position(board) {
         (Draw, DeadPosition)
-    } else if position.halfmove_clock() >= 150 {
+    } else if halfmoves >= 150 {
         (Draw, SeventyFiveMove)
     } else if repetitions >= 5 {
         (Draw, FivefoldRepetition)
     } else {
-        return GameStatus::Ongoing;
+        return None;
     };
-    GameStatus::Finished(Outcome { result, reason })
+    Some(Outcome { result, reason })
 }

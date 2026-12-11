@@ -1,0 +1,78 @@
+python-chess 1.11.2; seed=0xc47e8bcf51927d31; differential positions=64
+Reference {'name': 'Stockfish 17.1', 'author': 'the Stockfish developers (see AUTHORS file)'}; one thread; 8 MiB hash; diagnostic cap=16 plies; 1200 nodes/move
+tactic 7k/5Q2/6K1/8/8/8/8/8 w - - 0 1 | scalar=f7g7 | reference=f7g7 | mate
+tactic 8/8/8/8/8/6k1/5q2/7K b - - 0 1 | scalar=f2e1 | reference=f2e1 | mate
+tactic 4k3/8/8/3q4/3R4/8/8/4K3 w - - 0 1 | scalar=d4d5 | reference=d4d5 | d4d5
+tactic 7k/8/6K1/8/8/8/8/7R b - - 0 1 | scalar=h8g8 | reference=h8g8 | h8g8
+terminal 7k/6Q1/6K1/8/8/8/8/8 b - - 150 1 | python=CHECKMATE | scalar=Checkmate
+terminal 7k/5Q2/6K1/8/8/8/8/8 b - - 150 1 | python=STALEMATE | scalar=Stalemate
+terminal 4k3/8/8/8/8/8/6B1/4K3 w - - 0 1 | python=INSUFFICIENT_MATERIAL | scalar=DeadPosition
+terminal 4k3/8/8/8/8/8/6R1/4K3 w - - 150 1 | python=SEVENTYFIVE_MOVES | scalar=SeventyFiveMove
+differential 00 True 4k3/8/8/8/8/8/8/5KR1 w G - 0 1 | legal=13 | best=f1e2 | lines=3 | nodes=682
+differential 01 False 4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1 | legal=7 | best=e1d2 | lines=3 | nodes=267
+differential 02 False 1r2k3/P7/8/8/8/8/8/4K3 w - - 0 1 | legal=13 | best=a7b8q | lines=3 | nodes=1000
+differential 03 False k3r3/8/8/3pP3/8/8/8/4K3 w - d6 0 1 | legal=6 | best=e1d2 | lines=3 | nodes=687
+differential 04 False rnbqkbnr/pppppppp/8/8/8/6P1/PPPPPP1P/RNBQKBNR b KQkq - 0 1 | legal=20 | best=b8c6 | lines=3 | nodes=1000
+differential 05 False rnbqkbnr/1ppppppp/p7/8/8/6P1/PPPPPP1P/RNBQKBNR w KQkq - 0 2 | legal=21 | best=b1c3 | lines=3 | nodes=1000
+differential 06 False rnbqkbnr/1ppppppp/p7/8/8/3P2P1/PPP1PP1P/RNBQKBNR b KQkq - 0 2 | legal=19 | best=b8c6 | lines=3 | nodes=1000
+differential 07 False rnbqkbnr/2pppppp/p7/1p6/8/3P2P1/PPP1PP1P/RNBQKBNR w KQkq b6 0 3 | legal=28 | best=g1f3 | lines=3 | nodes=1000
+differential 08 False rnbqkbnr/2pppppp/p7/1p6/8/P2P2P1/1PP1PP1P/RNBQKBNR b KQkq - 0 3 | legal=19 | best=b8c6 | lines=3 | nodes=1000
+differential 09 False rnbqkb1r/2pppppp/p4n2/1p6/8/P2P2P1/1PP1PP1P/RNBQKBNR w KQkq - 1 4 | legal=27 | best=b1c3 | lines=3 | nodes=1000
+differential 10 False rnbqkb1r/2pppppp/p4n2/1p6/P7/3P2P1/1PP1PP1P/RNBQKBNR b KQkq - 0 4 | legal=22 | best=c8b7 | lines=3 | nodes=1000
+differential 11 False rnbqkbnr/2pppppp/p7/1p6/P7/3P2P1/1PP1PP1P/RNBQKBNR w KQkq - 1 5 | legal=30 | best=a4b5 | lines=3 | nodes=1000
+differential 12 False rnbqkbnr/2pppppp/p7/1p6/P7/3P2PP/1PP1PP2/RNBQKBNR b KQkq - 0 5 | legal=20 | best=c8b7 | lines=3 | nodes=1000
+differential 13 False rnbqkbnr/2p1pppp/p7/1p1p4/P7/3P2PP/1PP1PP2/RNBQKBNR w KQkq d6 0 6 | legal=28 | best=a4b5 | lines=3 | nodes=1000
+differential 14 False rnbqkbnr/2p1pppp/p7/1p1p4/P5P1/3P3P/1PP1PP2/RNBQKBNR b KQkq - 0 6 | legal=27 | best=h7h5 | lines=3 | nodes=1000
+differential 15 False rnbqkbnr/2p1ppp1/p7/1p1p3p/P5P1/3P3P/1PP1PP2/RNBQKBNR w KQkq h6 0 7 | legal=29 | best=a1a2 | lines=0 | nodes=1000
+differential 16 False rnbqkbnr/2p1ppp1/p7/1p1p3p/P5P1/3P3P/1PP1PPB1/RNBQK1NR b KQkq - 1 7 | legal=29 | best=b5a4 | lines=0 | nodes=1000
+differential 17 False rnbqkbnr/2p1pp2/p5p1/1p1p3p/P5P1/3P3P/1PP1PPB1/RNBQK1NR w KQkq - 0 8 | legal=33 | best=e1f1 | lines=0 | nodes=1000
+differential 18 False rnbqkbnr/2p1pp2/p5p1/1p1p3p/P5P1/3P1B1P/1PP1PP2/RNBQK1NR b KQkq - 1 8 | legal=30 | best=b5a4 | lines=0 | nodes=1000
+differential 19 False rnbqkbnr/2p1pp2/p5p1/1p1p4/P5p1/3P1B1P/1PP1PP2/RNBQK1NR w KQkq - 0 9 | legal=29 | best=e1f1 | lines=0 | nodes=1000
+differential 20 False rnbqkbnr/2p1pp2/p5p1/1p1p4/P3P1p1/3P1B1P/1PP2P2/RNBQK1NR b KQkq e3 0 9 | legal=34 | best=g4f3 | lines=0 | nodes=1000
+differential 21 False 1nbqkbnr/r1p1pp2/p5p1/1p1p4/P3P1p1/3P1B1P/1PP2P2/RNBQK1NR w KQk - 1 10 | legal=31 | best=e1f1 | lines=0 | nodes=1000
+differential 22 False 1nbqkbnr/r1p1pp2/p5pB/1p1p4/P3P1p1/3P1B1P/1PP2P2/RN1QK1NR b KQk - 2 10 | legal=32 | best=g4f3 | lines=0 | nodes=1000
+differential 23 False 1nb1kbnr/r1pqpp2/p5pB/1p1p4/P3P1p1/3P1B1P/1PP2P2/RN1QK1NR w KQk - 3 11 | legal=34 | best=d1c1 | lines=0 | nodes=1000
+differential 24 False 1nb1kbnr/r1pqpp2/p5pB/1p1P4/P5p1/3P1B1P/1PP2P2/RN1QK1NR b KQk - 0 11 | legal=30 | best=g4f3 | lines=0 | nodes=1000
+differential 25 False 1nbk1bnr/r1pqpp2/p5pB/1p1P4/P5p1/3P1B1P/1PP2P2/RN1QK1NR w KQ - 1 12 | legal=34 | best=d1c1 | lines=0 | nodes=1000
+differential 26 False 1nbk1bnr/r1pqpp2/p5pB/1p1P4/P5p1/3P3P/1PP2PB1/RN1QK1NR b KQ - 2 12 | legal=29 | best=g4g3 | lines=0 | nodes=1000
+differential 27 False 1nbk1bnr/1rpqpp2/p5pB/1p1P4/P5p1/3P3P/1PP2PB1/RN1QK1NR w KQ - 3 13 | legal=38 | best=d1c1 | lines=0 | nodes=1000
+differential 28 False 1nbk1bnr/1rpqpp2/p5pB/1p1P4/P2P2p1/7P/1PP2PB1/RN1QK1NR b KQ - 0 13 | legal=28 | best=g4g3 | lines=0 | nodes=1000
+differential 29 False 1nbk1bnr/1rpqpp2/p5pB/1p1P4/P2P4/7p/1PP2PB1/RN1QK1NR w KQ - 0 14 | legal=40 | best=d1c1 | lines=0 | nodes=1000
+differential 30 False 1nbk1bnr/1rpqpp2/p5pB/1p1P4/P1PP4/7p/1P3PB1/RN1QK1NR b KQ c3 0 14 | legal=30 | best=h3g2 | lines=0 | nodes=1000
+differential 31 False 1nb1kbnr/1rpqpp2/p5pB/1p1P4/P1PP4/7p/1P3PB1/RN1QK1NR w KQ - 1 15 | legal=42 | best=d1c1 | lines=0 | nodes=1000
+differential 32 False 1nb1kbnr/1rpqpp2/p5pB/1p1P4/P1PP4/7p/1P1N1PB1/R2QK1NR b KQ - 2 15 | legal=30 | best=h3g2 | lines=0 | nodes=1000
+differential 33 False 1nb1kbnr/1rpq1p2/p3p1pB/1p1P4/P1PP4/7p/1P1N1PB1/R2QK1NR w KQ - 0 16 | legal=43 | best=a1b1 | lines=0 | nodes=1000
+differential 34 True nrqbkrbn/pppppppp/8/8/4P3/8/PPPP1PPP/NRQBKRBN b FBfb e3 0 1 | legal=18 | best=f7f5 | lines=3 | nodes=1000
+differential 35 True nrqbkrbn/pppppp1p/8/6p1/4P3/8/PPPP1PPP/NRQBKRBN w FBfb g6 0 2 | legal=22 | best=f2f4 | lines=3 | nodes=1000
+differential 36 True nrqbkrbn/pppppp1p/8/6p1/4P3/2P5/PP1P1PPP/NRQBKRBN b FBfb - 0 2 | legal=17 | best=f7f5 | lines=3 | nodes=1000
+differential 37 True nrqbkrbn/pppppp1p/8/8/4P1p1/2P5/PP1P1PPP/NRQBKRBN w FBfb - 0 3 | legal=24 | best=d1g4 | lines=3 | nodes=1000
+differential 38 True nrqbkrbn/pppppp1p/8/8/B3P1p1/2P5/PP1P1PPP/NRQ1KRBN b FBfb - 1 3 | legal=15 | best=a8b6 | lines=3 | nodes=1000
+differential 39 True 1rqbkrbn/pppppp1p/1n6/8/B3P1p1/2P5/PP1P1PPP/NRQ1KRBN w FBfb - 2 4 | legal=25 | best=a4b5 | lines=3 | nodes=1000
+differential 40 True 1rqbkrbn/pppppp1p/1n6/8/4P1p1/1BP5/PP1P1PPP/NRQ1KRBN b FBfb - 3 4 | legal=19 | best=h8g6 | lines=3 | nodes=1000
+differential 41 True 1rqbkrbn/pppppp1p/8/8/2n1P1p1/1BP5/PP1P1PPP/NRQ1KRBN w FBfb - 4 5 | legal=20 | best=b3c4 | lines=3 | nodes=1000
+differential 42 True 1rqbkrbn/pppppp1p/8/8/2n1P1p1/1BP2P2/PP1P2PP/NRQ1KRBN b FBfb - 0 5 | legal=26 | best=c4b2 | lines=0 | nodes=1000
+differential 43 True 1rqbkrbn/pppppp1p/8/n7/4P1p1/1BP2P2/PP1P2PP/NRQ1KRBN w FBfb - 1 6 | legal=33 | best=f3g4 | lines=3 | nodes=1000
+differential 44 True 1rqbkrbn/pppppp1p/8/n7/4P1p1/1BP2P2/PP1P1RPP/NRQ1K1BN b Bfb - 2 6 | legal=20 | best=h7h5 | lines=3 | nodes=1000
+differential 45 True 1rqbkrbn/pppppp1p/2n5/8/4P1p1/1BP2P2/PP1P1RPP/NRQ1K1BN w Bfb - 3 7 | legal=27 | best=f3g4 | lines=3 | nodes=1000
+differential 46 True 1rqbkrbn/pppppp1p/2n5/8/4P1p1/1BP2P1P/PP1P1RP1/NRQ1K1BN b Bfb - 0 7 | legal=21 | best=g4h3 | lines=3 | nodes=1000
+differential 47 True 1rqbkrb1/pppppp1p/2n3n1/8/4P1p1/1BP2P1P/PP1P1RP1/NRQ1K1BN w Bfb - 1 8 | legal=28 | best=f3g4 | lines=3 | nodes=1000
+differential 48 True 1rqbkrb1/pppppp1p/2n3n1/3B4/4P1p1/2P2P1P/PP1P1RP1/NRQ1K1BN b Bfb - 2 8 | legal=23 | best=g4f3 | lines=0 | nodes=1000
+differential 49 True 1rqbkrb1/p1pppp1p/2n3n1/1p1B4/4P1p1/2P2P1P/PP1P1RP1/NRQ1K1BN w Bfb b6 0 9 | legal=29 | best=d5c6 | lines=3 | nodes=1000
+differential 50 True 1rqbkrb1/p1pppp1p/2n3n1/1p1B4/4P1p1/2P2P1P/PP1P1RPB/NRQ1K2N b Bfb - 1 9 | legal=26 | best=g4f3 | lines=0 | nodes=1000
+differential 51 True 1rqbkrb1/p1pppp1p/2n5/1p1B4/4P1pn/2P2P1P/PP1P1RPB/NRQ1K2N w Bfb - 2 10 | legal=33 | best=c1d1 | lines=0 | nodes=1000
+differential 52 True 1rqbkrb1/p1pppp1p/2n5/1p1B4/4P1Pn/2P2P2/PP1P1RPB/NRQ1K2N b Bfb - 0 10 | legal=23 | best=b8b6 | lines=3 | nodes=1000
+differential 53 True 1rqbkrb1/p1p1pp1p/2np4/1p1B4/4P1Pn/2P2P2/PP1P1RPB/NRQ1K2N w Bfb - 0 11 | legal=31 | best=d5c6 | lines=3 | nodes=1000
+differential 54 True 1rqbkrb1/p1p1pp1p/2np4/1p1B4/4P1Pn/1PP2P2/P2P1RPB/NRQ1K2N b Bfb - 0 11 | legal=27 | best=b8b6 | lines=3 | nodes=1000
+differential 55 True 1rqbkrb1/p1p1pp2/2np3p/1p1B4/4P1Pn/1PP2P2/P2P1RPB/NRQ1K2N w Bfb - 0 12 | legal=31 | best=d5c6 | lines=3 | nodes=1000
+differential 56 True 1rqbkrb1/p1p1pp2/2np3p/1p1B4/4P1Pn/1PP2P2/P2P2PB/NRQ1KR1N b Bfb - 1 12 | legal=27 | best=h4g2 | lines=3 | nodes=1000
+differential 57 True 1r1bkrb1/pqp1pp2/2np3p/1p1B4/4P1Pn/1PP2P2/P2P2PB/NRQ1KR1N w Bfb - 2 13 | legal=32 | best=e1f2 | lines=3 | nodes=1000
+differential 58 True 1r1bkrb1/pqp1pp2/2np3p/1p1B4/4PBPn/1PP2P2/P2P2P1/NRQ1KR1N b Bfb - 3 13 | legal=24 | best=h4g2 | lines=0 | nodes=1000
+differential 59 True 1r1b1rb1/pqpkpp2/2np3p/1p1B4/4PBPn/1PP2P2/P2P2P1/NRQ1KR1N w B - 4 14 | legal=33 | best=c1d1 | lines=0 | nodes=1000
+differential 60 True 1r1b1rb1/pqpkpp2/2np3p/1p1B4/4P1Pn/1PP2P2/P2P2PB/NRQ1KR1N b B - 5 14 | legal=26 | best=h4g2 | lines=3 | nodes=1000
+differential 61 True qr1b1rb1/p1pkpp2/2np3p/1p1B4/4P1Pn/1PP2P2/P2P2PB/NRQ1KR1N w B - 6 15 | legal=32 | best=e1f2 | lines=3 | nodes=1000
+differential 62 True qr1b1rb1/p1pkpp2/2np3p/1p1B4/4P1Pn/1PP2P2/P2P2PB/NR1QKR1N b B - 7 15 | legal=24 | best=h4g2 | lines=3 | nodes=1000
+differential 63 True qr1b1rb1/p1pkpp2/3p3p/1p1B4/3nP1Pn/1PP2P2/P2P2PB/NR1QKR1N w B - 8 16 | legal=32 | best=b1c1 | lines=0 | nodes=1000
+reference-game variant=standard opening=rnb1kbnr/pp1ppppp/1q6/2p5/4PP2/8/PPPP2PP/RNBQKBNR w KQkq - 1 3 scalar=white result=* plies=16 b1c3 b8c6 g1f3 e7e6 f1c4 b6c7 d2d4 c6d4 f3d4 c5d4 d1d4 a7a6 e1g1 f8c5 a1b1 c5d4
+reference-game variant=standard opening=rnb1kbnr/pp1ppppp/1q6/2p5/4PP2/8/PPPP2PP/RNBQKBNR w KQkq - 1 3 scalar=black result=* plies=16 a2a4 b8c6 b1c3 g8f6 a4a5 c6a5 e4e5 f6g8 d2d4 b6b2 c1b2 c5d4 d1d4 b7b6 a1a5 b6a5
+reference-game variant=960 opening=nrqbkrb1/pppp1ppp/6n1/4p3/8/PN6/1PPPPPPP/1RQBKRBN w FBfb e6 0 3 scalar=white result=* plies=16 h1g3 f7f5 b3c5 d7d6 c5d3 c7c5 c2c4 e5e4 d1a4 b7b5 b1a1 b5a4 g3h5 e8d7 a1b1 f5f4
+reference-game variant=960 opening=nrqbkrb1/pppp1ppp/6n1/4p3/8/PN6/1PPPPPPP/1RQBKRBN w FBfb e6 0 3 scalar=black result=* plies=16 d2d4 g6f4 g2g3 f4g2 e1d2 d8g5 e2e3 f7f6 f2f4 g2e1 d2e1 g8b3 c2b3 e5f4 g3f4 g5h6

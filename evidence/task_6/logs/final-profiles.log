@@ -1,0 +1,359 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+    Checking rusty-chess-notation v0.10.0
+    Checking redb v5.0.1
+    Checking chess-core v0.1.0 (/workspace/ChessRust/crates/chess-core)
+    Checking chess-bot v0.1.0 (/workspace/ChessRust/crates/chess-bot)
+    Checking chess-server v0.1.0 (/workspace/ChessRust/crates/chess-server)
+    Checking chess-store v0.1.0 (/workspace/ChessRust/crates/chess-store)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 35.44s
+    Checking chess-core v0.1.0 (/workspace/ChessRust/crates/chess-core)
+    Checking chess-bot v0.1.0 (/workspace/ChessRust/crates/chess-bot)
+    Checking chess-store v0.1.0 (/workspace/ChessRust/crates/chess-store)
+    Checking chess-server v0.1.0 (/workspace/ChessRust/crates/chess-server)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.31s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.22s
+     Running unittests src/lib.rs (target/debug/build/chess-bot/b95a0e00c8a92f21/out/chess_bot-b95a0e00c8a92f21)
+
+running 5 tests
+test search::tt::tests::full_key_collision_replacement_and_mate_normalization ... ok
+test tests::rejects_unsupported_command ... ok
+test search::tests::tt_distinguishes_rule_context_and_resets_after_irreversible_moves ... ok
+test search::tests::quiescence_searches_a_quiet_check_evasion_before_vetting_stand_pat ... ok
+test search::tests::search_stores_and_reuses_proven_tt_bounds ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/task5_matchmaking.rs (target/debug/build/chess-bot/bd9e982a8163d4f5/out/task5_matchmaking-bd9e982a8163d4f5)
+
+running 2 tests
+test fallback_rematch_challenge_and_qualified_anchor_filters ... ok
+test seeded_10000_selection_distribution_disjoint_bands_and_roster_order ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+     Running tests/task6_search.rs (target/debug/build/chess-bot/2db9b23d28f51548/out/task6_search-2db9b23d28f51548)
+
+running 8 tests
+test board_terminals_precede_scores_claims_and_cancellation ... ok
+test delta_special_moves_overlapping_castles_and_king_context ... ok
+test scalar_scores_invert_with_side_and_color ... ok
+test repetition_history_is_ordered_and_automatic_draw_is_distinct_from_claim ... ok
+test tactics_mate_distance_and_legal_unique_multipv ... ok
+test authoritative_snapshot_and_review_replay_share_results ... ok
+test exact_node_depth_memory_and_cancellation_caps_with_stable_fallback ... ok
+test seeded_bitboard_recompute_and_full_rollback_in_both_variants ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running unittests src/lib.rs (target/debug/build/chess-connect/68aeccca772b68a5/out/chess_connect-68aeccca772b68a5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/chess-core/188937cd2d0ea615/out/chess_core-188937cd2d0ea615)
+
+running 3 tests
+test rating::tests::half_point_deltas_round_away_from_zero ... ok
+test tests::variants_and_castling ... ok
+test tests::pgn_nested_variation ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/chess960.rs (target/debug/build/chess-core/33f6db66fa5ef930/out/chess960-33f6db66fa5ef930)
+
+running 8 tests
+test chess960_ep_underpromotion_and_long_counters ... ok
+test castles_with_blockers_check_and_rook_pins_and_lost_rights ... ok
+test uci_san_and_xfen_boundaries_resolve_intent ... ok
+test atomic_castles_cover_both_wings_and_both_colors ... ok
+test unbiased_injected_random_selection_and_record_provenance ... ok
+test published_chess960_perft ... ok
+test all_starts_bijective_legal_and_index_roundtrip ... ok
+test variant_keys_history_and_random_legal_replay ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+     Running tests/records.rs (target/debug/build/chess-core/7348092a635dd1ef/out/records-7348092a635dd1ef)
+
+running 8 tests
+test invalid_tree_payloads_and_notes_leave_existing_tree_untouched ... ok
+test dto_negative_metadata_unknown_keys_and_tampered_raw ... ok
+test indexed_chess960_and_en_passant_round_trip ... ok
+test official_provenance_is_preserved_without_rating_authority ... ok
+test malformed_pgn_has_game_ply_and_byte_context ... ok
+test path_identity_dedup_delete_and_promote ... ok
+test raw_multigame_utf8_escapes_nested_rav_and_canonical_exports ... ok
+test bounded_input_depth_count_and_seeded_mutation_fuzz ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+     Running tests/standard.rs (target/debug/build/chess-core/017d2bac084a622c/out/standard-017d2bac084a622c)
+
+running 12 tests
+test fifty_and_seventy_five_move_and_mate_precedence ... ok
+test current_proposed_and_automatic_repetition ... ok
+test malformed_and_oversize_inputs_and_checked_counters ... ok
+test offer_accept_resign_abort_and_ranked_guards ... ok
+test promotion_ep_and_san_boundaries ... ok
+test repetition_uses_legal_ep_and_castling_rights ... ok
+test clock_command_failures_undo_and_recovery ... ok
+test standard_castling_both_sides_and_invalid_rights ... ok
+test terminal_and_dead_positions ... ok
+test published_golden_perft ... ok
+test flag_no_mate_possible_mate_and_uncertainty_both_colors ... ok
+test seeded_legal_replay_notation_hash_history_and_counters ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+
+     Running tests/task5_policy.rs (target/debug/build/chess-core/68d588718845b0c4/out/task5_policy-68d588718845b0c4)
+
+running 8 tests
+test human_queue_exact_expansion_and_closest_oldest_selection ... ok
+test all_presets_custom_wire_bounds_and_correspondence_deadline ... ok
+test ranked_locks_all_or_nothing_admission_and_source_rejection ... ok
+test increment_once_projection_recovery_and_draw_race ... ok
+test exact_flag_priority_mate_and_duplicate_receipts ... ok
+test rating_overflow_and_seat_provenance_leave_proposals_atomic ... ok
+test rating_wire_shape_and_seeded_properties ... ok
+test independent_elo_vectors_same_delta_in_every_format ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/chess-server/10ca1209999ff96b/out/chess_server-10ca1209999ff96b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/postgres.rs (target/debug/build/chess-server/5c1a9c838225fe7d/out/postgres-5c1a9c838225fe7d)
+
+running 1 test
+test commit_and_rollback ... ignored, requires a disposable PostgreSQL database
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/chess-store/e7865a32f8fb7a4d/out/chess_store-e7865a32f8fb7a4d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/process_kill.rs (target/debug/build/chess-store/db79f659aa823d95/out/process_kill-db79f659aa823d95)
+
+running 2 tests
+test writer_process_entry ... ok
+test killed_before_and_after_commit ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests src/main.rs (target/debug/build/chess-ui/535f12d747db3b31/out/chess_ui-535f12d747db3b31)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests chess_bot
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests chess_connect
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests chess_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests chess_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling proc-macro2 v1.0.107
+    Checking memchr v2.8.4
+   Compiling serde_core v1.0.230
+   Compiling serde v1.0.230
+    Checking futures-core v0.3.34
+    Checking futures-sink v0.3.34
+    Checking futures-channel v0.3.34
+    Checking futures-io v0.3.34
+   Compiling thiserror v2.0.21
+   Compiling semver v1.0.28
+   Compiling quote v1.0.47
+   Compiling rustc_version v0.4.1
+   Compiling syn v3.0.10
+    Checking bitflags v2.13.2
+    Checking rusty-chess-notation v0.10.0
+   Compiling syn v2.0.119
+    Checking stable_deref_trait v1.2.1
+    Checking equivalent v1.0.3
+    Checking hashbrown v0.17.2
+    Checking serde_json v1.0.157
+    Checking indexmap v2.14.2
+   Compiling unicode-segmentation v1.14.0
+   Compiling proc-macro2-diagnostics v0.11.0
+    Checking utf_types v1.0.0
+   Compiling convert_case v0.11.0
+   Compiling thiserror v1.0.69
+    Checking litemap v0.8.3
+    Checking writeable v0.6.4
+    Checking utf8_iter v1.1.0
+   Compiling icu_properties_data v2.4.0
+   Compiling wasm-bindgen-macro-support v0.2.130
+   Compiling synstructure v0.14.0
+    Checking or_poisoned v0.1.0
+   Compiling smallvec v1.16.6
+   Compiling icu_normalizer_data v2.4.0
+   Compiling paste v1.0.15
+   Compiling unicode-xid v0.2.6
+   Compiling const_format_proc_macros v0.2.37
+   Compiling proc-macro-utils v0.10.0
+   Compiling thiserror-impl v1.0.69
+   Compiling generic-array v0.14.7
+    Checking event-listener v5.4.2
+    Checking throw_error v0.3.1
+   Compiling slotmap v1.1.1
+   Compiling serde_derive v1.0.230
+   Compiling futures-macro v0.3.34
+    Checking futures-util v0.3.34
+   Compiling thiserror-impl v2.0.21
+   Compiling zerofrom-derive v0.1.8
+    Checking chess-core v0.1.0 (/workspace/ChessRust/crates/chess-core)
+   Compiling yoke-derive v0.8.4
+   Compiling wasm-bindgen-macro v0.2.130
+    Checking wasm-bindgen v0.2.130
+    Checking zerofrom v0.1.8
+   Compiling zerovec-derive v0.11.7
+    Checking yoke v0.8.4
+   Compiling displaydoc v0.2.7
+    Checking futures-executor v0.3.34
+    Checking futures v0.3.34
+   Compiling anyhow v1.0.105
+   Compiling camino v1.2.6
+    Checking zerovec v0.11.9
+    Checking js-sys v0.3.107
+    Checking zerotrie v0.2.5
+   Compiling konst_macro_rules v0.2.19
+   Compiling rstml v0.13.1
+   Compiling autocfg v1.5.1
+    Checking tinystr v0.8.5
+    Checking icu_locale_core v2.4.0
+    Checking potential_utf v0.1.6
+    Checking icu_collections v2.4.0
+   Compiling num-traits v0.2.19
+   Compiling konst v0.2.20
+    Checking event-listener-strategy v0.5.4
+    Checking icu_provider v2.4.0
+   Compiling reactive_graph v0.2.16
+   Compiling server_fn_macro v0.8.12
+    Checking send_wrapper v0.6.0
+    Checking icu_normalizer v2.4.0
+    Checking icu_properties v2.4.0
+    Checking async-lock v3.5.0
+   Compiling const_format v0.2.37
+    Checking hydration_context v0.3.2
+   Compiling derive-where v1.7.0
+    Checking either v1.19.0
+    Checking rustc-hash v2.1.4
+   Compiling libc v0.2.191
+    Checking percent-encoding v2.3.2
+   Compiling xxhash-rust v0.8.21
+    Checking guardian v1.3.0
+    Checking idna_adapter v1.2.2
+    Checking itertools v0.14.0
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling pin-project-internal v1.2.0
+   Compiling quote-use-macros v0.9.0
+   Compiling manyhow-macros v0.14.1
+   Compiling reactive_stores_macro v0.4.4
+   Compiling tachys v0.2.19
+    Checking tokio v1.54.1
+   Compiling getrandom v0.4.4
+    Checking bytes v1.12.2
+   Compiling prettyplease v0.3.0
+    Checking winnow v1.0.5
+    Checking http v1.6.0
+    Checking pin-project v1.2.0
+   Compiling manyhow v0.14.1
+    Checking toml_parser v1.1.7+spec-1.1.0
+   Compiling quote-use v0.9.0
+   Compiling digest v0.10.7
+    Checking idna v1.1.0
+    Checking form_urlencoded v1.2.3
+    Checking either_of v0.1.9
+    Checking web-sys v0.3.107
+    Checking wasm-bindgen-futures v0.4.80
+    Checking any_spawner v0.3.0
+    Checking oco_ref v0.2.1
+   Compiling async-trait v0.1.92
+   Compiling server_fn v0.8.13
+    Checking aho-corasick v1.1.5
+    Checking regex-syntax v0.8.12
+    Checking html-escape v0.2.15
+   Compiling collection_literals v1.0.3
+    Checking erased v0.1.2
+    Checking const_str_slice_concat v0.1.0
+   Compiling same-file v1.0.6
+    Checking drain_filter_polyfill v0.1.3
+    Checking next_tuple v0.1.0
+    Checking serde_spanned v1.1.3
+    Checking toml_datetime v1.1.3+spec-1.1.0
+   Compiling interpolator v0.5.0
+    Checking toml v1.2.3+spec-1.1.0
+   Compiling attribute-derive-macro v0.11.0
+    Checking regex-automata v0.4.19
+   Compiling walkdir v2.5.1
+    Checking convert_case v0.6.0
+   Compiling sha2 v0.10.9
+    Checking url v2.5.9
+   Compiling server_fn_macro_default v0.8.6
+    Checking serde_qs v0.15.0
+   Compiling typed-builder-macro v0.23.2
+   Compiling leptos_macro v0.8.20
+   Compiling base16 v0.2.1
+    Checking base64 v0.22.1
+    Checking pathdiff v0.2.3
+    Checking const-str v1.1.0
+    Checking config v0.15.27
+   Compiling leptos_hot_reload v0.8.7
+    Checking typed-builder v0.23.2
+   Compiling wasm_split_macros v0.2.2
+   Compiling uuid v1.29.3
+    Checking regex v1.13.2
+   Compiling attribute-derive v0.11.0
+    Checking codee v0.3.5
+   Compiling convert_case_extras v0.2.0
+   Compiling leptos v0.8.23
+    Checking async-once-cell v0.5.4
+    Checking wasm_split_helpers v0.2.3
+    Checking leptos_config v0.8.10
+    Checking chess-connect v0.1.0 (/workspace/ChessRust/crates/chess-connect)
+    Checking chess-bot v0.1.0 (/workspace/ChessRust/crates/chess-bot)
+    Checking idb v0.6.5
+    Checking gloo-utils v0.2.0
+    Checking gloo-net v0.6.0
+    Checking wasm-streams v0.5.0
+    Checking rexie v0.6.2
+    Checking chess-store v0.1.0 (/workspace/ChessRust/crates/chess-store)
+    Checking reactive_stores v0.4.4
+    Checking leptos_server v0.8.8
+    Checking leptos_dom v0.8.8
+    Checking chess-ui v0.1.0 (/workspace/ChessRust/crates/chess-ui)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 02s
+    Checking chess-core v0.1.0 (/workspace/ChessRust/crates/chess-core)
+    Checking chess-connect v0.1.0 (/workspace/ChessRust/crates/chess-connect)
+    Checking chess-store v0.1.0 (/workspace/ChessRust/crates/chess-store)
+    Checking chess-bot v0.1.0 (/workspace/ChessRust/crates/chess-bot)
+    Checking chess-ui v0.1.0 (/workspace/ChessRust/crates/chess-ui)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.93s
