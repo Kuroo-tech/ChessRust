@@ -1,0 +1,158 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Checking subtle v2.6.1
+    Checking memchr v2.8.4
+    Checking libc v0.2.191
+    Checking serde_core v1.0.230
+    Checking bytes v1.12.2
+    Checking pin-project-lite v0.2.19
+    Checking ppv-lite86 v0.2.21
+    Checking futures-core v0.3.34
+    Checking stable_deref_trait v1.2.1
+    Checking zerofrom v0.1.8
+    Checking once_cell v1.21.4
+    Checking futures-sink v0.3.34
+    Checking log v0.4.35
+    Checking slab v0.4.12
+    Checking equivalent v1.0.3
+    Checking litemap v0.8.3
+    Checking yoke v0.8.4
+    Checking digest v0.10.7
+    Checking writeable v0.6.4
+    Checking utf_types v1.0.0
+    Checking hashbrown v0.17.2
+    Checking tracing-core v0.1.36
+    Checking zerovec v0.11.9
+    Checking zerotrie v0.2.5
+    Checking futures-io v0.3.34
+    Checking utf8_iter v1.1.0
+    Checking futures-task v0.3.34
+    Checking thiserror v2.0.21
+    Checking sha2 v0.10.9
+    Checking icu_properties_data v2.4.0
+    Checking icu_normalizer_data v2.4.0
+    Checking httparse v1.10.1
+    Checking futures-channel v0.3.34
+    Checking http v1.6.0
+    Checking percent-encoding v2.3.2
+    Checking tracing v0.1.44
+    Checking tower-service v0.3.3
+    Checking fnv v1.0.7
+    Checking atomic-waker v1.1.2
+    Checking bitflags v2.13.2
+    Checking scopeguard v1.2.0
+    Checking zeroize v1.9.2
+    Checking untrusted v0.9.0
+    Checking allocator-api2 v0.2.22
+    Checking lock_api v0.4.14
+    Checking foldhash v0.1.5
+    Checking indexmap v2.14.2
+    Checking base64 v0.22.1
+    Checking getrandom v0.2.17
+    Checking errno v0.3.15
+    Checking socket2 v0.6.5
+    Checking mio v1.2.5
+    Checking http-body v1.1.0
+    Checking getrandom v0.3.4
+    Checking signal-hook-registry v1.4.9
+    Checking futures-util v0.3.34
+    Checking rustls-pki-types v1.16.0
+    Checking httpdate v1.0.3
+    Checking hashbrown v0.15.5
+    Checking rand_core v0.6.4
+    Checking ring v0.17.14
+    Checking rand_core v0.9.5
+    Checking crossbeam-utils v0.8.23
+    Checking form_urlencoded v1.2.3
+    Checking rand_chacha v0.3.1
+    Checking rand_chacha v0.9.0
+    Checking sha1 v0.10.7
+    Checking crc-catalog v2.5.0
+    Checking tokio v1.54.1
+    Checking sync_wrapper v1.0.3
+    Checking tower-layer v0.3.3
+    Checking parking v2.2.1
+    Checking tinystr v0.8.5
+    Checking potential_utf v0.1.6
+    Checking data-encoding v2.11.1
+    Checking tinyvec v1.13.3
+    Checking rand v0.9.5
+    Checking icu_collections v2.4.0
+    Checking crossbeam-queue v0.3.14
+    Checking event-listener v5.4.2
+    Checking icu_locale_core v2.4.0
+    Checking crc v3.4.0
+    Checking num-traits v0.2.19
+    Checking tungstenite v0.29.0
+    Checking http-body-util v0.1.5
+    Checking hmac v0.12.1
+    Checking mime v0.3.18
+    Checking unicode-properties v0.1.5
+    Checking hashlink v0.10.0
+    Checking unicode-bidi v0.3.18
+    Checking axum-core v0.5.6
+    Checking hkdf v0.12.4
+    Checking arc-swap v1.9.5
+    Checking unicode-normalization v0.1.26
+    Checking rustls-webpki v0.103.17
+    Checking rand v0.8.8
+    Checking md-5 v0.10.6
+    Checking serde v1.0.230
+    Checking serde_json v1.0.157
+    Checking matchit v0.8.4
+    Checking linux-raw-sys v0.12.1
+    Checking stringprep v0.1.5
+    Checking whoami v1.6.1
+    Checking hex v0.4.3
+    Checking byteorder v1.5.1
+    Checking dotenvy v0.15.7
+    Checking home v0.5.12
+    Checking atoi v2.0.0
+    Checking rustix v1.1.6
+    Checking getrandom v0.4.4
+    Checking fastrand v2.5.0
+    Checking chess-connect v0.1.0 (/home/ubuntu/Projects/ChessRust/crates/chess-connect)
+    Checking smallvec v1.16.6
+    Checking either v1.19.0
+    Checking chess-ui v0.1.0 (/home/ubuntu/Projects/ChessRust/crates/chess-ui)
+    Checking icu_provider v2.4.0
+    Checking parking_lot_core v0.9.12
+    Checking rustls v0.23.48
+    Checking icu_normalizer v2.4.0
+    Checking icu_properties v2.4.0
+    Checking parking_lot v0.12.5
+    Checking futures-intrusive v0.5.0
+    Checking chess-core v0.1.0 (/home/ubuntu/Projects/ChessRust/crates/chess-core)
+    Checking tempfile v3.27.0
+    Checking tokio-util v0.7.20
+    Checking tokio-stream v0.1.19
+    Checking fs-err v3.3.2
+    Checking tower v0.5.3
+    Checking tokio-tungstenite v0.29.0
+    Checking idna_adapter v1.2.2
+    Checking idna v1.1.0
+    Checking url v2.5.9
+    Checking tokio-rustls v0.26.6
+    Checking h2 v0.4.21
+    Checking chess-bot v0.1.0 (/home/ubuntu/Projects/ChessRust/crates/chess-bot)
+    Checking chess-store v0.1.0 (/home/ubuntu/Projects/ChessRust/crates/chess-store)
+    Checking sqlx-core v0.8.6
+    Checking sqlx-postgres v0.8.6
+    Checking sqlx v0.8.6
+    Checking hyper v1.13.1
+    Checking hyper-util v0.1.22
+    Checking axum-server v0.9.2
+    Checking axum v0.8.9
+    Checking chess-server v0.1.0 (/home/ubuntu/Projects/ChessRust/crates/chess-server)
+warning: unused dependency `chess-core`
+  --> crates/chess-store/Cargo.toml:16:1
+   |
+16 | chess-core.workspace = true
+   | ^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `chess-core`
+warning: `chess-store` (manifest) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 37.33s

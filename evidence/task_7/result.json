@@ -1,0 +1,1880 @@
+{
+  "schema_version": 1,
+  "spec_id": "chessrust",
+  "task_id": 7,
+  "prerequisite_evidence": [
+    {
+      "task_id": 6,
+      "path": "evidence/task_6/result.json",
+      "sha256": "7c79c0e50e958c13b488aed45ea61340fe242a6bff4b33be56d734b3e07883a0"
+    }
+  ],
+  "source_identity": {
+    "git_commit": "34fc7e0a2dcf39505a67da2c5530276f94c0c9aa49e0bd12019f1d442b9a9d16",
+    "tree_sha256": "d1d7d85dd5b3abde226b4ea80389f4592bbad250e142a099db968fe3f015de30",
+    "diff_sha256": "4ef0a9a15538d0cf2e78f939091f72cfc945b22fc4cf49a5bae408ae9272e110",
+    "spec_sha256": "21032b0b0e3b774cb6a0b9528f02133031541504ab05f401359a02c3633c9ec7",
+    "scope_sha256": "519844cc49aad4c91cab18610bbd29d2288cb45c35c54f56316ea7565e98e991",
+    "scope_paths": [
+      ".github/workflows/task1.yml",
+      ".gitignore",
+      "AGENTS.md",
+      "CONTRACTS/01-product.md",
+      "CONTRACTS/02-architecture.md",
+      "CONTRACTS/03-chess-rules.md",
+      "CONTRACTS/04-unified-elo.md",
+      "CONTRACTS/05-engine.md",
+      "CONTRACTS/06-review-training.md",
+      "CONTRACTS/07-gameplay-ux.md",
+      "CONTRACTS/08-storage.md",
+      "CONTRACTS/09-universe-study.md",
+      "CONTRACTS/10-online-private.md",
+      "CONTRACTS/11-runtime-distribution.md",
+      "CONTRACTS/12-quality-release.md",
+      "Cargo.lock",
+      "Cargo.toml",
+      "SCHEMAS/README.md",
+      "SCHEMAS/export-bundle.v1.schema.json",
+      "SCHEMAS/match-receipt.v1.schema.json",
+      "SCHEMAS/online-protocol.v1.schema.json",
+      "SCHEMAS/signed-envelope.v1.schema.json",
+      "SCHEMAS/task-manifest.schema.json",
+      "SCHEMAS/task-result.v1.schema.json",
+      "SCHEMAS/worker-protocol.v1.schema.json",
+      "TASKS/tasks_1.md",
+      "TASKS/tasks_10.md",
+      "TASKS/tasks_11.md",
+      "TASKS/tasks_12.md",
+      "TASKS/tasks_13.md",
+      "TASKS/tasks_14.md",
+      "TASKS/tasks_15.md",
+      "TASKS/tasks_16.md",
+      "TASKS/tasks_17.md",
+      "TASKS/tasks_18.md",
+      "TASKS/tasks_19.md",
+      "TASKS/tasks_2.md",
+      "TASKS/tasks_20.md",
+      "TASKS/tasks_21.md",
+      "TASKS/tasks_22.md",
+      "TASKS/tasks_23.md",
+      "TASKS/tasks_24.md",
+      "TASKS/tasks_25.md",
+      "TASKS/tasks_26.md",
+      "TASKS/tasks_27.md",
+      "TASKS/tasks_28.md",
+      "TASKS/tasks_29.md",
+      "TASKS/tasks_3.md",
+      "TASKS/tasks_30.md",
+      "TASKS/tasks_4.md",
+      "TASKS/tasks_5.md",
+      "TASKS/tasks_6.md",
+      "TASKS/tasks_7.md",
+      "TASKS/tasks_8.md",
+      "TASKS/tasks_9.md",
+      "TASKS/tasks_manifest.json",
+      "TASKS/tasks_roadmap.md",
+      "Trunk.toml",
+      "crates/chess-bot/Cargo.toml",
+      "crates/chess-bot/examples/task2_parity.rs",
+      "crates/chess-bot/examples/task3_parity.rs",
+      "crates/chess-bot/examples/task4_parity.rs",
+      "crates/chess-bot/examples/task5_parity.rs",
+      "crates/chess-bot/examples/task6_scalar.rs",
+      "crates/chess-bot/src/bin/task1-worker.rs",
+      "crates/chess-bot/src/eval.rs",
+      "crates/chess-bot/src/lib.rs",
+      "crates/chess-bot/src/matchmaking.rs",
+      "crates/chess-bot/src/search/mod.rs",
+      "crates/chess-bot/src/search/tt.rs",
+      "crates/chess-bot/tests/task5_matchmaking.rs",
+      "crates/chess-bot/tests/task6_search.rs",
+      "crates/chess-connect/Cargo.toml",
+      "crates/chess-connect/src/lib.rs",
+      "crates/chess-core/Cargo.toml",
+      "crates/chess-core/src/adjudication.rs",
+      "crates/chess-core/src/clock.rs",
+      "crates/chess-core/src/game.rs",
+      "crates/chess-core/src/lib.rs",
+      "crates/chess-core/src/pgn/lexer.rs",
+      "crates/chess-core/src/pgn/mod.rs",
+      "crates/chess-core/src/pgn/write.rs",
+      "crates/chess-core/src/position.rs",
+      "crates/chess-core/src/queue.rs",
+      "crates/chess-core/src/rating.rs",
+      "crates/chess-core/src/record.rs",
+      "crates/chess-core/src/search_position.rs",
+      "crates/chess-core/src/tree.rs",
+      "crates/chess-core/src/variant.rs",
+      "crates/chess-core/tests/chess960.rs",
+      "crates/chess-core/tests/records.rs",
+      "crates/chess-core/tests/standard.rs",
+      "crates/chess-core/tests/task5_policy.rs",
+      "crates/chess-server/Cargo.toml",
+      "crates/chess-server/src/main.rs",
+      "crates/chess-server/tests/postgres.rs",
+      "crates/chess-store/Cargo.toml",
+      "crates/chess-store/src/lib.rs",
+      "crates/chess-store/src/native.rs",
+      "crates/chess-store/src/web.rs",
+      "crates/chess-store/tests/process_kill.rs",
+      "crates/chess-ui/Cargo.toml",
+      "crates/chess-ui/src/main.rs",
+      "crates/chess-ui/src/web.rs",
+      "docs.md",
+      "docs/purity-exceptions.md",
+      "docs/task-1-adr.md",
+      "docs/task-1-reproduction.md",
+      "index.html",
+      "rust-toolchain.toml",
+      "scripts/task1-ablation.sh",
+      "scripts/task1-browser.py",
+      "scripts/task1-bundles.mjs",
+      "scripts/task1-deps.py",
+      "scripts/task1-diff.py",
+      "scripts/task1-env.sh",
+      "scripts/task1-evidence.py",
+      "scripts/task1-gates.sh",
+      "scripts/task1-postgres.sh",
+      "scripts/task1-purity.py",
+      "scripts/task1-record.py",
+      "scripts/task1-server.py",
+      "scripts/task2-evidence.py",
+      "scripts/task2-parity.py",
+      "scripts/task2-reference.py",
+      "scripts/task3-evidence.py",
+      "scripts/task3-parity.py",
+      "scripts/task3-reference.py",
+      "scripts/task4-evidence.py",
+      "scripts/task4-parity.py",
+      "scripts/task4-reference.py",
+      "scripts/task5-evidence.py",
+      "scripts/task5-parity.py",
+      "scripts/task5-reference.py",
+      "scripts/task6-browser.py",
+      "scripts/task6-evidence.py",
+      "scripts/task6-prerequisite.py",
+      "scripts/task6-reference.py",
+      "scripts/task6-size.mjs",
+      "scripts/task7-replay.sh",
+      "scripts/task7-summary.py",
+      "src-tauri/Cargo.lock",
+      "src-tauri/Cargo.toml",
+      "src-tauri/build.rs",
+      "src-tauri/capabilities/task1-local.json",
+      "src-tauri/icons/icon.png",
+      "src-tauri/src/lib.rs",
+      "src-tauri/src/main.rs",
+      "src-tauri/tauri.conf.json",
+      "tools/README.md",
+      "tools/check_spec.py"
+    ]
+  },
+  "status": "accepted-with-disabled-capabilities",
+  "commands": [
+    {
+      "command": "cargo check -p chess-core -p chess-bot --target aarch64-linux-android --locked",
+      "exit_code": 0,
+      "duration_ms": 39476,
+      "environment": "Ubuntu 26.04.1 LTS, Linux 7.0.0-48-generic, x86_64, Intel Core i5-12450H",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/gates/aarch64-linux-android.log",
+      "reason": ""
+    },
+    {
+      "command": "/home/ubuntu/Projects/chessrust-venv/bin/python -B scripts/task1-browser.py --dist target/task7-dist --samples 3",
+      "exit_code": 0,
+      "duration_ms": 2122,
+      "environment": "Ubuntu 26.04.1 LTS, Linux 7.0.0-48-generic, x86_64, Intel Core i5-12450H",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/gates/browser.log",
+      "reason": ""
+    },
+    {
+      "command": "node scripts/task1-bundles.mjs target/task7-dist",
+      "exit_code": 0,
+      "duration_ms": 2012,
+      "environment": "Ubuntu 26.04.1 LTS, Linux 7.0.0-48-generic, x86_64, Intel Core i5-12450H",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/gates/bundle-assets.log",
+      "reason": ""
+    },
+    {
+      "command": "node scripts/task1-bundles.mjs target/task7-dist",
+      "exit_code": 1,
+      "duration_ms": 982,
+      "environment": "Ubuntu 26.04.1 LTS, Linux 7.0.0-48-generic, x86_64, Intel Core i5-12450H",
+      "status": "fail",
+      "evidence_path": "evidence/task_7/gates/bundle.log",
+      "reason": "See captured output."
+    },
+    {
+      "command": "cargo check --workspace --all-targets --locked",
+      "exit_code": 0,
+      "duration_ms": 37445,
+      "environment": "Ubuntu 26.04.1 LTS, Linux 7.0.0-48-generic, x86_64, Intel Core i5-12450H",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/gates/check.log",
+      "reason": ""
+    },
+    {
+      "command": "cargo clippy --workspace --all-targets --locked -- -D warnings",
+      "exit_code": 0,
+      "duration_ms": 3838,
+      "environment": "Ubuntu 26.04.1 LTS, Linux 7.0.0-48-generic, x86_64, Intel Core i5-12450H",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/gates/clippy.log",
+      "reason": ""
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "duration_ms": 2,
+      "environment": "Ubuntu 26.04.1 LTS, Linux 7.0.0-48-generic, x86_64, Intel Core i5-12450H",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/gates/diff.log",
+      "reason": ""
+    },
+    {
+      "command": "cargo fmt --all -- --check",
+      "exit_code": 0,
+      "duration_ms": 124,
+      "environment": "Ubuntu 26.04.1 LTS, Linux 7.0.0-48-generic, x86_64, Intel Core i5-12450H",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/gates/fmt.log",
+      "reason": ""
+    },
+    {
+      "command": "bash scripts/task1-gates.sh",
+      "exit_code": 0,
+      "duration_ms": 83045,
+      "environment": "Ubuntu 26.04.1 LTS, Linux 7.0.0-48-generic, x86_64, Intel Core i5-12450H",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/gates/profiles.log",
+      "reason": ""
+    },
+    {
+      "command": "bash target/task7-local/purity.sh",
+      "exit_code": 0,
+      "duration_ms": 4473,
+      "environment": "Ubuntu 26.04.1 LTS, Linux 7.0.0-48-generic, x86_64, Intel Core i5-12450H",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/gates/purity.log",
+      "reason": ""
+    },
+    {
+      "command": "cargo check --manifest-path src-tauri/Cargo.toml --all-targets --locked",
+      "exit_code": 0,
+      "duration_ms": 12309,
+      "environment": "Ubuntu 26.04.1 LTS, Linux 7.0.0-48-generic, x86_64, Intel Core i5-12450H",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/gates/shell-linux-with-dist.log",
+      "reason": ""
+    },
+    {
+      "command": "cargo check --manifest-path src-tauri/Cargo.toml --all-targets --locked",
+      "exit_code": 101,
+      "duration_ms": 88413,
+      "environment": "Ubuntu 26.04.1 LTS, Linux 7.0.0-48-generic, x86_64, Intel Core i5-12450H",
+      "status": "fail",
+      "evidence_path": "evidence/task_7/gates/shell-linux.log",
+      "reason": "See captured output."
+    },
+    {
+      "command": "cargo metadata --manifest-path src-tauri/Cargo.toml --no-deps --format-version 1 --locked --offline",
+      "exit_code": 0,
+      "duration_ms": 25,
+      "environment": "Ubuntu 26.04.1 LTS, Linux 7.0.0-48-generic, x86_64, Intel Core i5-12450H",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/gates/shell-lock.log",
+      "reason": ""
+    },
+    {
+      "command": "/home/ubuntu/Projects/chessrust-venv/bin/python -B tools/check_spec.py",
+      "exit_code": 0,
+      "duration_ms": 3988,
+      "environment": "Ubuntu 26.04.1 LTS, Linux 7.0.0-48-generic, x86_64, Intel Core i5-12450H",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/gates/spec-final.log",
+      "reason": ""
+    },
+    {
+      "command": "/home/ubuntu/Projects/chessrust-venv/bin/python -B tools/check_spec.py",
+      "exit_code": 0,
+      "duration_ms": 412,
+      "environment": "Ubuntu 26.04.1 LTS, Linux 7.0.0-48-generic, x86_64, Intel Core i5-12450H",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/gates/spec.log",
+      "reason": ""
+    },
+    {
+      "command": "trunk build --release --locked --dist target/task7-dist",
+      "exit_code": 0,
+      "duration_ms": 116351,
+      "environment": "Ubuntu 26.04.1 LTS, Linux 7.0.0-48-generic, x86_64, Intel Core i5-12450H",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/gates/trunk.log",
+      "reason": ""
+    },
+    {
+      "command": "cargo check -p chess-core -p chess-bot -p chess-store -p chess-connect -p chess-ui --target wasm32-unknown-unknown --locked",
+      "exit_code": 0,
+      "duration_ms": 372,
+      "environment": "Ubuntu 26.04.1 LTS, Linux 7.0.0-48-generic, x86_64, Intel Core i5-12450H",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/gates/wasm-check.log",
+      "reason": ""
+    },
+    {
+      "command": "cargo test --workspace --locked",
+      "exit_code": 0,
+      "duration_ms": 3228,
+      "environment": "Ubuntu 26.04.1 LTS, Linux 7.0.0-48-generic, x86_64, Intel Core i5-12450H",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/gates/workspace-test.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo check -p chess-core -p chess-bot --target x86_64-linux-android --locked",
+      "exit_code": 0,
+      "duration_ms": 3172,
+      "environment": "Ubuntu 26.04.1 LTS, Linux 7.0.0-48-generic, x86_64, Intel Core i5-12450H",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/gates/x86_64-linux-android.log",
+      "reason": ""
+    },
+    {
+      "command": "cargo check -p chess-core -p chess-bot --target x86_64-pc-windows-gnu --locked",
+      "exit_code": 0,
+      "duration_ms": 16228,
+      "environment": "Ubuntu 26.04.1 LTS, Linux 7.0.0-48-generic, x86_64, Intel Core i5-12450H",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/gates/x86_64-pc-windows-gnu.log",
+      "reason": ""
+    },
+    {
+      "command": "git status --short --branch; git branch -a; git remote -v; git rev-parse HEAD",
+      "exit_code": 0,
+      "duration_ms": null,
+      "environment": "Ubuntu 26.04.1 LTS, Intel Core i5-12450H, Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/logs/preflight-checkout.log",
+      "reason": "Executed during preflight or the experiment. Separate wall-clock duration was not captured."
+    },
+    {
+      "command": "Task 6 schema, manifest, artifact and \u00a712.4 fingerprint validation",
+      "exit_code": 0,
+      "duration_ms": null,
+      "environment": "Ubuntu 26.04.1 LTS, Intel Core i5-12450H, Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/logs/prerequisite.log",
+      "reason": "Executed during preflight or the experiment. Separate wall-clock duration was not captured."
+    },
+    {
+      "command": "cargo test --workspace --locked",
+      "exit_code": 0,
+      "duration_ms": null,
+      "environment": "Ubuntu 26.04.1 LTS, Intel Core i5-12450H, Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/logs/workspace-test.log.gz",
+      "reason": "Executed during preflight or the experiment. Separate wall-clock duration was not captured."
+    },
+    {
+      "command": "cargo check -p chess-core -p chess-bot -p chess-store -p chess-connect -p chess-ui --target wasm32-unknown-unknown --locked",
+      "exit_code": 0,
+      "duration_ms": null,
+      "environment": "Ubuntu 26.04.1 LTS, Intel Core i5-12450H, Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/logs/wasm-check.log",
+      "reason": "Executed during preflight or the experiment. Separate wall-clock duration was not captured."
+    },
+    {
+      "command": "CARGO_TARGET_DIR=target/task7-release cargo build --release --locked -p chess-bot --example task6_scalar",
+      "exit_code": 0,
+      "duration_ms": null,
+      "environment": "Ubuntu 26.04.1 LTS, Intel Core i5-12450H, Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/logs/native-build.log",
+      "reason": "Executed during preflight or the experiment. Separate wall-clock duration was not captured."
+    },
+    {
+      "command": "CARGO_TARGET_DIR=target/task7-release cargo build --release --locked -p chess-bot --example task6_scalar --features web-worker --target wasm32-unknown-unknown",
+      "exit_code": 0,
+      "duration_ms": null,
+      "environment": "Ubuntu 26.04.1 LTS, Intel Core i5-12450H, Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/logs/wasm-build.log",
+      "reason": "Executed during preflight or the experiment. Separate wall-clock duration was not captured."
+    },
+    {
+      "command": "/usr/bin/time -v taskset -c 0 target/task7-release/release/examples/task6_scalar benchmark 30",
+      "exit_code": 0,
+      "duration_ms": null,
+      "environment": "Ubuntu 26.04.1 LTS, Intel Core i5-12450H, Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/logs/scalar-native.csv",
+      "reason": "Executed during preflight or the experiment. Separate wall-clock duration was not captured."
+    },
+    {
+      "command": "taskset -c 0 /home/ubuntu/Projects/chessrust-venv/bin/python -B scripts/task6-browser.py target/task7-release/release/examples/task6_scalar target/task7-local/worker --samples 30",
+      "exit_code": 0,
+      "duration_ms": null,
+      "environment": "Ubuntu 26.04.1 LTS, Intel Core i5-12450H, Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/logs/scalar-browser.log",
+      "reason": "Executed during preflight or the experiment. Separate wall-clock duration was not captured."
+    },
+    {
+      "command": "cargo test -p chess-bot --locked [search-ablation.patch.gz applied]",
+      "exit_code": 0,
+      "duration_ms": null,
+      "environment": "Ubuntu 26.04.1 LTS, Intel Core i5-12450H, Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/logs/candidate-tests.log.gz",
+      "reason": "Executed during preflight or the experiment. Separate wall-clock duration was not captured."
+    },
+    {
+      "command": "CARGO_TARGET_DIR=target/task7-release cargo build --release --locked -p chess-bot --example task7_search [search-ablation.patch.gz applied]",
+      "exit_code": 0,
+      "duration_ms": null,
+      "environment": "Ubuntu 26.04.1 LTS, Intel Core i5-12450H, Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/logs/candidate-native-build.log",
+      "reason": "Executed during preflight or the experiment. Separate wall-clock duration was not captured."
+    },
+    {
+      "command": "CARGO_TARGET_DIR=target/task7-release cargo build --release --locked -p chess-bot --example task7_search --features web-worker --target wasm32-unknown-unknown [search-ablation.patch.gz applied]",
+      "exit_code": 0,
+      "duration_ms": null,
+      "environment": "Ubuntu 26.04.1 LTS, Intel Core i5-12450H, Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/logs/candidate-wasm-build.log",
+      "reason": "Executed during preflight or the experiment. Separate wall-clock duration was not captured."
+    },
+    {
+      "command": "/usr/bin/time -v taskset -c 0 target/task7-release/release/examples/task7_search benchmark 30",
+      "exit_code": 0,
+      "duration_ms": null,
+      "environment": "Ubuntu 26.04.1 LTS, Intel Core i5-12450H, Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/logs/candidate-native.csv",
+      "reason": "Executed during preflight or the experiment. Separate wall-clock duration was not captured."
+    },
+    {
+      "command": "taskset -c 0 /home/ubuntu/Projects/chessrust-venv/bin/python -B target/task7-local/browser.py target/task7-release/release/examples/task7_search target/task7-local/candidate-worker --samples 30",
+      "exit_code": 0,
+      "duration_ms": null,
+      "environment": "Ubuntu 26.04.1 LTS, Intel Core i5-12450H, Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/logs/candidate-browser.log",
+      "reason": "Executed during preflight or the experiment. Separate wall-clock duration was not captured."
+    },
+    {
+      "command": "taskset -c 0 target/task7-release/release/examples/task7_search games",
+      "exit_code": 0,
+      "duration_ms": null,
+      "environment": "Ubuntu 26.04.1 LTS, Intel Core i5-12450H, Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/logs/matches.csv",
+      "reason": "Executed during preflight or the experiment. Separate wall-clock duration was not captured."
+    },
+    {
+      "command": "taskset -c 0 /home/ubuntu/Projects/chessrust-venv/bin/python -B target/task7-local/browser.py target/task7-release/release/examples/task7_search target/task7-local/selective-worker --samples 0 [selective-parity.patch.gz applied]",
+      "exit_code": 0,
+      "duration_ms": null,
+      "environment": "Ubuntu 26.04.1 LTS, Intel Core i5-12450H, Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_7/logs/selective-browser.log",
+      "reason": "Executed during preflight or the experiment. Separate wall-clock duration was not captured."
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "07-A",
+      "status": "pass",
+      "reason": "Mate, zugzwang, check evasion, TT, guarded reductions and re-search, aborted attempts and legal PVs in both variants.",
+      "evidence_paths": [
+        "evidence/task_7/logs/candidate-tests.log.gz",
+        "evidence/task_7/logs/selective-browser.log"
+      ]
+    },
+    {
+      "id": "07-B",
+      "status": "pass",
+      "reason": "Five isolated alternatives; 12 color-reversed opening pairs per budget and candidate with explicit censoring and intervals.",
+      "evidence_paths": [
+        "evidence/task_7/logs/matches.csv"
+      ]
+    },
+    {
+      "id": "07-C",
+      "status": "pass",
+      "reason": "Local scalar fallback passed actual runtime; all alternative techniques remained disabled after local resource and strength evaluation.",
+      "evidence_paths": [
+        "evidence/task_7/logs/scalar-native.csv",
+        "evidence/task_7/logs/scalar-browser.log",
+        "evidence/task_7/logs/candidate-native.csv",
+        "evidence/task_7/logs/candidate-browser.log"
+      ]
+    },
+    {
+      "id": "07-D",
+      "status": "pass",
+      "reason": "Production search contract preserved and matching native/worker traces for scalar, ablations, and activated selective probes.",
+      "evidence_paths": [
+        "evidence/task_7/logs/scalar-browser.log",
+        "evidence/task_7/logs/candidate-browser.log",
+        "evidence/task_7/logs/selective-browser.log"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "scalar-search",
+      "tier": "Core",
+      "status": "verified",
+      "reason": "Prior verified production engine, same implementation. Fresh local native and Chromium worker parity and runtime.",
+      "evidence_paths": [
+        "evidence/task_7/logs/scalar-native.csv",
+        "evidence/task_7/logs/scalar-browser.log"
+      ]
+    },
+    {
+      "id": "pvs",
+      "tier": "Qualified",
+      "status": "disabled-with-reason",
+      "reason": "Inconclusive strength and below the predeclared performance threshold.",
+      "evidence_paths": [
+        "evidence/task_7/logs/candidate-native.csv",
+        "evidence/task_7/logs/candidate-browser.log",
+        "evidence/task_7/logs/matches.csv"
+      ]
+    },
+    {
+      "id": "aspiration",
+      "tier": "Qualified",
+      "status": "disabled-with-reason",
+      "reason": "Inconclusive strength and no measured native fixed-node p95 improvement.",
+      "evidence_paths": [
+        "evidence/task_7/logs/candidate-native.csv",
+        "evidence/task_7/logs/candidate-browser.log",
+        "evidence/task_7/logs/matches.csv"
+      ]
+    },
+    {
+      "id": "ordering-see-history-killer",
+      "tier": "Qualified",
+      "status": "disabled-with-reason",
+      "reason": "Rejected after large Kiwipete fixed-node p95 regression in native and the browser.",
+      "evidence_paths": [
+        "evidence/task_7/logs/candidate-native.csv",
+        "evidence/task_7/logs/candidate-browser.log",
+        "evidence/task_7/logs/matches.csv"
+      ]
+    },
+    {
+      "id": "lmr",
+      "tier": "Qualified",
+      "status": "disabled-with-reason",
+      "reason": "Sparse reductions under measured caps, worse native Kiwipete p95, and inconclusive strength.",
+      "evidence_paths": [
+        "evidence/task_7/logs/candidate-native.csv",
+        "evidence/task_7/logs/candidate-browser.log",
+        "evidence/task_7/logs/matches.csv"
+      ]
+    },
+    {
+      "id": "nmp",
+      "tier": "Qualified",
+      "status": "disabled-with-reason",
+      "reason": "Verified direct narrow-window guard and cutoff in both variants; timed and node-limited latency samples did not activate it, and matches were inconclusive.",
+      "evidence_paths": [
+        "evidence/task_7/logs/candidate-native.csv",
+        "evidence/task_7/logs/candidate-browser.log",
+        "evidence/task_7/logs/matches.csv"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "evidence/task_7/benchmark-plan.md",
+      "sha256": "5695d476ccda91f3bf45663ce7101b6393f240da4fc5f96579e3e7dcaec312ae",
+      "bytes": 2532
+    },
+    {
+      "path": "evidence/task_7/gates/aarch64-linux-android.json",
+      "sha256": "edc7fd6e754658566ab05ed0d3b0894f0956a01032574f503e7627abdbcaa7fd",
+      "bytes": 339
+    },
+    {
+      "path": "evidence/task_7/gates/aarch64-linux-android.log",
+      "sha256": "f465dbb53ab183213a5504eecd9aff8454ac7a2a6a72a0202ca0e21fb7acb60c",
+      "bytes": 929
+    },
+    {
+      "path": "evidence/task_7/gates/browser.json",
+      "sha256": "7b266f110e70d0b521d369abadf0e04a837d9869deb18cdba4dfc70ac2fa65cd",
+      "bytes": 358
+    },
+    {
+      "path": "evidence/task_7/gates/browser.log",
+      "sha256": "7e45b3d19345f9b2570ff7bb33b7b2ef4cc7a902d04eeb68e9b58d1c44ae3db0",
+      "bytes": 1104
+    },
+    {
+      "path": "evidence/task_7/gates/bundle-assets.json",
+      "sha256": "e9ae848c4e09a1639172ff59de65d3f8fecbd4b13878c22c8060ba761047ccb4",
+      "bytes": 300
+    },
+    {
+      "path": "evidence/task_7/gates/bundle-assets.log",
+      "sha256": "a47413a9bbf82809f17017a192c1688d21183fa5b3f5f91c43ac56d673e3cd20",
+      "bytes": 1673
+    },
+    {
+      "path": "evidence/task_7/gates/bundle.json",
+      "sha256": "4c71c2b38088443ffce9b812961fb13ed5daa9fef670c2488c4fda5b32b0630b",
+      "bytes": 312
+    },
+    {
+      "path": "evidence/task_7/gates/bundle.log",
+      "sha256": "654a51755d713b88eb15c056c855bedd75dcad4a430f4e353b43014914d0d615",
+      "bytes": 1073
+    },
+    {
+      "path": "evidence/task_7/gates/check.json",
+      "sha256": "26fd91aa5e7b77fc4b9cf15edb8d99d97159419ce8ff58d60b9027edcfb60063",
+      "bytes": 291
+    },
+    {
+      "path": "evidence/task_7/gates/check.log",
+      "sha256": "a1a1233a54b9d0d92f96be6ffe9c2bd399573a6534d0c54d1d1fea4ace8ceb99",
+      "bytes": 5349
+    },
+    {
+      "path": "evidence/task_7/gates/clippy.json",
+      "sha256": "bd6b4d9e86ffe38dd3200987293ba904c383009d443f48e05f5cb78f07353a07",
+      "bytes": 307
+    },
+    {
+      "path": "evidence/task_7/gates/clippy.log",
+      "sha256": "15f98a89e45cf19b573def93f1e02655f58f9b449af3a836bc833348efcb958d",
+      "bytes": 893
+    },
+    {
+      "path": "evidence/task_7/gates/diff.json",
+      "sha256": "91a2eac5050a39e26f014d7324cab36d348ccdfab126e8aa76e5c0f0c8de7ade",
+      "bytes": 256
+    },
+    {
+      "path": "evidence/task_7/gates/diff.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/task_7/gates/fmt.json",
+      "sha256": "382505abb80e5f2b92dd7751e13c7c499ea3a9fc222d7343b1188308e850f97d",
+      "bytes": 267
+    },
+    {
+      "path": "evidence/task_7/gates/fmt.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/task_7/gates/profiles.json",
+      "sha256": "8199f059eb43a68d62fd53c77dbe7cc41ffb18b6b053c1c414d8fd590255c73d",
+      "bytes": 275
+    },
+    {
+      "path": "evidence/task_7/gates/profiles.log",
+      "sha256": "c86663fc5ec6d0c6e9fcf5fdcb658ab828027dc3827af49c536058cb3d5717f7",
+      "bytes": 15456
+    },
+    {
+      "path": "evidence/task_7/gates/purity.json",
+      "sha256": "04f752dd5ca818d7dcd64a0d0e16902aed0d68f1e71d5d5737719f25056c40b4",
+      "bytes": 278
+    },
+    {
+      "path": "evidence/task_7/gates/purity.log",
+      "sha256": "5aa3920be2203cee8a7d153239dd97059060543a5fbc5146b86f4baa0a270637",
+      "bytes": 1824
+    },
+    {
+      "path": "evidence/task_7/gates/shell-linux-with-dist.json",
+      "sha256": "950a28c80b78f7d005915393f4dfded6f9ad27d19060fc170d24036d7f9eb299",
+      "bytes": 332
+    },
+    {
+      "path": "evidence/task_7/gates/shell-linux-with-dist.log",
+      "sha256": "b1af020d19d791c67907636b2de0697f0b4110dff3a9f1a6044e6ed5043b1240",
+      "bytes": 154
+    },
+    {
+      "path": "evidence/task_7/gates/shell-linux.json",
+      "sha256": "597b28224c48b274ea687baf8acaea7b990240e666fbc7b90be0c73f9ebf73c9",
+      "bytes": 344
+    },
+    {
+      "path": "evidence/task_7/gates/shell-linux.log",
+      "sha256": "b12ee5baadc3c5136e9207cb86620d7b994f8869ae6a5f3e28d2dde1b58a1b2a",
+      "bytes": 9298
+    },
+    {
+      "path": "evidence/task_7/gates/shell-lock.json",
+      "sha256": "43acd06876588c1654a5420b8d031fd83c87bdea33a165d8dccc216c9ed0a9b3",
+      "bytes": 346
+    },
+    {
+      "path": "evidence/task_7/gates/shell-lock.log",
+      "sha256": "d6658a6d0a600f4a8be250a810ec47c795ccbb889e687b9996595068868b10c4",
+      "bytes": 2304
+    },
+    {
+      "path": "evidence/task_7/gates/spec-final.json",
+      "sha256": "d1b5e57e58d42c547b525f66261a1c6e4846362c1c7128b3dfdd2c684fc28d88",
+      "bytes": 319
+    },
+    {
+      "path": "evidence/task_7/gates/spec-final.log",
+      "sha256": "63617abb87d7c563bf6922568d47e3a5d3686586134fb018ddbd4c52f889994c",
+      "bytes": 300
+    },
+    {
+      "path": "evidence/task_7/gates/spec.json",
+      "sha256": "30eacbf3563227dc9488d737347131731a7d18049135176dcfd99ed41c7da8b0",
+      "bytes": 312
+    },
+    {
+      "path": "evidence/task_7/gates/spec.log",
+      "sha256": "7fc459a14c90cda8a4af41a22c9dff3deb0a2567247402e36f5cb8aa31291637",
+      "bytes": 300
+    },
+    {
+      "path": "evidence/task_7/gates/trunk.json",
+      "sha256": "d2befab09d5a8fb8384ec012f968b3917fcd7a9fdaf5e08433cd754e527869d6",
+      "bytes": 301
+    },
+    {
+      "path": "evidence/task_7/gates/trunk.log",
+      "sha256": "ea6aa6a99f5c0eebc5e4476bde533314bd85c0fc38c561ff43677399b3c0d3df",
+      "bytes": 9338
+    },
+    {
+      "path": "evidence/task_7/gates/wasm-check.json",
+      "sha256": "8a0cee1525025ff1e0baa79338ce8bf27f5c81820964f55f278c337e30e51621",
+      "bytes": 371
+    },
+    {
+      "path": "evidence/task_7/gates/wasm-check.log",
+      "sha256": "a29a8881f396d5d6ef609c8ae1a1475d0d6b98a860e408202de66005deeef7b5",
+      "bytes": 638
+    },
+    {
+      "path": "evidence/task_7/gates/workspace-test.json",
+      "sha256": "5367a5722a41ec070ed2c62f77fa45c8c888ce481972724ded41c02e1e21fa3f",
+      "bytes": 287
+    },
+    {
+      "path": "evidence/task_7/gates/workspace-test.log.gz",
+      "sha256": "0b65ee7f47b386461fea5060f41714643b31dd94f991a086cc89c426079250e1",
+      "bytes": 2309
+    },
+    {
+      "path": "evidence/task_7/gates/x86_64-linux-android.json",
+      "sha256": "8282064de06a864f927e1a1607b89e591f1e5958f44865543819a4c3a7bb1047",
+      "bytes": 336
+    },
+    {
+      "path": "evidence/task_7/gates/x86_64-linux-android.log",
+      "sha256": "0d1741c35ee8e7dd978b2985bdb5e1ad75fe9fa4549578b2c9feece3b6952fec",
+      "bytes": 901
+    },
+    {
+      "path": "evidence/task_7/gates/x86_64-pc-windows-gnu.json",
+      "sha256": "d2219b42cf8fd9bae2f6b6ee7bd842a7460db02e8fcddf8752e95fc29856c01d",
+      "bytes": 339
+    },
+    {
+      "path": "evidence/task_7/gates/x86_64-pc-windows-gnu.log",
+      "sha256": "d3a9d1edede526243cd820a75d649e7a47df6efbbcf727979968686f103aa843",
+      "bytes": 848
+    },
+    {
+      "path": "evidence/task_7/logs/candidate-browser.log",
+      "sha256": "b3a3b44f700b3bde2c7ba60232e1df923d3ec76c0e468bb21a7b585bc297bdaa",
+      "bytes": 176391
+    },
+    {
+      "path": "evidence/task_7/logs/candidate-native-build.log",
+      "sha256": "3e0954b6f550da06f5d0684792b7c54575612593c9796b81e67d1e1cc7554b9b",
+      "bytes": 226
+    },
+    {
+      "path": "evidence/task_7/logs/candidate-native-rss.log",
+      "sha256": "86c695a45019c802f12519c8eced2b7a7c30592f74fccdafccebdd1209c2f584",
+      "bytes": 826
+    },
+    {
+      "path": "evidence/task_7/logs/candidate-native.csv",
+      "sha256": "b8b3e365e61b02bb788ab01880b6dac15bcc412f5ebe04b224d3ed86ba874b88",
+      "bytes": 124802
+    },
+    {
+      "path": "evidence/task_7/logs/candidate-tests.log.gz",
+      "sha256": "5909646cf6af413c4995d72b3720f3cbe564cbaad6e4bfbf0468da4afddd8d66",
+      "bytes": 1120
+    },
+    {
+      "path": "evidence/task_7/logs/candidate-wasm-build.log",
+      "sha256": "7461473656a601e331b02950a1c3cdc166d619558975c53f0cc2ea5da21be3dc",
+      "bytes": 226
+    },
+    {
+      "path": "evidence/task_7/logs/environment.log.gz",
+      "sha256": "0a0143db5e929377fbfc5d4ca15f5c8cb4b59f13c515f15d1c315237c71abcfa",
+      "bytes": 1591
+    },
+    {
+      "path": "evidence/task_7/logs/matches.csv",
+      "sha256": "eb026c7bd28fac2183a6e66893242d3279709f10297ed7f03fd5b683b64be40c",
+      "bytes": 17327
+    },
+    {
+      "path": "evidence/task_7/logs/native-build.log",
+      "sha256": "ab738b71420ef943ee7b012f31c3cd9298fa06baa9d06d9a62f02a3d85374b59",
+      "bytes": 1027
+    },
+    {
+      "path": "evidence/task_7/logs/preflight-checkout.log",
+      "sha256": "75b1c01e59ee3afbb27bb26b71c29055870ec16714d6d9b8ad5a132eacc1a6e0",
+      "bytes": 515
+    },
+    {
+      "path": "evidence/task_7/logs/prerequisite.log",
+      "sha256": "15c8ddd82c34430742f0939e6eb33c3b3f8e0ec080a7171616ae33d00c071404",
+      "bytes": 525
+    },
+    {
+      "path": "evidence/task_7/logs/probe-sizes.jsonl",
+      "sha256": "cf8b6fc3247aa9279dfba8cd2dd33ec12134afc5268df491138d9244f15ad1d3",
+      "bytes": 856
+    },
+    {
+      "path": "evidence/task_7/logs/scalar-browser.log",
+      "sha256": "9606c1bb1f4a75f5e446e675bb84339f15e592fa9987c9eb332e8b8f1474655e",
+      "bytes": 19761
+    },
+    {
+      "path": "evidence/task_7/logs/scalar-native-rss.log",
+      "sha256": "8d9714aa149db78a2922c313160a6b26d29456b0ccde931e942b002bc739badc",
+      "bytes": 824
+    },
+    {
+      "path": "evidence/task_7/logs/scalar-native.csv",
+      "sha256": "61ec41767a65fb02679c251f6b88ab426abd3f36cb9f05f55a2e9f05ad5e74a2",
+      "bytes": 16403
+    },
+    {
+      "path": "evidence/task_7/logs/selective-browser.log",
+      "sha256": "10de82e3f4f78463b825e3056b978132f00e69d0de0d040a1d7988a7aef49461",
+      "bytes": 52180
+    },
+    {
+      "path": "evidence/task_7/logs/selective-native-build.log",
+      "sha256": "7bdc99c627acdb4f7b366f0e3068bbad47820310a9ac4b0d8a7409a5f85757eb",
+      "bytes": 226
+    },
+    {
+      "path": "evidence/task_7/logs/selective-wasm-build.log",
+      "sha256": "57eb76fff38dae1cac03c9594433a65ff80b127b712df8871c08796352649377",
+      "bytes": 226
+    },
+    {
+      "path": "evidence/task_7/logs/wasm-build.log",
+      "sha256": "abdc5de628549cdf17b5e809e844c25517641ab93970c5a057edaef63282fcc3",
+      "bytes": 1415
+    },
+    {
+      "path": "evidence/task_7/logs/wasm-check.log",
+      "sha256": "91d047b7e7961e2be89934af2e7d8e391ad323f84f86d08a88e8feaef3928caf",
+      "bytes": 389
+    },
+    {
+      "path": "evidence/task_7/logs/workspace-test.log.gz",
+      "sha256": "da9181d94d3c6eb123846ebf8a1631c9a4fbbb802a538eb689a476304e394a7c",
+      "bytes": 2237
+    },
+    {
+      "path": "evidence/task_7/metrics.json",
+      "sha256": "937616646f5902aee2cf5505d819eeec484fac4e58bf11fc1230de1fbfaeed2e",
+      "bytes": 64496
+    },
+    {
+      "path": "evidence/task_7/report.md",
+      "sha256": "3e80ad7053d671e97ec53d635fdc211d05de0309220fbaf6c33dcc406920def6",
+      "bytes": 8117
+    },
+    {
+      "path": "evidence/task_7/search-ablation.patch.gz",
+      "sha256": "467c5bfd6e4fdbdbce139ff6dcc6e6843b6ee8c6d3dda07f425a13b3425a3bb2",
+      "bytes": 9398
+    },
+    {
+      "path": "evidence/task_7/selective-parity.patch.gz",
+      "sha256": "7a523f22e4db47f6c60e2c6f5bda2dd2fec5f74485c55c35ff4db84f0f2b39a4",
+      "bytes": 9787
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "native scalar baseline, Scalar, chess960-333, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 4.885/4.980 ms, median 2,456,426 nodes/s, depth range [3, 3]."
+    },
+    {
+      "name": "native scalar baseline, Scalar, chess960-333, fixed-time",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": 35,
+        "node_cap": 500000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 34.998/34.999 ms, median 2,351,948 nodes/s, depth range [4, 4]."
+    },
+    {
+      "name": "native scalar baseline, Scalar, kiwipete, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 5.109/5.182 ms, median 2,348,769 nodes/s, depth range [0, 0]."
+    },
+    {
+      "name": "native scalar baseline, Scalar, kiwipete, fixed-time",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": 35,
+        "node_cap": 500000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 34.998/34.999 ms, median 2,222,522 nodes/s, depth range [0, 0]."
+    },
+    {
+      "name": "native scalar baseline, Scalar, standard, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 4.790/4.865 ms, median 2,505,194 nodes/s, depth range [3, 3]."
+    },
+    {
+      "name": "native scalar baseline, Scalar, standard, fixed-time",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": 35,
+        "node_cap": 500000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 34.998/34.999 ms, median 2,320,860 nodes/s, depth range [4, 4]."
+    },
+    {
+      "name": "Chromium scalar baseline, Scalar, chess960-333, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 6.800/7.000 ms, median 1,764,706 nodes/s, depth range [3, 3]."
+    },
+    {
+      "name": "Chromium scalar baseline, Scalar, chess960-333, fixed-time",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": 35,
+        "node_cap": 500000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 35.000/35.000 ms, median 1,674,872 nodes/s, depth range [4, 4]."
+    },
+    {
+      "name": "Chromium scalar baseline, Scalar, kiwipete, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 7.300/7.600 ms, median 1,643,836 nodes/s, depth range [0, 0]."
+    },
+    {
+      "name": "Chromium scalar baseline, Scalar, kiwipete, fixed-time",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": 35,
+        "node_cap": 500000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 35.000/35.000 ms, median 1,566,086 nodes/s, depth range [0, 0]."
+    },
+    {
+      "name": "Chromium scalar baseline, Scalar, standard, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 6.600/8.000 ms, median 1,818,182 nodes/s, depth range [3, 3]."
+    },
+    {
+      "name": "Chromium scalar baseline, Scalar, standard, fixed-time",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": 35,
+        "node_cap": 500000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 35.000/35.000 ms, median 1,729,472 nodes/s, depth range [4, 4]."
+    },
+    {
+      "name": "native isolated ablations, Aspiration, chess960-333, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 5.006/5.150 ms, median 2,396,888 nodes/s, depth range [3, 3]."
+    },
+    {
+      "name": "native isolated ablations, Aspiration, kiwipete, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 5.124/5.304 ms, median 2,342,112 nodes/s, depth range [0, 0]."
+    },
+    {
+      "name": "native isolated ablations, Aspiration, standard, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 4.879/4.989 ms, median 2,459,512 nodes/s, depth range [3, 3]."
+    },
+    {
+      "name": "native isolated ablations, Lmr, chess960-333, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 5.023/5.122 ms, median 2,389,168 nodes/s, depth range [3, 3]."
+    },
+    {
+      "name": "native isolated ablations, Lmr, kiwipete, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 5.164/6.228 ms, median 2,323,838 nodes/s, depth range [0, 0]."
+    },
+    {
+      "name": "native isolated ablations, Lmr, standard, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 4.847/4.958 ms, median 2,475,722 nodes/s, depth range [3, 3]."
+    },
+    {
+      "name": "native isolated ablations, Nmp, chess960-333, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 5.012/5.092 ms, median 2,394,101 nodes/s, depth range [3, 3]."
+    },
+    {
+      "name": "native isolated ablations, Nmp, kiwipete, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 5.137/5.350 ms, median 2,335,987 nodes/s, depth range [0, 0]."
+    },
+    {
+      "name": "native isolated ablations, Nmp, standard, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 4.850/4.991 ms, median 2,474,282 nodes/s, depth range [3, 3]."
+    },
+    {
+      "name": "native isolated ablations, Ordering, chess960-333, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 6.164/6.412 ms, median 1,946,945 nodes/s, depth range [3, 3]."
+    },
+    {
+      "name": "native isolated ablations, Ordering, kiwipete, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 13.660/13.900 ms, median 878,474 nodes/s, depth range [0, 0]."
+    },
+    {
+      "name": "native isolated ablations, Ordering, standard, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 5.102/5.213 ms, median 2,352,200 nodes/s, depth range [3, 3]."
+    },
+    {
+      "name": "native isolated ablations, Pvs, chess960-333, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 4.917/4.969 ms, median 2,440,661 nodes/s, depth range [3, 3]."
+    },
+    {
+      "name": "native isolated ablations, Pvs, kiwipete, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 5.130/5.272 ms, median 2,339,199 nodes/s, depth range [0, 0]."
+    },
+    {
+      "name": "native isolated ablations, Pvs, standard, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 4.836/4.920 ms, median 2,481,632 nodes/s, depth range [3, 3]."
+    },
+    {
+      "name": "native isolated ablations, Scalar, chess960-333, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 4.995/5.068 ms, median 2,402,550 nodes/s, depth range [3, 3]."
+    },
+    {
+      "name": "native isolated ablations, Scalar, kiwipete, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 5.124/5.276 ms, median 2,341,859 nodes/s, depth range [0, 0]."
+    },
+    {
+      "name": "native isolated ablations, Scalar, standard, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 4.861/4.951 ms, median 2,468,496 nodes/s, depth range [3, 3]."
+    },
+    {
+      "name": "Chromium isolated ablations, Aspiration, chess960-333, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 6.900/7.200 ms, median 1,739,130 nodes/s, depth range [3, 3]."
+    },
+    {
+      "name": "Chromium isolated ablations, Aspiration, kiwipete, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 7.400/7.600 ms, median 1,621,622 nodes/s, depth range [0, 0]."
+    },
+    {
+      "name": "Chromium isolated ablations, Aspiration, standard, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 6.600/6.900 ms, median 1,818,182 nodes/s, depth range [3, 3]."
+    },
+    {
+      "name": "Chromium isolated ablations, Lmr, chess960-333, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 6.900/7.000 ms, median 1,739,130 nodes/s, depth range [3, 3]."
+    },
+    {
+      "name": "Chromium isolated ablations, Lmr, kiwipete, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 7.400/7.600 ms, median 1,621,622 nodes/s, depth range [0, 0]."
+    },
+    {
+      "name": "Chromium isolated ablations, Lmr, standard, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 6.700/7.900 ms, median 1,791,045 nodes/s, depth range [3, 3]."
+    },
+    {
+      "name": "Chromium isolated ablations, Nmp, chess960-333, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 6.900/7.100 ms, median 1,739,130 nodes/s, depth range [3, 3]."
+    },
+    {
+      "name": "Chromium isolated ablations, Nmp, kiwipete, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 7.400/7.600 ms, median 1,621,622 nodes/s, depth range [0, 0]."
+    },
+    {
+      "name": "Chromium isolated ablations, Nmp, standard, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 6.700/7.300 ms, median 1,791,045 nodes/s, depth range [3, 3]."
+    },
+    {
+      "name": "Chromium isolated ablations, Ordering, chess960-333, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 9.100/9.200 ms, median 1,318,681 nodes/s, depth range [3, 3]."
+    },
+    {
+      "name": "Chromium isolated ablations, Ordering, kiwipete, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 22.100/22.900 ms, median 542,986 nodes/s, depth range [0, 0]."
+    },
+    {
+      "name": "Chromium isolated ablations, Ordering, standard, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 7.200/7.400 ms, median 1,666,667 nodes/s, depth range [3, 3]."
+    },
+    {
+      "name": "Chromium isolated ablations, Pvs, chess960-333, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 6.800/7.000 ms, median 1,764,706 nodes/s, depth range [3, 3]."
+    },
+    {
+      "name": "Chromium isolated ablations, Pvs, kiwipete, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 7.400/7.600 ms, median 1,621,622 nodes/s, depth range [0, 0]."
+    },
+    {
+      "name": "Chromium isolated ablations, Pvs, standard, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 6.700/6.900 ms, median 1,791,045 nodes/s, depth range [3, 3]."
+    },
+    {
+      "name": "Chromium isolated ablations, Scalar, chess960-333, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 6.900/7.000 ms, median 1,739,130 nodes/s, depth range [3, 3]."
+    },
+    {
+      "name": "Chromium isolated ablations, Scalar, kiwipete, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 7.450/8.300 ms, median 1,610,811 nodes/s, depth range [0, 0]."
+    },
+    {
+      "name": "Chromium isolated ablations, Scalar, standard, fixed-node",
+      "configuration": {
+        "cpu": "Intel Core i5-12450H",
+        "cpu_affinity": 0,
+        "toolchain": "1.100.1",
+        "profile": "locked release",
+        "threads": 1,
+        "deadline_ms": null,
+        "node_cap": 12000,
+        "depth_cap": 9,
+        "warm_samples": 30,
+        "tt_bytes": 262120
+      },
+      "evidence_path": "evidence/task_7/metrics.json",
+      "summary": "p50/p95 6.650/6.800 ms, median 1,804,614 nodes/s, depth range [3, 3]."
+    },
+    {
+      "name": "Aspiration, fixed-node paired matches",
+      "configuration": {
+        "pairs": 12,
+        "standard_pairs": 6,
+        "chess960_pairs": 6,
+        "paired_two_sided_confidence": 0.95,
+        "non_inferiority_elo": -10
+      },
+      "evidence_path": "evidence/task_7/logs/matches.csv",
+      "summary": "W/D/L/U 7/0/5/12, paired 95% screening interval ['-inf', '+inf']."
+    },
+    {
+      "name": "Aspiration, fixed-time paired matches",
+      "configuration": {
+        "pairs": 12,
+        "standard_pairs": 6,
+        "chess960_pairs": 6,
+        "paired_two_sided_confidence": 0.95,
+        "non_inferiority_elo": -10
+      },
+      "evidence_path": "evidence/task_7/logs/matches.csv",
+      "summary": "W/D/L/U 4/1/6/13, paired 95% screening interval ['-inf', '+inf']."
+    },
+    {
+      "name": "Lmr, fixed-node paired matches",
+      "configuration": {
+        "pairs": 12,
+        "standard_pairs": 6,
+        "chess960_pairs": 6,
+        "paired_two_sided_confidence": 0.95,
+        "non_inferiority_elo": -10
+      },
+      "evidence_path": "evidence/task_7/logs/matches.csv",
+      "summary": "W/D/L/U 6/0/6/12, paired 95% screening interval ['-inf', '+inf']."
+    },
+    {
+      "name": "Lmr, fixed-time paired matches",
+      "configuration": {
+        "pairs": 12,
+        "standard_pairs": 6,
+        "chess960_pairs": 6,
+        "paired_two_sided_confidence": 0.95,
+        "non_inferiority_elo": -10
+      },
+      "evidence_path": "evidence/task_7/logs/matches.csv",
+      "summary": "W/D/L/U 6/2/6/10, paired 95% screening interval ['-inf', '+inf']."
+    },
+    {
+      "name": "Nmp, fixed-node paired matches",
+      "configuration": {
+        "pairs": 12,
+        "standard_pairs": 6,
+        "chess960_pairs": 6,
+        "paired_two_sided_confidence": 0.95,
+        "non_inferiority_elo": -10
+      },
+      "evidence_path": "evidence/task_7/logs/matches.csv",
+      "summary": "W/D/L/U 6/0/6/12, paired 95% screening interval ['-inf', '+inf']."
+    },
+    {
+      "name": "Nmp, fixed-time paired matches",
+      "configuration": {
+        "pairs": 12,
+        "standard_pairs": 6,
+        "chess960_pairs": 6,
+        "paired_two_sided_confidence": 0.95,
+        "non_inferiority_elo": -10
+      },
+      "evidence_path": "evidence/task_7/logs/matches.csv",
+      "summary": "W/D/L/U 6/2/5/11, paired 95% screening interval ['-inf', '+inf']."
+    },
+    {
+      "name": "Ordering, fixed-node paired matches",
+      "configuration": {
+        "pairs": 12,
+        "standard_pairs": 6,
+        "chess960_pairs": 6,
+        "paired_two_sided_confidence": 0.95,
+        "non_inferiority_elo": -10
+      },
+      "evidence_path": "evidence/task_7/logs/matches.csv",
+      "summary": "W/D/L/U 9/0/5/10, paired 95% screening interval ['-inf', '+inf']."
+    },
+    {
+      "name": "Ordering, fixed-time paired matches",
+      "configuration": {
+        "pairs": 12,
+        "standard_pairs": 6,
+        "chess960_pairs": 6,
+        "paired_two_sided_confidence": 0.95,
+        "non_inferiority_elo": -10
+      },
+      "evidence_path": "evidence/task_7/logs/matches.csv",
+      "summary": "W/D/L/U 3/0/7/14, paired 95% screening interval ['-inf', '+inf']."
+    },
+    {
+      "name": "Pvs, fixed-node paired matches",
+      "configuration": {
+        "pairs": 12,
+        "standard_pairs": 6,
+        "chess960_pairs": 6,
+        "paired_two_sided_confidence": 0.95,
+        "non_inferiority_elo": -10
+      },
+      "evidence_path": "evidence/task_7/logs/matches.csv",
+      "summary": "W/D/L/U 8/0/4/12, paired 95% screening interval ['-inf', '+inf']."
+    },
+    {
+      "name": "Pvs, fixed-time paired matches",
+      "configuration": {
+        "pairs": 12,
+        "standard_pairs": 6,
+        "chess960_pairs": 6,
+        "paired_two_sided_confidence": 0.95,
+        "non_inferiority_elo": -10
+      },
+      "evidence_path": "evidence/task_7/logs/matches.csv",
+      "summary": "W/D/L/U 5/1/7/11, paired 95% screening interval ['-inf', '+inf']."
+    }
+  ],
+  "blockers": [],
+  "rollback": "Production defaults and scalar source are unchanged. The two evidence patches run in a disposable checkout and the replay script reverses them on exit.",
+  "purity": {
+    "status": "pass",
+    "evidence_path": "evidence/task_7/gates/purity.log",
+    "reason": "No shipped Rust or WASM dependency changes. Candidate logic and harnesses are development evidence."
+  },
+  "offline_egress": {
+    "status": "pass",
+    "evidence_path": "evidence/task_7/logs/scalar-browser.log",
+    "reason": "The real dedicated worker request inventory was loopback-only."
+  },
+  "branch_blockers": []
+}

@@ -1,0 +1,261 @@
+127.0.0.1 - - [11/Dec/2026 11:15:45] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 11:15:45] "GET /favicon.ico HTTP/1.1" 204 -
+127.0.0.1 - - [11/Dec/2026 11:15:45] "GET /worker.js HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 11:15:45] "GET /task6_scalar.js HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 11:15:45] "GET /task6_scalar_bg.wasm HTTP/1.1" 200 -
+Chromium 160.0.8195.19 | dedicated WASM worker | scalar trace
+63 lines identical | SHA-256 33b853c6f82937581289b170831e7483744963cd927e41ff2c731173d7f4da3f
+mate	f7g7	3	452	Complete	None	None	None
+line	Exact	Mate { side: White, plies: 1 }	f7g7
+line	Exact	Mate { side: White, plies: 1 }	f7h7
+line	Exact	Mate { side: White, plies: 1 }	f7e8
+line	Exact	Mate { side: White, plies: 1 }	f7f8
+line	Exact	Mate { side: White, plies: 3 }	f7f3 h8g8 f3a8
+hanging-queen	d4d5	3	2320	Complete	None	None	None
+line	Exact	Cp(545)	d4d5 e8e7 e1e2
+line	Exact	Cp(-441)	d4a4 e8e7 e1e2
+line	Exact	Cp(-441)	d4h4 e8e7 e1e2
+line	Exact	Cp(-442)	d4d2 d5e4 e1d1
+line	Exact	Cp(-443)	d4d1 d5e4 e1f2
+quiet-evasion	h8g8	3	66	Complete	None	None	None
+line	Exact	Cp(-556)	h8g8 h1f1 g8h8
+stalemate	-	0	0	Complete	Some(Outcome { result: Draw, reason: Stalemate })	Some(Cp(0))	None
+dead	-	0	0	Complete	Some(Outcome { result: Draw, reason: DeadPosition })	Some(Cp(0))	None
+castle-exchange	f1e2	3	682	Complete	None	None	None
+line	Exact	Cp(541)	f1e2 e8d7 e2d3
+line	Exact	Cp(541)	f1f2 e8d7 f2e3
+line	Exact	Cp(541)	g1g4 e8d7 f1e2
+line	Exact	Cp(541)	g1g5 e8d7 f1e2
+line	Exact	Cp(541)	g1g7 e8f8 g7g4
+ep	e1d2	3	267	Complete	None	None	None
+line	Exact	Cp(28)	e1d2 e8d7 d2d3
+line	Exact	Cp(28)	e1e2 e8d7 e2d3
+line	Exact	Cp(24)	e1f2 d5d4 e5e6
+line	Exact	Cp(20)	e1d1 e8d7 d1d2
+line	Exact	Cp(16)	e1f1 d5d4 e5e6
+promotion	a7b8q	3	1194	Complete	None	None	None
+line	Exact	Cp(973)	a7b8q e8d7 b8e5
+line	Exact	Cp(536)	a7b8r e8d7 e1d2
+line	Exact	Cp(0)	a7b8n
+line	Exact	Cp(0)	a7b8b
+line	Exact	Cp(-522)	e1d2 b8a8 d2d3 a8a7
+delta-castle	2	2	2023595775029603543	560685649201899689	-521
+delta-ep	2	1	1392100857609929094	3902693888636254514	-192
+delta-promotion	2	1	13583134672204276448	3490001423802526492	-317
+repetition-2	b1c3	2	458	Complete	None	None	None
+line	Exact	Cp(0)	b1c3 b8c6
+line	Exact	Cp(0)	g1f3
+line	Exact	Cp(-9)	e2e4 b8c6
+repetition-3	b1c3	2	458	Complete	None	None	None
+line	Exact	Cp(0)	b1c3 b8c6
+line	Exact	Cp(0)	g1f3
+line	Exact	Cp(-9)	e2e4 b8c6
+repetition-4	-	0	0	Complete	Some(Outcome { result: Draw, reason: FivefoldRepetition })	Some(Cp(0))	None
+standard	b1c3	2	2000	Partial(Nodes)	None	None	None
+line	Exact	Cp(0)	b1c3 b8c6
+line	Exact	Cp(0)	g1f3 b8c6
+line	Exact	Cp(-9)	e2e4 b8c6
+kiwipete	e1c1	0	2000	Partial(Nodes)	None	None	None
+chess960-333	a1b3	2	2000	Partial(Nodes)	None	None	None
+line	Exact	Cp(0)	a1b3 a8b6
+line	Exact	Cp(-2)	h1g3 a8b6
+line	Exact	Cp(-6)	f2f4 a8b6 g1b6 c7b6
+cancel	b1c3	1	75	Cancelled	None	None	None
+line	Exact	Cp(38)	b1c3
+line	Exact	Cp(38)	g1f3
+line	Exact	Cp(29)	e2e4
+deadline	b1c3	1	85	Partial(Deadline)	None	None	None
+line	Exact	Cp(38)	b1c3
+line	Exact	Cp(38)	g1f3
+line	Exact	Cp(29)	e2e4
+WASM linear bytes after parity: 5701632
+WASM linear bytes after benchmark: 5701632
+Chromium process high-water marks in KiB by type: {'browser': 215792, 'renderer': 161020, 'GPU': 87240, 'network.mojom.NetworkService': 120404, 'storage.mojom.StorageService': 54032}
+fixture,mode,sample,depth,nodes,elapsed_ms,nps,memory_bytes,tt_bytes,tt_hits,tt_cutoffs,status
+standard,fixed-node,0,3,12000,10.900000,1100917,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-node,1,3,12000,9.700000,1237113,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-node,2,3,12000,7.900000,1518987,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-node,3,3,12000,7.800000,1538462,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-node,4,3,12000,6.500000,1846154,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-node,5,3,12000,8.000000,1500000,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-node,6,3,12000,6.600000,1818182,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-node,7,3,12000,6.700000,1791045,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-node,8,3,12000,7.100000,1690141,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-node,9,3,12000,6.600000,1818182,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-node,10,3,12000,7.400000,1621622,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-node,11,3,12000,6.700000,1791045,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-node,12,3,12000,7.100000,1690141,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-node,13,3,12000,6.700000,1791045,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-node,14,3,12000,6.500000,1846154,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-node,15,3,12000,6.800000,1764706,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-node,16,3,12000,6.500000,1846154,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-node,17,3,12000,6.700000,1791045,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-node,18,3,12000,6.400000,1875000,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-node,19,3,12000,6.700000,1791045,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-node,20,3,12000,6.500000,1846154,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-node,21,3,12000,6.500000,1846154,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-node,22,3,12000,6.500000,1846154,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-node,23,3,12000,6.500000,1846154,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-node,24,3,12000,6.600000,1818182,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-node,25,3,12000,6.500000,1846154,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-node,26,3,12000,6.500000,1846154,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-node,27,3,12000,6.500000,1846154,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-node,28,3,12000,6.500000,1846154,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-node,29,3,12000,6.500000,1846154,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-node,30,3,12000,6.600000,1818182,1310696,262120,243,19,Partial(Nodes)
+standard,fixed-time,0,4,60819,34.700000,1752709,1310696,262120,1216,462,Partial(Deadline)
+standard,fixed-time,1,4,61207,35.000000,1748771,1310696,262120,1220,466,Partial(Deadline)
+standard,fixed-time,2,4,58092,35.000000,1659771,1310696,262120,1209,458,Partial(Deadline)
+standard,fixed-time,3,4,59276,35.000000,1693600,1310696,262120,1210,458,Partial(Deadline)
+standard,fixed-time,4,4,60035,35.000000,1715286,1310696,262120,1211,459,Partial(Deadline)
+standard,fixed-time,5,4,59709,35.000000,1705971,1310696,262120,1211,459,Partial(Deadline)
+standard,fixed-time,6,4,60520,35.000000,1729143,1310696,262120,1212,459,Partial(Deadline)
+standard,fixed-time,7,4,59235,35.000000,1692429,1310696,262120,1210,458,Partial(Deadline)
+standard,fixed-time,8,4,59952,35.100000,1708034,1310696,262120,1211,459,Partial(Deadline)
+standard,fixed-time,9,4,60256,34.900000,1726533,1310696,262120,1211,459,Partial(Deadline)
+standard,fixed-time,10,4,60434,35.000000,1726686,1310696,262120,1212,459,Partial(Deadline)
+standard,fixed-time,11,4,60602,35.000000,1731486,1310696,262120,1215,462,Partial(Deadline)
+standard,fixed-time,12,4,60879,35.000000,1739400,1310696,262120,1217,463,Partial(Deadline)
+standard,fixed-time,13,4,59502,35.000000,1700057,1310696,262120,1210,458,Partial(Deadline)
+standard,fixed-time,14,4,60426,35.000000,1726457,1310696,262120,1212,459,Partial(Deadline)
+standard,fixed-time,15,4,61438,35.000000,1755371,1310696,262120,1220,466,Partial(Deadline)
+standard,fixed-time,16,4,60851,35.000000,1738600,1310696,262120,1216,462,Partial(Deadline)
+standard,fixed-time,17,4,60543,35.000000,1729800,1310696,262120,1212,459,Partial(Deadline)
+standard,fixed-time,18,4,55693,35.000000,1591229,1310696,262120,1187,446,Partial(Deadline)
+standard,fixed-time,19,4,60421,35.000000,1726314,1310696,262120,1212,459,Partial(Deadline)
+standard,fixed-time,20,4,60448,35.000000,1727086,1310696,262120,1212,459,Partial(Deadline)
+standard,fixed-time,21,4,59981,35.000000,1713743,1310696,262120,1211,459,Partial(Deadline)
+standard,fixed-time,22,4,61056,35.000000,1744457,1310696,262120,1219,465,Partial(Deadline)
+standard,fixed-time,23,4,60799,35.000000,1737114,1310696,262120,1216,462,Partial(Deadline)
+standard,fixed-time,24,4,61310,35.000000,1751714,1310696,262120,1220,466,Partial(Deadline)
+standard,fixed-time,25,4,61577,35.000000,1759343,1310696,262120,1220,466,Partial(Deadline)
+standard,fixed-time,26,4,61608,35.000000,1760229,1310696,262120,1220,466,Partial(Deadline)
+standard,fixed-time,27,4,61615,35.000000,1760429,1310696,262120,1220,466,Partial(Deadline)
+standard,fixed-time,28,4,61428,35.000000,1755086,1310696,262120,1220,466,Partial(Deadline)
+standard,fixed-time,29,4,61831,35.000000,1766600,1310696,262120,1221,466,Partial(Deadline)
+standard,fixed-time,30,4,61423,35.000000,1754943,1310696,262120,1220,466,Partial(Deadline)
+kiwipete,fixed-node,0,0,12000,7.300000,1643836,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-node,1,0,12000,7.400000,1621622,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-node,2,0,12000,7.300000,1643836,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-node,3,0,12000,7.300000,1643836,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-node,4,0,12000,7.300000,1643836,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-node,5,0,12000,7.400000,1621622,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-node,6,0,12000,7.200000,1666667,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-node,7,0,12000,7.300000,1643836,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-node,8,0,12000,7.400000,1621622,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-node,9,0,12000,7.200000,1666667,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-node,10,0,12000,7.300000,1643836,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-node,11,0,12000,7.400000,1621622,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-node,12,0,12000,7.200000,1666667,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-node,13,0,12000,7.200000,1666667,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-node,14,0,12000,7.300000,1643836,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-node,15,0,12000,7.300000,1643836,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-node,16,0,12000,7.400000,1621622,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-node,17,0,12000,7.200000,1666667,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-node,18,0,12000,7.200000,1666667,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-node,19,0,12000,7.300000,1643836,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-node,20,0,12000,7.300000,1643836,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-node,21,0,12000,7.300000,1643836,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-node,22,0,12000,7.300000,1643836,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-node,23,0,12000,7.300000,1643836,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-node,24,0,12000,7.300000,1643836,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-node,25,0,12000,7.400000,1621622,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-node,26,0,12000,7.500000,1600000,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-node,27,0,12000,7.600000,1578947,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-node,28,0,12000,7.500000,1600000,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-node,29,0,12000,7.400000,1621622,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-node,30,0,12000,8.200000,1463415,1310696,262120,0,0,Partial(Nodes)
+kiwipete,fixed-time,0,0,55541,34.900000,1591433,1310696,262120,0,0,Partial(Deadline)
+kiwipete,fixed-time,1,0,55568,35.000000,1587657,1310696,262120,0,0,Partial(Deadline)
+kiwipete,fixed-time,2,0,55565,35.000000,1587571,1310696,262120,0,0,Partial(Deadline)
+kiwipete,fixed-time,3,0,55600,35.000000,1588571,1310696,262120,0,0,Partial(Deadline)
+kiwipete,fixed-time,4,0,55393,35.000000,1582657,1310696,262120,0,0,Partial(Deadline)
+kiwipete,fixed-time,5,0,55361,35.000000,1581743,1310696,262120,0,0,Partial(Deadline)
+kiwipete,fixed-time,6,0,55180,35.000000,1576571,1310696,262120,0,0,Partial(Deadline)
+kiwipete,fixed-time,7,0,55160,35.000000,1576000,1310696,262120,0,0,Partial(Deadline)
+kiwipete,fixed-time,8,0,54728,35.000000,1563657,1310696,262120,0,0,Partial(Deadline)
+kiwipete,fixed-time,9,0,54521,35.000000,1557743,1310696,262120,0,0,Partial(Deadline)
+kiwipete,fixed-time,10,0,55055,35.000000,1573000,1310696,262120,0,0,Partial(Deadline)
+kiwipete,fixed-time,11,0,51336,35.000000,1466743,1310696,262120,0,0,Partial(Deadline)
+kiwipete,fixed-time,12,0,54384,35.000000,1553829,1310696,262120,0,0,Partial(Deadline)
+kiwipete,fixed-time,13,0,54572,35.000000,1559200,1310696,262120,0,0,Partial(Deadline)
+kiwipete,fixed-time,14,0,55213,35.000000,1577514,1310696,262120,0,0,Partial(Deadline)
+kiwipete,fixed-time,15,0,54663,35.000000,1561800,1310696,262120,0,0,Partial(Deadline)
+kiwipete,fixed-time,16,0,54905,35.000000,1568714,1310696,262120,0,0,Partial(Deadline)
+kiwipete,fixed-time,17,0,54883,35.000000,1568086,1310696,262120,0,0,Partial(Deadline)
+kiwipete,fixed-time,18,0,55120,35.000000,1574857,1310696,262120,0,0,Partial(Deadline)
+kiwipete,fixed-time,19,0,54241,35.000000,1549743,1310696,262120,0,0,Partial(Deadline)
+kiwipete,fixed-time,20,0,53655,35.000000,1533000,1310696,262120,0,0,Partial(Deadline)
+kiwipete,fixed-time,21,0,54805,35.000000,1565857,1310696,262120,0,0,Partial(Deadline)
+kiwipete,fixed-time,22,0,54481,35.000000,1556600,1310696,262120,0,0,Partial(Deadline)
+kiwipete,fixed-time,23,0,54420,35.000000,1554857,1310696,262120,0,0,Partial(Deadline)
+kiwipete,fixed-time,24,0,54849,35.000000,1567114,1310696,262120,0,0,Partial(Deadline)
+kiwipete,fixed-time,25,0,54795,35.000000,1565571,1310696,262120,0,0,Partial(Deadline)
+kiwipete,fixed-time,26,0,54821,35.000000,1566314,1310696,262120,0,0,Partial(Deadline)
+kiwipete,fixed-time,27,0,54882,35.000000,1568057,1310696,262120,0,0,Partial(Deadline)
+kiwipete,fixed-time,28,0,53930,35.000000,1540857,1310696,262120,0,0,Partial(Deadline)
+kiwipete,fixed-time,29,0,54657,35.000000,1561629,1310696,262120,0,0,Partial(Deadline)
+kiwipete,fixed-time,30,0,54551,35.000000,1558600,1310696,262120,0,0,Partial(Deadline)
+chess960-333,fixed-node,0,3,12000,6.900000,1739130,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-node,1,3,12000,6.800000,1764706,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-node,2,3,12000,6.700000,1791045,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-node,3,3,12000,6.800000,1764706,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-node,4,3,12000,6.700000,1791045,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-node,5,3,12000,6.900000,1739130,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-node,6,3,12000,6.900000,1739130,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-node,7,3,12000,6.700000,1791045,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-node,8,3,12000,6.800000,1764706,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-node,9,3,12000,6.800000,1764706,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-node,10,3,12000,7.000000,1714286,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-node,11,3,12000,6.700000,1791045,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-node,12,3,12000,7.000000,1714286,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-node,13,3,12000,6.800000,1764706,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-node,14,3,12000,6.600000,1818182,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-node,15,3,12000,6.800000,1764706,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-node,16,3,12000,6.600000,1818182,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-node,17,3,12000,6.800000,1764706,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-node,18,3,12000,6.600000,1818182,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-node,19,3,12000,6.800000,1764706,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-node,20,3,12000,6.700000,1791045,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-node,21,3,12000,6.700000,1791045,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-node,22,3,12000,6.800000,1764706,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-node,23,3,12000,6.700000,1791045,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-node,24,3,12000,6.800000,1764706,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-node,25,3,12000,6.900000,1739130,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-node,26,3,12000,6.800000,1764706,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-node,27,3,12000,9.800000,1224490,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-node,28,3,12000,7.000000,1714286,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-node,29,3,12000,7.000000,1714286,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-node,30,3,12000,6.800000,1764706,1310696,262120,201,15,Partial(Nodes)
+chess960-333,fixed-time,0,4,55463,34.100000,1626481,1310696,262120,1162,482,Partial(Deadline)
+chess960-333,fixed-time,1,4,58696,35.000000,1677029,1310696,262120,1250,546,Partial(Deadline)
+chess960-333,fixed-time,2,4,57339,35.000000,1638257,1310696,262120,1206,514,Partial(Deadline)
+chess960-333,fixed-time,3,4,58236,35.000000,1663886,1310696,262120,1248,546,Partial(Deadline)
+chess960-333,fixed-time,4,4,57968,35.000000,1656229,1310696,262120,1229,532,Partial(Deadline)
+chess960-333,fixed-time,5,4,57872,35.000000,1653486,1310696,262120,1229,532,Partial(Deadline)
+chess960-333,fixed-time,6,4,58165,35.000000,1661857,1310696,262120,1235,537,Partial(Deadline)
+chess960-333,fixed-time,7,4,57811,35.000000,1651743,1310696,262120,1224,529,Partial(Deadline)
+chess960-333,fixed-time,8,4,58637,35.000000,1675343,1310696,262120,1250,546,Partial(Deadline)
+chess960-333,fixed-time,9,4,58626,35.000000,1675029,1310696,262120,1250,546,Partial(Deadline)
+chess960-333,fixed-time,10,4,58467,34.900000,1675272,1310696,262120,1250,546,Partial(Deadline)
+chess960-333,fixed-time,11,4,58845,35.000000,1681286,1310696,262120,1250,546,Partial(Deadline)
+chess960-333,fixed-time,12,4,57964,35.000000,1656114,1310696,262120,1229,532,Partial(Deadline)
+chess960-333,fixed-time,13,4,57968,35.000000,1656229,1310696,262120,1229,532,Partial(Deadline)
+chess960-333,fixed-time,14,4,58039,35.000000,1658257,1310696,262120,1229,532,Partial(Deadline)
+chess960-333,fixed-time,15,4,58678,35.000000,1676514,1310696,262120,1250,546,Partial(Deadline)
+chess960-333,fixed-time,16,4,58218,35.000000,1663371,1310696,262120,1247,545,Partial(Deadline)
+chess960-333,fixed-time,17,4,57737,35.000000,1649629,1310696,262120,1220,526,Partial(Deadline)
+chess960-333,fixed-time,18,4,57568,35.000000,1644800,1310696,262120,1214,521,Partial(Deadline)
+chess960-333,fixed-time,19,4,58615,35.000000,1674714,1310696,262120,1250,546,Partial(Deadline)
+chess960-333,fixed-time,20,4,59081,35.000000,1688029,1310696,262120,1254,548,Partial(Deadline)
+chess960-333,fixed-time,21,4,59979,35.000000,1713686,1310696,262120,1256,550,Partial(Deadline)
+chess960-333,fixed-time,22,4,60254,35.000000,1721543,1310696,262120,1256,550,Partial(Deadline)
+chess960-333,fixed-time,23,4,59712,35.000000,1706057,1310696,262120,1256,550,Partial(Deadline)
+chess960-333,fixed-time,24,4,59340,35.000000,1695429,1310696,262120,1256,550,Partial(Deadline)
+chess960-333,fixed-time,25,4,59128,35.000000,1689371,1310696,262120,1254,548,Partial(Deadline)
+chess960-333,fixed-time,26,4,60426,35.000000,1726457,1310696,262120,1258,550,Partial(Deadline)
+chess960-333,fixed-time,27,4,57841,35.000000,1652600,1310696,262120,1228,532,Partial(Deadline)
+chess960-333,fixed-time,28,4,57075,35.000000,1630714,1310696,262120,1185,499,Partial(Deadline)
+chess960-333,fixed-time,29,4,59934,35.000000,1712400,1310696,262120,1256,550,Partial(Deadline)
+chess960-333,fixed-time,30,4,59821,35.000000,1709171,1310696,262120,1256,550,Partial(Deadline)
+Page requests loopback only (4). Worker module and WASM served on loopback.

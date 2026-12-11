@@ -1,0 +1,2 @@
+PASS: 7 Draft 2020-12 schemas; local reference closure; 30 tasks; 120 acceptance IDs; 773 Markdown links; DAG and independent preview branch; 183 positive/negative structural fixtures.
+This is specification QA only. No Rust implementation, build, signature, runtime or performance has been verified.

@@ -1,0 +1,9 @@
+{
+  "command": "/home/ubuntu/Projects/chessrust-venv/bin/python -B scripts/task1-browser.py --dist target/task7-dist --samples 3",
+  "exit_code": 0,
+  "duration_ms": 2122,
+  "environment": "Ubuntu 26.04.1 LTS, Linux 7.0.0-48-generic, x86_64, Intel Core i5-12450H",
+  "status": "pass",
+  "evidence_path": "evidence/task_7/gates/browser.log",
+  "reason": ""
+}
