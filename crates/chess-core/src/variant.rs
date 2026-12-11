@@ -84,6 +84,10 @@ pub struct Chess960Start {
 }
 
 impl Chess960Start {
+    pub(crate) fn restored(index: ScharnaglIndex, selection: StartSelection) -> Self {
+        Self { index, selection }
+    }
+
     pub fn indexed(index: ScharnaglIndex) -> Self {
         Self {
             index,

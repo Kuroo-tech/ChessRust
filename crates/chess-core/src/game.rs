@@ -354,6 +354,136 @@ impl GameRecord<'_> {
     }
 }
 
+/// Durable local state with no transferable monotonic clock anchor.
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct LocalSnapshot {
+    pub game_id: String,
+    pub game_revision: u64,
+    pub variant: Variant,
+    pub initial_fen: String,
+    pub indexed_start: Option<crate::IndexedStartDto>,
+    pub moves: Vec<crate::RecordedMove>,
+    pub time_control: Option<TimeControl>,
+    pub remaining_ms: Option<[u64; 2]>,
+    pub draw_offer: Option<crate::Side>,
+}
+
+impl LocalSnapshot {
+    pub fn capture(game: &ChessGame, now: MonotonicMs) -> Result<Self, GameError> {
+        if game.is_ranked() || matches!(game.status(), GameStatus::Finished(_)) {
+            return Err(GameError::InvalidState);
+        }
+        Ok(Self {
+            game_id: crate::record::game_id_text(game.id()),
+            game_revision: game.revision().0,
+            variant: game.variant(),
+            initial_fen: game.initial_position().to_string(),
+            indexed_start: game
+                .chess960_start()
+                .map(|selection| crate::IndexedStartDto {
+                    index: selection.index().get(),
+                    selection: selection.selection(),
+                }),
+            moves: game
+                .moves()
+                .map(|entry| crate::RecordedMove {
+                    uci: entry.uci.clone(),
+                    provenance: entry.provenance,
+                    clock_after_ms: entry.clock_after_ms,
+                })
+                .collect(),
+            time_control: game.clock().map(|clock| clock.time_control()),
+            remaining_ms: game.clock_view(now)?.map(|view| view.remaining_ms),
+            draw_offer: game.draw_offer().map(|side| match side {
+                Color::White => crate::Side::White,
+                Color::Black => crate::Side::Black,
+            }),
+        })
+    }
+
+    pub fn restore_paused(&self) -> Result<ChessGame, GameError> {
+        if self.moves.len() >= crate::MAX_GAME_NODES || self.game_revision < self.moves.len() as u64
+        {
+            return Err(GameError::InvalidState);
+        }
+        let id = crate::record::parse_game_id(&self.game_id).map_err(|_| GameError::WrongGame)?;
+        let initial = Position::from_variant_fen(self.variant, &self.initial_fen)?;
+        if initial.to_string() != self.initial_fen {
+            return Err(GameError::InvalidState);
+        }
+        let start = match self.indexed_start {
+            None => StartPosition::Custom(initial),
+            Some(start) => {
+                let index = crate::ScharnaglIndex::new(start.index)?;
+                if initial.scharnagl_index() != Some(index) {
+                    return Err(GameError::InvalidState);
+                }
+                StartPosition::Chess960(Chess960Start::restored(index, start.selection))
+            }
+        };
+        let mut now = MonotonicMs(0);
+        let mut command = StartGame::casual(id, start, None, now);
+        command.time_control = self.time_control;
+        let mut game = ChessGame::start(command)?;
+        for entry in &self.moves {
+            let mover = game.position().side_to_move();
+            match (game.clock, entry.clock_after_ms) {
+                (None, None) => (),
+                (Some(clock), Some(remaining)) => {
+                    let committed = remaining[mover as usize]
+                        .checked_sub(clock.control.increment_ms)
+                        .filter(|time| *time > 0)
+                        .ok_or(GameError::InvalidState)?;
+                    let elapsed = clock
+                        .remaining_ms(mover)
+                        .checked_sub(committed)
+                        .ok_or(GameError::InvalidState)?;
+                    if remaining[!mover as usize] != clock.remaining_ms(!mover) {
+                        return Err(GameError::InvalidState);
+                    }
+                    now.0 = now.0.checked_add(elapsed).ok_or(GameError::Overflow)?;
+                }
+                _ => return Err(GameError::InvalidState),
+            }
+            let mv = game.position().parse_uci(&entry.uci)?;
+            if game.position().uci(mv)? != entry.uci {
+                return Err(GameError::InvalidState);
+            }
+            game.apply(GameCommand {
+                game_id: id,
+                expected_revision: game.revision(),
+                now,
+                action: Action::Play {
+                    mv,
+                    provenance: entry.provenance,
+                },
+            })?;
+        }
+        if game.status != GameStatus::Ongoing {
+            return Err(GameError::Terminal);
+        }
+        let mover = game.position().side_to_move();
+        match (&mut game.clock, self.remaining_ms) {
+            (None, None) => (),
+            (Some(clock), Some(remaining))
+                if remaining[mover as usize] <= clock.remaining_ms(mover)
+                    && remaining[!mover as usize] == clock.remaining_ms(!mover) =>
+            {
+                clock.remaining = remaining;
+            }
+            _ => return Err(GameError::InvalidState),
+        }
+        game.draw_offer = self.draw_offer.map(|side| match side {
+            crate::Side::White => Color::White,
+            crate::Side::Black => Color::Black,
+        });
+        game.pause(game.clock, PauseReason::ClockContinuityLost);
+        game.revision = Revision(self.game_revision);
+        Ok(game)
+    }
+}
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct ChessGame {
     id: GameId,

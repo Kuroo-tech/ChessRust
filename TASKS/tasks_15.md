@@ -26,6 +26,8 @@ Structural schemas (Rust semantic validation still mandatory):
 - Versioned backup manifest/parts <=64 MiB/100k records, hashes, consistent snapshot, preview/conflict explicit, staged validation and atomic activation/rollback, raw PGN/tree/FSRS/history preserved. No key/session secret. Server official history refreshed via auth only. Optional OPFS only for derived assets; future schema synthetic migration and quota/partial/tamper tests.
 - Implement §8.4 and SCHEMAS/README: typed per-kind backup DTOs with `record_version`, close the structural minima for every implemented type (including nested fields), deterministic schema generation or parity fixtures, reject duplicate/unknown fields and typed invalid data. Resolve schema refs locally. Later peer types remain rejected/quarantined until Task 25; never accept arbitrary objects.
 
+- Verify the portable signed receipt and committed transcript together under §8.5. Restore the complete Review checkpoint, including interrupted work and puzzle provenance. Explicit conflict copies remap the incoming local game graph and FSRS identities. Multipart readers admit the manifest against available staging before reading parts, and exports publish a manifest only after a consistent streamed snapshot.
+
 ## 3. Acceptance groups
 - **15-A** — Same contract suite actual IndexedDB and redb, transaction/CAS/duplicate/kill.
 - **15-B** — Single/multipart portable restore, valid server receipts history-only, conflicts/invalid schema no mutation.

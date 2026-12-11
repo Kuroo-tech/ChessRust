@@ -215,7 +215,8 @@ impl Scheduler {
 }
 
 /// Derived cache. Rebuild from the log rather than trusting imported schedule data.
-#[derive(Clone, Copy, Debug, PartialEq, Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct PuzzleSchedule {
     pub difficulty: f64,
     pub stability_days: f64,

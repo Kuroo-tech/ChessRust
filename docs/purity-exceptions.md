@@ -25,3 +25,23 @@ Task 11 adds the existing Rust `chess-bot` selector to the UI graph for bounded,
 Task 12 embeds CC0 self-play records as static local data. Rust verifies the index and game hashes, uses the canonical chess reducer and PGN codec to validate selected games, and renders the shared board read-only. The Cargo authoring example and verification scripts stay outside the deployment profiles. Corpus browsing does not invoke a worker or open a network connection.
 
 Task 14 runs the FSRS-6 equations, grading, scheduling, SHA-256 parameter IDs, and replay in Rust. Locked MIT-licensed `libm` supplies portable floating-point functions with its architecture feature disabled. The existing `getrandom` 0.2.17 supplies operating-system entropy on native and browser Crypto in the WASM worker. This boundary generates identifiers only. The development-only Python reference and WASM parity harness are outside the Trunk artifact.
+
+### Task 15 client storage
+
+The Rust IndexedDB adapter uses browser transaction events and the IndexedDB
+`durability: strict` hint through the platform binding. WebView IPC adds the
+`local_repository` command for the app-owned main window. It accepts a bounded,
+closed request enum and opens redb only in the shell's app-local data directory.
+The command exposes neither the database path nor arbitrary table operations.
+
+Backup SHA-256, JCS number formatting and Ed25519 verification run in Rust.
+The new runtime dependency families are `ed25519-dalek` 2.1.1 with the pinned
+Curve25519 backend, `ryu-js` 1.0.3, `base64` 0.22.1, and `time` 0.3.55.
+Fixture signing uses a synthetic key in the development example. The browser
+driver and the Linux mount test are development tools and stay outside Trunk
+and native bundle inputs.
+
+RustSec reports RUSTSEC-2026-0620 against Curve25519 Dalek 4.1.3. Its affected
+AVX-512 backend requires nightly in this version. The evidence uses the
+repository's pinned stable toolchain. The advisory itself is retained in the
+scan output. [RustSec advisory](https://rustsec.org/advisories/RUSTSEC-2026-0620.html)

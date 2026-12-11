@@ -21,7 +21,7 @@ def main():
     capability = json.loads(Path("src-tauri/capabilities/task1-local.json").read_text())
     assert capability["local"] is True and "remote" not in capability
     assert capability["windows"] == ["main"]
-    assert capability["permissions"] == ["allow-read-task1-probe"]
+    assert capability["permissions"] == ["allow-read-task1-probe", "allow-local-repository"]
     config = json.loads(Path("src-tauri/tauri.conf.json").read_text())
     assert config["app"]["security"]["capabilities"] == ["task1-local"]
     assert config["app"]["withGlobalTauri"] is False

@@ -2,6 +2,8 @@
 
 use std::fmt;
 
+use serde::{Deserialize, Serialize};
+
 pub use cozy_chess::{BitBoard, Color, Piece, Square};
 use cozy_chess::{Board, File, Move as BackendMove, Rank, get_pawn_attacks, util};
 
@@ -10,7 +12,8 @@ use crate::{CastleRooks, CastleSquares, ScharnaglIndex, Variant};
 const MAX_FEN_BYTES: usize = 256;
 const MAX_SAN_BYTES: usize = 8;
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub enum Promotion {
     Knight,
     Bishop,
@@ -29,21 +32,45 @@ impl From<Promotion> for Piece {
     }
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub enum Move {
     Ordinary {
+        #[serde(with = "square_name")]
         from: Square,
+        #[serde(with = "square_name")]
         to: Square,
     },
     Promotion {
+        #[serde(with = "square_name")]
         from: Square,
+        #[serde(with = "square_name")]
         to: Square,
         piece: Promotion,
     },
     Castle {
+        #[serde(with = "square_name")]
         king: Square,
+        #[serde(with = "square_name")]
         rook: Square,
     },
+}
+
+mod square_name {
+    use super::*;
+
+    pub(super) fn serialize<S: serde::Serializer>(
+        square: &Square,
+        ser: S,
+    ) -> Result<S::Ok, S::Error> {
+        ser.collect_str(square)
+    }
+
+    pub(super) fn deserialize<'de, D: serde::Deserializer<'de>>(de: D) -> Result<Square, D::Error> {
+        String::deserialize(de)?
+            .parse()
+            .map_err(|_| serde::de::Error::custom("invalid square"))
+    }
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

@@ -17,6 +17,10 @@ impl ReviewEventId {
         random_id().map(Self)
     }
 
+    pub const fn bytes(self) -> [u8; 16] {
+        self.0
+    }
+
     pub const fn from_bytes(bytes: [u8; 16]) -> Self {
         Self(bytes)
     }
@@ -177,6 +181,62 @@ impl ReviewLog {
             }
         }
         Ok(log)
+    }
+
+    /// Copy a puzzle's existing history without reusing event or attempt identities.
+    /// The ID suffix retains source ordering when original timestamps tie.
+    pub fn copy_puzzle(
+        &self,
+        source: PuzzleId,
+        target: PuzzleId,
+    ) -> Result<Vec<ReviewEntry>, TrainerError> {
+        use sha2::{Digest, Sha256};
+        if source == target {
+            return Err(TrainerError::EventConflict);
+        }
+        let prefix =
+            Sha256::digest([b"ChessRust/copied-fsrs-event/v1".as_slice(), &target].concat());
+        let remap = self
+            .entries
+            .iter()
+            .filter(|(_, entry)| entry.puzzle_id() == source)
+            .enumerate()
+            .map(|(index, (&id, _))| {
+                let mut bytes = [0; 16];
+                bytes[..8].copy_from_slice(&prefix[..8]);
+                bytes[8..].copy_from_slice(&(index as u64).to_be_bytes());
+                (id, ReviewEventId(bytes))
+            })
+            .collect::<BTreeMap<_, _>>();
+        remap
+            .iter()
+            .map(|(id, &new_id)| match self.entries[id] {
+                ReviewEntry::Review(mut review) => {
+                    review.event_id = new_id;
+                    review.puzzle_id = target;
+                    let hash = Sha256::digest(
+                        [
+                            b"ChessRust/copied-fsrs-attempt/v1".as_slice(),
+                            &target,
+                            &review.attempt_id.bytes(),
+                        ]
+                        .concat(),
+                    );
+                    let mut bytes = [0; 16];
+                    bytes.copy_from_slice(&hash[..16]);
+                    review.attempt_id = AttemptId::from_bytes(bytes);
+                    Ok(ReviewEntry::Review(review))
+                }
+                ReviewEntry::Correction(mut correction) => {
+                    correction.event_id = new_id;
+                    correction.puzzle_id = target;
+                    correction.target = *remap
+                        .get(&correction.target)
+                        .ok_or(TrainerError::InvalidEvent)?;
+                    Ok(ReviewEntry::Correction(correction))
+                }
+            })
+            .collect()
     }
 
     pub fn entries(&self) -> impl Iterator<Item = ReviewEntry> + '_ {

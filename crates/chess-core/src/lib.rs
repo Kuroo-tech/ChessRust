@@ -9,6 +9,7 @@ mod position;
 mod queue;
 mod rating;
 mod record;
+pub mod review_data;
 mod search_position;
 pub mod trainer;
 mod tree;

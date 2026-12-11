@@ -450,6 +450,21 @@ struct Encounter {
     record_json: String,
 }
 
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PracticeRecord {
+    pub opponent: PracticeOpponent,
+    pub human: Side,
+    pub game: crate::GameRecordDto,
+}
+
+#[derive(Clone, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PracticeHistory {
+    pub favorites: Vec<BotId>,
+    pub encounters: Vec<PracticeRecord>,
+}
+
 #[derive(Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct OpponentProfiles {
@@ -555,6 +570,14 @@ impl OpponentProfiles {
         opponent: PracticeOpponent,
         human: Color,
     ) -> Result<(), ProfileError> {
+        self.append_record(Self::practice_record(game, opponent, human)?)
+    }
+
+    pub fn practice_record(
+        game: &ChessGame,
+        opponent: PracticeOpponent,
+        human: Color,
+    ) -> Result<PracticeRecord, ProfileError> {
         let record = game.finalized_record().ok_or(ProfileError::Unfinished)?;
         if record.outcome().result == GameResult::Unfinished {
             return Err(ProfileError::Unfinished);
@@ -581,13 +604,22 @@ impl OpponentProfiles {
             },
         )
         .map_err(|_| ProfileError::Invalid)?;
-        let encounter = Encounter {
+        Ok(PracticeRecord {
             opponent,
             human: if human == Color::White {
                 Side::White
             } else {
                 Side::Black
             },
+            game: record.dto().clone(),
+        })
+    }
+
+    pub fn append_record(&mut self, practice: PracticeRecord) -> Result<(), ProfileError> {
+        let record = RecordedGame::from_dto(practice.game).map_err(|_| ProfileError::Invalid)?;
+        let encounter = Encounter {
+            opponent: practice.opponent,
+            human: practice.human,
             record_json: String::from_utf8(record.to_json().map_err(|_| ProfileError::Invalid)?)
                 .map_err(|_| ProfileError::Invalid)?,
         };
@@ -606,6 +638,37 @@ impl OpponentProfiles {
         self.game_ids.insert(record.id(), index);
         self.encounters.push(encounter);
         Ok(())
+    }
+
+    pub fn practice_history(&self) -> Result<PracticeHistory, ProfileError> {
+        let encounters = self
+            .encounters
+            .iter()
+            .map(|encounter| {
+                let record = RecordedGame::from_json(encounter.record_json.as_bytes())
+                    .map_err(|_| ProfileError::Invalid)?;
+                Ok(PracticeRecord {
+                    opponent: encounter.opponent.clone(),
+                    human: encounter.human,
+                    game: record.dto().clone(),
+                })
+            })
+            .collect::<Result<_, _>>()?;
+        Ok(PracticeHistory {
+            favorites: self.favorites.iter().copied().collect(),
+            encounters,
+        })
+    }
+
+    pub fn from_practice_history(history: PracticeHistory) -> Result<Self, ProfileError> {
+        let mut profiles = Self::default();
+        for bot in history.favorites {
+            profiles.set_favorite(bot, true)?;
+        }
+        for encounter in history.encounters {
+            profiles.append_record(encounter)?;
+        }
+        Ok(profiles)
     }
 
     fn index(

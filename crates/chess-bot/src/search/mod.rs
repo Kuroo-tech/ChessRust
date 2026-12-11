@@ -1,5 +1,7 @@
 //! Single-worker scalar search used by any caller supplying a position, history and clock.
 
+pub use chess_core::review_data::{Eval, ScoreBound, SearchStatus, StopReason};
+
 mod tt;
 
 use std::cmp::Reverse;
@@ -26,40 +28,15 @@ const INF: i32 = MATE + 1;
 const MOVE_CAPACITY: usize = 16 * 27;
 const HISTORY_SEED: u64 = 0x8647_8c32_118a_d5b9;
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub enum Eval {
-    /// Centipawns relative to the root side to move.
-    Cp(i32),
-    /// Absolute mating side and distance in plies from the root.
-    Mate { side: Color, plies: u8 },
-}
-
-impl Eval {
-    pub fn centipawns_for(self, root_side: Color, perspective: Color) -> Option<i32> {
-        match self {
-            Self::Cp(cp) if root_side == perspective => Some(cp),
-            Self::Cp(cp) => Some(-cp),
-            Self::Mate { .. } => None,
+fn eval_from_score(score: i32, side: Color) -> Eval {
+    if score.abs() >= MATE_THRESHOLD {
+        Eval::Mate {
+            side: if score > 0 { side } else { !side },
+            plies: (MATE - score.abs()) as u8,
         }
+    } else {
+        Eval::Cp(score)
     }
-
-    fn from_score(score: i32, side: Color) -> Self {
-        if score.abs() >= MATE_THRESHOLD {
-            Self::Mate {
-                side: if score > 0 { side } else { !side },
-                plies: (MATE - score.abs()) as u8,
-            }
-        } else {
-            Self::Cp(score)
-        }
-    }
-}
-
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub enum ScoreBound {
-    Exact,
-    Lower,
-    Upper,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -98,22 +75,6 @@ impl Default for SearchBudget {
 pub struct SearchSignal {
     pub now: MonotonicMs,
     pub cancelled: bool,
-}
-
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub enum StopReason {
-    Nodes,
-    Depth,
-    Deadline,
-    Ply,
-    ClockRegressed,
-}
-
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub enum SearchStatus {
-    Complete,
-    Partial(StopReason),
-    Cancelled,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -575,7 +536,7 @@ impl<F: FnMut() -> SearchSignal> Search<'_, F> {
             if let Some(review) = review.as_deref_mut() {
                 review
                     .pending
-                    .push((mv, Eval::from_score(score, path.position.side_to_move())));
+                    .push((mv, eval_from_score(score, path.position.side_to_move())));
                 if mv == review.played {
                     review.pending_played = Some(RootLine { score, pv });
                 }
@@ -785,7 +746,7 @@ pub(crate) fn search_review(
         .completed_played
         .map(|line| {
             Ok(SearchLine {
-                eval: Eval::from_score(line.score, result.root_side),
+                eval: eval_from_score(line.score, result.root_side),
                 bound: ScoreBound::Exact,
                 pv: line.pv.canonical(root)?,
             })
@@ -1004,7 +965,7 @@ fn run_search(
             .map_err(|_| SearchError::Allocation)?;
         for line in &iteration.lines[..iteration.len] {
             result.lines.push(SearchLine {
-                eval: Eval::from_score(line.score, root_side),
+                eval: eval_from_score(line.score, root_side),
                 bound: ScoreBound::Exact,
                 pv: line.pv.canonical(root)?,
             });

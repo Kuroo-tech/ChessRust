@@ -14,6 +14,10 @@ impl AttemptId {
         random_id().map(Self)
     }
 
+    pub(super) const fn bytes(self) -> [u8; 16] {
+        self.0
+    }
+
     pub const fn from_bytes(bytes: [u8; 16]) -> Self {
         Self(bytes)
     }

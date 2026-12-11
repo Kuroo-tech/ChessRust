@@ -1,6 +1,6 @@
 use chess_core::Color;
 
-use super::{LineEvidence, MateEvidence};
+use super::{LineEvidence, MateEvidence, MoveClass};
 use crate::{Eval, ScoreBound};
 
 pub const WIN_MODEL_VERSION: u16 = 1;
@@ -14,15 +14,6 @@ const THRESHOLDS: [(f64, MoveClass); 4] = [
     (0.08, MoveClass::Inaccuracy),
     (0.18, MoveClass::Mistake),
 ];
-
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub enum MoveClass {
-    Best,
-    Accurate,
-    Inaccuracy,
-    Mistake,
-    Blunder,
-}
 
 /// ChessRust v1 expected score proxy. No calibrated W/D/L distribution is implied.
 pub fn expected_score_v1(line: &LineEvidence, mover: Color) -> Option<f64> {

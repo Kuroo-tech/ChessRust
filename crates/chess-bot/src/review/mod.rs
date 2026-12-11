@@ -6,64 +6,47 @@ mod puzzle;
 
 use std::{collections::VecDeque, fmt};
 
-use chess_core::{
-    AnalysisTree, Color, GameId, MonotonicMs, Move, NodeId, Position, PositionError, RecordHash,
-    RecordedGame, TreeError, Variant,
+use chess_core::review_data::{self, Versions};
+pub use chess_core::review_data::{
+    Assessment, Limits, LineEvidence, MateEvidence, MoveClass, PlyReport, Profile, Puzzle,
+    PuzzleGoal, PuzzleSource, ReviewJobKey, SearchWork, Uncertainty,
 };
-use sha2::{Digest, Sha256};
+
+use chess_core::{
+    AnalysisTree, Color, MonotonicMs, Move, NodeId, Position, PositionError, RecordedGame,
+    TreeError,
+};
 
 pub use model::{
-    ACCURACY_VERSION, CLASSIFIER_VERSION, CONFIDENCE_VERSION, Coverage, MoveClass,
-    WIN_MODEL_VERSION, expected_score_v1,
+    ACCURACY_VERSION, CLASSIFIER_VERSION, CONFIDENCE_VERSION, Coverage, WIN_MODEL_VERSION,
+    expected_score_v1,
 };
-pub use puzzle::{PUZZLE_POLICY_VERSION, Puzzle, PuzzleCollection, PuzzleGoal, PuzzleSource};
+pub use puzzle::{PUZZLE_POLICY_VERSION, PuzzleCollection};
 
 use crate::search::{ReviewSearch, prove_review_mate, search_review};
 use crate::{
     Eval, Evaluator, ScoreBound, SearchBudget, SearchError, SearchHistory, SearchLine,
-    SearchSignal, SearchStatus, SearchVersions,
+    SearchSignal, SearchStatus,
 };
 use model::{accuracy, classify, expected_score, near_boundary};
 
 const REVIEW_POLICY_VERSION: u16 = 1;
 const EQUIVALENCE: f64 = 0.01;
-
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub enum Profile {
-    Quick,
-    Standard,
-    Deep,
-}
-
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub struct Limits {
-    pub nodes: u64,
-    pub depth: u8,
-    pub wall_ms: u64,
-    pub memory_bytes: usize,
-}
-
-impl Profile {
-    pub fn limits(self) -> Limits {
-        let (nodes, depth, wall_ms) = match self {
-            Self::Quick => (40_000, 8, 250),
-            Self::Standard => (150_000, 12, 750),
-            Self::Deep => (500_000, 16, 2_500),
-        };
-        Limits {
-            nodes,
-            depth,
-            wall_ms,
-            memory_bytes: 4 << 20,
-        }
+fn comparison_depth(profile: Profile) -> u8 {
+    match profile {
+        Profile::Quick => 2,
+        Profile::Standard => 3,
+        Profile::Deep => 4,
     }
+}
 
-    fn comparison_depth(self) -> u8 {
-        match self {
-            Self::Quick => 2,
-            Self::Standard => 3,
-            Self::Deep => 4,
-        }
+fn portable_versions() -> Versions {
+    let versions = Evaluator::default().versions();
+    Versions {
+        engine: versions.engine.into(),
+        evaluator: versions.evaluator.into(),
+        book: versions.book.map(str::to_owned),
+        network: versions.network.map(str::to_owned),
     }
 }
 
@@ -82,100 +65,6 @@ pub const CAPABILITIES: Capabilities = Capabilities {
     syzygy_disabled_reason: "No compatible licensed local tablebase has been qualified",
 };
 
-#[derive(Clone, Debug, Eq, PartialEq)]
-pub struct ReviewJobKey {
-    pub game_id: GameId,
-    pub game_hash: RecordHash,
-    pub path_hash: RecordHash,
-    pub versions: SearchVersions,
-    pub profile: Profile,
-    pub limits: Limits,
-    pub policy_version: u16,
-    pub model_version: u16,
-    pub classifier_version: u16,
-    pub confidence_version: u16,
-    pub accuracy_version: u16,
-}
-
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub enum MateEvidence {
-    None,
-    EngineReported,
-    Verified,
-}
-
-#[derive(Clone, Debug, Eq, PartialEq)]
-pub struct LineEvidence {
-    pub mover_score: Eval,
-    pub white_score: Eval,
-    pub bound: ScoreBound,
-    pub mate: MateEvidence,
-    pub pv: Vec<Move>,
-}
-
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub struct SearchWork {
-    pub depth: u8,
-    pub nodes: u64,
-    pub wall_ms: u64,
-    pub memory_bytes: usize,
-    pub status: SearchStatus,
-}
-
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub enum Uncertainty {
-    Budget,
-    IncompleteSearch,
-    UnverifiedMate,
-    ConflictingEvidence,
-    Boundary,
-    DrawClaim,
-}
-
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub enum Assessment {
-    Confident { class: MoveClass, loss: f64 },
-    Unknown(Uncertainty),
-}
-
-#[derive(Clone, Debug, PartialEq)]
-pub struct PlyReport {
-    pub ply: usize,
-    pub node: Option<NodeId>,
-    pub mover: Color,
-    pub played_move: Move,
-    pub best: Option<LineEvidence>,
-    pub played: Option<LineEvidence>,
-    pub initial_search: Option<SearchWork>,
-    pub verification: Option<SearchWork>,
-    /// Number of moves in a restricted deeper pass. None means the full root.
-    pub verification_root_moves: Option<usize>,
-    pub evidence_depth: u8,
-    pub total_nodes: u64,
-    pub total_wall_ms: u64,
-    pub outside_multi_pv: bool,
-    pub assessment: Assessment,
-}
-
-impl PlyReport {
-    pub fn class(&self) -> Option<MoveClass> {
-        match self.assessment {
-            Assessment::Confident { class, .. } => Some(class),
-            Assessment::Unknown(_) => None,
-        }
-    }
-
-    pub fn delta_cp(&self) -> Option<i32> {
-        let Eval::Cp(best) = self.best.as_ref()?.mover_score else {
-            return None;
-        };
-        let Eval::Cp(played) = self.played.as_ref()?.mover_score else {
-            return None;
-        };
-        Some(best - played)
-    }
-}
-
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
 struct Charge {
     nodes: u64,
@@ -193,6 +82,35 @@ pub struct Checkpoint {
 }
 
 impl Checkpoint {
+    pub fn to_portable(&self) -> review_data::Checkpoint {
+        review_data::Checkpoint {
+            key: self.key.clone(),
+            total: self.total,
+            start_side: self.start_side,
+            reports: self.reports.clone(),
+            puzzles: self.puzzles.clone(),
+            interrupted_nodes: self.interrupted.nodes,
+            interrupted_ms: self.interrupted.wall_ms,
+        }
+    }
+
+    pub fn from_portable(data: review_data::Checkpoint) -> Result<Self, ReviewError> {
+        if data.reports.len() > data.total || data.total > chess_core::MAX_GAME_NODES {
+            return Err(ReviewError::CheckpointMismatch);
+        }
+        Ok(Self {
+            key: data.key,
+            total: data.total,
+            start_side: data.start_side,
+            reports: data.reports,
+            puzzles: data.puzzles,
+            interrupted: Charge {
+                nodes: data.interrupted_nodes,
+                wall_ms: data.interrupted_ms,
+            },
+        })
+    }
+
     pub fn key(&self) -> &ReviewJobKey {
         &self.key
     }
@@ -330,17 +248,13 @@ impl ReviewJob {
         let mut position = record.initial_position().clone();
         let initial = position.clone();
         let mut moves = Vec::new();
-        let mut hash = Sha256::new();
-        hash.update(b"chessrust/review-path/v1");
+        let path = input.into_iter().collect::<Vec<_>>();
         let mut replay = SearchHistory::new(&position);
-        for (uci, node) in input {
+        for &(uci, node) in &path {
             if replay.is_terminal() {
                 return Err(ReviewError::TerminalPath);
             }
             let mv = position.parse_uci(uci).map_err(ReviewError::Position)?;
-            hash.update([u8::from(node.is_some()), uci.len() as u8]);
-            hash.update(node.map_or(0, |id| id.0).to_be_bytes());
-            hash.update(uci.as_bytes());
             position = position.after(mv).map_err(ReviewError::Position)?;
             replay.play(mv).map_err(ReviewError::Position)?;
             moves.push(PathMove { mv, node });
@@ -348,8 +262,8 @@ impl ReviewJob {
         let key = ReviewJobKey {
             game_id: record.id(),
             game_hash: record.hash(),
-            path_hash: hash.finalize().into(),
-            versions: Evaluator::default().versions(),
+            path_hash: review_data::path_identity(path.iter().copied()),
+            versions: portable_versions(),
             profile,
             limits: profile.limits(),
             policy_version: REVIEW_POLICY_VERSION,
@@ -359,7 +273,9 @@ impl ReviewJob {
             accuracy_version: ACCURACY_VERSION,
         };
         let checkpoint = match checkpoint {
-            Some(saved) if saved.key == key && saved.total == moves.len() => saved,
+            Some(saved) if saved.key == key && saved.to_portable().validates(record, &path) => {
+                saved
+            }
             Some(_) => return Err(ReviewError::CheckpointMismatch),
             None => Checkpoint {
                 key,
@@ -432,15 +348,7 @@ impl ReviewJob {
     fn advance(&mut self, mv: Move) -> Result<(), ReviewError> {
         let next = self.position.after(mv).map_err(ReviewError::Position)?;
         self.history.play(mv).map_err(ReviewError::Position)?;
-        let keep = next.halfmove_clock().min(150) as usize;
-        if keep == 0 {
-            self.reversible.clear();
-        } else {
-            while self.reversible.len() >= keep {
-                self.reversible.pop_front();
-            }
-            self.reversible.push_back(self.position.repetition_fen());
-        }
+        review_data::advance_context(&mut self.reversible, &self.position, &next);
         self.position = next;
         Ok(())
     }
@@ -450,7 +358,7 @@ impl ReviewJob {
         entry: &PathMove,
         budget: &mut PositionBudget<'_, impl FnMut() -> SearchSignal>,
     ) -> Result<(PlyReport, Vec<(Move, Eval)>), ReviewError> {
-        let depth = self.checkpoint.key.profile.comparison_depth();
+        let depth = comparison_depth(self.checkpoint.key.profile);
         let discovery_limit = budget.limits.nodes * 3 / 5;
         let mut report = PlyReport {
             ply: self.checkpoint.reports.len() + 1,
@@ -637,23 +545,13 @@ impl ReviewJob {
                 (best_w - w <= EQUIVALENCE && w <= best_w).then_some(mv)
             })
             .collect();
-        let mut context = Sha256::new();
-        context.update([match self.position.variant() {
-            Variant::Standard => 0,
-            Variant::Chess960 => 1,
-        }]);
-        context.update(self.position.halfmove_clock().to_be_bytes());
-        let root = self.position.repetition_fen();
-        for fen in self.reversible.iter().chain(std::iter::once(&root)) {
-            context.update((fen.len() as u64).to_be_bytes());
-            context.update(fen.as_bytes());
-        }
+        let context = review_data::puzzle_context(&self.position, &self.reversible);
         puzzle::extract(
             &self.checkpoint.key,
             report,
             self.position.variant(),
             self.position.to_string(),
-            context.finalize().into(),
+            context,
             goal,
             solutions,
         )

@@ -28,3 +28,14 @@ Use `SCHEMAS/export-bundle.v1.schema.json` for the manifest/parts envelope, sema
 ### 8.4. Strict portable DTOs (Core)
 
 Each exported record has type, id, revision, record_version and type-specific data. `record_version` is 1 initially and is independent of application naming. The JSON schema declares type-specific structural minima; Task 15 MUST generate or parity-test complete closed definitions from canonical Rust DTOs for all implemented types before acceptance, including nested records, and reject missing/unknown/duplicate fields and invalid semantics. The supplied receipt/envelope references use a local closed registry. For types owned by later tasks (such as casual peer sessions), no importer accepts them until the owning task qualifies their full DTO/schema and tests; preserve source bytes only in explicit quarantined/raw recovery, never silently ignore or activate. Chunk owner ID/type, index, bytes and hash must agree, and reassembled content must pass the owner's typed validator under total memory/staging caps; do not use chunking to bypass validation. Enforce equality between envelope id/revision and contained identity where applicable. Profile, settings and receipt data are allowlisted; private keys, tokens and client-authored official rating mutations are prohibited. Task 15 covers all currently implemented local types, Task 25 covers peer types, Task 28 repeats integrated full round trips. Unknown types/versions reject without mutation.
+
+### 8.5. Portable receipt transcript (Core)
+
+The server history record MUST contain the signed match receipt and the
+canonical committed transcript, using the digest and closed payloads in
+SCHEMAS/README.md. The repository MUST verify the signature, start and finish,
+participant membership, legal replay, move and clock history, and result and
+rating-event compatibility before activation. A rated bot history record MUST
+match a separately trusted historical anchor pin. The transcript is an
+immutable replay projection. This contract grants no authority to mutate Elo
+locally or to admit a bot to ranked play.
