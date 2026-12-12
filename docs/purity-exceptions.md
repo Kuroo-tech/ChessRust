@@ -67,3 +67,28 @@ oscillator envelope selected from committed Rust events. AudioContext creation
 starts in a user gesture. Vibration is opt-in and uses the browser's platform
 API when present. These APIs add no remote host, asset, native permission or
 runtime dependency. The Chromium instrumentation remains development-only.
+### Task 22 PostgreSQL and TLS boundaries
+
+The server owns authentication, bounded DTO parsing, SQL transaction orchestration
+and authorization in Rust. Argon2id runs through argon2 0.5.3 and blake2 0.10.6.
+getrandom 0.3 uses the native operating-system entropy provider. SHA-256 and
+constant-time secret comparison use Rust crates. The password and recovery flows
+do not call the TLS provider for application cryptography.
+
+PostgreSQL 16.16 is a separate infrastructure process. SQLx 0.8.6 selects its
+Rust PostgreSQL driver. The embedded up/down SQL files are declarative tables,
+constraints and indexes. The separate psql script provisions the restricted role.
+There are no stored functions, triggers or other application-side executables.
+The lockfile's optional SQLite and MySQL drivers are outside the selected server
+graph. PostgreSQL binaries and test tooling are outside all client artifacts.
+
+Axum Server 0.9.2 and SQLx use rustls 0.23.48 with ring 0.17.14. ring's compiled
+C and assembly and Windows system interfaces are limited to transport and OS
+services. SQLx requires verified remote database TLS. The authenticated HTTPS
+and WSS integration run uses loopback and a disposable certificate. The Windows
+graph inventory records the actual versions, license expressions, build scripts
+and linked-package declarations. Neither production WASM profile reaches the
+server, SQLx, Argon2 or ring. Python, Playwright, openssl and PostgreSQL's CLI
+programs run only in the verification harness. The HTTPS client trusts the test
+certificate. The isolated Chromium context pins the fixture identity and bypasses
+document CSP to run the test script from the actual loopback API response.

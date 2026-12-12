@@ -11,9 +11,15 @@ def main():
     distribution = parser.parse_args().dist
     rust_sources = sorted([*Path("crates").rglob("*.rs"), *Path("src-tauri/src").rglob("*.rs"),
                            Path("src-tauri/build.rs")])
+    postgres_ddl = {
+        "crates/chess-server/migrations/0001_foundation.up.sql",
+        "crates/chess-server/migrations/0001_foundation.down.sql",
+        "crates/chess-server/migrations/runtime-grants.psql",
+    }
     for root in (Path("crates"), Path("src-tauri/src")):
         unexpected = [path for path in root.rglob("*") if path.is_file()
-                      and path.suffix not in {".rs", ".toml"}]
+                      and path.suffix not in {".rs", ".toml"}
+                      and path.as_posix() not in postgres_ddl]
         assert not unexpected, unexpected
     for source in rust_sources:
         assert not re.search(r"\bunsafe\s*\{|\bextern\s+\"C\"", source.read_text()), source

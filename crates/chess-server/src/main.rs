@@ -1,64 +1,235 @@
-//! Loopback-only Task 1 HTTPS and WebSocket feasibility fixture.
+mod auth;
+mod db;
+mod protocol;
 
 use std::{
     env,
-    error::Error,
-    net::{Ipv4Addr, TcpListener},
+    net::{IpAddr, SocketAddr, TcpListener},
+    sync::Arc,
+    time::Duration,
 };
 
 use axum::{
     Router,
-    extract::{State, WebSocketUpgrade, ws::Message},
-    http::{HeaderMap, StatusCode, header::ORIGIN},
+    extract::{DefaultBodyLimit, Request, State},
+    http::{HeaderMap, HeaderValue, StatusCode, header},
+    middleware::{self, Next},
     response::{IntoResponse, Response},
-    routing::get,
+    routing::{delete, get, post},
 };
+use sqlx::PgPool;
+use tokio::sync::Semaphore;
 
-#[tokio::main]
-async fn main() -> Result<(), Box<dyn Error>> {
-    chess_core::probe_rules()?;
-    let mut args = env::args_os().skip(1);
-    let cert = args
-        .next()
-        .ok_or("expected test certificate and key paths")?;
-    let key = args.next().ok_or("expected test certificate key path")?;
-    if args.next().is_some() {
-        return Err("unexpected argument".into());
-    }
-
-    let tls = axum_server::tls_rustls::RustlsConfig::from_pem_file(cert, key).await?;
-    let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0))?;
-    let address = listener.local_addr()?;
-    let app = Router::new()
-        .route("/health", get(|| async { "task1:ok" }))
-        .route("/ws", get(upgrade))
-        .with_state(format!("https://{address}"));
-
-    println!("ready:{address}");
-    axum_server::from_tcp_rustls(listener, tls)?
-        .serve(app.into_make_service())
-        .await?;
-    Ok(())
+#[derive(Clone)]
+struct App {
+    db: PgPool,
+    origin: Arc<str>,
+    passwords: Arc<Semaphore>,
+    sockets: Arc<Semaphore>,
+    limiter: Arc<auth::Limiter>,
+    dummy_hash: Arc<str>,
 }
 
-async fn upgrade(
-    State(origin): State<String>,
-    headers: HeaderMap,
-    ws: WebSocketUpgrade,
-) -> Response {
-    if headers.get(ORIGIN).and_then(|header| header.to_str().ok()) != Some(origin.as_str()) {
-        return StatusCode::FORBIDDEN.into_response();
+#[derive(Clone, Copy, Debug)]
+enum Error {
+    Invalid,
+    Denied,
+    Unauthorized,
+    Missing,
+    Conflict,
+    Limited,
+    Unavailable,
+}
+type Api<T> = Result<T, Error>;
+
+impl IntoResponse for Error {
+    fn into_response(self) -> Response {
+        let (status, code) = match self {
+            Self::Invalid => (StatusCode::BAD_REQUEST, "invalid_request"),
+            Self::Denied => (StatusCode::FORBIDDEN, "forbidden"),
+            Self::Unauthorized => (StatusCode::UNAUTHORIZED, "unauthorized"),
+            Self::Missing => (StatusCode::NOT_FOUND, "not_found"),
+            Self::Conflict => (StatusCode::CONFLICT, "conflict"),
+            Self::Limited => (StatusCode::TOO_MANY_REQUESTS, "rate_limited"),
+            Self::Unavailable => (StatusCode::SERVICE_UNAVAILABLE, "unavailable"),
+        };
+        (status, axum::Json(serde_json::json!({"error": code}))).into_response()
     }
-    ws.max_message_size(64)
-        .max_frame_size(64)
-        .on_upgrade(|mut socket| async move {
-            if let Some(Ok(Message::Text(message))) = socket.recv().await {
-                let reply = if message == "task1:ping" {
-                    "task1:pong"
-                } else {
-                    "task1:reject"
-                };
-                let _ = socket.send(Message::Text(reply.into())).await;
-            }
-        })
+}
+
+impl From<sqlx::Error> for Error {
+    fn from(error: sqlx::Error) -> Self {
+        if error
+            .as_database_error()
+            .is_some_and(|error| error.is_unique_violation())
+        {
+            Self::Conflict
+        } else {
+            Self::Unavailable
+        }
+    }
+}
+
+fn single_header(headers: &HeaderMap, name: impl axum::http::header::AsHeaderName) -> Option<&str> {
+    let mut values = headers.get_all(name).iter();
+    let value = values.next()?.to_str().ok()?;
+    values.next().is_none().then_some(value)
+}
+
+impl App {
+    fn check_origin(&self, headers: &HeaderMap) -> Api<()> {
+        if single_header(headers, header::ORIGIN) == Some(&self.origin) {
+            Ok(())
+        } else {
+            Err(Error::Denied)
+        }
+    }
+}
+
+fn router(app: App) -> Router {
+    Router::new()
+        .route("/health", get(|| async { StatusCode::NO_CONTENT }))
+        .route("/ready", get(readiness))
+        .route("/v1/signup", post(auth::signup))
+        .route("/v1/login", post(auth::login))
+        .route("/v1/recover", post(auth::recover))
+        .route("/v1/guest", post(auth::guest))
+        .route("/v1/logout", post(auth::logout))
+        .route("/v1/sessions/revoke", post(auth::revoke))
+        .route(
+            "/v1/account",
+            get(auth::account).merge(delete(auth::delete_account)),
+        )
+        .route("/v1/games/{game}/snapshot", get(protocol::snapshot))
+        .route("/v1/games/{game}/receipt", get(protocol::receipt))
+        .route("/v1/ws", get(protocol::upgrade))
+        .layer(DefaultBodyLimit::max(4096))
+        .layer(middleware::from_fn(
+            |request: Request, next: Next| async move {
+                tokio::time::timeout(Duration::from_secs(12), next.run(request))
+                    .await
+                    .unwrap_or_else(|_| Error::Unavailable.into_response())
+            },
+        ))
+        .layer(middleware::map_response(
+            |mut response: Response| async move {
+                let headers = response.headers_mut();
+                headers.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
+                headers.insert(
+                    "x-content-type-options",
+                    HeaderValue::from_static("nosniff"),
+                );
+                headers.insert(
+                    header::REFERRER_POLICY,
+                    HeaderValue::from_static("no-referrer"),
+                );
+                headers.insert(
+                    header::CONTENT_SECURITY_POLICY,
+                    HeaderValue::from_static("default-src 'none'; frame-ancestors 'none'"),
+                );
+                response
+            },
+        ))
+        .with_state(app)
+}
+
+async fn readiness(State(app): State<App>) -> Api<StatusCode> {
+    db::ready(&app.db).await?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+fn origin(value: String) -> Option<Arc<str>> {
+    let parsed = url::Url::parse(&value).ok()?;
+    (parsed.scheme() == "https" && parsed.origin().ascii_serialization() == value)
+        .then(|| value.into())
+}
+
+#[tokio::main]
+async fn main() -> std::process::ExitCode {
+    match run().await {
+        Ok(()) => std::process::ExitCode::SUCCESS,
+        Err(message) => {
+            eprintln!("{message}");
+            std::process::ExitCode::FAILURE
+        }
+    }
+}
+
+async fn run() -> Result<(), &'static str> {
+    let mut args = env::args().skip(1);
+    let mode = args.next();
+    if args.next().is_some() {
+        return Err("expected serve, migrate or revert");
+    }
+    let mode = mode.as_deref().unwrap_or("serve");
+    if !matches!(mode, "serve" | "migrate" | "revert") {
+        return Err("expected serve, migrate or revert");
+    }
+    let database_url = env::var("DATABASE_URL").map_err(|_| "DATABASE_URL is required")?;
+    let pool = db::connect(&database_url).await?;
+    if mode != "serve" {
+        return db::migrate(&pool, mode == "revert").await;
+    }
+    db::ready(&pool)
+        .await
+        .map_err(|_| "database schema not ready")?;
+    let listen: SocketAddr = env::var("CHESSRUST_LISTEN")
+        .unwrap_or_else(|_| "127.0.0.1:8443".into())
+        .parse()
+        .map_err(|_| "invalid listen address")?;
+    // Task 22 is a local service qualification. Non-loopback binding requires a later deployment decision.
+    if !listen.ip().is_loopback() {
+        return Err("listen address must be loopback");
+    }
+    let origin = env::var("CHESSRUST_ORIGIN")
+        .ok()
+        .and_then(origin)
+        .ok_or("expected an exact HTTPS origin")?;
+    let cert = env::var_os("CHESSRUST_TLS_CERT").ok_or("TLS certificate is required")?;
+    let key = env::var_os("CHESSRUST_TLS_KEY").ok_or("TLS key is required")?;
+    let tls = axum_server::tls_rustls::RustlsConfig::from_pem_file(cert, key)
+        .await
+        .map_err(|_| "TLS identity could not be loaded")?;
+    // The v1 WebSocket endpoint uses the HTTP/1.1 Upgrade handshake.
+    let mut transport = (*tls.get_inner()).clone();
+    transport.alpn_protocols = vec![b"http/1.1".to_vec()];
+    tls.reload_from_config(Arc::new(transport));
+    let dummy_hash =
+        auth::password_hash(b"dummy login verifier").map_err(|_| "password hashing unavailable")?;
+    let app = router(App {
+        db: pool.clone(),
+        origin,
+        passwords: Arc::new(Semaphore::new(4)),
+        sockets: Arc::new(Semaphore::new(100)),
+        limiter: Arc::default(),
+        dummy_hash: dummy_hash.into(),
+    });
+    let listener = TcpListener::bind(listen).map_err(|_| "listen failed")?;
+    let address = listener
+        .local_addr()
+        .map_err(|_| "listen address unavailable")?;
+    let handle = axum_server::Handle::new();
+    let shutdown = handle.clone();
+    tokio::spawn(async move {
+        let _ = tokio::signal::ctrl_c().await;
+        shutdown.graceful_shutdown(Some(Duration::from_secs(3)));
+    });
+    tokio::spawn(db::expire_sessions(pool));
+    println!("ready:{address}");
+    let mut server = axum_server::from_tcp_rustls(listener, tls)
+        .map_err(|_| "TLS listener failed")?
+        .handle(handle)
+        .first_request_timeout(Duration::from_secs(8));
+    server
+        .http_builder()
+        .http1()
+        .header_read_timeout(Duration::from_secs(8));
+    server
+        .serve(app.into_make_service_with_connect_info::<SocketAddr>())
+        .await
+        .map_err(|_| "server stopped with an error")
+}
+
+fn ip(peer: SocketAddr) -> IpAddr {
+    peer.ip().to_canonical()
 }
