@@ -92,3 +92,15 @@ server, SQLx, Argon2 or ring. Python, Playwright, openssl and PostgreSQL's CLI
 programs run only in the verification harness. The HTTPS client trusts the test
 certificate. The isolated Chromium context pins the fixture identity and bypasses
 document CSP to run the test script from the actual loopback API response.
+
+### Task 23 match authority
+
+Rust owns the per-game mailbox, the server monotonic timebase, legal replay,
+idempotency, the Elo transaction and receipt signing. The server reuses
+chess-core and the receipt DTOs and canonicalization in chess-store. Ed25519
+signing uses the existing ed25519-dalek Rust dependency. The server graph has
+no IndexedDB or redb adapter. The SQL migration defines tables and constraints,
+and the psql scripts assign separate account and match writer roles. Test-only
+SQL injects a rollback fault and an isolated anchor fixture. OpenSSL verifies
+the receipt signatures in the test harness. These tools and the private receipt
+seed are outside the client artifacts.

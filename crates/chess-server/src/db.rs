@@ -39,10 +39,10 @@ pub async fn connect(url: &str) -> Result<PgPool, &'static str> {
 }
 
 fn migrator() -> Migrator {
-    let migration = |kind, sql| {
+    let migration = |version, description, kind, sql| {
         Migration::new(
-            1,
-            Cow::Borrowed("foundation"),
+            version,
+            Cow::Borrowed(description),
             kind,
             Cow::Borrowed(sql),
             false,
@@ -51,12 +51,28 @@ fn migrator() -> Migrator {
     Migrator {
         migrations: Cow::Owned(vec![
             migration(
+                1,
+                "foundation",
                 MigrationType::ReversibleUp,
                 include_str!("../migrations/0001_foundation.up.sql"),
             ),
             migration(
+                1,
+                "foundation",
                 MigrationType::ReversibleDown,
                 include_str!("../migrations/0001_foundation.down.sql"),
+            ),
+            migration(
+                2,
+                "live authority",
+                MigrationType::ReversibleUp,
+                include_str!("../migrations/0002_live_authority.up.sql"),
+            ),
+            migration(
+                2,
+                "live authority",
+                MigrationType::ReversibleDown,
+                include_str!("../migrations/0002_live_authority.down.sql"),
             ),
         ]),
         ..Migrator::DEFAULT
@@ -78,7 +94,7 @@ pub async fn ready(pool: &PgPool) -> Api<()> {
         sqlx::query_scalar("SELECT max(version) FROM public._sqlx_migrations WHERE success")
             .fetch_one(pool)
             .await?;
-    if version != Some(1) {
+    if version != Some(2) {
         return Err(Error::Unavailable);
     }
     let restricted: bool = sqlx::query_scalar(
@@ -104,6 +120,14 @@ pub async fn ready(pool: &PgPool) -> Api<()> {
         .execute(pool)
         .await?;
     Ok(())
+}
+
+pub async fn same_database(auth: &PgPool, writer: &PgPool) -> Api<()> {
+    const IDENTITY: &str = "SELECT current_database() || ':' || inet_server_addr()::text ||
+        ':' || inet_server_port()::text || ':' || extract(epoch FROM pg_postmaster_start_time())::text";
+    let account: String = sqlx::query_scalar(IDENTITY).fetch_one(auth).await?;
+    let game: String = sqlx::query_scalar(IDENTITY).fetch_one(writer).await?;
+    (account == game).then_some(()).ok_or(Error::Unavailable)
 }
 
 pub async fn expire_sessions(db: PgPool) {

@@ -9,10 +9,10 @@ use axum::{
     http::{HeaderMap, header},
     response::{IntoResponse, Response},
 };
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
-use crate::{Api, App, Error, auth, db, ip, single_header};
+use crate::{Api, App, Error, auth, db, ip, match_service, single_header};
 
 const COOKIE_SOCKET_PROTOCOL: &str = "chessrust.v1";
 const FRAME: usize = 64 * 1024;
@@ -115,7 +115,32 @@ enum WireError {
     Version,
 }
 
-fn command(text: &str) -> Result<Uuid, WireError> {
+#[derive(Clone, Debug, Deserialize, Serialize)]
+#[serde(
+    tag = "kind",
+    content = "payload",
+    rename_all = "snake_case",
+    deny_unknown_fields
+)]
+pub enum Action {
+    Ready,
+    Move(String),
+    ClaimDraw(Option<String>),
+    OfferDraw,
+    AcceptDraw(String),
+    Resign,
+    Abort,
+    Sync(u64),
+}
+
+pub struct GameCommand {
+    pub game: Uuid,
+    pub id: String,
+    pub revision: i64,
+    pub action: Action,
+}
+
+fn command(text: &str) -> Result<GameCommand, WireError> {
     if text.len() > FRAME {
         return Err(WireError::Invalid);
     }
@@ -134,29 +159,44 @@ fn command(text: &str) -> Result<Uuid, WireError> {
     if !bounded_id(&command_id) || expected_revision > SAFE_INTEGER {
         return Err(WireError::Invalid);
     }
-    // Variant-aware decoding and legality require the match actor's persisted position.
     let payload = payload.get();
-    let valid =
+    let action =
         match kind {
-            Kind::Move => serde_json::from_str::<Move>(payload).is_ok_and(|value| uci(&value.uci)),
-            Kind::ClaimDraw => {
-                serde_json::from_str::<Claim>(payload).is_ok_and(|value| match value.proposed_uci {
-                    NullableUci::Uci(value) => uci(&value),
-                    NullableUci::Null(()) => true,
-                })
-            }
+            Kind::Move => serde_json::from_str::<Move>(payload)
+                .ok()
+                .filter(|value| uci(&value.uci))
+                .map(|value| Action::Move(value.uci)),
+            Kind::ClaimDraw => serde_json::from_str::<Claim>(payload)
+                .ok()
+                .and_then(|value| match value.proposed_uci {
+                    NullableUci::Uci(value) if uci(&value) => Some(Action::ClaimDraw(Some(value))),
+                    NullableUci::Null(()) => Some(Action::ClaimDraw(None)),
+                    _ => None,
+                }),
             Kind::AcceptDraw => serde_json::from_str::<Accept>(payload)
-                .is_ok_and(|value| bounded_id(&value.offer_id)),
+                .ok()
+                .filter(|value| bounded_id(&value.offer_id))
+                .map(|value| Action::AcceptDraw(value.offer_id)),
             Kind::Sync => serde_json::from_str::<Sync>(payload)
-                .is_ok_and(|value| value.last_seq <= SAFE_INTEGER),
-            Kind::Ready | Kind::OfferDraw | Kind::Resign | Kind::Abort => {
-                serde_json::from_str::<Empty>(payload).is_ok()
-            }
+                .ok()
+                .filter(|value| value.last_seq <= SAFE_INTEGER)
+                .map(|value| Action::Sync(value.last_seq)),
+            empty => serde_json::from_str::<Empty>(payload)
+                .ok()
+                .and(match empty {
+                    Kind::Ready => Some(Action::Ready),
+                    Kind::OfferDraw => Some(Action::OfferDraw),
+                    Kind::Resign => Some(Action::Resign),
+                    Kind::Abort => Some(Action::Abort),
+                    _ => None,
+                }),
         };
-    if !valid {
-        return Err(WireError::Invalid);
-    }
-    game_id(&game).ok_or(WireError::Invalid)
+    Ok(GameCommand {
+        game: game_id(&game).ok_or(WireError::Invalid)?,
+        id: command_id,
+        revision: expected_revision as i64,
+        action: action.ok_or(WireError::Invalid)?,
+    })
 }
 
 #[derive(Default, Deserialize)]
@@ -198,8 +238,28 @@ async fn resource(app: App, game: &str, headers: &HeaderMap, page: Option<i64>) 
         .ok_or(Error::Denied)?;
     app.limiter.take(format!("read:{id}"), 180)?;
     let game = game_id(game).ok_or(Error::Missing)?;
-    let data = db::game_resource(&app.db, id, game, page).await?;
+    let data = match (page, &app.games) {
+        (Some(page), Some(service)) => {
+            service
+                .snapshot(id, game, u32::try_from(page).map_err(|_| Error::Missing)?)
+                .await?
+        }
+        _ => db::game_resource(&app.db, id, game, page).await?,
+    };
     Ok(([(header::CONTENT_TYPE, "application/json")], data).into_response())
+}
+
+pub async fn receipt_key(State(app): State<App>, headers: HeaderMap) -> Api<Response> {
+    auth::authenticate(&app, &headers)
+        .await?
+        .account
+        .ok_or(Error::Denied)?;
+    let service = app.games.ok_or(Error::Missing)?;
+    Ok(axum::Json(serde_json::json!({
+        "key_id": service.key_id(),
+        "public_key": service.key_id(),
+    }))
+    .into_response())
 }
 
 pub async fn upgrade(
@@ -265,6 +325,7 @@ async fn connection(mut socket: WebSocket, app: App, session: auth::Session) {
     let mut pending = None;
     let mut sequence = 0u64;
     let frame_budget = auth::Limiter::default();
+    let mut subscribed: Option<(Uuid, match_service::Subscription)> = None;
     loop {
         tokio::select! {
             biased;
@@ -279,6 +340,22 @@ async fn connection(mut socket: WebSocket, app: App, session: auth::Session) {
                     break;
                 }
                 pending = Some(payload);
+            }
+            event = async {
+                match &mut subscribed {
+                    Some((_, binding)) => binding.receiver.recv().await,
+                    None => std::future::pending().await,
+                }
+            } => {
+                let Ok(event) = event else {
+                    close(&mut socket, close_code::AGAIN, "reconnect and resynchronize").await;
+                    break;
+                };
+                if !auth::live(&app.db, &session.token_hash).await.unwrap_or(false)
+                    || !send(&mut socket, Message::Text(event.to_string().into())).await
+                {
+                    break;
+                }
             }
             frame = socket.recv() => {
                 let Some(Ok(frame)) = frame else { break };
@@ -302,15 +379,47 @@ async fn connection(mut socket: WebSocket, app: App, session: auth::Session) {
                             close(&mut socket, close_code::POLICY, "session expired").await;
                             break;
                         }
-                        match command(text.as_str()) {
-                            Ok(_) => {
-                                // No game actor or event writer is active in this foundation.
-                                close(&mut socket, close_code::POLICY, "game commands unavailable").await;
+                        let command = match command(text.as_str()) {
+                            Ok(command) => command,
+                            Err(WireError::Invalid) => {
+                                close(&mut socket, close_code::INVALID, "invalid command").await;
+                                break;
                             }
-                            Err(WireError::Invalid) => close(&mut socket, close_code::INVALID, "invalid command").await,
-                            Err(WireError::Version) => close(&mut socket, close_code::PROTOCOL, "upgrade protocol").await,
+                            Err(WireError::Version) => {
+                                close(&mut socket, close_code::PROTOCOL, "upgrade protocol").await;
+                                break;
+                            }
+                        };
+                        let (Some(service), Some(account)) = (&app.games, session.account) else {
+                            close(&mut socket, close_code::POLICY, "game commands unavailable").await;
+                            break;
+                        };
+                        let game = command.game;
+                        let id = command.id.clone();
+                        match service.dispatch(account, command).await {
+                            Ok(outgoing) => {
+                                let connected = subscribed.as_ref().is_some_and(|(game, _)| *game == outgoing.game);
+                                let frames = if outgoing.binding.is_none() && connected {
+                                    &outgoing.frames[outgoing.frames.len().saturating_sub(1)..]
+                                } else {
+                                    &outgoing.frames
+                                };
+                                for frame in frames {
+                                    if !send(&mut socket, Message::Text(frame.to_string().into())).await {
+                                        return;
+                                    }
+                                }
+                                if let Some(binding) = outgoing.binding {
+                                    subscribed = Some((game, binding));
+                                }
+                            }
+                            Err(error) => {
+                                let Ok(fault) = match_service::fault(game, id, error) else { break };
+                                if !send(&mut socket, Message::Text(fault.into())).await {
+                                    break;
+                                }
+                            }
                         }
-                        break;
                     }
                 }
             }

@@ -1,0 +1,14 @@
+\set ON_ERROR_STOP on
+
+GRANT USAGE ON SCHEMA chess TO :"writer";
+GRANT SELECT ON chess.accounts, chess.matches, chess.match_accounts,
+    chess.active_ranked_locks, chess.live_matches, chess.move_inputs, chess.game_events,
+    chess.command_receipts, chess.final_receipts, chess.service_epoch TO :"writer";
+GRANT UPDATE (epoch) ON chess.service_epoch TO :"writer";
+GRANT UPDATE (rating, rated_games, rating_revision) ON chess.accounts TO :"writer";
+GRANT INSERT ON chess.matches, chess.match_accounts, chess.active_ranked_locks,
+    chess.live_matches, chess.move_inputs, chess.game_events, chess.command_receipts,
+    chess.rating_events, chess.final_receipts, chess.match_incidents TO :"writer";
+GRANT UPDATE (revision, closed_at) ON chess.matches TO :"writer";
+GRANT UPDATE (projection, last_seq, due_ms) ON chess.live_matches TO :"writer";
+GRANT DELETE ON chess.active_ranked_locks TO :"writer";

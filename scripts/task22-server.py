@@ -189,9 +189,9 @@ def socket_rejected(client, credential, status, **kwargs):
 
 def socket_closed(client, credential, code, frame=None):
     with client.ws(credential) as ws:
-        if frame is not None:
-            ws.send(frame)
         try:
+            if frame is not None:
+                ws.send(frame)
             ws.recv(timeout=5)
             raise AssertionError("expected bounded WSS rejection")
         except ConnectionClosed as closed:
@@ -375,7 +375,7 @@ def main():
             assert sql("SELECT count(*) FROM public._sqlx_migrations", "restored") == "0"
             sql("DROP SCHEMA chess", "restored")
             run(binary, "migrate", env=database("restored"))
-            assert sql("SELECT version FROM public._sqlx_migrations", "restored") == "1"
+            assert sql("SELECT version FROM public._sqlx_migrations ORDER BY version", "restored") == "1\n2"
             print("Real pg_dump/pg_restore, process restarts, failed migration rollback, revert and reapply")
 
 

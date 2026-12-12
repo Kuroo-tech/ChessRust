@@ -1,10 +1,14 @@
-param([ValidateSet('preflight', 'host', 'web', 'browser', 'arena', 'server', 'advisories')][string] $Group)
+param(
+    [ValidateSet('preflight', 'host', 'web', 'browser', 'arena', 'server', 'advisories', 'match', 'purity')][string] $Group,
+    [ValidateSet('22', '23')][string] $Task = '22'
+)
 $ErrorActionPreference = 'Stop'
 $env:PATH = "$env:USERPROFILE/.cargo/bin;C:/Program Files/Git/cmd;C:/Program Files/nodejs;$env:PATH"
 $env:PYTHONUTF8 = '1'
 $python = 'C:/Projects/chessrust-venv/Scripts/python.exe'
-$run = 'target/task22'
-$dist = 'target/task22-dist'
+$run = "target/task$Task"
+$dist = "target/task$Task-dist"
+$env:CHESSRUST_GATE_RUN = $run
 $logs = "$run/commands"
 New-Item -ItemType Directory -Force $logs | Out-Null
 
@@ -30,9 +34,15 @@ function Gate($Name, $Executable, [string[]] $Arguments) {
 $failed = $false
 switch ($Group) {
     'preflight' {
-        Gate audit $python @('-B', 'scripts/milestone-audit.py')
-        Gate impact git @('diff', '--stat', '7ab380b', '41569e0', '--', 'Cargo.lock', 'rust-toolchain.toml', 'crates/chess-core', 'crates/chess-store', 'crates/chess-server')
-        Gate prerequisite-smoke cargo @('test', '-p', 'chess-core', '-p', 'chess-store', '--features', 'chess-store/native', '--locked')
+        if ($Task -eq '23') {
+            Gate audit $python @('-B', 'scripts/task23-prerequisite.py')
+            Gate postgres-listener 'C:/Program Files/PostgreSQL/16/bin/pg_isready.exe' @('-h', '127.0.0.1', '-p', '5432')
+            Gate prerequisite-smoke cargo @('test', '-p', 'chess-core', '-p', 'chess-bot', '-p', 'chess-store', '--features', 'chess-store/native', '--locked')
+        } else {
+            Gate audit $python @('-B', 'scripts/milestone-audit.py')
+            Gate impact git @('diff', '--stat', '7ab380b', '41569e0', '--', 'Cargo.lock', 'rust-toolchain.toml', 'crates/chess-core', 'crates/chess-store', 'crates/chess-server')
+            Gate prerequisite-smoke cargo @('test', '-p', 'chess-core', '-p', 'chess-store', '--features', 'chess-store/native', '--locked')
+        }
     }
     'host' {
         Gate diff git @('diff', '--check')
@@ -67,6 +77,12 @@ switch ($Group) {
     'server' {
         Gate graph $python @('-B', 'scripts/task22-graph.py')
         Gate postgres $python @('-B', '-u', 'scripts/task22-server.py', 'target/release/chess-server.exe', 'C:/Program Files/PostgreSQL/16/bin', 'C:/Program Files/Git/usr/bin/openssl.exe')
+    }
+    'match' {
+        Gate match-postgres $python @('-B', '-u', 'scripts/task23-server.py', 'target/release/chess-server.exe', 'C:/Program Files/PostgreSQL/16/bin', 'C:/Program Files/Git/usr/bin/openssl.exe')
+    }
+    'purity' {
+        Gate purity $python @('-B', 'scripts/task1-purity.py', '--dist', $dist)
     }
     'advisories' {
         Gate advisories $python @('-B', 'scripts/task22-graph.py', '--advisories')

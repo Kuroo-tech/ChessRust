@@ -1,9 +1,14 @@
 mod auth;
 mod db;
+mod game_wire;
+mod match_game;
+mod match_rating;
+mod match_service;
 mod protocol;
 
 use std::{
     env,
+    io::{self, Read},
     net::{IpAddr, SocketAddr, TcpListener},
     sync::Arc,
     time::Duration,
@@ -28,6 +33,7 @@ struct App {
     sockets: Arc<Semaphore>,
     limiter: Arc<auth::Limiter>,
     dummy_hash: Arc<str>,
+    games: Option<Arc<match_service::Service>>,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -102,6 +108,7 @@ fn router(app: App) -> Router {
         )
         .route("/v1/games/{game}/snapshot", get(protocol::snapshot))
         .route("/v1/games/{game}/receipt", get(protocol::receipt))
+        .route("/v1/receipt-key", get(protocol::receipt_key))
         .route("/v1/ws", get(protocol::upgrade))
         .layer(DefaultBodyLimit::max(4096))
         .layer(middleware::from_fn(
@@ -135,6 +142,9 @@ fn router(app: App) -> Router {
 
 async fn readiness(State(app): State<App>) -> Api<StatusCode> {
     db::ready(&app.db).await?;
+    if let Some(games) = &app.games {
+        games.ready().await?;
+    }
     Ok(StatusCode::NO_CONTENT)
 }
 
@@ -162,8 +172,38 @@ async fn run() -> Result<(), &'static str> {
         return Err("expected serve, migrate or revert");
     }
     let mode = mode.as_deref().unwrap_or("serve");
+    if matches!(mode, "reserve" | "correct") {
+        let variable = if mode == "reserve" {
+            "CHESSRUST_MATCH_DATABASE_URL"
+        } else {
+            "DATABASE_URL"
+        };
+        let url = env::var(variable).map_err(|_| "operator database URL is required")?;
+        let pool = db::connect(&url).await?;
+        let mut input = String::new();
+        io::stdin()
+            .take(4097)
+            .read_to_string(&mut input)
+            .map_err(|_| "invalid operation")?;
+        if input.len() > 4096 {
+            return Err("invalid operation");
+        }
+        if mode == "reserve" {
+            let pair = serde_json::from_str(&input).map_err(|_| "invalid reservation")?;
+            let id = match_service::reserve(&pool, pair)
+                .await
+                .map_err(|_| "reservation denied")?;
+            println!("{id}");
+        } else {
+            let correction = serde_json::from_str(&input).map_err(|_| "invalid correction")?;
+            match_rating::correct(&pool, correction)
+                .await
+                .map_err(|_| "correction denied")?;
+        }
+        return Ok(());
+    }
     if !matches!(mode, "serve" | "migrate" | "revert") {
-        return Err("expected serve, migrate or revert");
+        return Err("expected serve, migrate, revert, reserve or correct");
     }
     let database_url = env::var("DATABASE_URL").map_err(|_| "DATABASE_URL is required")?;
     let pool = db::connect(&database_url).await?;
@@ -196,6 +236,26 @@ async fn run() -> Result<(), &'static str> {
     tls.reload_from_config(Arc::new(transport));
     let dummy_hash =
         auth::password_hash(b"dummy login verifier").map_err(|_| "password hashing unavailable")?;
+    let games = match (
+        env::var("CHESSRUST_MATCH_DATABASE_URL"),
+        env::var("CHESSRUST_RECEIPT_SEED"),
+    ) {
+        (Ok(url), Ok(seed)) => {
+            let signer =
+                match_rating::ReceiptSigner::new(&seed).map_err(|_| "invalid receipt identity")?;
+            let match_db = db::connect(&url).await?;
+            db::same_database(&pool, &match_db)
+                .await
+                .map_err(|_| "account and match databases differ")?;
+            let games = match_service::Service::open(match_db, signer)
+                .await
+                .map_err(|_| "match authority not ready")?;
+            tokio::spawn(games.clone().watch());
+            Some(games)
+        }
+        (Err(env::VarError::NotPresent), Err(env::VarError::NotPresent)) => None,
+        _ => return Err("match database URL and receipt identity must be configured together"),
+    };
     let app = router(App {
         db: pool.clone(),
         origin,
@@ -203,6 +263,7 @@ async fn run() -> Result<(), &'static str> {
         sockets: Arc::new(Semaphore::new(100)),
         limiter: Arc::default(),
         dummy_hash: dummy_hash.into(),
+        games,
     });
     let listener = TcpListener::bind(listen).map_err(|_| "listen failed")?;
     let address = listener

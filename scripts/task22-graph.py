@@ -5,6 +5,8 @@ from pathlib import Path
 import subprocess
 import sys
 
+out = Path(os.environ.get("CHESSRUST_GATE_RUN", "target/task22"))
+out.mkdir(exist_ok=True, parents=True)
 
 def cargo(*args):
     return subprocess.run(["cargo", *args], check=True, capture_output=True, text=True).stdout
@@ -35,7 +37,7 @@ for root, target, features in profiles:
             assert package["license"] or package["license_file"] or not package["source"]
             build = any("custom-build" in target["kind"] for target in package["targets"])
             print(f"{name} {version} | {package['license']} | links={package['links']} | build={build}")
-    path = Path("target/task22") / f"{root}-features.txt"
+    path = out / f"{root}-features.txt"
     path.write_text(cargo("tree", *flags, "--edges", "features,no-dev"), encoding="utf-8")
     print(f"{root} {target}: {len(names)} reachable packages, {path}")
 
@@ -49,7 +51,7 @@ if sys.argv[1:] == ["--advisories"]:
     result = json.loads(check.stdout)
     revision = subprocess.check_output(["git", "-C", database, "rev-parse", "HEAD"], text=True).strip()
     print(f"cargo-audit 0.23.0 exit {check.returncode}, RustSec database {revision}")
-    Path("target/task22/rustsec-workspace.json").write_text(check.stdout, encoding="utf-8")
+    (out / "rustsec-workspace.json").write_text(check.stdout, encoding="utf-8")
     rust = subprocess.check_output(["rustc", "--version"], text=True)
     for item in result["vulnerabilities"]["list"]:
         advisory, package = item["advisory"]["id"], item["package"]
