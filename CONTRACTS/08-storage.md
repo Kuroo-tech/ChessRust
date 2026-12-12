@@ -39,3 +39,5 @@ rating-event compatibility before activation. A rated bot history record MUST
 match a separately trusted historical anchor pin. The transcript is an
 immutable replay projection. This contract grants no authority to mutate Elo
 locally or to admit a bot to ranked play.
+
+The Bot Universe history index is a rebuildable projection over validated game rows. Tracked rival selections are portable local preferences. A copied simulated replay retains its separate source in personal statistics.

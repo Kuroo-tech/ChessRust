@@ -79,7 +79,7 @@ impl LocalGame {
         let id = game_id(self.board.id());
         if let Some(finalized) = self.board.finalized_record() {
             let expected = expected?;
-            let dto = match &self.practice {
+            let mut dto = match &self.practice {
                 Some(practice)
                     if finalized.outcome().result != chess_core::GameResult::Unfinished =>
                 {
@@ -116,6 +116,7 @@ impl LocalGame {
                 .dto()
                 .clone(),
             };
+            dto.metadata.finished_at_ms = Some(now.0);
             Some(GameWrite {
                 expected: Some(expected),
                 record: Record {

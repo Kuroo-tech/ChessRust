@@ -1,18 +1,22 @@
-use std::sync::OnceLock;
+use std::{
+    collections::BTreeMap,
+    sync::{Arc, OnceLock},
+};
 
 use chess_core::{
-    AnalysisTree, Color, NodeId, Variant,
-    corpus::{Corpus, CorpusError, CorpusGame, LABEL, PAGE_SIZE, result_label},
+    AnalysisTree, BotId, Color, NodeId, RecordedGame, Variant,
+    corpus::{Corpus, CorpusError, LABEL, PAGE_SIZE, result_label},
     universe::BotProfile,
 };
 use chess_ui::interaction::BoardInteraction;
-use leptos::{ev, leptos_dom::helpers::window_event_listener, prelude::*};
+use leptos::{prelude::*, task::spawn_local};
 
 use crate::{
     board::{self, Frame, Material, Player},
     board_model::Transition,
     opponents::avatar,
     settings::Settings,
+    universe_nav::Navigation,
 };
 
 const INDEX: &[u8] = include_bytes!("../../../assets/bot-corpus/v1/manifest.json");
@@ -27,28 +31,21 @@ fn archive() -> Result<&'static Corpus<'static>, CorpusError> {
         .map_err(|error| *error)
 }
 
-fn location() -> String {
-    window().location().hash().unwrap_or_default()
-}
-
 pub fn view(
+    nav: Navigation,
     route: RwSignal<&'static str>,
     open: impl Fn(&'static str) + Copy + Send + Sync + 'static,
+    revision: RwSignal<u64>,
 ) -> impl IntoView {
-    let fragment = RwSignal::new(location());
-    let prior = window_event_listener(ev::popstate, move |_| fragment.set(location()));
-    let hash = window_event_listener(ev::hashchange, move |_| fragment.set(location()));
-    on_cleanup(move || {
-        prior.remove();
-        hash.remove();
-    });
-    let expanded = RwSignal::new(fragment.with_untracked(|s| s.starts_with("#simulated")));
-    let page = RwSignal::new(0_usize);
-    let variant = RwSignal::new(None::<Variant>);
+    let fragment = Signal::derive(move || nav.fragment());
+    let expanded = RwSignal::new(untrack(|| nav.fragment()).starts_with("#simulated"));
+    let filters = RwSignal::new(BTreeMap::<&'static str, (Option<Variant>, usize)>::new());
+    let current_filter =
+        move || filters.with(|filters| filters.get(route.get()).copied().unwrap_or_default());
     Effect::new(move |_| {
-        route.track();
-        page.set(0);
-        fragment.set(location());
+        if fragment.get().starts_with("#simulated") {
+            expanded.set(true);
+        }
     });
     let selected_game = Memo::new(move |_| {
         if !expanded.get() {
@@ -65,7 +62,53 @@ pub fn view(
         }
         let game = corpus.game(&id).ok()?;
         let tree = AnalysisTree::from_record(game.record()).ok()?;
-        Some(std::sync::Arc::new(Replay { game, tree }))
+        Some(Arc::new(Replay {
+            bots: [
+                Some(game.opponents()[0].id()),
+                Some(game.opponents()[1].id()),
+            ],
+            players: game
+                .opponents()
+                .each_ref()
+                .map(|opponent| opponent.handle().into()),
+            pgn: Some(game.pgn().into()),
+            source: LABEL,
+            record: game.record().clone(),
+            tree,
+        }))
+    });
+    let saved = Memo::new(move |_| saved_target(&fragment.get()).map(|(id, _)| id.to_owned()));
+    let local = RwSignal::new(None::<Result<Arc<Replay>, ()>>);
+    let ticket = StoredValue::new(0_u64);
+    Effect::new(move |_| {
+        let id = saved.get();
+        let generation = ticket
+            .try_update_value(|n| {
+                *n += 1;
+                *n
+            })
+            .unwrap_or_default();
+        local.set(None);
+        let Some(id) = id else { return };
+        spawn_local(async move {
+            let item = async {
+                let row = chess_store::web::history_replay(id).await.ok().flatten()?;
+                let record = RecordedGame::from_dto(row.record).ok()?;
+                let tree = AnalysisTree::from_record(&record).ok()?;
+                Some(Arc::new(Replay {
+                    record,
+                    tree,
+                    pgn: None,
+                    source: crate::personal::source(row.game.source),
+                    bots: row.game.bots,
+                    players: row.game.players,
+                }))
+            }
+            .await;
+            if ticket.try_get_value() == Some(generation) {
+                let _ = local.try_set(Some(item.ok_or(())));
+            }
+        });
     });
     view! {
         <section aria-labelledby="history-title">
@@ -83,29 +126,23 @@ pub fn view(
                 };
                 let target = fragment.get();
                 if target.starts_with("#simulated/") {
-                    let profile = move |slug| {
-                        open(slug);
-                        fragment.set(location());
-                    };
                     return decoded.with(|decoded| {
                         replay_target(&target).zip(decoded.as_deref()).map_or_else(
-                            missing_replay, |((_, _, ply), game)| replay(corpus.version(), game, ply, profile),
+                            missing_replay, |((_, _, ply), game)| replay(nav, Some(corpus.version()), game, ply, open),
                         )
                     });
                 }
                 let bot = BotProfile::by_slug(route.get()).map(|p| p.id);
-                let selected = variant.get();
+                let (selected, current) = current_filter();
                 let total = corpus.count(bot, selected);
-                let current = page.get();
                 view! {
                     <label>"History variant "
                         <select id="history-variant" prop:value=match selected {
                             Some(Variant::Standard) => "standard", Some(Variant::Chess960) => "960", None => "",
                         } on:change=move |event| {
-                            variant.set(match event_target_value(&event).as_str() {
-                                "standard" => Some(Variant::Standard), "960" => Some(Variant::Chess960), _ => None,
+                            filters.update(|filters| {
+                                filters.insert(route.get_untracked(), (crate::personal::variant_filter(&event_target_value(&event)), 0));
                             });
-                            page.set(0);
                         }>
                             <option value="">"Both variants"</option><option value="standard">"Standard"</option><option value="960">"Chess960"</option>
                         </select>
@@ -116,22 +153,64 @@ pub fn view(
                     } else { format!("{total} simulated games") }}</p>
                     <ul id="simulated-games">{corpus.page(bot, selected, current).into_iter().map(|game| {
                         let [white, black] = game.bots.map(|id| BotProfile::by_id(id).map_or("AI", |bot| bot.handle));
+                        let href = replay_link(Some(corpus.version()), &game.id, 0);
+                        let target = href.clone();
                         view! {
-                            <li><a href=replay_link(corpus.version(), &game.id, 0)>
-                                {format!("{white} vs {black} · {:?} · {}", game.variant, result_label(game.outcome.result))}
-                            </a></li>
+                            <li>
+                                <a href=href.clone() data-nav-focus=href
+                                    on:click=move |ev| { ev.prevent_default(); nav.open(&target, false); }>
+                                    {format!("{white} vs {black} · {:?} · {}", game.variant, result_label(game.outcome.result))}
+                                </a>
+                                <div class="history-seats">
+                                    {game.bots.into_iter().filter_map(BotProfile::by_id).map(|bot| view! {
+                                        <button on:click=move |_| open(bot.slug)>{bot.handle}</button>
+                                    }).collect_view()}
+                                </div>
+                            </li>
                         }
                     }).collect_view()}</ul>
-                    <button disabled={current == 0} on:click=move |_| page.update(|p| *p = p.saturating_sub(1))>"Previous games"</button>
-                    <button disabled={(current + 1) * PAGE_SIZE >= total} on:click=move |_| page.update(|p| *p += 1)>"More games"</button>
+                    <button disabled={current == 0} on:click=move |_| filters.update(|filters| {
+                        filters.entry(route.get_untracked()).or_default().1 = current.saturating_sub(1);
+                    })>"Previous games"</button>
+                    <button disabled={(current + 1) * PAGE_SIZE >= total} on:click=move |_| filters.update(|filters| {
+                        filters.entry(route.get_untracked()).or_default().1 = current + 1;
+                    })>"More games"</button>
                 }.into_any()
             }}
         </section>
+        {crate::personal::history(nav, route, revision, open)}
+        {move || {
+            let target = fragment.get();
+            if !target.starts_with("#saved/") { return ().into_any(); }
+            let Some((_, ply)) = saved_target(&target) else {
+                return view! { <p role="status">"Saved game unavailable."</p> }.into_any();
+            };
+            local.with(|local| match local {
+                None => view! { <p role="status">"Opening saved replay"</p> }.into_any(),
+                Some(Err(())) => view! { <p role="status">"Saved game unavailable."</p> }.into_any(),
+                Some(Ok(game)) => replay(nav, None, game, ply, open),
+            })
+        }}
     }
 }
 
-fn replay_link(version: u16, id: &str, ply: u32) -> String {
-    format!("#simulated/{version}/{id}/{ply}")
+fn replay_link(version: Option<u16>, id: &str, ply: u32) -> String {
+    version.map_or_else(
+        || format!("#saved/{id}/{ply}"),
+        |version| format!("#simulated/{version}/{id}/{ply}"),
+    )
+}
+
+fn saved_target(fragment: &str) -> Option<(&str, u32)> {
+    let (id, ply) = fragment.strip_prefix("#saved/")?.split_once('/')?;
+    if id.len() != 32
+        || !id
+            .bytes()
+            .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
+    {
+        return None;
+    }
+    Some((id, ply.parse().ok()?))
 }
 
 fn replay_target(fragment: &str) -> Option<(u16, &str, u32)> {
@@ -144,31 +223,44 @@ fn replay_target(fragment: &str) -> Option<(u16, &str, u32)> {
 }
 
 struct Replay {
-    game: CorpusGame,
+    record: RecordedGame,
+    bots: [Option<BotId>; 2],
+    players: [String; 2],
+    pgn: Option<String>,
+    source: &'static str,
     tree: AnalysisTree,
 }
 
 impl PartialEq for Replay {
     fn eq(&self, other: &Self) -> bool {
-        self.game.record().hash() == other.game.record().hash()
+        self.record.hash() == other.record.hash()
     }
 }
 
 fn replay(
-    version: u16,
+    nav: Navigation,
+    version: Option<u16>,
     replay: &Replay,
     ply: u32,
     open: impl Fn(&'static str) + Copy + Send + Sync + 'static,
 ) -> AnyView {
-    let game = &replay.game;
-    let dto = game.record().dto();
+    let dto = replay.record.dto();
     let total = dto.moves.len() as u32;
     let ply = ply.min(total);
     let Ok(node) = replay.tree.node(NodeId(ply)) else {
         return missing_replay();
     };
     let settings = expect_context::<Settings>();
-    let facing = board::facing(Color::White, settings);
+    let key = StoredValue::new(replay_link(version, &dto.id, 0));
+    let flipped = move || key.with_value(|key| nav.flipped(key, settings.flipped()));
+    let flip = Callback::new(move |()| nav.flip(key.get_value(), settings.flipped()));
+    let facing = Signal::derive(move || {
+        if flipped() {
+            Color::Black
+        } else {
+            Color::White
+        }
+    });
     let transitions = || {
         (0..ply).filter_map(|index| {
             let before = replay.tree.node(NodeId(index)).ok()?.position();
@@ -183,20 +275,29 @@ fn replay(
         inspect_targets: false,
     });
     let input = RwSignal::new(BoardInteraction::default());
-    let (save, save_status) = crate::study_marks::mount(
-        game.record().clone(),
-        replay.tree.clone(),
-        NodeId(ply),
-        input,
-    );
+    let marks = version.map(|_| {
+        crate::study_marks::mount(
+            replay.record.clone(),
+            replay.tree.clone(),
+            NodeId(ply),
+            input,
+        )
+    });
     let board_frame = Signal::derive(move || Some(frame.get_value()));
-    let controls = board::inspection(board_frame, input, Some(save));
+    let controls = board::Controls {
+        flip: Some(flip),
+        ..board::inspection(board_frame, input, marks.map(|(save, _)| save))
+    };
     let strip = move |color: Color| {
-        let side = &game.opponents()[color as usize];
-        let bot = BotProfile::by_id(side.id());
+        let bot = replay.bots[color as usize].and_then(BotProfile::by_id);
+        let name = &replay.players[color as usize];
         Player {
-            name: format!("{} · AI", side.handle()),
-            rating_label: "Practice only",
+            name: if bot.is_some() {
+                format!("{name} · AI")
+            } else {
+                name.clone()
+            },
+            rating_label: replay.source,
             avatar: bot.map(avatar),
             open: bot.map(|bot| Callback::new(move |()| open(bot.slug))),
             clock_id: if color == Color::White {
@@ -219,29 +320,70 @@ fn replay(
             )
         })
     };
+    let time = dto.time_control.map_or_else(
+        || {
+            if replay.source.contains("Ranked") {
+                "Recorded time control"
+            } else {
+                "Untimed"
+            }
+            .into()
+        },
+        |time| {
+            format!(
+                "{} min + {} s",
+                time.base_ms as f64 / 60_000.0,
+                time.increment_ms as f64 / 1000.0
+            )
+        },
+    );
+    let previous = replay_link(version, &dto.id, ply.saturating_sub(1));
+    let next = replay_link(version, &dto.id, ply + 1);
+    let notation = (0..ply)
+        .filter_map(|index| {
+            let position = replay.tree.node(NodeId(index)).ok()?.position();
+            let mv = position
+                .parse_uci(&dto.moves.get(index as usize)?.uci)
+                .ok()?;
+            position.san(mv).ok()
+        })
+        .collect::<Vec<_>>()
+        .join(" ");
     view! {
-        <article id="simulated-replay">
-            <a href="#simulated">"Back to simulated games"</a>
+        <article id=if version.is_some() { "simulated-replay" } else { "saved-replay" }>
+            {if version.is_some() {
+                view! { <a href="#simulated">"Back to simulated games"</a> }.into_any()
+            } else {
+                view! { <a href="#saved-history">"Back to saved games"</a> }.into_any()
+            }}
             <div class="workspace">
                 <div class="board-column">
                     {move || player(!facing.get())}
                     {board::interactive_board(board_frame, facing, controls)}
-                    <p role="status">{save_status}</p>
+                    {marks.map(|(_, status)| view! { <p role="status">{status}</p> })}
                     {move || player(facing.get())}
                 </div>
                 <div class="side-panel panel">
-            <h4>{LABEL}</h4>
-            {board::flip_button(settings)}
-            <p>{format!("{:?} · Untimed · {} · {:?} · Practice-only anchor snapshot",
+            <h4>{replay.source}</h4>
+            {version.is_some().then_some(view! { <p>"Practice-only anchor snapshots · Bundled self-play corpus"</p> })}
+            <button class="flip-board" aria-pressed=move || flipped().to_string()
+                on:click=move |_| flip.run(())>"Flip board"</button>
+            <p>{format!("{:?} · {time} · {} · {:?}",
                 dto.variant, result_label(dto.outcome.result), dto.outcome.reason)}</p>
-            <p id="simulated-ply">{format!("Ply {ply} of {total}")}</p>
+            <p id=if version.is_some() { "simulated-ply" } else { "saved-ply" }>{format!("Ply {ply} of {total}")}</p>
             {(ply > 0).then(|| view! {
-                <a href=replay_link(version, &dto.id, ply - 1)>"Previous move"</a>
+                <a href=previous.clone() data-nav-focus="previous-replay-move"
+                    on:click=move |ev| { ev.prevent_default(); nav.open(&previous, true); }>"Previous move"</a>
             })}
             {(ply < total).then(|| view! {
-                <a href=replay_link(version, &dto.id, ply + 1)>"Next move"</a>
+                <a href=next.clone() data-nav-focus="next-replay-move"
+                    on:click=move |ev| { ev.prevent_default(); nav.open(&next, true); }>"Next move"</a>
             })}
-            <details><summary>"Canonical PGN"</summary><pre>{game.pgn().to_owned()}</pre></details>
+            {version.is_none().then(|| view! {
+                <p class="saved-notation">{notation}</p>
+                <a href=format!("#review/{}", dto.id)>"Review selected game"</a>
+            })}
+            {replay.pgn.clone().map(|pgn| view! { <details><summary>"Canonical PGN"</summary><pre>{pgn}</pre></details> })}
                 </div>
             </div>
         </article>

@@ -220,6 +220,7 @@ pub enum Setting {
     BoardFlipped(bool),
     DisplayPreferences(DisplayPreferences),
     SoundEnabled(bool),
+    RivalBots(Vec<chess_core::BotId>),
 }
 
 impl Setting {
@@ -228,6 +229,7 @@ impl Setting {
             Self::BoardFlipped(_) => "board_flipped",
             Self::DisplayPreferences(_) => DisplayPreferences::ID,
             Self::SoundEnabled(_) => "sound_enabled",
+            Self::RivalBots(_) => "rival_bots",
         }
     }
 }
@@ -403,6 +405,14 @@ impl Record {
             }
             Data::FsrsEvent(event) => encoded_id(event.id())?,
             Data::FsrsSchedule(state) => hex(&state.puzzle_id),
+            Data::Setting(Setting::RivalBots(bots))
+                if bots.windows(2).any(|pair| pair[0] >= pair[1])
+                    || bots
+                        .iter()
+                        .any(|id| chess_core::universe::BotProfile::by_id(*id).is_none()) =>
+            {
+                return Err(StorageError::Invalid);
+            }
             Data::Setting(setting) => setting.name().to_owned(),
             Data::BotRoster(roster) => roster.roster_version.clone(),
             Data::BotReference(reference)

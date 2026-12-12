@@ -113,6 +113,7 @@ pub(crate) struct Controls {
     pub play: Callback<MoveRequest>,
     pub premove: bool,
     pub save: Option<Callback<Vec<Mark>>>,
+    pub flip: Option<Callback<()>>,
 }
 
 pub(crate) fn inspection(
@@ -138,6 +139,7 @@ pub(crate) fn inspection(
         play: Callback::new(|_| {}),
         premove: false,
         save,
+        flip: None,
     }
 }
 
@@ -353,7 +355,11 @@ pub(crate) fn interactive_board(
                         return;
                     }
                     "f" | "F" if !event.repeat() => {
-                        settings.flip();
+                        if let Some(flip) = controls.flip {
+                            flip.run(());
+                        } else {
+                            settings.flip();
+                        }
                         event.prevent_default();
                         return;
                     }

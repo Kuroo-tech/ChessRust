@@ -1615,6 +1615,25 @@
         {
           "type": "object",
           "properties": {
+            "key": {"const": "rival_bots"},
+            "value": {
+              "type": "array",
+              "maxItems": 24,
+              "uniqueItems": true,
+              "items": {
+                "type": "array",
+                "minItems": 16,
+                "maxItems": 16,
+                "items": {"type": "integer", "minimum": 0, "maximum": 255}
+              }
+            }
+          },
+          "required": ["key", "value"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
             "key": {
               "const": "display_preferences"
             },

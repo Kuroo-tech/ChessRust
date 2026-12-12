@@ -159,7 +159,7 @@ pub(crate) mod sealed {
 }
 
 pub struct Repository<B> {
-    backend: B,
+    pub(crate) backend: B,
     trust: ReceiptTrust,
 }
 
@@ -529,6 +529,7 @@ impl<B: Backend> Repository<B> {
         if writes.is_empty() {
             return Ok(());
         }
+        crate::history::index_with_receipt(&mut writes, game, Some(attestation), false)?;
         self.backend.commit(generation, writes).await
     }
 
@@ -578,11 +579,20 @@ impl<B: Backend> Repository<B> {
                 if let Some(index) = library_key(record) {
                     writes.insert(index, None);
                 }
+                crate::history::index_with_receipt(
+                    &mut writes,
+                    record,
+                    receipt_for(&old, record),
+                    true,
+                )?;
             }
         }
         for (key, record) in &new {
             if old.get(key) != Some(record) {
                 add_record(&mut writes, record)?;
+                if let Some(receipt) = receipt_for(&new, record) {
+                    crate::history::index_with_receipt(&mut writes, record, Some(receipt), false)?;
+                }
             }
         }
         if writes.is_empty() {
@@ -748,7 +758,21 @@ pub(crate) fn by_key(records: Vec<Record>) -> BTreeMap<Key, Record> {
         .collect()
 }
 
-fn library_key(record: &Record) -> Option<String> {
+fn receipt_for<'a>(
+    records: &'a BTreeMap<Key, Record>,
+    record: &Record,
+) -> Option<&'a crate::receipt::ServerHistory> {
+    if !matches!(record.data, Data::Game(_)) {
+        return None;
+    }
+    let key = Key::new(crate::records::Kind::ServerReceipt, &record.id);
+    match &records.get(&key)?.data {
+        Data::ServerReceipt(receipt) => Some(receipt),
+        _ => None,
+    }
+}
+
+pub(crate) fn library_key(record: &Record) -> Option<String> {
     let Data::Game(game) = &record.data else {
         return None;
     };
@@ -770,6 +794,7 @@ fn add_record(writes: &mut Writes, record: &Record) -> Result<()> {
         writes.insert(index, Some(value.clone()));
     }
     writes.insert(record.key().storage()?, Some(value));
+    crate::history::index(writes, record, false)?;
     Ok(())
 }
 

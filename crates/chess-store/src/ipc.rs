@@ -20,6 +20,20 @@ pub enum Request {
     Read {
         key: Key,
     },
+    HistoryIndex {},
+    HistoryVersion {},
+    TrainingCounts {
+        now: chess_core::trainer::UtcSeconds,
+    },
+    HistoryPage {
+        bot: Option<chess_core::BotId>,
+        variant: Option<chess_core::Variant>,
+        time: crate::history::TimeFilter,
+        after: Option<String>,
+    },
+    HistoryReplay {
+        id: String,
+    },
     ActiveGames {
         after: Option<String>,
     },
@@ -59,6 +73,11 @@ pub(crate) enum Response {
     PracticeProfiles(Option<chess_core::universe::PracticeHistory>),
     Record(Option<Box<Record>>),
     Library(Page),
+    HistoryIndex(bool),
+    HistoryVersion(u64),
+    TrainingCounts(crate::history::TrainingCounts),
+    HistoryPage(crate::history::Page),
+    HistoryReplay(Option<Box<crate::history::Replay>>),
     Committed,
 }
 
@@ -72,6 +91,24 @@ pub async fn execute<B: Backend>(repository: &Repository<B>, payload: &str) -> R
             Response::PracticeProfiles(repository.practice_history(update, legacy).await?)
         }
         Request::Read { key } => Response::Record(repository.get(&key).await?.map(Box::new)),
+        Request::HistoryVersion {} => Response::HistoryVersion(repository.history_version().await?),
+        Request::TrainingCounts { now } => {
+            Response::TrainingCounts(repository.training_counts(now).await?)
+        }
+        Request::HistoryIndex {} => Response::HistoryIndex(repository.history_index_step().await?),
+        Request::HistoryPage {
+            bot,
+            variant,
+            time,
+            after,
+        } => Response::HistoryPage(
+            repository
+                .history_page(bot, variant, time, after.as_deref())
+                .await?,
+        ),
+        Request::HistoryReplay { id } => {
+            Response::HistoryReplay(repository.history_replay(&id).await?.map(Box::new))
+        }
         Request::ActiveGames { after } => Response::Library(
             repository
                 .page(crate::records::Kind::ActiveGame, after.as_deref(), 10)

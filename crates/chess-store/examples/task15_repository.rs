@@ -495,6 +495,29 @@ mod suite {
         );
         let (_, bot_receipt) = attested_record(bot_dto.clone(), bot_history, false);
         repo.cache_receipt(&bot_game, &bot_receipt).await.unwrap();
+        while !repo.history_index_step().await.unwrap() {}
+        let version = repo.history_version().await.unwrap();
+        let bot = chess_core::universe::ROSTER[0].id;
+        let ranked = repo
+            .history_page(
+                Some(bot),
+                Some(Variant::Standard),
+                chess_store::history::TimeFilter::Any,
+                None,
+            )
+            .await
+            .unwrap();
+        assert_eq!(ranked.games.len(), 1);
+        assert_eq!(ranked.games[0].source, chess_store::history::Source::Ranked);
+        assert_eq!(ranked.games[0].bots, [None, Some(bot)]);
+        let replay = repo.history_replay(&bot_game.id).await.unwrap().unwrap();
+        assert_eq!(replay.game, ranked.games[0]);
+        assert!(replay.game.human.is_none());
+        assert_eq!(
+            repo.get(&bot_receipt.key()).await.unwrap(),
+            Some(bot_receipt)
+        );
+        assert_eq!(repo.history_version().await.unwrap(), version);
 
         let incoming = ExportBundle::build(&initial, "rich", DATE, 2).unwrap();
         let preview = repo.preview_import(&incoming).await.unwrap();
@@ -938,7 +961,12 @@ mod suite {
 
     fn anchor() -> chess_store::receipt::Anchor {
         chess_store::receipt::Anchor {
-            bot_id: "test-bot".into(),
+            bot_id: chess_core::universe::ROSTER[0]
+                .id
+                .0
+                .iter()
+                .map(|byte| format!("{byte:02x}"))
+                .collect(),
             version: "fixture-anchor".into(),
             rating: chess_core::Rating::new(1200).unwrap(),
         }
@@ -1013,7 +1041,7 @@ mod suite {
                         handle: "White".into(),
                     },
                     black: Participant {
-                        id: if bot { "test-bot" } else { "black" }.into(),
+                        id: if bot { anchor().bot_id } else { "black".into() },
                         kind: if bot {
                             ParticipantKind::Bot
                         } else {

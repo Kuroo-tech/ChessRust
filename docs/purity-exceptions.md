@@ -67,3 +67,14 @@ oscillator envelope selected from committed Rust events. AudioContext creation
 starts in a user gesture. Vibration is opt-in and uses the browser's platform
 API when present. These APIs add no remote host, asset, native permission or
 runtime dependency. The Chromium instrumentation remains development-only.
+
+### Task 19 Bot Universe
+
+Rust resolves local profile and replay routes, limits retained view state,
+validates replays, and builds and queries the history index. IndexedDB and
+redb use the same projection and transaction rules. The index remains
+outside the portable record set. Browser history, focus and scroll are DOM
+services. Directory artwork and self-play data come from the existing
+bundled assets, and the directory and statistics open no remote resource.
+
+Trunk applies pinned Binaryen wasm-opt 131 to the UI WebAssembly at build time. The tool optimizes the compiled Rust module and stays outside the runtime artifacts.

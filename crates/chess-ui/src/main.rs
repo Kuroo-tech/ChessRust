@@ -17,9 +17,13 @@ mod local_review;
 #[cfg(all(feature = "web", target_arch = "wasm32"))]
 mod opponents;
 #[cfg(all(feature = "web", target_arch = "wasm32"))]
+mod personal;
+#[cfg(all(feature = "web", target_arch = "wasm32"))]
 mod settings;
 #[cfg(all(feature = "web", target_arch = "wasm32"))]
 mod study_marks;
+#[cfg(all(feature = "web", target_arch = "wasm32"))]
+mod universe_nav;
 #[cfg(all(target_arch = "wasm32", feature = "web"))]
 mod web;
 #[cfg(all(feature = "web", target_arch = "wasm32"))]

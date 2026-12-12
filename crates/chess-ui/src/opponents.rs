@@ -19,7 +19,7 @@ use leptos::{
     prelude::*,
     task::spawn_local,
 };
-use wasm_bindgen::{JsCast, JsValue};
+use wasm_bindgen::JsCast;
 
 use crate::{
     audio::{Audio, Cue},
@@ -28,6 +28,7 @@ use crate::{
     game_lease::GameLease,
     local_game::{GameWrite, LocalGame, game_id},
     settings::Settings,
+    universe_nav::Navigation,
     worker_client::{Client, Handle, Priority},
 };
 
@@ -56,6 +57,8 @@ struct Arena {
     color: RwSignal<ColorChoice>,
     message: RwSignal<&'static str>,
     route: RwSignal<&'static str>,
+    nav: Navigation,
+    history_revision: RwSignal<u64>,
     profiles: RwSignal<Option<OpponentProfiles>>,
     favorite_writing: RwSignal<bool>,
     saving: RwSignal<bool>,
@@ -88,7 +91,14 @@ fn opponent_path() -> &'static str {
     let Some(slug) = path.strip_prefix("/opponents/") else {
         return "";
     };
-    BotProfile::by_slug(slug).map_or("missing", |bot| bot.slug)
+    BotProfile::by_slug(slug)
+        .or_else(|| {
+            let id = (slug.len() == 32)
+                .then(|| u128::from_str_radix(slug, 16).ok())
+                .flatten()?;
+            BotProfile::by_id(BotId(id.to_be_bytes()))
+        })
+        .map_or("missing", |bot| bot.slug)
 }
 
 impl Arena {
@@ -98,9 +108,7 @@ impl Arena {
         } else {
             format!("/opponents/{slug}")
         };
-        let _ = window()
-            .history()
-            .and_then(|history| history.push_state_with_url(&JsValue::NULL, "", Some(&path)));
+        self.nav.open(&path, false);
         self.interaction
             .update(|input| input.position_changed(false));
         self.route.set(slug);
@@ -675,6 +683,7 @@ impl Arena {
                         if finalized {
                             self.lease.set_value(None);
                             self.load_recovery(None);
+                            self.history_revision.update(|rev| *rev += 1);
                             if let Ok(profiles) = chess_store::web::profiles(None).await {
                                 self.profiles.set(Some(profiles));
                             }
@@ -788,6 +797,8 @@ pub fn view(
         color: RwSignal::new(ColorChoice::White),
         message: RwSignal::new(""),
         route: RwSignal::new(opponent_path()),
+        nav: Navigation::mount(),
+        history_revision: RwSignal::new(0),
         profiles: RwSignal::new(None),
         favorite_writing: RwSignal::new(false),
         saving: RwSignal::new(false),
@@ -808,7 +819,8 @@ pub fn view(
         low_time: StoredValue::new([false; 2]),
         interaction: RwSignal::new(BoardInteraction::default()),
     };
-    let listener = window_event_listener(ev::popstate, move |_| {
+    Effect::new(move |_| {
+        arena.nav.location.track();
         arena
             .interaction
             .update(|input| input.position_changed(false));
@@ -844,7 +856,6 @@ pub fn view(
         }
     });
     on_cleanup(move || {
-        listener.remove();
         hidden.remove();
         visibility.remove();
         leave.remove();
@@ -967,13 +978,17 @@ pub fn view(
             <details id="game-audio"><summary>"Game audio and vibration"</summary>{arena.audio.controls()}</details>
             {move || match arena.route.get() {
                 "" => view! {
+                    <h3>"Bot Universe"</h3>
                     <ul id="bot-roster">
                         {ROSTER.iter().skip(page.get() * PAGE_SIZE).take(PAGE_SIZE).map(|bot| view! {
-                            <li><button on:click=move |_| arena.open(bot.slug)>{bot.handle}</button></li>
+                            <li><button data-nav-focus=bot.slug on:click=move |_| arena.open(bot.slug)>
+                                <img src=avatar(bot) alt="" width="32" height="32"/><span>{bot.handle}</span>
+                            </button></li>
                         }).collect_view()}
                     </ul>
                     <button disabled=move || page.get() == 0 on:click=move |_| page.update(|p| *p -= 1)>"Previous opponents"</button>
                     <button disabled={move || (page.get() + 1) * PAGE_SIZE >= ROSTER.len()} on:click=move |_| page.update(|p| *p += 1)>"More opponents"</button>
+                    {crate::personal::rival_list(move |slug| arena.open(slug))}
                     {move || arena.profiles.with(|profiles| {
                         let rivals = profiles.as_ref().map(OpponentProfiles::rivals).unwrap_or_default();
                         (!rivals.is_empty()).then(|| view! {
@@ -992,7 +1007,8 @@ pub fn view(
                     )}
                 }.into_any(),
             }}
-            {crate::history::view(arena.route, move |slug| arena.open(slug))}
+            {crate::history::view(arena.nav, arena.route, move |slug| arena.open(slug), arena.history_revision)}
+            {crate::personal::dashboard(arena.history_revision)}
         </section>
     }
 }
@@ -1012,6 +1028,9 @@ fn profile(arena: Arena, bot: &'static BotProfile) -> impl IntoView {
             <p>{bot.style.label()}" · "{bot.description}</p>
             <p>"Configured repertoire: "{bot.repertoire}</p>
             <p>"Standard and Chess960 · Untimed, Bullet, Blitz and Rapid"</p>
+            <p>{move || arena.time.get().and_then(|time| bot.qualified_anchor(arena.variant.get(), time))
+                .map_or_else(|| "Estimated practice difficulty · Anchor unavailable".into(), |anchor| format!("Qualified anchor {}", anchor.rating().get()))}</p>
+            {crate::personal::rival_button(bot.id)}
             <button id="challenge-bot" disabled=move || !arena.ready_for_game()
                 on:click=move |_| arena.request(StartChoice::Challenge(bot.id))>"Challenge AI"</button>
             <button id="favorite-bot" disabled=move || arena.favorite_writing.get() || arena.profiles.with(Option::is_none)
@@ -1116,6 +1135,7 @@ fn game_view(arena: Arena, id: GameId, human: Option<Color>) -> impl IntoView + 
         play: Callback::new(move |request| arena.play(request, time_now())),
         premove: human.is_some(),
         save: None,
+        flip: None,
     };
     let material = Signal::derive(move || {
         arena.game.with(|game| {
@@ -1209,6 +1229,10 @@ fn quick_sheet(arena: Arena, color: Color) -> impl IntoView + use<> {
                 |bot| view! { <img src=avatar(bot) width="44" height="44" alt=""/>
                     <p>{bot.handle}" · Fictional AI · Practice difficulty "{bot.difficulty()}</p>
                     <p>{bot.description}</p>
+                    <button on:click=move |_| {
+                        arena.close_profile();
+                        arena.open(bot.slug);
+                    }>"Open bot profile"</button>
                 }.into_any(),
             )}
         </aside>

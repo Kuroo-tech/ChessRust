@@ -806,6 +806,23 @@ async fn local_game_request(request: crate::ipc::Request) -> StoreResult<crate::
     );
     match request {
         Request::Read { key } => Ok(Response::Record(repo.get(&key).await?.map(Box::new))),
+        Request::HistoryVersion {} => Ok(Response::HistoryVersion(repo.history_version().await?)),
+        Request::TrainingCounts { now } => {
+            Ok(Response::TrainingCounts(repo.training_counts(now).await?))
+        }
+        Request::HistoryIndex {} => Ok(Response::HistoryIndex(repo.history_index_step().await?)),
+        Request::HistoryPage {
+            bot,
+            variant,
+            time,
+            after,
+        } => Ok(Response::HistoryPage(
+            repo.history_page(bot, variant, time, after.as_deref())
+                .await?,
+        )),
+        Request::HistoryReplay { id } => Ok(Response::HistoryReplay(
+            repo.history_replay(&id).await?.map(Box::new),
+        )),
         Request::ActiveGames { after } => Ok(Response::Library(
             repo.page(Kind::ActiveGame, after.as_deref(), 10).await?,
         )),
@@ -823,6 +840,102 @@ async fn local_game_request(request: crate::ipc::Request) -> StoreResult<crate::
             repo.finalize_local(expected_revision, &record).await?;
             Ok(Response::Committed)
         }
+        _ => Err(StorageError::Invalid),
+    }
+}
+
+pub async fn history_index_step() -> StoreResult<bool> {
+    match local_game_request(crate::ipc::Request::HistoryIndex {}).await? {
+        crate::ipc::Response::HistoryIndex(done) => Ok(done),
+        _ => Err(StorageError::Invalid),
+    }
+}
+
+pub async fn history_page(
+    bot: Option<chess_core::BotId>,
+    variant: Option<chess_core::Variant>,
+    time: crate::history::TimeFilter,
+    after: Option<String>,
+) -> StoreResult<crate::history::Page> {
+    match local_game_request(crate::ipc::Request::HistoryPage {
+        bot,
+        variant,
+        time,
+        after,
+    })
+    .await?
+    {
+        crate::ipc::Response::HistoryPage(page) => Ok(page),
+        _ => Err(StorageError::Invalid),
+    }
+}
+
+pub async fn history_replay(id: String) -> StoreResult<Option<crate::history::Replay>> {
+    match local_game_request(crate::ipc::Request::HistoryReplay { id }).await? {
+        crate::ipc::Response::HistoryReplay(game) => Ok(game.map(|game| *game)),
+        _ => Err(StorageError::Invalid),
+    }
+}
+
+pub async fn tracked_rivals(
+    update: Option<(chess_core::BotId, bool)>,
+) -> StoreResult<Vec<chess_core::BotId>> {
+    use crate::{
+        Key,
+        ipc::Request,
+        records::{Data, Kind, Record, Setting},
+    };
+    let key = || Key::new(Kind::Setting, "rival_bots");
+    for _ in 0..3 {
+        let (revision, mut bots) = match local_game(Request::Read { key: key() }).await? {
+            None => (None, Vec::new()),
+            Some(Record {
+                revision,
+                data: Data::Setting(Setting::RivalBots(bots)),
+                ..
+            }) => (Some(revision), bots),
+            Some(_) => return Err(StorageError::Invalid),
+        };
+        let Some((id, selected)) = update else {
+            return Ok(bots);
+        };
+        match (bots.binary_search(&id), selected) {
+            (Ok(index), false) => {
+                bots.remove(index);
+            }
+            (Err(index), true) => bots.insert(index, id),
+            _ => return Ok(bots),
+        }
+        let record = Record {
+            id: key().id,
+            revision: revision.map_or(0, |revision| revision.saturating_add(1)),
+            data: Data::Setting(Setting::RivalBots(bots.clone())),
+        };
+        match local_game(Request::Persist {
+            expected_revision: revision,
+            record: Box::new(record),
+        })
+        .await
+        {
+            Err(StorageError::Conflict) => (),
+            result => return result.map(|_| bots),
+        }
+    }
+    Err(StorageError::Conflict)
+}
+
+pub async fn history_version() -> StoreResult<u64> {
+    match local_game_request(crate::ipc::Request::HistoryVersion {}).await? {
+        crate::ipc::Response::HistoryVersion(version) => Ok(version),
+        _ => Err(StorageError::Invalid),
+    }
+}
+
+pub async fn training_counts(
+    now: chess_core::trainer::UtcSeconds,
+) -> StoreResult<crate::history::TrainingCounts> {
+    match local_game_request(crate::ipc::Request::TrainingCounts { now }).await? {
+        crate::ipc::Response::TrainingCounts(counts) => Ok(counts),
         _ => Err(StorageError::Invalid),
     }
 }

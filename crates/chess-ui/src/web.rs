@@ -215,6 +215,7 @@ pub fn mount() {
             play,
             premove: false,
             save: None,
+            flip: None,
         };
         let facing = board::facing(chess_core::Color::White, settings);
         view! {

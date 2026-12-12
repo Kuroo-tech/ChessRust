@@ -4,3 +4,4 @@ locked = true
 
 [tools]
 wasm_bindgen = "0.2.130"
+wasm_opt = "version_131"
