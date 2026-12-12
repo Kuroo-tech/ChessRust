@@ -118,6 +118,7 @@ pub(crate) fn continues(active: &ActiveGame, previous: &ActiveGame) -> bool {
         && active.initial_fen == previous.initial_fen
         && active.indexed_start == previous.indexed_start
         && active.time_control == previous.time_control
+        && active.practice == previous.practice
         && (active.game_revision > previous.game_revision
             || (active.game_revision == previous.game_revision && active.moves == previous.moves))
         && active.moves.len().abs_diff(previous.moves.len()) <= 1

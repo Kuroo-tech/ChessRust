@@ -20,6 +20,9 @@ pub enum Request {
     Read {
         key: Key,
     },
+    ActiveGames {
+        after: Option<String>,
+    },
     Library {
         after: Option<String>,
         limit: usize,
@@ -69,6 +72,11 @@ pub async fn execute<B: Backend>(repository: &Repository<B>, payload: &str) -> R
             Response::PracticeProfiles(repository.practice_history(update, legacy).await?)
         }
         Request::Read { key } => Response::Record(repository.get(&key).await?.map(Box::new)),
+        Request::ActiveGames { after } => Response::Library(
+            repository
+                .page(crate::records::Kind::ActiveGame, after.as_deref(), 10)
+                .await?,
+        ),
         Request::Library { after, limit } => {
             Response::Library(repository.library(after.as_deref(), limit).await?)
         }

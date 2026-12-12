@@ -95,7 +95,12 @@ def history(browser, url):
     expect(page.locator("#simulated-replay")).to_be_visible()
     assert page.locator("#practice-game").get_attribute("data-game-id") == game_id
     assert page.get_by_role("button", name="Generate more AI games").count() == 0
-    page.locator("#cancel-opponent").click()
+    if page.locator("#local-save-status").count():
+        page.locator("#abort-game").click()
+        page.locator("#confirm-end-game").click()
+        expect(page.locator("#local-save-status")).to_have_text("Saved on this device")
+    else:
+        page.locator("#cancel-opponent").click()
     assert errors == [], errors
     context.close()
     print("Offline 20/4 paging, 16/8 variant filtering, canonical PGN, both replays, missing revision, direct reload, opponent navigation and practice preserved. Zero history requests.")
@@ -126,6 +131,8 @@ def corrupt(browser, url, manifest_hash):
     page.locator("#challenge-bot").click()
     expect(page.locator("#resign-practice")).to_be_enabled()
     page.locator("#resign-practice").click()
+    if page.locator("#local-save-status").count():
+        page.locator("#confirm-end-game").click()
     expect(page.locator("#personal-history")).to_contain_text("1 losses")
     assert len(hits) == 1
     context.close()

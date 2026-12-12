@@ -460,6 +460,45 @@ impl<B: Backend> Repository<B> {
         let mut writes = Writes::new();
         add_record(&mut writes, record)?;
         writes.insert(active_key.storage()?, None);
+        if let Some(practice) = active.practice
+            && game.outcome.result != chess_core::GameResult::Unfinished
+        {
+            use chess_core::universe::{OpponentProfiles, PracticeRecord};
+
+            let key = Key::new(Kind::Profile, "opponent-profiles-v1");
+            let existing = self.get(&key).await?;
+            let mut profile = match existing.as_ref().map(|row| &row.data) {
+                Some(Data::Profile(profile)) => profile.clone(),
+                _ => crate::records::Profile {
+                    id: key.id.clone(),
+                    display_name: String::new(),
+                    practice: None,
+                },
+            };
+            let mut projection = OpponentProfiles::from_practice_history(
+                profile.practice.take().unwrap_or_default(),
+            )
+            .map_err(|_| StorageError::Invalid)?;
+            projection
+                .append_record(PracticeRecord {
+                    opponent: practice.opponent,
+                    human: practice.human,
+                    game: game.clone(),
+                })
+                .map_err(|_| StorageError::Invalid)?;
+            profile.practice = Some(
+                projection
+                    .practice_history()
+                    .map_err(|_| StorageError::Invalid)?,
+            );
+            let record = Record {
+                id: key.id,
+                revision: existing.map_or(0, |row| row.revision.saturating_add(1)),
+                data: Data::Profile(profile),
+            };
+            record.validate(&self.trust)?;
+            add_record(&mut writes, &record)?;
+        }
         self.backend.commit(generation, writes).await
     }
 
@@ -613,6 +652,13 @@ impl<B: Backend> Repository<B> {
         }
         for entry in &state.encounters {
             let game = &entry.game;
+            if self
+                .get(&Key::new(crate::records::Kind::ActiveGame, &game.id))
+                .await?
+                .is_some()
+            {
+                return Err(StorageError::Conflict);
+            }
             let key = Key::new(crate::records::Kind::Game, &game.id);
             match self.get(&key).await? {
                 None => add_record(

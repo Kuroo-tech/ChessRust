@@ -236,7 +236,12 @@ def premove(page):
     expect_piece(page, "a2", "White Pawn", PRACTICE)
     expect(scope.locator(".moves li")).to_have_count(6)
     assert scope.get_by_role("button", name="Save study annotations").count() == 0
-    page.locator("#cancel-opponent").click()
+    if page.locator("#local-save-status").count():
+        page.locator("#resign-practice").click()
+        page.locator("#confirm-end-game").click()
+        expect(page.locator("#local-save-status")).to_have_text("Saved on this device")
+    else:
+        page.locator("#cancel-opponent").click()
     print("17-C production timed AI practice queued a mouse move, then played it once after the worker reply")
 
 

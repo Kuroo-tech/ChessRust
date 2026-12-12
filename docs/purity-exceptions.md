@@ -56,3 +56,14 @@ nodes. The browser implements CSS animation, focus and media queries. The
 shared Repository persists only enumerated visual preferences and flags in
 IndexedDB or redb through the existing native bridge. The transition example and Python browser harness are
 development inputs and stay outside the Trunk bundle.
+
+### Task 18 offline arena
+
+Rust owns the local game session, score and clock commands, worker identity
+and deadline checks, recovery and Repository retries. Browser Web Locks
+coordinate tabs over a single game ID. Repository revisions still decide
+commits, including where Web Locks are unavailable. Web Audio runs a short
+oscillator envelope selected from committed Rust events. AudioContext creation
+starts in a user gesture. Vibration is opt-in and uses the browser's platform
+API when present. These APIs add no remote host, asset, native permission or
+runtime dependency. The Chromium instrumentation remains development-only.

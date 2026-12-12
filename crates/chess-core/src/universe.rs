@@ -400,7 +400,7 @@ impl PracticeOpponent {
             && self.evaluator_version.len() <= 80
     }
 
-    fn valid(&self, game: GameId) -> bool {
+    pub(crate) fn valid(&self, game: GameId) -> bool {
         // The shipped v1 revision remains resolvable even when a future roster is introduced.
         self.roster_version == ROSTER_VERSION
             && BotProfile::by_id(self.id)

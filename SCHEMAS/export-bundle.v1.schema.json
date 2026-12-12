@@ -1000,6 +1000,20 @@
             }
           ]
         },
+        "practice": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "opponent": {"$ref": "#/$defs/practice_pin"},
+                "human": {"enum": ["White", "Black"]}
+              },
+              "required": ["opponent", "human"],
+              "additionalProperties": false
+            },
+            {"type": "null"}
+          ]
+        },
         "game_revision": {
           "type": "integer",
           "minimum": 0,

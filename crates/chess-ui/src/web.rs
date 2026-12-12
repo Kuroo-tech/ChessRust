@@ -27,6 +27,7 @@ pub fn mount() {
         });
         let arena_active = RwSignal::new(false);
         let opponent_decision = RwSignal::new(None);
+        let worker_failure = RwSignal::new(0_u64);
         let handle = clock.and_then(|clock| {
             Client::mount(clock, move |event| match event {
                 Notice::Ready(ms) => {
@@ -42,6 +43,9 @@ pub fn mount() {
                     ));
                 }
                 Notice::Finished(priority, search) => {
+                    if arena_active.get_untracked() {
+                        return;
+                    }
                     status.set(format!("{} complete", label(priority)));
                     result.set(
                         search
@@ -67,6 +71,7 @@ pub fn mount() {
                     result.set(String::new());
                 }
                 Notice::Failed(reason) => {
+                    worker_failure.update(|count| *count += 1);
                     status.set(reason.into());
                     result.set(String::new());
                 }
@@ -229,7 +234,7 @@ pub fn mount() {
                 </div>
             </header>
             <main>
-                {crate::opponents::view(arena_worker, arena_active, opponent_decision)}
+                {crate::opponents::view(arena_worker, arena_active, opponent_decision, worker_failure)}
                 <section id="analysis" aria-labelledby="analysis-title">
                 <h2 id="analysis-title">"Position analysis"</h2>
                 <div class="workspace">
