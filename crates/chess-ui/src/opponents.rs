@@ -98,6 +98,11 @@ impl Arena {
         } else {
             format!("/opponents/{slug}")
         };
+        if window().location().pathname().ok().as_deref() == Some(path.as_str())
+            && window().location().hash().is_ok_and(|hash| hash.is_empty())
+        {
+            return;
+        }
         let _ = window()
             .history()
             .and_then(|history| history.push_state_with_url(&JsValue::NULL, "", Some(&path)));
@@ -750,21 +755,31 @@ impl Arena {
         }
     }
 
-    fn favorite(self, id: BotId) {
+    fn mark_opponent(self, id: BotId, rival: bool) {
         if self.favorite_writing.get_untracked() {
             return;
         }
         let selected = self.profiles.with_untracked(|p| {
-            p.as_ref()
-                .map(|profiles| !profiles.favorites().contains(&id))
+            p.as_ref().map(|profiles| {
+                let selected = if rival {
+                    profiles.marked_rivals()
+                } else {
+                    profiles.favorites()
+                };
+                !selected.contains(&id)
+            })
         });
         if let Some(selected) = selected {
             self.favorite_writing.set(true);
             spawn_local(async move {
-                let update = ProfileUpdate::Favorite { bot: id, selected };
+                let update = if rival {
+                    ProfileUpdate::Rival { bot: id, selected }
+                } else {
+                    ProfileUpdate::Favorite { bot: id, selected }
+                };
                 match chess_store::web::profiles(Some(update)).await {
                     Ok(profiles) => self.profiles.set(Some(profiles)),
-                    Err(_) => self.message.set("Could not save favorite"),
+                    Err(_) => self.message.set("Could not save opponent preference"),
                 }
                 self.favorite_writing.set(false);
             });
@@ -967,9 +982,12 @@ pub fn view(
             <details id="game-audio"><summary>"Game audio and vibration"</summary>{arena.audio.controls()}</details>
             {move || match arena.route.get() {
                 "" => view! {
+                    <h3>"Bot Universe"</h3>
                     <ul id="bot-roster">
                         {ROSTER.iter().skip(page.get() * PAGE_SIZE).take(PAGE_SIZE).map(|bot| view! {
-                            <li><button on:click=move |_| arena.open(bot.slug)>{bot.handle}</button></li>
+                            <li><button on:click=move |_| arena.open(bot.slug)>
+                                <img src=avatar(bot) alt="" width="36" height="36"/>{bot.handle}
+                            </button></li>
                         }).collect_view()}
                     </ul>
                     <button disabled=move || page.get() == 0 on:click=move |_| page.update(|p| *p -= 1)>"Previous opponents"</button>
@@ -983,6 +1001,15 @@ pub fn view(
                             }).collect_view()}</ul>
                         })
                     })}
+                    {move || arena.profiles.with(|profiles| {
+                        let Some(profiles) = profiles else { return ().into_any(); };
+                        view! {
+                            <div class="universe-saved">
+                                {saved_opponents(arena, "Favorites", profiles.favorites())}
+                                {saved_opponents(arena, "Marked rivals", profiles.marked_rivals())}
+                            </div>
+                        }.into_any()
+                    })}
                 }.into_any(),
                 slug => view! {
                     <button on:click=move |_| arena.open("")>"All opponents"</button>
@@ -992,9 +1019,20 @@ pub fn view(
                     )}
                 }.into_any(),
             }}
-            {crate::history::view(arena.route, move |slug| arena.open(slug))}
+            {crate::history::view(arena.route, arena.profiles, move |slug| arena.open(slug))}
         </section>
     }
+}
+
+fn saved_opponents(arena: Arena, label: &'static str, ids: &BTreeSet<BotId>) -> impl IntoView {
+    (!ids.is_empty()).then(|| {
+        view! {
+            <h4>{label}</h4>
+            <ul>{ids.iter().copied().filter_map(BotProfile::by_id).map(|bot| view! {
+                <li><button on:click=move |_| arena.open(bot.slug)>{bot.handle}</button></li>
+            }).collect_view()}</ul>
+        }
+    })
 }
 
 pub(crate) fn avatar(bot: &BotProfile) -> String {
@@ -1008,18 +1046,35 @@ fn profile(arena: Arena, bot: &'static BotProfile) -> impl IntoView {
         <article id="bot-profile">
             <img src=avatar(bot) alt="" width="88" height="88"/>
             <h3>{bot.handle}</h3>
-            <p>"Fictional AI · Practice difficulty "{bot.difficulty()}</p>
+            <p>"Fictional AI · Estimated practice difficulty "{bot.difficulty()}</p>
+            <p>{if RealtimePreset::ALL.into_iter().any(|time| {
+                [Variant::Standard, Variant::Chess960].into_iter().any(|variant| bot.qualified_anchor(variant, time).is_some())
+            }) { "Qualified anchor for supported ranked configurations" } else { "No qualified ranked anchor" }}</p>
             <p>{bot.style.label()}" · "{bot.description}</p>
             <p>"Configured repertoire: "{bot.repertoire}</p>
             <p>"Standard and Chess960 · Untimed, Bullet, Blitz and Rapid"</p>
+            <p id="profile-corpus-totals">{crate::history::corpus_totals(bot.id)}</p>
             <button id="challenge-bot" disabled=move || !arena.ready_for_game()
-                on:click=move |_| arena.request(StartChoice::Challenge(bot.id))>"Challenge AI"</button>
+                on:click=move |_| {
+                    arena.request(StartChoice::Challenge(bot.id));
+                    if let Some(heading) = document().get_element_by_id("opponents-heading") {
+                        heading.scroll_into_view();
+                    }
+                }>"Challenge AI"</button>
             <button id="favorite-bot" disabled=move || arena.favorite_writing.get() || arena.profiles.with(Option::is_none)
-                on:click=move |_| arena.favorite(bot.id)>
+                on:click=move |_| arena.mark_opponent(bot.id, false)>
                 {move || arena.profiles.with(|profiles| {
                     if profiles.as_ref().is_some_and(|p| p.favorites().contains(&bot.id)) {
                         "Remove favorite"
                     } else { "Add favorite" }
+                })}
+            </button>
+            <button id="rival-bot" disabled=move || arena.favorite_writing.get() || arena.profiles.with(Option::is_none)
+                on:click=move |_| arena.mark_opponent(bot.id, true)>
+                {move || arena.profiles.with(|profiles| {
+                    if profiles.as_ref().is_some_and(|p| p.marked_rivals().contains(&bot.id)) {
+                        "Unmark rival"
+                    } else { "Mark rival" }
                 })}
             </button>
             <p id="personal-history">{move || arena.profiles.with(|profiles| {

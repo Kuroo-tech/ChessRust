@@ -495,6 +495,32 @@ mod suite {
         );
         let (_, bot_receipt) = attested_record(bot_dto.clone(), bot_history, false);
         repo.cache_receipt(&bot_game, &bot_receipt).await.unwrap();
+        let ranked = repo.ranked_history("white", None).await.unwrap();
+        assert_eq!(ranked.games.len(), 2);
+        assert!(ranked.games.iter().all(|game| {
+            game.color == Color::White && game.result == chess_core::GameResult::Win(Color::White)
+        }));
+        assert!(
+            ranked
+                .games
+                .iter()
+                .any(|game| game.opponent_bot_id.as_deref() == Some("test-bot"))
+        );
+        assert_eq!(
+            repo.ranked_history("black", None)
+                .await
+                .unwrap()
+                .games
+                .len(),
+            1
+        );
+        assert!(
+            repo.ranked_history("test-bot", None)
+                .await
+                .unwrap()
+                .games
+                .is_empty()
+        );
 
         let incoming = ExportBundle::build(&initial, "rich", DATE, 2).unwrap();
         let preview = repo.preview_import(&incoming).await.unwrap();
@@ -645,6 +671,7 @@ mod suite {
         )
         .unwrap();
         let migrated = chess_core::universe::PracticeHistory {
+            rivals: Vec::new(),
             favorites: vec![bot],
             encounters: vec![record],
         };

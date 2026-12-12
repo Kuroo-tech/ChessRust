@@ -632,6 +632,9 @@ impl<B: Backend> Repository<B> {
         )
         .map_err(|_| StorageError::Invalid)?;
         match change {
+            Some(crate::PracticeUpdate::Rival { bot, selected }) => projection
+                .set_rival(bot, selected)
+                .map_err(|_| StorageError::Invalid)?,
             Some(crate::PracticeUpdate::Favorite { bot, selected }) => projection
                 .set_favorite(bot, selected)
                 .map_err(|_| StorageError::Invalid)?,

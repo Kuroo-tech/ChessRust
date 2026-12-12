@@ -462,7 +462,20 @@ pub struct PracticeRecord {
 #[serde(deny_unknown_fields)]
 pub struct PracticeHistory {
     pub favorites: Vec<BotId>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub rivals: Vec<BotId>,
     pub encounters: Vec<PracticeRecord>,
+}
+
+#[derive(Clone, Debug)]
+pub struct PracticeGameSummary {
+    pub id: GameId,
+    pub bot: BotId,
+    pub human: Color,
+    pub variant: Variant,
+    pub time: Option<crate::TimeControl>,
+    pub result: GameResult,
+    pub first_move: Option<String>,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -470,11 +483,15 @@ pub struct PracticeHistory {
 pub struct OpponentProfiles {
     version: u16,
     favorites: BTreeSet<BotId>,
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    marked_rivals: BTreeSet<BotId>,
     encounters: Vec<Encounter>,
     #[serde(skip)]
     indexes: BTreeMap<BotId, Rival>,
     #[serde(skip)]
     game_ids: BTreeMap<GameId, usize>,
+    #[serde(skip)]
+    games: Vec<PracticeGameSummary>,
 }
 
 impl Default for OpponentProfiles {
@@ -482,18 +499,21 @@ impl Default for OpponentProfiles {
         Self {
             version: PROFILE_VERSION,
             favorites: BTreeSet::new(),
+            marked_rivals: BTreeSet::new(),
             encounters: Vec::new(),
             indexes: BTreeMap::new(),
             game_ids: BTreeMap::new(),
+            games: Vec::new(),
         }
     }
 }
 
-#[derive(Clone, Copy, Debug, Default)]
+#[derive(Debug, Default)]
 struct Rival {
     standard: HeadToHead,
     chess960: HeadToHead,
     last: usize,
+    games: Vec<usize>,
 }
 
 impl OpponentProfiles {
@@ -506,6 +526,7 @@ impl OpponentProfiles {
             || profiles
                 .favorites
                 .iter()
+                .chain(&profiles.marked_rivals)
                 .any(|&id| BotProfile::by_id(id).is_none())
         {
             return Err(ProfileError::Invalid);
@@ -517,6 +538,7 @@ impl OpponentProfiles {
                 return Err(ProfileError::Invalid);
             }
             Self::index(&mut profiles.indexes, game, &record, index);
+            profiles.games.push(game.summary(&record));
         }
         Ok(profiles)
     }
@@ -541,6 +563,39 @@ impl OpponentProfiles {
 
     pub fn favorites(&self) -> &BTreeSet<BotId> {
         &self.favorites
+    }
+
+    pub fn set_rival(&mut self, id: BotId, selected: bool) -> Result<(), ProfileError> {
+        BotProfile::by_id(id).ok_or(ProfileError::Invalid)?;
+        if selected {
+            self.marked_rivals.insert(id);
+        } else {
+            self.marked_rivals.remove(&id);
+        }
+        Ok(())
+    }
+
+    pub fn marked_rivals(&self) -> &BTreeSet<BotId> {
+        &self.marked_rivals
+    }
+
+    pub fn games(
+        &self,
+        bot: Option<BotId>,
+    ) -> impl DoubleEndedIterator<Item = &PracticeGameSummary> {
+        let indexes = bot.map(|id| {
+            self.indexes
+                .get(&id)
+                .map_or(&[][..], |rival| rival.games.as_slice())
+        });
+        let len = indexes.map_or(self.games.len(), <[_]>::len);
+        (0..len).map(move |index| &self.games[indexes.map_or(index, |rows| rows[index])])
+    }
+
+    pub fn game(&self, id: GameId) -> Option<(PracticeGameSummary, RecordedGame)> {
+        let index = *self.game_ids.get(&id)?;
+        let record = RecordedGame::from_json(self.encounters[index].record_json.as_bytes()).ok()?;
+        Some((self.games[index].clone(), record))
     }
 
     pub fn head_to_head(&self, id: BotId, variant: Variant) -> HeadToHead {
@@ -636,6 +691,7 @@ impl OpponentProfiles {
         let index = self.encounters.len();
         Self::index(&mut self.indexes, &encounter, &record, index);
         self.game_ids.insert(record.id(), index);
+        self.games.push(encounter.summary(&record));
         self.encounters.push(encounter);
         Ok(())
     }
@@ -656,6 +712,7 @@ impl OpponentProfiles {
             .collect::<Result<_, _>>()?;
         Ok(PracticeHistory {
             favorites: self.favorites.iter().copied().collect(),
+            rivals: self.marked_rivals.iter().copied().collect(),
             encounters,
         })
     }
@@ -664,6 +721,12 @@ impl OpponentProfiles {
         let mut profiles = Self::default();
         for bot in history.favorites {
             profiles.set_favorite(bot, true)?;
+        }
+        for bot in history.rivals {
+            if profiles.marked_rivals.contains(&bot) {
+                return Err(ProfileError::Invalid);
+            }
+            profiles.set_rival(bot, true)?;
         }
         for encounter in history.encounters {
             profiles.append_record(encounter)?;
@@ -679,6 +742,7 @@ impl OpponentProfiles {
     ) {
         let rival = indexes.entry(encounter.opponent.id()).or_default();
         rival.last = index;
+        rival.games.push(index);
         let totals = match record.dto().variant {
             Variant::Standard => &mut rival.standard,
             Variant::Chess960 => &mut rival.chess960,
@@ -693,6 +757,19 @@ impl OpponentProfiles {
 }
 
 impl Encounter {
+    fn summary(&self, record: &RecordedGame) -> PracticeGameSummary {
+        let data = record.dto();
+        PracticeGameSummary {
+            id: record.id(),
+            bot: self.opponent.id(),
+            human: self.human(),
+            variant: data.variant,
+            time: data.time_control,
+            result: data.outcome.result,
+            first_move: data.moves.first().map(|step| step.uci.clone()),
+        }
+    }
+
     fn human(&self) -> Color {
         match self.human {
             Side::White => Color::White,

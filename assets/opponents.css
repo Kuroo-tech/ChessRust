@@ -425,3 +425,13 @@ main:has(#practice-game.zen) > :not(#opponents),
 #game-audio { margin-block: var(--s3); }
 #game-audio label { margin-inline-end: var(--s3); }
 .recovery-games:empty { display: none; }
+.history-filters, .game-participants, .universe-saved, .replay-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  align-items: center;
+}
+#bot-roster button { display: inline-flex; align-items: center; gap: var(--s2); }
+#bot-roster img { flex: none; border-radius: 50%; }
+#personal-games li, #simulated-games li { margin-block: var(--s2); }
+#personal-games button, #simulated-games button { margin-inline-end: var(--s1); }

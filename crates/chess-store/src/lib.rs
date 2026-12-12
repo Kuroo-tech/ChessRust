@@ -10,6 +10,10 @@ use chess_core::{BotId, ChessGame, Color, universe::PracticeOpponent};
 
 /// Shared atomic profile update. The adapters perform read/apply/write in one transaction.
 pub enum ProfileUpdate<'a> {
+    Rival {
+        bot: BotId,
+        selected: bool,
+    },
     Favorite {
         bot: BotId,
         selected: bool,
@@ -28,6 +32,7 @@ impl ProfileUpdate<'_> {
         state: &mut chess_core::universe::OpponentProfiles,
     ) -> Result<(), chess_core::universe::ProfileError> {
         match self {
+            Self::Rival { bot, selected } => state.set_rival(bot, selected),
             Self::Favorite { bot, selected } => state.set_favorite(bot, selected),
             Self::Completed {
                 game,
@@ -40,10 +45,12 @@ impl ProfileUpdate<'_> {
 
 pub mod backup;
 pub mod ipc;
+mod personal;
 pub mod receipt;
 pub mod records;
 mod repository;
 
+pub use personal::{RankedGame, RankedPage};
 pub use repository::{
     Capability, Key, Memory, Page, Recovery, Repository, SaveState, Snapshot, StorageError,
 };
@@ -54,6 +61,10 @@ pub use repository::Backend;
 #[derive(serde::Serialize, serde::Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 pub enum PracticeUpdate {
+    Rival {
+        bot: BotId,
+        selected: bool,
+    },
     Favorite {
         bot: BotId,
         selected: bool,
@@ -69,6 +80,7 @@ impl TryFrom<ProfileUpdate<'_>> for PracticeUpdate {
     fn try_from(update: ProfileUpdate<'_>) -> Result<Self, Self::Error> {
         use chess_core::universe::OpponentProfiles;
         Ok(match update {
+            ProfileUpdate::Rival { bot, selected } => Self::Rival { bot, selected },
             ProfileUpdate::Favorite { bot, selected } => Self::Favorite { bot, selected },
             ProfileUpdate::Completed {
                 game,

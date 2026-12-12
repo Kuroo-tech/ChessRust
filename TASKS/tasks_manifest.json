@@ -507,7 +507,8 @@
         "CONTRACTS/09-universe-study.md"
       ],
       "schemas": [
-        "SCHEMAS/task-result.v1.schema.json"
+        "SCHEMAS/task-result.v1.schema.json",
+        "SCHEMAS/export-bundle.v1.schema.json"
       ],
       "acceptance_ids": [
         "19-A",

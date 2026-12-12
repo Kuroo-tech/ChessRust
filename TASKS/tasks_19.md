@@ -16,6 +16,7 @@ Canonical contracts:
 
 Structural schemas (Rust semantic validation still mandatory):
 - [task-result.v1.schema.json](../SCHEMAS/task-result.v1.schema.json)
+- [export-bundle.v1.schema.json](../SCHEMAS/export-bundle.v1.schema.json)
 
 ## 2. Implementation checklist
 - Profile route stable BotId, avatar/AI label, qualified anchor or estimated difficulty, actual W/D/L with denominators, favorite/rival/head-to-head, repertoire config vs observed, personal and simulated corpus labels. One user Elo cached read-only, no fabricated league score.
