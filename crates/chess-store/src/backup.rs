@@ -448,6 +448,10 @@ pub struct Preview {
 }
 
 impl Preview {
+    pub(crate) fn generation(&self) -> u64 {
+        self.before.generation
+    }
+
     pub fn conflicts(&self) -> &[Key] {
         &self.conflicts
     }
@@ -464,7 +468,7 @@ impl<B: Backend> Repository<B> {
         self.preview_records(bundle.decode()?).await
     }
 
-    async fn preview_records(&self, incoming: Vec<Record>) -> Result<Preview> {
+    pub(crate) async fn preview_records(&self, incoming: Vec<Record>) -> Result<Preview> {
         let before = self.snapshot().await?;
         for record in &incoming {
             record.validate(self.trust())?;

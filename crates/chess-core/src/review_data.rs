@@ -504,3 +504,43 @@ impl LineEvidence {
                 .is_ok()
     }
 }
+/// One bounded slice of a post-game review, carried separately from live search frames.
+pub mod browser_job {
+    use super::{Checkpoint, Profile};
+    use crate::GameRecordDto;
+    use serde::{Deserialize, Serialize};
+
+    pub const PREFIX: &str = "post-game-review/1:";
+    pub const MAX_BYTES: usize = 16 * 1024 * 1024;
+
+    #[derive(Serialize, Deserialize)]
+    #[serde(deny_unknown_fields)]
+    pub struct Request {
+        pub sequence: u64,
+        pub game: GameRecordDto,
+        pub profile: Profile,
+        pub checkpoint: Option<Checkpoint>,
+    }
+
+    #[derive(Serialize, Deserialize)]
+    #[serde(deny_unknown_fields)]
+    pub struct Reply {
+        pub sequence: u64,
+        pub checkpoint: Option<Checkpoint>,
+    }
+
+    pub fn encode(value: &impl Serialize) -> Option<String> {
+        let mut frame = PREFIX.as_bytes().to_vec();
+        serde_json::to_writer(&mut frame, value).ok()?;
+        (frame.len() <= MAX_BYTES)
+            .then(|| String::from_utf8(frame).ok())
+            .flatten()
+    }
+
+    pub fn decode<T: serde::de::DeserializeOwned>(value: &str) -> Option<T> {
+        if value.len() > MAX_BYTES {
+            return None;
+        }
+        serde_json::from_str(value.strip_prefix(PREFIX)?).ok()
+    }
+}

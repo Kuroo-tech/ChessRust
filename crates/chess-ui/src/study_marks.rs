@@ -61,12 +61,7 @@ pub(crate) fn mount(
             return;
         };
         let mut notes = current.dto().notes.clone();
-        notes
-            .after
-            .retain(|note| !matches!(note, NodeNote::Comment(text) if text.starts_with(PREFIX)));
-        if !marks.is_empty() {
-            notes.after.push(NodeNote::Comment(write_marks(&marks)));
-        }
+        replace_marks(&mut notes.after, &marks);
         let Some(next) = revision.map_or(Some(0), |n| n.checked_add(1)) else {
             return;
         };
@@ -96,6 +91,17 @@ pub(crate) fn mount(
     (save, status.into())
 }
 
+pub(crate) fn replace_marks(notes: &mut Vec<NodeNote>, marks: &[Mark]) {
+    notes.retain(|note| !is_mark(note));
+    if !marks.is_empty() {
+        notes.push(NodeNote::Comment(write_marks(marks)));
+    }
+}
+
+pub(crate) fn is_mark(note: &NodeNote) -> bool {
+    matches!(note, NodeNote::Comment(text) if text.starts_with(PREFIX))
+}
+
 fn write_marks(marks: &[Mark]) -> String {
     use std::fmt::Write;
     let mut out = PREFIX.to_owned();
@@ -112,7 +118,7 @@ fn write_marks(marks: &[Mark]) -> String {
     out
 }
 
-fn read_marks(notes: &[NodeNote]) -> Vec<Mark> {
+pub(crate) fn read_marks(notes: &[NodeNote]) -> Vec<Mark> {
     notes
         .iter()
         .find_map(|note| {

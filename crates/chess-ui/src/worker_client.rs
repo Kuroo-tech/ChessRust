@@ -4,6 +4,7 @@ use std::{cell::RefCell, rc::Rc, time::Duration};
 
 use chess_core::{
     Position,
+    review_data::{self, browser_job},
     worker::{self, Body, Cancel, Identity, Message, Outcome, Profile, Progress, SearchResult},
 };
 use js_sys::JsString;
@@ -76,7 +77,10 @@ impl Drop for Link {
     }
 }
 
+type ReviewReply = Box<dyn FnOnce(Option<review_data::Checkpoint>)>;
+
 pub(crate) struct Client {
+    post_game: Option<(u64, u64, ReviewReply)>,
     clock: Performance,
     notify: Box<dyn Fn(Notice)>,
     link: Option<Link>,
@@ -90,6 +94,7 @@ pub(crate) struct Client {
 impl Client {
     pub fn mount(clock: Performance, notify: impl Fn(Notice) + 'static) -> Option<Handle> {
         let handle = Rc::new(RefCell::new(Self {
+            post_game: None,
             clock,
             notify: Box::new(notify),
             link: None,
@@ -181,6 +186,45 @@ impl Client {
         Self::advance(handle);
     }
 
+    pub fn review_ply(
+        handle: &Handle,
+        mut request: browser_job::Request,
+        callback: impl FnOnce(Option<review_data::Checkpoint>) + 'static,
+    ) -> bool {
+        Self::connect(handle);
+        let mut client = handle.borrow_mut();
+        let Some(link) = client
+            .link
+            .as_ref()
+            .filter(|link| link.stage == Stage::Ready)
+        else {
+            return false;
+        };
+        if client.post_game.is_some()
+            || client.active.is_some()
+            || client.generation == worker::SAFE_INTEGER
+        {
+            return false;
+        }
+        request.sequence = client.generation + 1;
+        let Some(frame) = browser_job::encode(&request) else {
+            return false;
+        };
+        if link
+            .worker
+            .post_message(&JsValue::from_str(&frame))
+            .is_err()
+        {
+            return false;
+        }
+        client.generation = request.sequence;
+        let deadline = client
+            .now()
+            .saturating_add(request.profile.limits().wall_ms + 10_000);
+        client.post_game = Some((request.sequence, deadline, Box::new(callback)));
+        true
+    }
+
     pub fn stop(handle: &Handle) {
         let had_active = {
             let mut client = handle.borrow_mut();
@@ -265,6 +309,9 @@ impl Client {
         self.active = None;
         self.play = None;
         self.review = None;
+        if let Some((_, _, callback)) = self.post_game.take() {
+            callback(None);
+        }
         (self.notify)(Notice::Failed(reason));
     }
 
@@ -272,12 +319,38 @@ impl Client {
         let Ok(value) = data.dyn_into::<JsString>() else {
             return;
         };
-        if value.length() as usize > worker::MESSAGE_BYTES {
+        if value.length() as usize > browser_job::MAX_BYTES {
             return;
         }
         let Some(text) = value.as_string() else {
             return;
         };
+        if let Some(reply) = browser_job::decode::<browser_job::Reply>(&text) {
+            let callback = {
+                let mut client = handle.borrow_mut();
+                if client
+                    .link
+                    .as_ref()
+                    .is_some_and(|link| link.serial == serial)
+                    && client
+                        .post_game
+                        .as_ref()
+                        .is_some_and(|(sequence, _, _)| *sequence == reply.sequence)
+                {
+                    client.post_game.take().map(|(_, _, callback)| callback)
+                } else {
+                    None
+                }
+            };
+            if let Some(callback) = callback {
+                callback(reply.checkpoint);
+                Self::advance(handle);
+            }
+            return;
+        }
+        if text.len() > worker::MESSAGE_BYTES {
+            return;
+        }
         {
             let mut client = handle.borrow_mut();
             let Some(link) = client.link.as_mut().filter(|link| link.serial == serial) else {
@@ -404,6 +477,21 @@ impl Client {
     }
 
     fn tick(handle: &Handle) {
+        let timeout = {
+            let mut client = handle.borrow_mut();
+            if client
+                .post_game
+                .as_ref()
+                .is_some_and(|(_, deadline, _)| client.now() >= *deadline)
+            {
+                client.post_game.take().map(|(_, _, callback)| callback)
+            } else {
+                None
+            }
+        };
+        if let Some(callback) = timeout {
+            callback(None);
+        }
         {
             let mut client = handle.borrow_mut();
             if client.link.as_ref().is_some_and(|link| {

@@ -20,4 +20,4 @@ chess-store = { workspace = true, optional = true }
 js-sys = { version = "0.3", optional = true }
 leptos = { version = "=0.8.23", default-features = false, features = ["csr"], optional = true }
 wasm-bindgen = { workspace = true, optional = true }
-web-sys = { workspace = true, optional = true, features = ["AudioContext", "AudioDestinationNode", "AudioParam", "GainNode", "OscillatorNode", "OscillatorType", "BeforeUnloadEvent", "Navigator", "Crypto", "History", "HtmlDivElement", "Location", "Event", "MessageEvent", "Performance", "PointerEvent", "DomRect", "Window", "Worker", "WorkerOptions", "WorkerType"] }
+web-sys = { workspace = true, optional = true, features = ["Blob", "BlobPropertyBag", "File", "FileList", "HtmlAnchorElement", "Url", "AudioContext", "AudioDestinationNode", "AudioParam", "GainNode", "OscillatorNode", "OscillatorType", "BeforeUnloadEvent", "Navigator", "Crypto", "History", "HtmlDivElement", "Location", "Event", "MessageEvent", "Performance", "PointerEvent", "DomRect", "Window", "Worker", "WorkerOptions", "WorkerType"] }

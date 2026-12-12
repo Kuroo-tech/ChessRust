@@ -1,0 +1,445 @@
+use chess_core::{AnalysisTree, Color, Move, NodeId, NodeNote, RecordedGame, Revision};
+use chess_store::records::{Data, Record};
+use chess_ui::interaction::{
+    BoardInteraction, ContextKey, Ink, Mark, Mode, MoveRequest, move_squares,
+};
+use leptos::{prelude::*, task::spawn_local};
+
+use crate::{
+    board::{self, Access, Controls, Frame},
+    settings::Settings,
+    study_marks,
+};
+
+type PrincipalVariation = Signal<Option<Vec<Move>>>;
+
+type ReviewArrows = Signal<Vec<(Move, Ink)>>;
+
+#[derive(Clone, Copy)]
+struct Study {
+    game: StoredValue<RecordedGame>,
+    tree: RwSignal<Option<AnalysisTree>>,
+    revision: StoredValue<Option<u64>>,
+    undo: StoredValue<Option<AnalysisTree>>,
+    pending: RwSignal<bool>,
+    status: RwSignal<&'static str>,
+    node: RwSignal<NodeId>,
+}
+
+impl Study {
+    fn id(self) -> String {
+        self.game
+            .with_value(|game| format!("marks-{}", game.dto().id))
+    }
+
+    fn load(self) {
+        self.pending.set(true);
+        spawn_local(async move {
+            let saved = chess_store::web::load_study_tree(&self.id()).await;
+            if self.tree.is_disposed() {
+                return;
+            }
+            self.pending.set(false);
+            let loaded = self.game.with_value(|game| match saved {
+                Ok(Some(Record {
+                    data: Data::AnalysisTree(tree),
+                    revision,
+                    ..
+                })) => AnalysisTree::from_dto(game, tree)
+                    .ok()
+                    .map(|tree| (Some(revision), tree)),
+                Ok(None) => AnalysisTree::from_record(game)
+                    .ok()
+                    .map(|tree| (None, tree)),
+                _ => None,
+            });
+            if let Some((revision, tree)) = loaded {
+                self.node.set(tree.cursor());
+                self.revision.set_value(revision);
+                self.tree.set(Some(tree));
+                self.status.set("Study ready");
+            } else {
+                self.status.set("Study could not be opened");
+            }
+        });
+    }
+
+    fn edit(self, edit: impl FnOnce(&mut AnalysisTree) -> Result<(), chess_core::TreeError>) {
+        if self.pending.get_untracked() {
+            return;
+        }
+        let Some(mut tree) = self.tree.get_untracked() else {
+            return;
+        };
+        if tree
+            .select(self.node.get_untracked())
+            .and_then(|()| edit(&mut tree))
+            .is_err()
+        {
+            self.status
+                .set("This change could not be applied. The archived mainline is protected.");
+            return;
+        }
+        self.commit(tree, true);
+    }
+
+    fn commit(self, tree: AnalysisTree, keep_undo: bool) {
+        if self.pending.get_untracked() {
+            return;
+        }
+        let id = self.id();
+        let game = self.game.with_value(|game| game.dto().clone());
+        let expected = self.revision.get_value();
+        let revision = expected.map_or(0, |revision| revision + 1);
+        let record = Record {
+            id,
+            revision,
+            data: Data::AnalysisTree(tree.to_dto()),
+        };
+        self.pending.set(true);
+        self.status.set("Saving study");
+        spawn_local(async move {
+            let result = chess_store::web::save_study_tree(&game, record, expected).await;
+            if self.tree.is_disposed() {
+                return;
+            }
+            self.pending.set(false);
+            if result.is_ok() {
+                self.undo.set_value(if keep_undo {
+                    self.tree.get_untracked()
+                } else {
+                    None
+                });
+                self.revision.set_value(Some(revision));
+                self.node.set(tree.cursor());
+                self.tree.set(Some(tree));
+                self.status.set("Study saved");
+            } else {
+                self.status
+                    .set("Study save failed. Reload before retrying.");
+            }
+        });
+    }
+}
+
+fn mainline(game: &RecordedGame, tree: &AnalysisTree) -> Vec<NodeId> {
+    let mut line = vec![tree.root()];
+    for mv in &game.dto().moves {
+        let Some(id) = line
+            .last()
+            .and_then(|id| tree.node(*id).ok())
+            .and_then(|node| {
+                node.dto().children.iter().copied().find(|id| {
+                    tree.node(*id)
+                        .is_ok_and(|child| child.dto().uci.as_ref() == Some(&mv.uci))
+                })
+            })
+        else {
+            break;
+        };
+        line.push(id);
+    }
+    line
+}
+
+pub(crate) fn view(
+    game: StoredValue<RecordedGame>,
+    ply: RwSignal<usize>,
+    arrows: ReviewArrows,
+    variation: PrincipalVariation,
+) -> impl IntoView {
+    let study = Study {
+        game,
+        tree: RwSignal::new(None),
+        revision: StoredValue::new(None),
+        undo: StoredValue::new(None),
+        pending: RwSignal::new(false),
+        status: RwSignal::new("Opening study"),
+        node: RwSignal::new(NodeId(0)),
+    };
+    study.load();
+    let reviewing = RwSignal::new(false);
+    let preview_step = RwSignal::new(0_usize);
+    let line = Memo::new(move |_| {
+        study.tree.with(|tree| {
+            tree.as_ref().map_or_else(Vec::new, |tree| {
+                game.with_value(|game| mainline(game, tree))
+            })
+        })
+    });
+    let current = Memo::new(move |_| {
+        if reviewing.get() {
+            line.with(|line| {
+                line.get(ply.get().saturating_sub(1))
+                    .copied()
+                    .unwrap_or(NodeId(0))
+            })
+        } else {
+            study.node.get()
+        }
+    });
+    let frame = Signal::derive(move || {
+        study.tree.with(|tree| {
+            Some(Frame {
+                position: {
+                    let mut position = tree.as_ref()?.node(current.get()).ok()?.position().clone();
+                    if reviewing.get() && preview_step.get() > 0 {
+                        for mv in variation.get()?.into_iter().take(preview_step.get()) {
+                            position = position.after(mv).ok()?;
+                        }
+                    }
+                    position
+                },
+                transition: None,
+                inspect_targets: !reviewing.get(),
+            })
+        })
+    });
+    let interaction = RwSignal::new(BoardInteraction::default());
+    let comment = RwSignal::new(String::new());
+    let delete = RwSignal::new(false);
+    let position_version = RwSignal::new(0_u64);
+    Effect::new(move |_| {
+        let id = current.get();
+        let notes = study.tree.with(|tree| {
+            tree.as_ref()?
+                .node(id)
+                .ok()
+                .map(|node| node.dto().notes.clone())
+        });
+        position_version.update(|n| *n += 1);
+        interaction.update(|input| {
+            input.cancel_gesture();
+            input.replace_marks(
+                notes
+                    .as_ref()
+                    .map_or_else(Vec::new, |notes| study_marks::read_marks(&notes.after)),
+            );
+        });
+        comment.set(
+            notes
+                .and_then(|notes| {
+                    notes.after.into_iter().find_map(|note| {
+                        if study_marks::is_mark(&note) {
+                            return None;
+                        }
+                        match note {
+                            NodeNote::Comment(text) => Some(text),
+                            _ => None,
+                        }
+                    })
+                })
+                .unwrap_or_default(),
+        );
+        delete.set(false);
+    });
+    Effect::new(move |previous: Option<usize>| {
+        let current = ply.get();
+        if previous.is_some() {
+            preview_step.set(0);
+            reviewing.set(current != 0);
+        }
+        current
+    });
+    let access = Signal::derive(move || {
+        let position = frame.get()?.position;
+        Some(Access {
+            key: ContextKey {
+                game: game.with_value(RecordedGame::id),
+                revision: Revision(position_version.get()),
+                variant: position.variant(),
+            },
+            mode: if reviewing.get() {
+                Mode::Inspect
+            } else {
+                Mode::Analysis
+            },
+            available: !study.pending.get(),
+        })
+    });
+    let play = Callback::new(move |request: MoveRequest| {
+        if !reviewing.get_untracked()
+            && access
+                .get_untracked()
+                .is_some_and(|current| current.key == request.key && current.available)
+        {
+            study.edit(|tree| tree.add_move(request.mv).map(|_| ()));
+        }
+    });
+    let save = Callback::new(move |marks: Vec<Mark>| {
+        if reviewing.get_untracked() {
+            return;
+        }
+        study.edit(|tree| {
+            let id = tree.cursor();
+            let mut notes = tree.node(id)?.dto().notes.clone();
+            study_marks::replace_marks(&mut notes.after, &marks);
+            tree.set_notes(id, notes)
+        });
+    });
+    let suggestions = Signal::derive(move || {
+        if !reviewing.get() || preview_step.get() > 0 {
+            return Vec::new();
+        }
+        frame.with(|frame| {
+            frame.as_ref().map_or_else(Vec::new, |frame| {
+                arrows
+                    .get()
+                    .into_iter()
+                    .filter_map(|(mv, ink)| {
+                        let (from, to) = move_squares(&frame.position, mv)?;
+                        Some(Mark { from, to, ink })
+                    })
+                    .collect()
+            })
+        })
+    });
+    let select = move |node| {
+        reviewing.set(false);
+        preview_step.set(0);
+        study.node.set(node);
+    };
+    let review_ply = move |index| {
+        reviewing.set(index != 0);
+        ply.set(index);
+        if index == 0 {
+            select(NodeId(0));
+        }
+    };
+    let settings = expect_context::<Settings>();
+    let edit_branch = move |_| {
+        let index = ply.get_untracked();
+        if let Some(id) = line.with_untracked(|line| line.get(index.saturating_sub(1)).copied()) {
+            select(id);
+        }
+    };
+    view! {
+        <div id="study-tree" class="board-column">
+            {board::interactive_board(frame, board::facing(Color::White, settings),
+                Controls { access, interaction, play, premove: false, save: Some(save), suggestions: Some(suggestions) })}
+            <div class="actions">
+                {board::flip_button(settings)}
+                <button on:click=move |_| review_ply(0)>"Start"</button>
+                <button on:click=move |_| review_ply(ply.get_untracked().saturating_sub(1))
+                    disabled=move || ply.get() == 0>"Previous ply"</button>
+                <button on:click=move |_| review_ply(ply.get_untracked() + 1)
+                    disabled=move || { ply.get() + 1 >= line.with(Vec::len) }>"Next ply"</button>
+                <button disabled=move || line.with(Vec::is_empty)
+                    on:click=move |_| review_ply(line.with_untracked(Vec::len).saturating_sub(1))>"Final ply"</button>
+                <button disabled=move || !reviewing.get() on:click=edit_branch>"Explore from this position"</button>
+            </div>
+            <label>"Archived move "<select prop:value=move || ply.get().to_string()
+                on:change=move |event| {
+                    if let Ok(index) = event_target_value(&event).parse() { review_ply(index); }
+                }>
+                <option value="0">"Start"</option>
+                {move || study.tree.with(|tree| tree.as_ref().map(|tree| {
+                    line.get().into_iter().enumerate().skip(1).filter_map(|(index, id)| {
+                        let san = tree.node(id).ok()?.dto().san.as_ref()?;
+                        Some(view! { <option value=index.to_string()>{format!("{index}. {san}")}</option> })
+                    }).collect_view()
+                }))}
+            </select></label>
+            {move || reviewing.get().then(|| variation.get()).flatten().map(|moves| {
+                let len = moves.len();
+                view! {
+                    <div class="actions" aria-label="Best line replay">
+                        <button disabled=move || preview_step.get() == 0 on:click=move |_| {
+                            preview_step.update(|step| *step = step.saturating_sub(1));
+                        }>"Previous PV move"</button>
+                        <button disabled=move || preview_step.get() == len on:click=move |_| {
+                            preview_step.update(|step| *step = (*step + 1).min(len));
+                        }>"Next PV move"</button>
+                        <button disabled=study.pending on:click=move |_| {
+                            let Some(start) = line.with_untracked(|line| line.get(ply.get_untracked().saturating_sub(1)).copied())
+                            else { return };
+                            select(start);
+                            study.edit(|tree| {
+                                for &mv in &moves { tree.add_move(mv)?; }
+                                Ok(())
+                            });
+                        }>"Save best line as variation"</button>
+                    </div>
+                }
+            })}
+            <h4>"Variation tree"</h4>
+            <p role="status" id="study-status">{study.status}</p>
+            {move || study.tree.with(|tree| {
+                let tree = tree.as_ref()?;
+                let id = study.node.get();
+                let node = tree.node(id).ok()?;
+                let parent = node.dto().parent;
+                let children = node.dto().children.iter().copied().filter_map(|id| {
+                    let san = tree.node(id).ok()?.dto().san.clone()?;
+                    Some(view! { <li><button on:click=move |_| select(id)>{san}</button></li> })
+                }).collect_view();
+                let variation = !line.with(|line| line.contains(&id));
+                Some(view! {
+                    <p id="study-node">{node.dto().san.clone().unwrap_or("Root position".into())}</p>
+                    <button disabled=parent.is_none() on:click=move |_| { if let Some(parent) = parent { select(parent); } }>
+                        "Parent position"
+                    </button>
+                    <ul class="study-children">{children}</ul>
+                    <div class="actions">
+                        <button disabled=!variation on:click=move |_| study.edit(|tree| tree.promote_branch(id))>"Promote branch"</button>
+                        <button disabled=!variation on:click=move |_| delete.set(true)>"Delete branch"</button>
+                        {move || delete.get().then(|| view! {
+                            <button on:click=move |_| study.edit(|tree| tree.delete_branch(id, true))>"Confirm delete branch"</button>
+                            <button on:click=move |_| delete.set(false)>"Keep branch"</button>
+                        })}
+                    </div>
+                })
+            })}
+            <label for="study-comment">"Node comment"</label>
+            <textarea id="study-comment" rows="2" maxlength="262144" prop:value=comment
+                disabled=move || reviewing.get() || study.pending.get()
+                on:input=move |event| comment.set(event_target_value(&event))></textarea>
+            <button disabled=move || reviewing.get() || study.pending.get() on:click=move |_| {
+                study.edit(|tree| {
+                    let node = tree.cursor();
+                    let mut notes = tree.node(node)?.dto().notes.clone();
+                    let text = comment.get_untracked();
+                    let existing = notes.after.iter().position(|note| !study_marks::is_mark(note)
+                        && matches!(note, NodeNote::Comment(_)));
+                    match (existing, text.is_empty()) {
+                        (Some(index), true) => { notes.after.remove(index); }
+                        (Some(index), false) => notes.after[index] = NodeNote::Comment(text),
+                        (None, false) => notes.after.push(NodeNote::Comment(text)),
+                        (None, true) => {}
+                    }
+                    tree.set_notes(node, notes)
+                });
+            }>"Save comment"</button>
+            <button disabled=move || study.pending.get() || study.undo.with_value(Option::is_none) on:click=move |_| {
+                if let Some(tree) = study.undo.get_value() { study.commit(tree, false); }
+            }>"Undo study edit"</button>
+            <button disabled=move || study.pending.get() on:click=move |_| study.load()>"Reload study"</button>
+            <button on:click=move |_| {
+                let pgn = study.tree.with_untracked(|tree| game.with_value(|game| tree.as_ref()?.export_annotated_pgn(game).ok()));
+                if let Some(pgn) = pgn && crate::library::download("study.pgn", &pgn).is_err() {
+                    study.status.set("Could not export study");
+                }
+            }>"Export annotated PGN"</button>
+        </div>
+    }
+}
+
+pub(crate) fn preview(
+    game: StoredValue<RecordedGame>,
+    ply: usize,
+    moves: Vec<Move>,
+) -> impl IntoView {
+    let san = game.with_value(|game| {
+        let mut position = game.initial_position().clone();
+        for entry in game.dto().moves.iter().take(ply.saturating_sub(1)) {
+            position = position.after(position.parse_uci(&entry.uci).ok()?).ok()?;
+        }
+        let mut line = Vec::new();
+        for mv in moves {
+            line.push(position.san(mv).ok()?);
+            position = position.after(mv).ok()?;
+        }
+        Some(line.join(" "))
+    });
+    view! { <p>{san.map(|line| format!("Best line · {line}"))}</p> }
+}

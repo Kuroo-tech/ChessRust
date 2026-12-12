@@ -113,6 +113,7 @@ pub(crate) struct Controls {
     pub play: Callback<MoveRequest>,
     pub premove: bool,
     pub save: Option<Callback<Vec<Mark>>>,
+    pub suggestions: Option<Signal<Vec<Mark>>>,
 }
 
 pub(crate) fn inspection(
@@ -138,6 +139,7 @@ pub(crate) fn inspection(
         play: Callback::new(|_| {}),
         premove: false,
         save,
+        suggestions: None,
     }
 }
 
@@ -422,7 +424,9 @@ pub(crate) fn interactive_board(
                 {move || state.with(|input| {
                     let side = facing.get();
                     input.marks().iter().copied().map(|mark| mark_view(mark, side, false))
-                        .chain(input.mark_preview().map(|mark| mark_view(mark, side, true))).collect_view()
+                        .chain(input.mark_preview().map(|mark| mark_view(mark, side, true)))
+                        .chain(controls.suggestions.map(|suggestions| suggestions.get()).unwrap_or_default()
+                            .into_iter().map(|mark| mark_view(mark, side, true))).collect_view()
                 })}
             </svg>
             {move || state.with(|input| {

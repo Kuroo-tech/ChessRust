@@ -209,6 +209,42 @@ impl<B: Backend> Repository<B> {
         self.read_page(prefix, &after, limit).await
     }
 
+    pub(crate) async fn filtered_games(
+        &self,
+        after: Option<&str>,
+        limit: usize,
+        filter: crate::ipc::GameFilter,
+    ) -> Result<Page> {
+        if !(1..=MAX_PAGE).contains(&limit) {
+            return Err(StorageError::Capacity);
+        }
+        let mut next = after.map(str::to_owned);
+        let mut records = Vec::new();
+        // Limit each UI request even when there are no matches in a large library.
+        for _ in 0..8 {
+            let page = self.library(next.as_deref(), MAX_PAGE).await?;
+            for (offset, row) in page.records.iter().enumerate() {
+                if matches!(&row.data, Data::Game(game) if filter.matches(game)) {
+                    records.push(row.clone());
+                    if records.len() == limit {
+                        let next = if offset + 1 < page.records.len() || page.next.is_some() {
+                            library_key(row)
+                                .and_then(|key| key.strip_prefix("library/").map(str::to_owned))
+                        } else {
+                            None
+                        };
+                        return Ok(Page { records, next });
+                    }
+                }
+            }
+            next = page.next;
+            if next.is_none() {
+                break;
+            }
+        }
+        Ok(Page { records, next })
+    }
+
     async fn read_page(&self, prefix: &str, after: &str, limit: usize) -> Result<Page> {
         if !(1..=MAX_PAGE).contains(&limit) {
             return Err(StorageError::Capacity);

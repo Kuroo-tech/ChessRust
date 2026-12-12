@@ -435,3 +435,68 @@ main:has(#practice-game.zen) > :not(#opponents),
 #bot-roster img { flex: none; border-radius: 50%; }
 #personal-games li, #simulated-games li { margin-block: var(--s2); }
 #personal-games button, #simulated-games button { margin-inline-end: var(--s1); }
+
+.task20-workspace > *, #local-review, #library, #trainer {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#local-review .actions, #library .actions, #trainer .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+  margin-block: .5rem;
+}
+#local-review textarea, #local-review select, #library input, #library select {
+  max-width: 100%;
+}
+#local-review textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+#local-review progress, #review-evidence meter {
+  width: 100%;
+}
+.review-graph {
+  display: block;
+  width: 100%;
+  max-height: 9rem;
+  border: 1px solid currentColor;
+  border-radius: .45rem;
+}
+.review-graph line {
+  stroke: currentColor;
+  stroke-opacity: .35;
+}
+.review-graph circle {
+  fill: currentColor;
+  cursor: pointer;
+}
+.review-graph circle.mate {
+  stroke: currentColor;
+  fill: transparent;
+  stroke-width: 2;
+}
+.study-children, .trainer-queues ul, .library-list {
+  list-style: none;
+  padding: 0;
+}
+.study-children, .library-list li, .grade {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+}
+.library-list li + li, .grade + .grade {
+  margin-block-start: .35rem;
+}
+.trainer-queues {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .8rem;
+}
+#library-transfer label {
+  display: block;
+  margin-block: .5rem;
+}

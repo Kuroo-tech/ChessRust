@@ -978,7 +978,7 @@ pub fn view(
                 Some(game_view(arena, id, game.human()))
             }))}
             {recovery_list(arena, displayed_game)}
-            {crate::local_review::view(active, arena.saving, arena.save_error)}
+            {crate::local_review::view(arena.worker, active, arena.saving, arena.save_error)}
             <details id="game-audio"><summary>"Game audio and vibration"</summary>{arena.audio.controls()}</details>
             {move || match arena.route.get() {
                 "" => view! {
@@ -1171,6 +1171,7 @@ fn game_view(arena: Arena, id: GameId, human: Option<Color>) -> impl IntoView + 
         play: Callback::new(move |request| arena.play(request, time_now())),
         premove: human.is_some(),
         save: None,
+        suggestions: None,
     };
     let material = Signal::derive(move || {
         arena.game.with(|game| {

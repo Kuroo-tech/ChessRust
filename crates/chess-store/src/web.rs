@@ -791,38 +791,43 @@ pub async fn active_games(after: Option<String>) -> StoreResult<crate::Page> {
     }
 }
 
+pub async fn local_page(request: crate::ipc::Request) -> StoreResult<crate::Page> {
+    match local_game_request(request).await? {
+        crate::ipc::Response::Library(page) => Ok(page),
+        _ => Err(StorageError::Invalid),
+    }
+}
+
+pub async fn export_local(id: String, created_at: String) -> StoreResult<Vec<String>> {
+    match local_game_request(crate::ipc::Request::ExportLocal { id, created_at }).await? {
+        crate::ipc::Response::Export(files) => Ok(files),
+        _ => Err(StorageError::Invalid),
+    }
+}
+
+pub async fn import_local(
+    request: crate::ipc::Request,
+) -> StoreResult<Option<crate::ipc::ImportPreview>> {
+    if !matches!(
+        request,
+        crate::ipc::Request::ImportLocal { .. } | crate::ipc::Request::ImportPgn { .. }
+    ) {
+        return Err(StorageError::Invalid);
+    }
+    match local_game_request(request).await? {
+        crate::ipc::Response::ImportPreview(preview) => Ok(Some(preview)),
+        crate::ipc::Response::Committed => Ok(None),
+        _ => Err(StorageError::Invalid),
+    }
+}
+
 async fn local_game_request(request: crate::ipc::Request) -> StoreResult<crate::ipc::Response> {
-    use crate::{
-        Repository,
-        ipc::{Request, Response},
-        records::Kind,
-    };
     if let Some((bridge, invoke)) = native_ipc() {
         return native_repository(&bridge, &invoke, request).await;
     }
-    let repo = Repository::new(
+    let repo = crate::Repository::new(
         IndexedDb::open().await?,
         crate::receipt::ReceiptTrust::default(),
     );
-    match request {
-        Request::Read { key } => Ok(Response::Record(repo.get(&key).await?.map(Box::new))),
-        Request::ActiveGames { after } => Ok(Response::Library(
-            repo.page(Kind::ActiveGame, after.as_deref(), 10).await?,
-        )),
-        Request::Persist {
-            expected_revision,
-            record,
-        } => {
-            repo.persist(expected_revision, &record).await?;
-            Ok(Response::Committed)
-        }
-        Request::FinalizeLocal {
-            expected_revision,
-            record,
-        } => {
-            repo.finalize_local(expected_revision, &record).await?;
-            Ok(Response::Committed)
-        }
-        _ => Err(StorageError::Invalid),
-    }
+    crate::ipc::dispatch(&repo, request).await
 }

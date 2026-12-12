@@ -215,6 +215,7 @@ pub fn mount() {
             play,
             premove: false,
             save: None,
+            suggestions: None,
         };
         let facing = board::facing(chess_core::Color::White, settings);
         view! {
@@ -224,6 +225,8 @@ pub fn mount() {
                     <h1><span aria-hidden="true">"♞"</span>" ChessRust"</h1>
                     <nav aria-label="Main">
                         <a href="#opponents">"Practice"</a>
+                        <a href="#library">"Library"</a>
+                        <a href="#train">"Train"</a>
                         <a href="#analysis">"Position"</a>
                         <a href="#settings" on:click=move |_| {
                             if let Some(settings) = document().get_element_by_id("settings") {
@@ -235,6 +238,7 @@ pub fn mount() {
             </header>
             <main>
                 {crate::opponents::view(arena_worker, arena_active, opponent_decision, worker_failure)}
+                {crate::library::routes(arena_active)}
                 <section id="analysis" aria-labelledby="analysis-title">
                 <h2 id="analysis-title">"Position analysis"</h2>
                 <div class="workspace">
