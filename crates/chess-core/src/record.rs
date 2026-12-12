@@ -171,6 +171,38 @@ pub struct RecordedGame {
 }
 
 impl RecordedGame {
+    /// An immutable replay root for a study created from a position.
+    pub fn study_position(id: GameId, initial: &Position) -> Result<Self, RecordError> {
+        let game = analysis_game(id, initial)?;
+        let outcome = match game.status() {
+            GameStatus::Ongoing | GameStatus::Paused(_) => Outcome {
+                result: GameResult::Unfinished,
+                reason: TerminationReason::Aborted,
+            },
+            GameStatus::Finished(outcome) => outcome,
+        };
+        Self::checked(GameRecordDto {
+            record_version: RECORD_VERSION,
+            id: game_id_text(id),
+            revision: 0,
+            rules_version: RULES_VERSION,
+            variant: initial.variant(),
+            indexed_start: None,
+            initial_fen: initial.to_string(),
+            source: RecordSource::Local,
+            mode: GameMode::Casual,
+            time_control: None,
+            metadata: GameMetadata::default(),
+            tags: vec![PgnTag {
+                name: "ChessRustStudyRoot".into(),
+                value: "1".into(),
+            }],
+            moves: Vec::new(),
+            outcome,
+            original_pgn: None,
+        })
+    }
+
     pub fn from_finalized(
         record: &GameRecord<'_>,
         source: RecordSource,
@@ -327,6 +359,17 @@ impl RecordedGame {
             initial,
             final_position: game.position().clone(),
         })
+    }
+}
+
+impl GameRecordDto {
+    pub fn is_study_root(&self) -> bool {
+        self.source == RecordSource::Local
+            && self.moves.is_empty()
+            && self
+                .tags
+                .iter()
+                .any(|tag| tag.name == "ChessRustStudyRoot" && tag.value == "1")
     }
 }
 

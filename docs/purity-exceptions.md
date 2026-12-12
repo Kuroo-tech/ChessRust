@@ -45,3 +45,25 @@ RustSec reports RUSTSEC-2026-0620 against Curve25519 Dalek 4.1.3. Its affected
 AVX-512 backend requires nightly in this version. The evidence uses the
 repository's pinned stable toolchain. The advisory itself is retained in the
 scan output. [RustSec advisory](https://rustsec.org/advisories/RUSTSEC-2026-0620.html)
+
+### Task 16 board presentation
+
+The board geometry, presentation state, canonical transition mapping, focus,
+player strips, clocks and display preferences are Rust UI logic. The local
+`assets/opponents.css` sheet contains presentation tokens, responsive layout
+and animation keyframes. Original CC0 vector silhouettes render as local SVG
+nodes. The browser implements CSS animation, focus and media queries. The
+shared Repository persists only enumerated visual preferences and flags in
+IndexedDB or redb through the existing native bridge. The transition example and Python browser harness are
+development inputs and stay outside the Trunk bundle.
+
+### Task 18 offline arena
+
+Rust owns the local game session, score and clock commands, worker identity
+and deadline checks, recovery and Repository retries. Browser Web Locks
+coordinate tabs over a single game ID. Repository revisions still decide
+commits, including where Web Locks are unavailable. Web Audio runs a short
+oscillator envelope selected from committed Rust events. AudioContext creation
+starts in a user gesture. Vibration is opt-in and uses the browser's platform
+API when present. These APIs add no remote host, asset, native permission or
+runtime dependency. The Chromium instrumentation remains development-only.

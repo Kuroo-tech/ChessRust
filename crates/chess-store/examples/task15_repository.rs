@@ -297,6 +297,9 @@ mod suite {
             id: "study".into(),
             revision: 0,
             data: Data::Study(Study {
+                tags: Vec::new(),
+                created_at_ms: None,
+                updated_at_ms: None,
                 id: "study".into(),
                 title: "Opening".into(),
                 initial_fen: record.dto().initial_fen.clone(),
@@ -419,6 +422,18 @@ mod suite {
                 revision: 0,
                 data: Data::Setting(Setting::SoundEnabled(true)),
             },
+            Record {
+                id: DisplayPreferences::ID.into(),
+                revision: 0,
+                data: Data::Setting(Setting::DisplayPreferences(DisplayPreferences {
+                    theme: Theme::Dark,
+                    palette: BoardPalette::Clay,
+                    pieces: PieceSet::Geometric,
+                    coordinates: false,
+                    flipped: true,
+                    ..DisplayPreferences::default()
+                })),
+            },
         ]);
         let bot = chess_core::universe::ROSTER[0].id;
         let bot_id: String = bot.0.iter().map(|byte| format!("{byte:02x}")).collect();
@@ -483,6 +498,32 @@ mod suite {
         );
         let (_, bot_receipt) = attested_record(bot_dto.clone(), bot_history, false);
         repo.cache_receipt(&bot_game, &bot_receipt).await.unwrap();
+        let ranked = repo.ranked_history("white", None).await.unwrap();
+        assert_eq!(ranked.games.len(), 2);
+        assert!(ranked.games.iter().all(|game| {
+            game.color == Color::White && game.result == chess_core::GameResult::Win(Color::White)
+        }));
+        assert!(
+            ranked
+                .games
+                .iter()
+                .any(|game| game.opponent_bot_id.as_deref() == Some("test-bot"))
+        );
+        assert_eq!(
+            repo.ranked_history("black", None)
+                .await
+                .unwrap()
+                .games
+                .len(),
+            1
+        );
+        assert!(
+            repo.ranked_history("test-bot", None)
+                .await
+                .unwrap()
+                .games
+                .is_empty()
+        );
 
         let incoming = ExportBundle::build(&initial, "rich", DATE, 2).unwrap();
         let preview = repo.preview_import(&incoming).await.unwrap();
@@ -633,6 +674,7 @@ mod suite {
         )
         .unwrap();
         let migrated = chess_core::universe::PracticeHistory {
+            rivals: Vec::new(),
             favorites: vec![bot],
             encounters: vec![record],
         };

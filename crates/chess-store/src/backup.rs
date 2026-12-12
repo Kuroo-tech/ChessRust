@@ -11,7 +11,7 @@ use sha2::{Digest, Sha256};
 use crate::{
     Key, Repository, Snapshot, StorageError,
     receipt::{is_hash, jcs, utc},
-    records::{Kind, Record, validate_set},
+    records::{Data, Kind, Record, validate_set},
     repository::{Backend, Result, SAFE_INTEGER, by_key, valid_id},
 };
 
@@ -282,7 +282,12 @@ fn push_part(
 
 /// Validate the closed portable record structure before processing its contents.
 pub fn check_record_dto(bytes: &[u8]) -> Result<()> {
-    parse::<Portable>(bytes).map(|_| ())
+    if let Portable::Record(record) = parse(bytes)?
+        && matches!(record.data, Data::Study(_))
+    {
+        record.validate(&crate::receipt::ReceiptTrust::default())?;
+    }
+    Ok(())
 }
 
 pub(crate) fn parse<T: serde::de::DeserializeOwned + Serialize>(bytes: &[u8]) -> Result<T> {
@@ -448,6 +453,10 @@ pub struct Preview {
 }
 
 impl Preview {
+    pub(crate) fn generation(&self) -> u64 {
+        self.before.generation
+    }
+
     pub fn conflicts(&self) -> &[Key] {
         &self.conflicts
     }
@@ -464,7 +473,7 @@ impl<B: Backend> Repository<B> {
         self.preview_records(bundle.decode()?).await
     }
 
-    async fn preview_records(&self, incoming: Vec<Record>) -> Result<Preview> {
+    pub(crate) async fn preview_records(&self, incoming: Vec<Record>) -> Result<Preview> {
         let before = self.snapshot().await?;
         for record in &incoming {
             record.validate(self.trust())?;

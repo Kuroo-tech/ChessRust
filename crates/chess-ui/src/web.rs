@@ -1,10 +1,19 @@
-use chess_core::{Position, Rating, Variant, worker};
-use leptos::{mount::mount_to_body, prelude::*, task::spawn_local};
+use chess_core::{GameId, Position, Rating, Revision, Variant, worker};
+use chess_ui::interaction::{BoardInteraction, ContextKey, Mode, MoveRequest};
+use leptos::{
+    ev, leptos_dom::helpers::window_event_listener, mount::mount_to_body, prelude::*,
+    task::spawn_local,
+};
 
 use crate::worker_client::{Client, Notice, Priority};
+use crate::{
+    board::{self, Frame},
+    settings::Settings,
+};
 
 pub fn mount() {
     mount_to_body(|| {
+        let settings = Settings::mount();
         let storage = RwSignal::new("opening");
         let worker_state = RwSignal::new("starting");
         let status = RwSignal::new("Idle".to_owned());
@@ -18,6 +27,7 @@ pub fn mount() {
         });
         let arena_active = RwSignal::new(false);
         let opponent_decision = RwSignal::new(None);
+        let worker_failure = RwSignal::new(0_u64);
         let handle = clock.and_then(|clock| {
             Client::mount(clock, move |event| match event {
                 Notice::Ready(ms) => {
@@ -33,6 +43,9 @@ pub fn mount() {
                     ));
                 }
                 Notice::Finished(priority, search) => {
+                    if arena_active.get_untracked() {
+                        return;
+                    }
                     status.set(format!("{} complete", label(priority)));
                     result.set(
                         search
@@ -58,6 +71,7 @@ pub fn mount() {
                     result.set(String::new());
                 }
                 Notice::Failed(reason) => {
+                    worker_failure.update(|count| *count += 1);
                     status.set(reason.into());
                     result.set(String::new());
                 }
@@ -133,26 +147,112 @@ pub fn mount() {
             }
         };
         let arena_worker = handle.clone();
+        let worker_for_edits = StoredValue::new_local(handle);
         let invalidate = move || {
             if arena_active.get_untracked() {
                 return;
             }
-            if let Some(handle) = &handle {
-                Client::stop(handle);
-            }
+            worker_for_edits.with_value(|worker| {
+                if let Some(handle) = worker {
+                    Client::stop(handle);
+                }
+            });
         };
         let review = start.clone();
         let practice = start.clone();
-        let edit_fen = invalidate.clone();
-        let edit_variant = invalidate.clone();
 
+        let state = RwSignal::new(BoardInteraction::default());
+        let route = window_event_listener(ev::hashchange, move |_| {
+            state.update(|input| input.position_changed(false));
+        });
+        on_cleanup(move || route.remove());
+        let revision = RwSignal::new(Revision(0));
+        let transition = RwSignal::new(None);
+        let key = move || ContextKey {
+            game: GameId(0),
+            revision: revision.get(),
+            variant: variant.get(),
+        };
+        let reset = move || {
+            revision.update(|value| value.0 = value.0.saturating_add(1));
+            transition.set(None);
+            state.update(|input| input.position_changed(false));
+        };
+        let play = Callback::new(move |request: MoveRequest| {
+            if arena_active.get_untracked() || request.key != untrack(key) {
+                return;
+            }
+            let Ok(before) = Position::from_variant_fen(request.key.variant, &fen.get_untracked())
+            else {
+                return;
+            };
+            if let Ok(after) = before.after(request.mv) {
+                invalidate();
+                transition.set(crate::board_model::Transition::legal(&before, request.mv));
+                fen.set(after.to_string());
+                revision.update(|value| value.0 = value.0.saturating_add(1));
+                state.update(|input| input.position_changed(true));
+            }
+        });
+        let frame = Signal::derive(move || {
+            Position::from_variant_fen(variant.get(), &fen.get())
+                .ok()
+                .map(|position| Frame {
+                    position,
+                    transition: transition.get(),
+                    inspect_targets: !arena_active.get(),
+                })
+        });
+        let controls = board::Controls {
+            access: Signal::derive(move || {
+                Some(board::Access {
+                    key: key(),
+                    mode: Mode::Analysis,
+                    available: !arena_active.get(),
+                })
+            }),
+            interaction: state,
+            play,
+            premove: false,
+            save: None,
+            suggestions: None,
+        };
+        let facing = board::facing(chess_core::Color::White, settings);
         view! {
+            <div class="app" data-theme=move || settings.theme() data-palette=move || settings.palette()>
+            <header class="app-header">
+                <div class="header-inner">
+                    <h1><span aria-hidden="true">"♞"</span>" ChessRust"</h1>
+                    <nav aria-label="Main">
+                        <a href="#opponents">"Practice"</a>
+                        <a href="#library">"Library"</a>
+                        <a href="#train">"Train"</a>
+                        <a href="#study">"Study"</a>
+                        <a href="#analysis">"Position"</a>
+                        <a href="#settings" on:click=move |_| {
+                            if let Some(settings) = document().get_element_by_id("settings") {
+                                let _ = settings.set_attribute("open", "");
+                            }
+                        }>"Settings"</a>
+                    </nav>
+                </div>
+            </header>
             <main>
-                <h1>"ChessRust"</h1>
-                <dl>
+                {crate::opponents::view(arena_worker, arena_active, opponent_decision, worker_failure)}
+                {crate::library::routes(arena_active, Signal::derive(move || (variant.get(), fen.get())))}
+                <section id="analysis" aria-labelledby="analysis-title">
+                <h2 id="analysis-title">"Position analysis"</h2>
+                <div class="workspace">
+                <div class="board-column">
+                    {board::interactive_board(frame, facing, controls)}
+                    <p role="status">{move || frame.with(|f| f.is_none().then_some("Enter a valid FEN for this variant."))}</p>
+                </div>
+                <div class="side-panel panel analysis-controls">
+                <dl class="system-status">
                     <dt>"Local storage"</dt><dd id="storage">{storage}</dd>
                     <dt>"Engine worker"</dt><dd id="worker">{worker_state}</dd>
                 </dl>
+                {board::flip_button(settings)}
                 <label for="variant">"Variant"</label>
                 <select id="variant" on:change=move |event| {
                     variant.set(if event_target_value(&event) == "chess960" {
@@ -160,7 +260,8 @@ pub fn mount() {
                     } else {
                         Variant::Standard
                     });
-                    edit_variant();
+                    reset();
+                    invalidate();
                 }>
                     <option value="standard">"Standard"</option>
                     <option value="chess960">"Chess960"</option>
@@ -168,9 +269,11 @@ pub fn mount() {
                 <label for="position">"Position (FEN)"</label>
                 <input id="position" maxlength="256" prop:value=move || fen.get() on:input=move |event| {
                     fen.set(event_target_value(&event));
-                    edit_fen();
+                    reset();
+                    invalidate();
                 }/>
-                <div>
+                <div class="button-row">
+                    <a href="#study/position">"Study this position"</a>
                     <button id="play" on:click=move |_| start(Priority::Play, false)>"Play search"</button>
                     <button id="review" on:click=move |_| review(Priority::Review, false)>"Review search"</button>
                     <button id="practice" on:click=move |_| practice(Priority::Play, true)>"AI practice move"</button>
@@ -180,8 +283,12 @@ pub fn mount() {
                 <output id="search-result">{result}</output>
                 <output id="ui-ms" hidden>{ready_at}</output>
                 <output id="worker-ms" hidden>{elapsed}</output>
-                {crate::opponents::view(arena_worker, arena_active, opponent_decision)}
+                </div>
+                </div>
+                </section>
+                {settings.controls()}
             </main>
+            </div>
         }
     });
 }

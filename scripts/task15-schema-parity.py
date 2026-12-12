@@ -74,6 +74,30 @@ for record in records:
             duplicate = "{" + encode(first) + ":" + encode(value) + "," + encode(nested)[1:]
             wire = encode(record).replace(encode(nested), duplicate, 1)
             cases.append((wire, False))
+study = copy.deepcopy(next(record for record in records if record["type"] == "study"))
+study["data"].update(tags=["variation", "opening"], created_at_ms=1, updated_at_ms=2)
+validator.validate(study)
+cases.append((encode(study), True))
+for field, value in [("tags", [""]), ("tags", ["opening"] * 33),
+                     ("created_at_ms", None), ("updated_at_ms", -1)]:
+    invalid = copy.deepcopy(study)
+    invalid["data"][field] = value
+    assert not validator.is_valid(invalid), field
+    cases.append((encode(invalid), False))
+invalid = copy.deepcopy(study)
+del invalid["data"]["updated_at_ms"]
+assert not validator.is_valid(invalid)
+cases.append((encode(invalid), False))
+assert validator.is_valid(study)
+study["data"]["updated_at_ms"] = 0
+cases.append((encode(study), False))  # Date ordering is a Rust semantic rule.
+display = next(record for record in records
+               if record["type"] == "setting" and record["data"]["key"] == "display_preferences")
+for field, value in [("theme", "remote"), ("pieces", "unknown"), ("coordinates", 1)]:
+    modified = copy.deepcopy(display)
+    modified["data"]["value"][field] = value
+    assert not validator.is_valid(modified), field
+    cases.append((encode(modified), False))
 for kind in ("peer_session", "peer_envelope"):
     placeholder = {"type": kind, "id": "future", "revision": 0, "record_version": 1, "data": {}}
     cases.append((encode(placeholder), False))

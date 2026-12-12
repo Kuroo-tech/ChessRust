@@ -1,7 +1,12 @@
 #[cfg(target_arch = "wasm32")]
 fn main() {
-    use chess_bot::worker::{cancelled, execute, execute_bot};
+    use chess_bot::{
+        SearchSignal,
+        review::{Checkpoint, ReviewJob},
+        worker::{cancelled, execute, execute_bot},
+    };
     use chess_core::worker::{Body, HELLO, LOADED, MESSAGE_BYTES, Message, ready_frame};
+    use chess_core::{MonotonicMs, RecordedGame, review_data::browser_job};
     use js_sys::JsString;
     use wasm_bindgen::{JsCast, JsValue, closure::Closure};
     use web_sys::{DedicatedWorkerGlobalScope, MessageEvent};
@@ -16,7 +21,7 @@ fn main() {
         let Ok(value) = event.data().dyn_into::<JsString>() else {
             return;
         };
-        if value.length() as usize > MESSAGE_BYTES {
+        if value.length() as usize > browser_job::MAX_BYTES {
             return;
         }
         let Some(text) = value.as_string() else {
@@ -32,6 +37,46 @@ fn main() {
             return;
         }
 
+        if text.starts_with(browser_job::PREFIX) {
+            if let Some(request) = browser_job::decode::<browser_job::Request>(&text) {
+                let sequence = request.sequence;
+                let checkpoint = (|| {
+                    let game = RecordedGame::from_dto(request.game).ok()?;
+                    if game.dto().outcome.result == chess_core::GameResult::Unfinished {
+                        return None;
+                    }
+                    let checkpoint = request
+                        .checkpoint
+                        .map(Checkpoint::from_portable)
+                        .transpose()
+                        .ok()?;
+                    let mut job = ReviewJob::mainline(&game, request.profile, checkpoint).ok()?;
+                    job.step(|| SearchSignal {
+                        now: MonotonicMs(clock.now() as u64),
+                        cancelled: false,
+                    })
+                    .ok()?;
+                    Some(job.into_checkpoint().to_portable())
+                })();
+                let frame = browser_job::encode(&browser_job::Reply {
+                    sequence,
+                    checkpoint,
+                })
+                .or_else(|| {
+                    browser_job::encode(&browser_job::Reply {
+                        sequence,
+                        checkpoint: None,
+                    })
+                });
+                if let Some(frame) = frame {
+                    let _ = replies.post_message(&JsValue::from_str(&frame));
+                }
+            }
+            return;
+        }
+        if text.len() > MESSAGE_BYTES {
+            return;
+        }
         let send = |message: Message| {
             if let Ok(response) = message.encode() {
                 let _ = replies.post_message(&JsValue::from_str(&response));

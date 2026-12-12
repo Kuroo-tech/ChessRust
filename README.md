@@ -1,20 +1,66 @@
-# ChessRust — Unified Chess Universe
+# ChessRust
 
-Bộ đặc tả chuẩn của ChessRust, khởi tạo từ thư mục sạch. Đây là tài liệu thiết kế và triển khai, không phải mã nguồn, bản cài hay dịch vụ đang hoạt động. Tất cả 30 task bắt đầu ở trạng thái Planned.
+ChessRust is a local-first chess application with a shared Rust rules engine for Standard and Chess960. Tasks 1–21 cover the offline application. The Windows milestone audit verified the production browser build, native redb storage, and Tauri compilation. Installed offline launch and packaged runtime qualification are scheduled for Tasks 27 and 29. [Offline milestone audit](docs/offline-milestone.md)
 
-**Rust-first, offline-first, online thật:** một codebase logic Rust, dùng chung lõi luật, engine và Elo cho Web/PWA, Windows x86_64, Linux x86_64, Android arm64-v8a (x86_64 emulator để kiểm thử); không Apple. Leptos CSR/WASM, Tauri v2, redb native, IndexedDB Web, Axum/Tokio + SQLx/PostgreSQL server. PostgreSQL, WebView, OS, TLS transport và glue nền tảng là các ranh giới hạ tầng được kiểm toán; không tuyên bố toàn bộ stack 100% Rust. Không có C/C++ engine, JS gameplay, remote Review hay backend nghiệp vụ ngoài Rust.
+## Play and study offline
 
-**Một Elo chính thức duy nhất:** AI Ranked, Online Ranked, Friend Ranked kể cả cờ thư tín qua server, Standard, Chess960 và mọi thể thức rated dùng chung một rating tài khoản, khởi điểm 1200. Elo cổ điển, không phải FIDE. Không chia pool. Chơi AI offline/hotseat đầy đủ, không cần đăng nhập; điểm đồng bộ chỉ đọc. File/link/P2P casual không thay đổi Elo. Bot ranked do server chạy cùng engine Rust; server quyết định clock, kết quả, ledger, transaction và signed receipt. Hiệu chuẩn bot cần bằng chứng, không tự khai Elo hoặc giả người thật.
+- Play the local AI or share a board in hotseat mode. Use clocks, board rotation, manual arrows, and eligible premoves. Local games are unrated and require no account.
+- Browse fictional bot profiles, follow their simulated game history from one opponent to another, and view statistics from local play.
+- Review saved games with the local engine, save and edit variations, and practice with an FSRS trainer that supports grade corrections.
+- Create a Study from a saved game, PGN, or custom FEN. Add notes and tags, edit legal branches, and export original and annotated PGN. Opening Explorer counts mainline positions and moves from your library or the verified simulated corpus, with source filters and finished-game denominators.
+- Use the Library to import PGN and export or restore a portable local backup. The browser uses IndexedDB, and the native storage adapter uses redb.
 
-**Thế giới cờ hoàn chỉnh:** bot có hồ sơ cố định, corpus AI-vs-AI thực từ engine, điều hướng lịch sử A/B/C, 90/10 tìm bot, hai avatar/clock, xoay bàn, vẽ và premove, Study/Opening Explorer, Review/Accuracy/Great/Brilliant, FSRS, Library, backup, PWA và native package. Tối ưu search, NNUE, SIMD/threads, WDL nâng cao, WebRTC và các tính năng Qualified/Optional chỉ bật với bằng chứng và fallback. Signed correspondence offline là Core trong sản phẩm hoàn chỉnh; không bắt buộc server cho sử dụng offline.
+World Explorer is disabled because no compatible licensed dataset or qualified opt-in provider is configured. The local Opening Explorer works offline. The shipped engine uses scalar WASM and handcrafted evaluation. NNUE, SIMD and threaded engine profiles, advanced WDL, Great and Brilliant classifications, and Syzygy are unqualified in this milestone. [Evaluation evidence](evidence/task_8/report.md) · [Runtime evidence](evidence/task_9/report.md) · [Review evidence](evidence/task_13/report.md) · [Study evidence](evidence/task_21/report.md)
 
-## Bắt đầu với Codex
+## Build and test locally
 
-1. Giải nén toàn bộ ZIP vào thư mục dự án trống. Đọc `AGENTS.md`, `docs.md`, `TASKS/tasks_manifest.json`, `TASKS/tasks_1.md` và các contract/schema được chỉ định. Không nhập mã nguồn hay database có sẵn.
-2. Chỉ thực hiện Task 1; kiểm tra dependency/license/purity, spike runtime và feasibility. Lưu evidence thực và blocker theo schema; không tự chuyển task.
-3. Sau đó theo DAG và milestone trong `TASKS/tasks_roadmap.md`. Task 1–21 rồi 27 và 29 có thể tạo **offline development preview** mà không cần online. Không quảng bá preview là sản phẩm đầy đủ; signed correspondence và các chức năng online chưa nghiệm thu phải được ghi rõ là chưa có. Task 22–26, 28 và 30 hoàn tất online và nghiệm thu tích hợp. Full release cần đủ Core, hạ tầng được phép, và chủ dự án phê duyệt.
-4. `spec_id: chessrust` là định danh bộ đặc tả; hash nội dung dùng xác minh thay đổi. Các `schema_version`, `protocol_version`, tên `.v1.schema.json` và phiên bản thuật toán là version kỹ thuật độc lập, không phải tên phiên bản ChessRust.
+Use the Rust toolchain pinned in [rust-toolchain.toml](rust-toolchain.toml), Trunk 0.22.2, and Git. The browser build uses `wasm32-unknown-unknown`. Python with `jsonschema` and Playwright Chromium is used for development tests. Node.js is used to measure bundle sizes.
 
-**Prompt mở đầu (sao chép vào Codex):**
+```sh
+rustup target add wasm32-unknown-unknown
+cargo install trunk --locked --version 0.22.2
+trunk serve --locked
+```
 
-> Read AGENTS.md, docs.md, TASKS/tasks_manifest.json, TASKS/tasks_1.md and every contract/schema explicitly listed for Task 1. Initialize ChessRust in this clean greenfield workspace. Execute Task 1 only; verify actual native/WASM/browser feasibility, dependency and Rust purity boundaries, scoped environment blockers, and the task evidence contract. Run real commands, record reproducible evidence and honest NOT RUN outcomes, and stop after reporting Task 1 status and the next eligible task. Preserve one server-authoritative Elo, accountless offline play, all specified targets except Apple, and no unapproved deployment, signing, spending or publication.
+Open the loopback address printed by Trunk. Use `trunk build --release --locked --dist target/offline-dist` for a production build. Run the same locked Rust gates on Windows or Linux.
+
+```sh
+git diff --check
+cargo fmt --all -- --check
+cargo check --workspace --all-targets --locked
+cargo clippy --workspace --all-targets --locked -- -D warnings
+cargo test --workspace --locked
+cargo test -p chess-store --features native --locked
+cargo check -p chess-core -p chess-bot -p chess-store -p chess-connect -p chess-ui --target wasm32-unknown-unknown --locked
+```
+
+On Windows, the audit uses the Python environment outside the checkout at `C:\Projects\chessrust-venv\Scripts\python.exe`. Run these commands from the repository root.
+
+```powershell
+& C:/Projects/chessrust-venv/Scripts/python.exe -B tools/check_spec.py
+& C:/Projects/chessrust-venv/Scripts/python.exe -B -u scripts/task21-browser.py target/offline-dist target/offline-study
+```
+
+On Linux, use an external environment that has `jsonschema` and Playwright Chromium installed. Point the command at that environment's Python.
+
+```sh
+PYTHON=../chessrust-venv/bin/python
+"$PYTHON" -B tools/check_spec.py
+"$PYTHON" -B -u scripts/task21-browser.py target/offline-dist target/offline-study
+```
+
+The audited production build measured **813.3 KiB Brotli** for the UI WASM and **1.05 MiB Brotli** for all WASM files. The Windows Chromium sweep verified keyboard workflows and viewports from 320 to 1440 CSS px, with zero unauthorized network requests. [Audit and bundle details](docs/offline-milestone.md)
+
+## Architecture and next milestones
+
+| Component | Responsibility |
+| --- | --- |
+| `chess-core` | Shared rules, clocks, game records, notation, variation trees, FSRS, and rating types |
+| `chess-bot` | Rust engine, local bot policy, Review, and the compatibility WASM worker |
+| `chess-store` | IndexedDB and redb repository, portable backup, and local indexes |
+| `chess-ui` | Leptos client with a shared board and local workflows |
+| `chess-connect` | Client connectivity boundary, reserved for the online work |
+| `chess-server` | Rust server workspace package, ahead of account and service implementation |
+| `src-tauri` | Thin native shell with scoped local storage IPC |
+
+Task 22 begins the online milestone with the server, accounts, authentication, and PostgreSQL. Official ranked play, account Elo, and signed correspondence require the later online tasks. Task 27 is independently eligible on the offline branch and addresses PWA installation and update safety. [Task dependency graph](TASKS/tasks_manifest.json)

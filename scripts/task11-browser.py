@@ -76,7 +76,7 @@ def metrics(browser, directory):
         context.close()
 
 
-def acceptance(browser, directory):
+def acceptance(browser, directory, game_lifecycle=False):
     with serve(directory) as url:
         context = browser.new_context(viewport={"width": 390, "height": 740})
         requests = []
@@ -124,28 +124,39 @@ def acceptance(browser, directory):
             page.locator("#challenge-bot").click()
             expect(page.locator("#practice-move")).to_be_visible()
             first_id = game.get_attribute("data-game-id")
-            initial_board = game.locator("tbody").text_content()
+            read_board = """game => Array.from(game.querySelectorAll('[data-piece]'),
+                tile => [tile.closest('button').dataset.square, tile.dataset.piece])"""
+            initial_board = game.evaluate(read_board)
             page.locator("#practice-move").select_option("e2e4")
-            page.wait_for_function("""initial => {
+            page.wait_for_function(f"""initial => {{
                 const game = document.querySelector('#practice-game');
-                return game.querySelector('tbody').textContent !== initial
+                return JSON.stringify(({read_board})(game)) !== JSON.stringify(initial)
                     && game.querySelector('#practice-move') !== null;
-            }""", arg=initial_board)
+            }}""", arg=initial_board)
             game.get_by_role("button", name="Cinder Kite · AI").click()
             expect(game).to_have_attribute("data-game-id", first_id)
             expect(page.locator("#player-clock")).not_to_have_text("Untimed")
             page.locator("#resign-practice").click()
+            if game_lifecycle:
+                page.locator("#confirm-end-game").click()
             expect(page.locator("#personal-history")).to_have_text(
                 "Personal practice · 1 games · 0 wins · 0 draws · 1 losses"
             )
             page.locator("#rematch-bot").click()
             expect(game).not_to_have_attribute("data-game-id", first_id)
-            expect(game).to_contain_text("You · Black")
+            you = game.locator(".player-strip").filter(has_text="You")
+            expect(you).to_have_attribute("data-color", "Black")
             expect(page.locator("#practice-move")).to_be_visible()
             assert len(requests) == before_requests, requests[before_requests:]
             context.set_offline(False)
-            page.locator("#cancel-opponent").click()
-            expect(page.locator("#arena-status")).to_have_text("Practice cancelled")
+            if game_lifecycle:
+                page.locator("#abort-game").click()
+                page.locator("#confirm-end-game").click()
+                expect(page.locator("#local-verdict")).to_contain_text("Aborted")
+                expect(page.locator("#local-save-status")).to_have_text("Saved on this device")
+            else:
+                page.locator("#cancel-opponent").click()
+                expect(page.locator("#arena-status")).to_have_text("Practice cancelled")
             print(f"{variant}: offline AI worker, legal reply, profile during timed game, "
                   f"completed encounter, rematch as Black, cancel and zero requests")
         startup(page, url + "/opponents/cinder-kite")
@@ -158,7 +169,11 @@ def acceptance(browser, directory):
         page.locator("#find-opponent").click()
         expect(page.locator("#arena-status")).to_have_text("Finding a practice AI")
         expect(page.locator("#resign-practice")).to_be_visible()
-        page.locator("#cancel-opponent").click()
+        if game_lifecycle:
+            page.locator("#abort-game").click()
+            page.locator("#confirm-end-game").click()
+        else:
+            page.locator("#cancel-opponent").click()
         assert all(urlsplit(request).netloc == urlsplit(url).netloc for request in requests), requests
         assert not errors, errors
         print("24 unique handles, bundled decoded avatar, stable route/direct reload, IndexedDB favorites and "
@@ -169,9 +184,9 @@ def acceptance(browser, directory):
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(executable_path="/usr/bin/chromium")
     print(f"Chromium {browser.version}")
-    if len(sys.argv) == 3:
+    if len(sys.argv) == 3 and sys.argv[2] != "--game-lifecycle":
         for folder in sys.argv[1:]:
             metrics(browser, Path(folder))
     else:
-        acceptance(browser, Path(sys.argv[1]))
+        acceptance(browser, Path(sys.argv[1]), "--game-lifecycle" in sys.argv)
     browser.close()

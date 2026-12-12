@@ -118,6 +118,7 @@ pub(crate) fn continues(active: &ActiveGame, previous: &ActiveGame) -> bool {
         && active.initial_fen == previous.initial_fen
         && active.indexed_start == previous.indexed_start
         && active.time_control == previous.time_control
+        && active.practice == previous.practice
         && (active.game_revision > previous.game_revision
             || (active.game_revision == previous.game_revision && active.moves == previous.moves))
         && active.moves.len().abs_diff(previous.moves.len()) <= 1
@@ -141,6 +142,44 @@ pub struct Study {
     pub initial_fen: String,
     pub analysis_tree_id: String,
     pub notes: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub tags: Vec<String>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "present_ms"
+    )]
+    pub created_at_ms: Option<u64>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "present_ms"
+    )]
+    pub updated_at_ms: Option<u64>,
+}
+
+fn present_ms<'de, D: serde::Deserializer<'de>>(
+    input: D,
+) -> std::result::Result<Option<u64>, D::Error> {
+    u64::deserialize(input).map(Some)
+}
+
+impl Study {
+    fn valid(&self) -> bool {
+        self.title.len() <= 1024
+            && self.notes.len() <= 256 * 1024
+            && self.tags.len() <= 32
+            && self.tags.iter().all(|tag| {
+                !tag.trim().is_empty() && tag.len() <= 128 && !tag.chars().any(char::is_control)
+            })
+            && match (self.created_at_ms, self.updated_at_ms) {
+                (None, None) => true,
+                (Some(created), Some(updated)) => {
+                    created <= updated && updated <= 9_007_199_254_740_991
+                }
+                _ => false,
+            }
+    }
 }
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
@@ -217,6 +256,7 @@ pub enum ReviewScore {
 )]
 pub enum Setting {
     BoardFlipped(bool),
+    DisplayPreferences(DisplayPreferences),
     SoundEnabled(bool),
 }
 
@@ -224,7 +264,65 @@ impl Setting {
     fn name(&self) -> &'static str {
         match self {
             Self::BoardFlipped(_) => "board_flipped",
+            Self::DisplayPreferences(_) => DisplayPreferences::ID,
             Self::SoundEnabled(_) => "sound_enabled",
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Theme {
+    #[default]
+    System,
+    Light,
+    Dark,
+}
+
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum BoardPalette {
+    #[default]
+    Sage,
+    Clay,
+}
+
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum PieceSet {
+    #[default]
+    Classic,
+    Geometric,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct DisplayPreferences {
+    pub theme: Theme,
+    pub palette: BoardPalette,
+    pub pieces: PieceSet,
+    pub coordinates: bool,
+    pub highlights: bool,
+    pub legal_targets: bool,
+    pub animation: bool,
+    pub flipped: bool,
+}
+
+impl DisplayPreferences {
+    pub const ID: &'static str = "display_preferences";
+}
+
+impl Default for DisplayPreferences {
+    fn default() -> Self {
+        Self {
+            theme: Theme::System,
+            palette: BoardPalette::Sage,
+            pieces: PieceSet::Classic,
+            coordinates: true,
+            highlights: true,
+            legal_targets: true,
+            animation: true,
+            flipped: false,
         }
     }
 }
@@ -329,9 +427,7 @@ impl Record {
             Data::AnalysisTree(_) | Data::ReviewReport(_) | Data::ReviewCheckpoint(_) => {
                 self.id.clone()
             }
-            Data::Study(study) if study.title.len() <= 1024 && study.notes.len() <= 256 * 1024 => {
-                study.id.clone()
-            }
+            Data::Study(study) if study.valid() => study.id.clone(),
             Data::Puzzle(puzzle)
                 if !puzzle.solutions.is_empty() && puzzle.solutions.len() <= 256 =>
             {
