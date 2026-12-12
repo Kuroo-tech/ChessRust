@@ -28,6 +28,11 @@ pub enum Request {
         expected_revision: Option<u64>,
         record: Box<Record>,
     },
+    SaveStudyTree {
+        source: Box<chess_core::GameRecordDto>,
+        tree: Box<Record>,
+        expected_revision: Option<u64>,
+    },
     FinalizeLocal {
         expected_revision: u64,
         record: Box<Record>,
@@ -72,6 +77,16 @@ pub async fn execute<B: Backend>(repository: &Repository<B>, payload: &str) -> R
             record,
         } => {
             repository.persist(expected_revision, &record).await?;
+            Response::Committed
+        }
+        Request::SaveStudyTree {
+            source,
+            tree,
+            expected_revision,
+        } => {
+            repository
+                .save_study_tree(&source, &tree, expected_revision)
+                .await?;
             Response::Committed
         }
         Request::FinalizeLocal {

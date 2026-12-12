@@ -10,6 +10,8 @@ mod history;
 mod opponents;
 #[cfg(all(feature = "web", target_arch = "wasm32"))]
 mod settings;
+#[cfg(all(feature = "web", target_arch = "wasm32"))]
+mod study_marks;
 #[cfg(all(target_arch = "wasm32", feature = "web"))]
 mod web;
 #[cfg(all(feature = "web", target_arch = "wasm32"))]

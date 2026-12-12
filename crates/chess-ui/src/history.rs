@@ -5,6 +5,7 @@ use chess_core::{
     corpus::{Corpus, CorpusError, CorpusGame, LABEL, PAGE_SIZE, result_label},
     universe::BotProfile,
 };
+use chess_ui::interaction::BoardInteraction;
 use leptos::{ev, leptos_dom::helpers::window_event_listener, prelude::*};
 
 use crate::{
@@ -181,6 +182,15 @@ fn replay(
         transition: transitions().next_back(),
         inspect_targets: false,
     });
+    let input = RwSignal::new(BoardInteraction::default());
+    let (save, save_status) = crate::study_marks::mount(
+        game.record().clone(),
+        replay.tree.clone(),
+        NodeId(ply),
+        input,
+    );
+    let board_frame = Signal::derive(move || Some(frame.get_value()));
+    let controls = board::inspection(board_frame, input, Some(save));
     let strip = move |color: Color| {
         let side = &game.opponents()[color as usize];
         let bot = BotProfile::by_id(side.id());
@@ -215,7 +225,8 @@ fn replay(
             <div class="workspace">
                 <div class="board-column">
                     {move || player(!facing.get())}
-                    {board::board(Signal::derive(move || Some(frame.get_value())), facing)}
+                    {board::interactive_board(board_frame, facing, controls)}
+                    <p role="status">{save_status}</p>
                     {move || player(facing.get())}
                 </div>
                 <div class="side-panel panel">

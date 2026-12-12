@@ -383,6 +383,48 @@ impl<B: Backend> Repository<B> {
         Ok(())
     }
 
+    /// Save a local variation tree and its immutable replay source in one commit.
+    pub async fn save_study_tree(
+        &self,
+        source: &chess_core::GameRecordDto,
+        tree: &Record,
+        expected: Option<u64>,
+    ) -> Result<()> {
+        use crate::records::Kind;
+        let Data::AnalysisTree(dto) = &tree.data else {
+            return Err(StorageError::Invalid);
+        };
+        if source.mode != chess_core::GameMode::Casual || dto.game_id != source.id {
+            return Err(StorageError::Invalid);
+        }
+        self.validate_revision(tree, expected)?;
+        let snapshot = self.snapshot().await?;
+        let mut records = by_key(snapshot.records);
+        let source = Record {
+            id: source.id.clone(),
+            revision: source.revision,
+            data: Data::Game(source.clone()),
+        };
+        if records.contains_key(&Key::new(Kind::ActiveGame, &source.id))
+            || records.get(&tree.key()).map(|record| record.revision) != expected
+        {
+            return Err(StorageError::Conflict);
+        }
+        let mut writes = Writes::new();
+        match records.get(&source.key()) {
+            Some(current) if current != &source => return Err(StorageError::Conflict),
+            Some(_) => (),
+            None => {
+                add_record(&mut writes, &source)?;
+                records.insert(source.key(), source);
+            }
+        }
+        add_record(&mut writes, tree)?;
+        records.insert(tree.key(), tree.clone());
+        validate_set(&records, &self.trust)?;
+        self.backend.commit(snapshot.generation, writes).await
+    }
+
     pub async fn finalize_local(&self, expected: u64, record: &Record) -> Result<()> {
         use crate::records::Kind;
         use chess_core::RecordSource;

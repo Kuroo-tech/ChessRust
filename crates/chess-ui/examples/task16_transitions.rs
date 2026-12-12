@@ -16,6 +16,7 @@ fn main() {}
 fn main() {
     use board::Frame;
     use chess_core::{Color, Position, Variant};
+    use chess_ui::interaction::BoardInteraction;
     use leptos::{mount::mount_to_body, prelude::*};
 
     let cases = [
@@ -60,6 +61,11 @@ fn main() {
     mount_to_body(move || {
         let settings = settings::Settings::mount();
         let frame = RwSignal::new(None::<Frame>);
+        let input = RwSignal::new(BoardInteraction::default());
+        Effect::new(move |_| {
+            frame.track();
+            input.update(|input| input.position_changed(false));
+        });
         let chosen = RwSignal::new(0);
         let cases = StoredValue::new(cases);
         let begin = move |index| {
@@ -107,7 +113,7 @@ fn main() {
                     }, Signal::derive(move || frame.with(|frame| frame.as_ref().map_or_else(board::Material::default,
                         |frame| board::Material::new(&frame.position, frame.transition.into_iter())))),
                         Signal::derive(|| None))}
-                    {board::board(frame.into(), board::facing(Color::White, settings))}
+                    {board::interactive_board(frame.into(), board::facing(Color::White, settings), board::inspection(frame.into(), input, None))}
                 </div>
                 </div>
                 {settings.controls()}

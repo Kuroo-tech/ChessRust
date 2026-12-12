@@ -153,6 +153,55 @@ async fn native_repository(
     serde_json::from_str(&encoded).map_err(|_| StorageError::Invalid)
 }
 
+pub async fn load_study_tree(id: &str) -> StoreResult<Option<crate::records::Record>> {
+    use crate::{
+        Key, Repository,
+        ipc::{Request, Response},
+        records::Kind,
+    };
+    let key = Key::new(Kind::AnalysisTree, id);
+    if let Some((bridge, invoke)) = native_ipc() {
+        match native_repository(&bridge, &invoke, Request::Read { key }).await? {
+            Response::Record(record) => Ok(record.map(|record| *record)),
+            _ => Err(StorageError::Invalid),
+        }
+    } else {
+        let repo = Repository::new(
+            IndexedDb::open().await?,
+            crate::receipt::ReceiptTrust::default(),
+        );
+        repo.get(&key).await
+    }
+}
+
+pub async fn save_study_tree(
+    source: &chess_core::GameRecordDto,
+    tree: crate::records::Record,
+    expected_revision: Option<u64>,
+) -> StoreResult<()> {
+    use crate::{
+        Repository,
+        ipc::{Request, Response},
+    };
+    if let Some((bridge, invoke)) = native_ipc() {
+        let request = Request::SaveStudyTree {
+            source: Box::new(source.clone()),
+            tree: Box::new(tree),
+            expected_revision,
+        };
+        match native_repository(&bridge, &invoke, request).await? {
+            Response::Committed => Ok(()),
+            _ => Err(StorageError::Invalid),
+        }
+    } else {
+        let repo = Repository::new(
+            IndexedDb::open().await?,
+            crate::receipt::ReceiptTrust::default(),
+        );
+        repo.save_study_tree(source, &tree, expected_revision).await
+    }
+}
+
 pub async fn display_preferences(
     update: Option<crate::records::DisplayPreferences>,
 ) -> StoreResult<crate::records::DisplayPreferences> {

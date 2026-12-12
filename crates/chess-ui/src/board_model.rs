@@ -72,10 +72,6 @@ impl Transition {
             side,
         })
     }
-
-    pub fn target(self, from: Square, to: Square) -> bool {
-        self.moving[0].is_some_and(|travel| travel.from == from && travel.to == to)
-    }
 }
 
 pub(crate) fn material(position: &Position) -> i32 {
@@ -172,7 +168,10 @@ mod tests {
         let promote = before.parse_uci("a7b8n").unwrap();
         let transition =
             record_transition(Variant::Standard, &before.to_string(), promote).unwrap();
-        assert!(transition.target(Square::A7, Square::B8));
+        assert_eq!(
+            transition.moving[0].map(|m| (m.from, m.to)),
+            Some((Square::A7, Square::B8))
+        );
         assert_eq!(transition.moving[0].unwrap().piece, Piece::Pawn);
         assert_eq!(
             transition.capture,

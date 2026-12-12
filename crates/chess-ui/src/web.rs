@@ -1,5 +1,9 @@
-use chess_core::{Position, Rating, Variant, worker};
-use leptos::{mount::mount_to_body, prelude::*, task::spawn_local};
+use chess_core::{GameId, Position, Rating, Revision, Variant, worker};
+use chess_ui::interaction::{BoardInteraction, ContextKey, Mode, MoveRequest};
+use leptos::{
+    ev, leptos_dom::helpers::window_event_listener, mount::mount_to_body, prelude::*,
+    task::spawn_local,
+};
 
 use crate::worker_client::{Client, Notice, Priority};
 use crate::{
@@ -138,28 +142,75 @@ pub fn mount() {
             }
         };
         let arena_worker = handle.clone();
+        let worker_for_edits = StoredValue::new_local(handle);
         let invalidate = move || {
             if arena_active.get_untracked() {
                 return;
             }
-            if let Some(handle) = &handle {
-                Client::stop(handle);
-            }
+            worker_for_edits.with_value(|worker| {
+                if let Some(handle) = worker {
+                    Client::stop(handle);
+                }
+            });
         };
         let review = start.clone();
         let practice = start.clone();
-        let edit_fen = invalidate.clone();
-        let edit_variant = invalidate.clone();
 
+        let state = RwSignal::new(BoardInteraction::default());
+        let route = window_event_listener(ev::hashchange, move |_| {
+            state.update(|input| input.position_changed(false));
+        });
+        on_cleanup(move || route.remove());
+        let revision = RwSignal::new(Revision(0));
+        let transition = RwSignal::new(None);
+        let key = move || ContextKey {
+            game: GameId(0),
+            revision: revision.get(),
+            variant: variant.get(),
+        };
+        let reset = move || {
+            revision.update(|value| value.0 = value.0.saturating_add(1));
+            transition.set(None);
+            state.update(|input| input.position_changed(false));
+        };
+        let play = Callback::new(move |request: MoveRequest| {
+            if arena_active.get_untracked() || request.key != untrack(key) {
+                return;
+            }
+            let Ok(before) = Position::from_variant_fen(request.key.variant, &fen.get_untracked())
+            else {
+                return;
+            };
+            if let Ok(after) = before.after(request.mv) {
+                invalidate();
+                transition.set(crate::board_model::Transition::legal(&before, request.mv));
+                fen.set(after.to_string());
+                revision.update(|value| value.0 = value.0.saturating_add(1));
+                state.update(|input| input.position_changed(true));
+            }
+        });
         let frame = Signal::derive(move || {
             Position::from_variant_fen(variant.get(), &fen.get())
                 .ok()
                 .map(|position| Frame {
                     position,
-                    transition: None,
+                    transition: transition.get(),
                     inspect_targets: !arena_active.get(),
                 })
         });
+        let controls = board::Controls {
+            access: Signal::derive(move || {
+                Some(board::Access {
+                    key: key(),
+                    mode: Mode::Analysis,
+                    available: !arena_active.get(),
+                })
+            }),
+            interaction: state,
+            play,
+            premove: false,
+            save: None,
+        };
         let facing = board::facing(chess_core::Color::White, settings);
         view! {
             <div class="app" data-theme=move || settings.theme() data-palette=move || settings.palette()>
@@ -183,7 +234,7 @@ pub fn mount() {
                 <h2 id="analysis-title">"Position analysis"</h2>
                 <div class="workspace">
                 <div class="board-column">
-                    {board::board(frame, facing)}
+                    {board::interactive_board(frame, facing, controls)}
                     <p role="status">{move || frame.with(|f| f.is_none().then_some("Enter a valid FEN for this variant."))}</p>
                 </div>
                 <div class="side-panel panel analysis-controls">
@@ -199,7 +250,8 @@ pub fn mount() {
                     } else {
                         Variant::Standard
                     });
-                    edit_variant();
+                    reset();
+                    invalidate();
                 }>
                     <option value="standard">"Standard"</option>
                     <option value="chess960">"Chess960"</option>
@@ -207,7 +259,8 @@ pub fn mount() {
                 <label for="position">"Position (FEN)"</label>
                 <input id="position" maxlength="256" prop:value=move || fen.get() on:input=move |event| {
                     fen.set(event_target_value(&event));
-                    edit_fen();
+                    reset();
+                    invalidate();
                 }/>
                 <div class="button-row">
                     <button id="play" on:click=move |_| start(Priority::Play, false)>"Play search"</button>

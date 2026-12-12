@@ -5,12 +5,13 @@ use chess_bot::{
     universe::{PendingPractice, PracticeGame},
 };
 use chess_core::{
-    Action, BotId, Color, GameCommand, GameId, GameResult, GameStatus, MonotonicMs, MoveProvenance,
-    RealtimePreset, Variant,
+    Action, BotId, Color, GameCommand, GameId, GameResult, GameStatus, GameTransition, MonotonicMs,
+    MoveProvenance, RealtimePreset, Variant,
     universe::{BotProfile, OpponentProfiles, ROSTER},
     worker,
 };
 use chess_store::ProfileUpdate;
+use chess_ui::interaction::{BoardContext, BoardInteraction, ContextKey, Mode, MoveRequest};
 use leptos::{
     ev,
     leptos_dom::helpers::{set_interval_with_handle, window_event_listener},
@@ -53,6 +54,16 @@ struct Arena {
     writing: RwSignal<bool>,
     unsaved: RwSignal<bool>,
     previous: RwSignal<Option<worker::BotPrevious>>,
+    interaction: RwSignal<BoardInteraction>,
+}
+
+fn practice_context(game: &PracticeGame) -> BoardContext<'_> {
+    BoardContext {
+        key: ContextKey::for_game(game.game()),
+        position: game.game().position(),
+        mode: Mode::Practice(game.human()),
+        available: game.game().status() == GameStatus::Ongoing,
+    }
 }
 
 fn time_now() -> MonotonicMs {
@@ -79,6 +90,8 @@ impl Arena {
         let _ = window()
             .history()
             .and_then(|history| history.push_state_with_url(&JsValue::NULL, "", Some(&path)));
+        self.interaction
+            .update(|input| input.position_changed(false));
         self.route.set(slug);
     }
 
@@ -167,6 +180,7 @@ impl Arena {
             let pending = self.pending.try_update(Option::take).flatten();
             if let Some(Ok(game)) = pending.map(|pending| pending.start(now)) {
                 let bot_to_move = game.human() == Color::Black;
+                self.interaction.set(BoardInteraction::default());
                 self.game.set(Some(game));
                 self.previous.set(None);
                 self.message.set("AI practice started");
@@ -243,23 +257,68 @@ impl Arena {
     }
 
     fn human_move(self, uci: &str) {
-        let action = self.game.with_untracked(|game| {
-            let game = game.as_ref()?;
-            let board = game.game();
-            if board.status() != GameStatus::Ongoing
-                || board.position().side_to_move() != game.human()
-            {
-                return None;
+        let request = self.game.with_untracked(|game| {
+            let ctx = practice_context(game.as_ref()?);
+            let mv = ctx.position.parse_uci(uci).ok()?;
+            self.interaction
+                .try_update(|input| input.choose_move(ctx, mv))
+                .flatten()
+        });
+        if let Some(request) = request {
+            self.play(request, time_now());
+        }
+    }
+
+    fn play(self, request: MoveRequest, now: MonotonicMs) {
+        let event = self
+            .game
+            .try_update(|game| request.apply_local(game.as_mut()?.game_mut(), now).ok())
+            .flatten();
+        if let Some(event) = event {
+            self.committed(event);
+            if event.status == GameStatus::Ongoing {
+                self.search();
             }
-            board.position().parse_uci(uci).ok().map(|mv| Action::Play {
-                mv,
-                provenance: MoveProvenance::Human,
+        }
+    }
+
+    fn release_premove(self, key: ContextKey) {
+        let now = time_now();
+        let waiting_for_tick = self.game.with_untracked(|game| {
+            game.as_ref().is_some_and(|game| {
+                ContextKey::for_game(game.game()) == key
+                    && game.game().clock().and_then(|clock| clock.anchor()) == Some(now)
+                    && self
+                        .interaction
+                        .with_untracked(|input| input.queued_squares().is_some())
             })
         });
-        if let Some(action) = action
-            && self.apply(time_now(), action)
-        {
-            self.search();
+        if waiting_for_tick {
+            // A millisecond clock may still report the opponent's commit time.
+            // Wait for a measured tick rather than inserting elapsed time.
+            leptos::leptos_dom::helpers::set_timeout(
+                move || self.release_premove(key),
+                Duration::from_millis(1),
+            );
+            return;
+        }
+        let request = self.game.with_untracked(|game| {
+            let game = game.as_ref()?;
+            let ctx = practice_context(game);
+            if ctx.key != key {
+                return None;
+            }
+            let clock = game.game().clock_view(now);
+            let before_deadline = clock.is_ok_and(|view| {
+                view.and_then(|clock| clock.deadline)
+                    .is_none_or(|deadline| now.0 < deadline.0)
+            });
+            self.interaction
+                .try_update(|input| input.release_premove(ctx, before_deadline))
+                .flatten()
+        });
+        if let Some(request) = request {
+            self.play(request, time_now());
         }
     }
 
@@ -308,8 +367,8 @@ impl Arena {
         }
     }
 
-    fn apply(self, now: MonotonicMs, action: Action) -> bool {
-        let Some((ongoing, scored)) = self
+    fn apply(self, now: MonotonicMs, action: Action) {
+        let event = self
             .game
             .try_update(|game| {
                 let board = game.as_mut()?.game_mut();
@@ -320,25 +379,33 @@ impl Arena {
                         now,
                         action,
                     })
-                    .ok()?;
-                Some((
-                    board.status() == GameStatus::Ongoing,
-                    board
-                        .finalized_record()
-                        .is_some_and(|record| record.outcome().result != GameResult::Unfinished),
-                ))
+                    .ok()
             })
-            .flatten()
-        else {
-            return false;
-        };
-        if !ongoing {
+            .flatten();
+        if let Some(event) = event {
+            self.committed(event);
+        }
+    }
+
+    fn committed(self, event: GameTransition) {
+        let pending = self.game.with_untracked(|game| {
+            let ctx = practice_context(game.as_ref()?);
+            self.interaction
+                .try_update(|input| input.acknowledge(ctx, event))
+                .unwrap_or(false)
+                .then_some(ctx.key)
+        });
+        if let Some(key) = pending {
+            self.release_premove(key);
+        }
+        if let GameStatus::Finished(outcome) = event.status {
             self.active.set(false);
             self.worker.with_value(|worker| {
                 if let Some(worker) = worker {
                     Client::stop(worker);
                 }
             });
+            let scored = outcome.result != GameResult::Unfinished;
             self.message.set(if scored {
                 "Practice finished"
             } else {
@@ -349,7 +416,6 @@ impl Arena {
                 self.save();
             }
         }
-        ongoing
     }
 
     fn save(self) {
@@ -427,9 +493,23 @@ pub fn view(
         writing: RwSignal::new(false),
         unsaved: RwSignal::new(false),
         previous: RwSignal::new(None),
+        interaction: RwSignal::new(BoardInteraction::default()),
     };
-    let listener = window_event_listener(ev::popstate, move |_| arena.route.set(opponent_path()));
-    on_cleanup(move || listener.remove());
+    let listener = window_event_listener(ev::popstate, move |_| {
+        arena
+            .interaction
+            .update(|input| input.position_changed(false));
+        arena.route.set(opponent_path());
+    });
+    let hidden = window_event_listener(ev::pagehide, move |_| {
+        arena
+            .interaction
+            .update(|input| input.position_changed(false));
+    });
+    on_cleanup(move || {
+        listener.remove();
+        hidden.remove();
+    });
     if let Ok(timer) = set_interval_with_handle(move || arena.tick(), Duration::from_millis(50)) {
         on_cleanup(move || timer.clear());
     }
@@ -449,6 +529,12 @@ pub fn view(
             });
         }
     });
+    let route_change = window_event_listener(ev::hashchange, move |_| {
+        arena
+            .interaction
+            .update(|input| input.position_changed(false));
+    });
+    on_cleanup(move || route_change.remove());
     let page = RwSignal::new(0);
     let displayed_game = Memo::new(move |_| arena.game.with(|g| g.as_ref().map(|g| g.game().id())));
 
@@ -589,6 +675,22 @@ fn game_view(arena: Arena, id: GameId, human: Color) -> impl IntoView + use<> {
             })
         })
     });
+    let controls = board::Controls {
+        access: Signal::derive(move || {
+            arena.game.with(|game| {
+                let ctx = practice_context(game.as_ref()?);
+                (ctx.key.game == id).then_some(board::Access {
+                    key: ctx.key,
+                    mode: ctx.mode,
+                    available: ctx.available,
+                })
+            })
+        }),
+        interaction: arena.interaction,
+        play: Callback::new(move |request| arena.play(request, time_now())),
+        premove: true,
+        save: None,
+    };
     let material = Signal::derive(move || {
         arena.game.with(|game| {
             game.as_ref().map_or_else(Material::default, |game| {
@@ -640,7 +742,7 @@ fn game_view(arena: Arena, id: GameId, human: Color) -> impl IntoView + use<> {
             <div class="workspace">
                 <div class="board-column">
                     {move || player(!facing.get())}
-                    {board::board(frame, facing)}
+                    {board::interactive_board(frame, facing, controls)}
                     {move || player(facing.get())}
                 </div>
                 <div class="side-panel panel">

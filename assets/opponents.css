@@ -372,3 +372,36 @@ summary { align-content: center; font-weight: 650; }
   .player-strip .material { line-height: 1; min-block-size: 0; }
   .board-column { gap: var(--s1); }
 }
+
+/* The pointer surface reserves one-finger board gestures and keeps browser pinch zoom. */
+.board { position: relative; touch-action: pinch-zoom; }
+.board.draw-active { cursor: crosshair; }
+.board.draw-active .square > button { cursor: crosshair; }
+.board-column > .player-strip:first-child { grid-row: 1; }
+.board-column > .player-strip:first-child ~ .board { grid-row: 2; }
+.board-column > .player-strip:first-child ~ .player-strip { grid-row: 3; }
+.annotations {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+.premove-source, .premove-target, .premove-ghost, .drag-ghost {
+  position: absolute;
+  pointer-events: none;
+  width: 12.5%;
+  height: 12.5%;
+}
+.premove-source, .premove-target { z-index: 2; border: .2rem dashed var(--board-ink); }
+.premove-target { border-style: double; }
+.premove-ghost, .drag-ghost { z-index: 5; display: grid; place-items: center; opacity: .68; }
+.board-tools, .promotion-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  align-items: center;
+}
+.board-tools label { display: inline-flex; align-items: center; gap: var(--s1); flex-wrap: wrap; }
+.board-tools details { width: 100%; }

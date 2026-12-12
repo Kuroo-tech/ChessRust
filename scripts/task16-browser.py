@@ -203,7 +203,7 @@ def layout_matrix(browser, url, output):
     context.close()
 
 
-def touch_and_pen(browser, url, output):
+def touch_and_pen(browser, url, output, interactive_input):
     context = browser.new_context(viewport={"width": 360, "height": 780}, has_touch=True, is_mobile=True,
                                   reduced_motion="reduce")
     page = context.new_page()
@@ -218,9 +218,14 @@ def touch_and_pen(browser, url, output):
                   button="left", clickCount=1, pointerType="pen")
     cdp.send("Input.dispatchMouseEvent", dict(type="mousePressed", **values))
     cdp.send("Input.dispatchMouseEvent", dict(type="mouseReleased", **values))
-    expect(target.locator("..")).to_have_attribute("aria-selected", "true")
-    assert snapshot(page)["e2"] == "White Pawn"
-    page.locator("#practice-move").select_option("e2e4")
+    if interactive_input:
+        expect(target.locator("..")).to_have_attribute("aria-selected", "false")
+        expect(page.locator(f"{GAME} .moves li").first).to_have_text("e4")
+        assert "e2" not in snapshot(page)
+    else:
+        expect(target.locator("..")).to_have_attribute("aria-selected", "true")
+        assert snapshot(page)["e2"] == "White Pawn"
+        page.locator("#practice-move").select_option("e2e4")
     expect(board.locator("[data-square=e4] [data-piece]")).to_have_attribute("data-piece", "White Pawn")
     expect(board.locator(".travel").first).to_have_css("animation-duration", "0s")
     page.locator(GAME).evaluate("(el) => el.scrollIntoView({block:'start'})")
@@ -403,13 +408,14 @@ def metrics(browser, url):
 
 
 if __name__ == "__main__":
-    dist, fixture, output = map(Path, sys.argv[1:])
+    dist, fixture, output = map(Path, sys.argv[1:4])
+    assert sys.argv[4:] in ([], ["--interactive-input"])
     output.mkdir(parents=True, exist_ok=True)
     with serve(dist) as url, transition_server(fixture) as fixtures, sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=CHROMIUM)
         print("Chromium", browser.version)
         layout_matrix(browser, url, output)
-        touch_and_pen(browser, url, output)
+        touch_and_pen(browser, url, output, interactive_input="--interactive-input" in sys.argv)
         transitions(browser, fixtures, output)
         metrics(browser, url)
         browser.close()
