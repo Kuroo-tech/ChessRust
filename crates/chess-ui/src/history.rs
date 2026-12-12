@@ -22,7 +22,7 @@ const INDEX: &[u8] = include_bytes!("../../../assets/bot-corpus/v1/manifest.json
 const MANIFEST_HASH: &str = include_str!("../../../assets/bot-corpus/v1/manifest.sha256");
 const PACK: &[u8] = include_bytes!("../../../assets/bot-corpus/v1/games.jsonl");
 
-fn archive() -> Result<&'static Corpus<'static>, CorpusError> {
+pub(crate) fn archive() -> Result<&'static Corpus<'static>, CorpusError> {
     static ARCHIVE: OnceLock<Result<Corpus<'static>, CorpusError>> = OnceLock::new();
     ARCHIVE
         .get_or_init(|| Corpus::load_verified(INDEX, PACK, MANIFEST_HASH))

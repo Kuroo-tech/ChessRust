@@ -18,6 +18,7 @@ type ReviewArrows = Signal<Vec<(Move, Ink)>>;
 #[derive(Clone, Copy)]
 struct Study {
     game: StoredValue<RecordedGame>,
+    named_tree: Option<StoredValue<String>>,
     tree: RwSignal<Option<AnalysisTree>>,
     revision: StoredValue<Option<u64>>,
     undo: StoredValue<Option<AnalysisTree>>,
@@ -28,6 +29,9 @@ struct Study {
 
 impl Study {
     fn id(self) -> String {
+        if let Some(id) = self.named_tree {
+            return id.get_value();
+        }
         self.game
             .with_value(|game| format!("marks-{}", game.dto().id))
     }
@@ -148,8 +152,29 @@ pub(crate) fn view(
     arrows: ReviewArrows,
     variation: PrincipalVariation,
 ) -> impl IntoView {
+    editor(game, ply, arrows, variation, None)
+}
+
+pub(crate) fn named(game: RecordedGame, tree_id: String) -> impl IntoView {
+    editor(
+        StoredValue::new(game),
+        RwSignal::new(0),
+        Signal::derive(Vec::new),
+        Signal::derive(|| None),
+        Some(StoredValue::new(tree_id)),
+    )
+}
+
+fn editor(
+    game: StoredValue<RecordedGame>,
+    ply: RwSignal<usize>,
+    arrows: ReviewArrows,
+    variation: PrincipalVariation,
+    named_tree: Option<StoredValue<String>>,
+) -> impl IntoView {
     let study = Study {
         game,
+        named_tree,
         tree: RwSignal::new(None),
         revision: StoredValue::new(None),
         undo: StoredValue::new(None),

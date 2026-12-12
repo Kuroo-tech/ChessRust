@@ -7,6 +7,8 @@ mod board;
 #[cfg(any(test, all(feature = "web", target_arch = "wasm32")))]
 mod board_model;
 #[cfg(all(feature = "web", target_arch = "wasm32"))]
+mod explorer;
+#[cfg(all(feature = "web", target_arch = "wasm32"))]
 mod game_lease;
 #[cfg(all(feature = "web", target_arch = "wasm32"))]
 mod history;
@@ -24,6 +26,8 @@ mod settings;
 mod study;
 #[cfg(all(target_arch = "wasm32", feature = "web"))]
 mod study_marks;
+#[cfg(all(target_arch = "wasm32", feature = "web"))]
+mod study_workspace;
 #[cfg(all(target_arch = "wasm32", feature = "web"))]
 mod trainer;
 #[cfg(all(target_arch = "wasm32", feature = "web"))]

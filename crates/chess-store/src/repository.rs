@@ -426,11 +426,70 @@ impl<B: Backend> Repository<B> {
         tree: &Record,
         expected: Option<u64>,
     ) -> Result<()> {
+        self.commit_study(source, tree, expected, None).await
+    }
+
+    pub async fn create_study(
+        &self,
+        source: &chess_core::GameRecordDto,
+        tree: &Record,
+        study: &Record,
+    ) -> Result<()> {
+        let Data::Study(meta) = &study.data else {
+            return Err(StorageError::Invalid);
+        };
+        if meta.analysis_tree_id != tree.id || meta.title.trim().is_empty() {
+            return Err(StorageError::Invalid);
+        }
+        self.validate_revision(study, None)?;
+        self.commit_study(source, tree, None, Some(study)).await
+    }
+
+    pub async fn delete_study(&self, id: &str, expected_revision: u64) -> Result<()> {
+        use crate::records::Kind;
+        let snapshot = self.snapshot().await?;
+        let mut records = by_key(snapshot.records);
+        let key = Key::new(Kind::Study, id);
+        let Some(Record {
+            revision,
+            data: Data::Study(study),
+            ..
+        }) = records.remove(&key)
+        else {
+            return Err(StorageError::Missing);
+        };
+        if revision != expected_revision {
+            return Err(StorageError::Conflict);
+        }
+        let mut writes = Writes::new();
+        writes.insert(key.storage()?, None);
+        // Named-study trees have their own identity. Keep archived and shared replay sources.
+        if study.analysis_tree_id == format!("study-{id}") {
+            let tree = Key::new(Kind::AnalysisTree, study.analysis_tree_id);
+            if !records.values().any(|row| {
+                matches!(&row.data,
+                Data::Study(other) if other.analysis_tree_id == tree.id)
+            }) {
+                records.remove(&tree);
+                writes.insert(tree.storage()?, None);
+            }
+        }
+        validate_set(&records, &self.trust)?;
+        self.backend.commit(snapshot.generation, writes).await
+    }
+
+    async fn commit_study(
+        &self,
+        source: &chess_core::GameRecordDto,
+        tree: &Record,
+        expected: Option<u64>,
+        study: Option<&Record>,
+    ) -> Result<()> {
         use crate::records::Kind;
         let Data::AnalysisTree(dto) = &tree.data else {
             return Err(StorageError::Invalid);
         };
-        if source.mode != chess_core::GameMode::Casual || dto.game_id != source.id {
+        if dto.game_id != source.id {
             return Err(StorageError::Invalid);
         }
         self.validate_revision(tree, expected)?;
@@ -443,6 +502,7 @@ impl<B: Backend> Repository<B> {
         };
         if records.contains_key(&Key::new(Kind::ActiveGame, &source.id))
             || records.get(&tree.key()).map(|record| record.revision) != expected
+            || study.is_some_and(|study| records.contains_key(&study.key()))
         {
             return Err(StorageError::Conflict);
         }
@@ -451,12 +511,20 @@ impl<B: Backend> Repository<B> {
             Some(current) if current != &source => return Err(StorageError::Conflict),
             Some(_) => (),
             None => {
+                if !matches!(&source.data, Data::Game(game) if game.mode == chess_core::GameMode::Casual)
+                {
+                    return Err(StorageError::Invalid);
+                }
                 add_record(&mut writes, &source)?;
                 records.insert(source.key(), source);
             }
         }
         add_record(&mut writes, tree)?;
         records.insert(tree.key(), tree.clone());
+        if let Some(study) = study {
+            add_record(&mut writes, study)?;
+            records.insert(study.key(), study.clone());
+        }
         validate_set(&records, &self.trust)?;
         self.backend.commit(snapshot.generation, writes).await
     }
@@ -791,6 +859,9 @@ fn library_key(record: &Record) -> Option<String> {
     let Data::Game(game) = &record.data else {
         return None;
     };
+    if game.is_study_root() {
+        return None;
+    }
     let timestamp = game
         .metadata
         .finished_at_ms

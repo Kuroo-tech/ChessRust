@@ -237,6 +237,7 @@ pub(super) fn view(
                 } else {
                     "Opening saved game"
                 };
+                let study = current.as_ref().map(|_| format!("#study/from/{id}"));
                 view! {
                     <section id="local-review" class="panel" data-game-id=id>
                         <h3>"Review selected game"</h3>
@@ -244,6 +245,7 @@ pub(super) fn view(
                             || view! { <p role="status">{label}</p> }.into_any(),
                             |game| review(game, worker, active).into_any(),
                         )}
+                        {study.map(|href| view! { <a href=href>"Study this game"</a> })}
                         <a href="#opponents">"Return to Play"</a>
                     </section>
                 }

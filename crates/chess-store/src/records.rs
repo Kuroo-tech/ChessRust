@@ -142,6 +142,44 @@ pub struct Study {
     pub initial_fen: String,
     pub analysis_tree_id: String,
     pub notes: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub tags: Vec<String>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "present_ms"
+    )]
+    pub created_at_ms: Option<u64>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "present_ms"
+    )]
+    pub updated_at_ms: Option<u64>,
+}
+
+fn present_ms<'de, D: serde::Deserializer<'de>>(
+    input: D,
+) -> std::result::Result<Option<u64>, D::Error> {
+    u64::deserialize(input).map(Some)
+}
+
+impl Study {
+    fn valid(&self) -> bool {
+        self.title.len() <= 1024
+            && self.notes.len() <= 256 * 1024
+            && self.tags.len() <= 32
+            && self.tags.iter().all(|tag| {
+                !tag.trim().is_empty() && tag.len() <= 128 && !tag.chars().any(char::is_control)
+            })
+            && match (self.created_at_ms, self.updated_at_ms) {
+                (None, None) => true,
+                (Some(created), Some(updated)) => {
+                    created <= updated && updated <= 9_007_199_254_740_991
+                }
+                _ => false,
+            }
+    }
 }
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
@@ -389,9 +427,7 @@ impl Record {
             Data::AnalysisTree(_) | Data::ReviewReport(_) | Data::ReviewCheckpoint(_) => {
                 self.id.clone()
             }
-            Data::Study(study) if study.title.len() <= 1024 && study.notes.len() <= 256 * 1024 => {
-                study.id.clone()
-            }
+            Data::Study(study) if study.valid() => study.id.clone(),
             Data::Puzzle(puzzle)
                 if !puzzle.solutions.is_empty() && puzzle.solutions.len() <= 256 =>
             {

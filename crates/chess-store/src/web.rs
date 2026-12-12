@@ -798,6 +798,13 @@ pub async fn local_page(request: crate::ipc::Request) -> StoreResult<crate::Page
     }
 }
 
+pub async fn library_generation() -> StoreResult<u64> {
+    match local_game_request(crate::ipc::Request::LibraryGeneration {}).await? {
+        crate::ipc::Response::Generation(generation) => Ok(generation),
+        _ => Err(StorageError::Invalid),
+    }
+}
+
 pub async fn export_local(id: String, created_at: String) -> StoreResult<Vec<String>> {
     match local_game_request(crate::ipc::Request::ExportLocal { id, created_at }).await? {
         crate::ipc::Response::Export(files) => Ok(files),

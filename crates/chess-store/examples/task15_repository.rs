@@ -297,6 +297,9 @@ mod suite {
             id: "study".into(),
             revision: 0,
             data: Data::Study(Study {
+                tags: Vec::new(),
+                created_at_ms: None,
+                updated_at_ms: None,
                 id: "study".into(),
                 title: "Opening".into(),
                 initial_fen: record.dto().initial_fen.clone(),

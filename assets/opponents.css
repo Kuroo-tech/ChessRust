@@ -500,3 +500,28 @@ main:has(#practice-game.zen) > :not(#opponents),
   display: block;
   margin-block: .5rem;
 }
+
+#study, #explorer, #study .workspace > *, #explorer .workspace > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#study .actions, #explorer .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+  margin-block: .5rem;
+}
+.study-form {
+  display: grid;
+  gap: .45rem;
+  margin-block: .75rem;
+}
+.study-form > * { min-width: 0; max-width: 100%; }
+.study-form > button { justify-self: start; }
+#study textarea { width: 100%; box-sizing: border-box; }
+#study .actions a, #explorer .actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}

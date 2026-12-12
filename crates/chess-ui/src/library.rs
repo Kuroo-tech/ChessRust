@@ -27,7 +27,7 @@ pub(crate) fn download(name: &str, contents: &str) -> Result<(), JsValue> {
     Ok(())
 }
 
-pub(crate) fn routes(active: RwSignal<bool>) -> impl IntoView {
+pub(crate) fn routes(active: RwSignal<bool>, position: Signal<(Variant, String)>) -> impl IntoView {
     let fragment = || window().location().hash().unwrap_or_default();
     let route = RwSignal::new(fragment());
     let listener = window_event_listener(ev::hashchange, move |_| route.set(fragment()));
@@ -36,6 +36,12 @@ pub(crate) fn routes(active: RwSignal<bool>) -> impl IntoView {
         route.with(|route| {
             if route == "#library" {
                 return Some(library().into_any());
+            }
+            if route == "#study" || route.starts_with("#study/") || route == "#explorer" {
+                if active.get() {
+                    return Some(view! { <p role="status">"Finish the active game before opening Study or Explorer."</p> }.into_any());
+                }
+                return Some(crate::study_workspace::route(route, position).into_any());
             }
             let initial = if route == "#train" {
                 None
@@ -136,6 +142,7 @@ fn library() -> impl IntoView {
     view! {
         <section id="library" class="panel">
             <h3>"Personal library"</h3>
+            <a href="#study">"Open Study workspace"</a>
             <div class="actions" role="group" aria-label="Library collection">
                 {[(Tab::Games, "Games"), (Tab::Studies, "Studies"), (Tab::Puzzles, "Puzzles")]
                     .into_iter().map(|(tab, label)| view! {
@@ -205,6 +212,7 @@ fn row(record: &Record, status: RwSignal<&'static str>) -> impl IntoView + use<>
         Data::Game(game) => {
             let id = game.id.clone();
             let href = format!("#review/{id}");
+            let study = format!("study/from/{id}");
             let source = match game.source {
                 RecordSource::Local => "Local",
                 RecordSource::ImportedPgn => "Imported PGN",
@@ -213,6 +221,7 @@ fn row(record: &Record, status: RwSignal<&'static str>) -> impl IntoView + use<>
             view! {
                 <li>
                     <a href=href>{format!("{:?} · {:?} · {} plies · {source}", game.variant, game.outcome.result, game.moves.len())}</a>
+                    <button on:click=move |_| { let _ = window().location().set_hash(&study); }>"Study game"</button>
                     <button on:click=move |_| {
                         let key = Key::new(Kind::Game, &id);
                         spawn_local(async move {

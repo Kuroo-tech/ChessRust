@@ -13,6 +13,10 @@ const MAX_MESSAGE: usize = 2 * 1024 * 1024;
 #[serde(tag = "action", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Request {
     Capability {},
+    LibraryGeneration {},
+    OpeningGames {
+        after: Option<String>,
+    },
     PracticeProfiles {
         update: Option<crate::PracticeUpdate>,
         legacy: Option<chess_core::universe::PracticeHistory>,
@@ -58,6 +62,15 @@ pub enum Request {
         tree: Box<Record>,
         expected_revision: Option<u64>,
     },
+    CreateStudy {
+        source: Box<chess_core::GameRecordDto>,
+        tree: Box<Record>,
+        study: Box<Record>,
+    },
+    DeleteStudy {
+        id: String,
+        expected_revision: u64,
+    },
     FinalizeLocal {
         expected_revision: u64,
         record: Box<Record>,
@@ -78,6 +91,7 @@ pub enum Request {
 )]
 pub(crate) enum Response {
     Capability(Capability),
+    Generation(u64),
     PracticeProfiles(Option<chess_core::universe::PracticeHistory>),
     Record(Option<Box<Record>>),
     Library(Page),
@@ -144,6 +158,12 @@ pub(crate) async fn dispatch<B: Backend>(
 ) -> Result<Response> {
     let response = match request {
         Request::Capability {} => Response::Capability(repository.capability()),
+        Request::LibraryGeneration {} => Response::Generation(repository.generation().await?),
+        Request::OpeningGames { after } => Response::Library(
+            repository
+                .page(crate::records::Kind::Game, after.as_deref(), 4)
+                .await?,
+        ),
         Request::PracticeProfiles { update, legacy } => {
             Response::PracticeProfiles(repository.practice_history(update, legacy).await?)
         }
@@ -251,6 +271,21 @@ pub(crate) async fn dispatch<B: Backend>(
             repository
                 .save_study_tree(&source, &tree, expected_revision)
                 .await?;
+            Response::Committed
+        }
+        Request::CreateStudy {
+            source,
+            tree,
+            study,
+        } => {
+            repository.create_study(&source, &tree, &study).await?;
+            Response::Committed
+        }
+        Request::DeleteStudy {
+            id,
+            expected_revision,
+        } => {
+            repository.delete_study(&id, expected_revision).await?;
             Response::Committed
         }
         Request::FinalizeLocal {
