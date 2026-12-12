@@ -478,7 +478,8 @@ def degrade(browser, missing):
 
 
 with sync_playwright() as playwright:
-    browser = playwright.chromium.launch(executable_path="/usr/bin/chromium")
+    system_chromium = Path("/usr/bin/chromium")
+    browser = playwright.chromium.launch(executable_path=system_chromium if system_chromium.is_file() else None)
     print(f"Chromium {browser.version}")
     with release_server() as local:
         checks = sys.argv[3:] or ["hotseat", "practice", "recovery", "flag", "degrade"]

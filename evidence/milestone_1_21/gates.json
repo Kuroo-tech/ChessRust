@@ -1,0 +1,227 @@
+{
+  "source": "f8ebf58531b6f50bb6122d996e4aeb6f74c3c88d940d9d98e8340f071469851c",
+  "platform": "Windows x86_64",
+  "chromium": "160.0.8195.19",
+  "commands": [
+    {
+      "command": "node scripts/task1-bundles.mjs target/task21/bundle-6736",
+      "exit_code": 0,
+      "duration_ms": 10491,
+      "name": "bundle",
+      "log": "bundle.log.gz",
+      "log_sha256": "8db7e9565e5e4523ec0d0d6b2531d8a2bc0e723dd6eb1555bf3dff80cd1a6b68"
+    },
+    {
+      "duration_ms": 477,
+      "command": "cargo check --workspace --all-targets --locked",
+      "exit_code": 0,
+      "name": "check",
+      "log": "check.log.gz",
+      "log_sha256": "a0e1219928d51f997e8548e451ba3cc623b9e81e54e12c17c80e46861f498051"
+    },
+    {
+      "duration_ms": 570,
+      "command": "cargo clippy --workspace --all-targets --locked -- -D warnings",
+      "exit_code": 0,
+      "name": "clippy",
+      "log": "clippy.log.gz",
+      "log_sha256": "6d7a5123c38333b4cb0457e5fae2a747ad9c390c74f86d5c5c6f299d18c58037"
+    },
+    {
+      "duration_ms": 60,
+      "command": "git diff --check",
+      "exit_code": 0,
+      "name": "diff",
+      "log": "diff.log.gz",
+      "log_sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e"
+    },
+    {
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B -u scripts/task21-browser.py target/task21-dist target/task21/browser",
+      "exit_code": 0,
+      "duration_ms": 4397,
+      "name": "e2e",
+      "log": "e2e.log.gz",
+      "log_sha256": "8c7913ad95abe8c91e07b5922cd73a2f34341c0ec61a607dacf992f98f756ee1"
+    },
+    {
+      "duration_ms": 753,
+      "command": "cargo fmt --all -- --check",
+      "exit_code": 0,
+      "name": "fmt",
+      "log": "fmt.log.gz",
+      "log_sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e"
+    },
+    {
+      "duration_ms": 1111,
+      "command": "cargo test -p chess-store --features native --locked",
+      "exit_code": 0,
+      "name": "native",
+      "log": "native.log.gz",
+      "log_sha256": "f15bc941de99e386463ea0a36b239cf8dccd3da511f2ffd8de06fe643dc8d724"
+    },
+    {
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B scripts/task1-purity.py --dist target/task21-dist",
+      "exit_code": 0,
+      "duration_ms": 139,
+      "name": "purity",
+      "log": "purity.log.gz",
+      "log_sha256": "cbd09ea42e2af125620d02bc06b3470d24096891410d7688867eb4e9f971c077"
+    },
+    {
+      "duration_ms": 3389,
+      "command": "cargo run -p chess-store --features native --example task15_repository --locked -- target/task21/backup-fixture.json",
+      "exit_code": 0,
+      "name": "receipt-fixture",
+      "log": "receipt-fixture.log.gz",
+      "log_sha256": "e171fa4ea9dd76a57c5f16e69636171c0fff07756208ee13c344057d894d95e0"
+    },
+    {
+      "duration_ms": 2967,
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B scripts/task15-schema-parity.py target/debug/examples/task15_repository.exe target/task21/backup-fixture.json",
+      "exit_code": 0,
+      "name": "schema-parity",
+      "log": "schema-parity.log.gz",
+      "log_sha256": "b49c31f0a72e276e7f173c2f52aa431844e04c19f0c21015fb399911c3a4fe69"
+    },
+    {
+      "command": "cargo fmt --manifest-path src-tauri/Cargo.toml -- --check",
+      "exit_code": 0,
+      "duration_ms": 178,
+      "name": "shell-fmt",
+      "log": "shell-fmt.log.gz",
+      "log_sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e"
+    },
+    {
+      "command": "cargo tree --manifest-path src-tauri/Cargo.toml --locked --target x86_64-pc-windows-msvc",
+      "exit_code": 0,
+      "duration_ms": 328,
+      "name": "shell-graph",
+      "log": "shell-graph.log.gz",
+      "log_sha256": "6518946a2e1bf7fbd4b44c7d6ae283ba34b5d36a24d90b8c83249cd1a4246a87"
+    },
+    {
+      "command": "cargo check --manifest-path src-tauri/Cargo.toml --all-targets --locked --target x86_64-pc-windows-msvc",
+      "exit_code": 0,
+      "duration_ms": 1135,
+      "name": "shell",
+      "log": "shell.log.gz",
+      "log_sha256": "556301f39ccc20378668b045cb8e3f6730e561a5dd7a5650c7cb752af7f935b3"
+    },
+    {
+      "duration_ms": 1396,
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B tools/check_spec.py",
+      "exit_code": 0,
+      "name": "spec",
+      "log": "spec.log.gz",
+      "log_sha256": "f4562e0146acbcd0680bdd7dd2d68cf7be4e2422670e04300963898c4b8d6b28"
+    },
+    {
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B -u scripts/task19-browser.py target/task21-dist target/task21/task19-regression",
+      "exit_code": 0,
+      "duration_ms": 25688,
+      "name": "task19-regression",
+      "log": "task19-regression.log.gz",
+      "log_sha256": "6e406bd1b013a6fa15a6f9c7f8faee9c1bf6d43f78645981768175dd36f955bc"
+    },
+    {
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B -u scripts/task20-browser.py target/task21-dist target/task21/task20-regression",
+      "exit_code": 0,
+      "duration_ms": 7550,
+      "name": "task20-regression",
+      "log": "task20-regression.log.gz",
+      "log_sha256": "867fcc3291f1c2c10bf96f10fa2e4e7fd673aaba7ce0cbcb7c13c3e2c31be696"
+    },
+    {
+      "duration_ms": 9519,
+      "command": "cargo test --workspace --locked",
+      "exit_code": 0,
+      "name": "test",
+      "log": "test.log.gz",
+      "log_sha256": "203c25e19efa29f50aadfd37000692f85bc48a673629bd7e418726636e587cbd"
+    },
+    {
+      "duration_ms": 1796,
+      "exit_code": 0,
+      "command": "trunk build --release --locked --dist target/task21-dist",
+      "name": "trunk",
+      "log": "trunk.log.gz",
+      "log_sha256": "4464ca2b0b330a545c64c884674dc707ca247e94be2253134691a9939126f0c8"
+    },
+    {
+      "duration_ms": 250,
+      "exit_code": 0,
+      "command": "cargo check -p chess-core -p chess-bot -p chess-store -p chess-connect -p chess-ui --target wasm32-unknown-unknown --locked",
+      "name": "wasm",
+      "log": "wasm.log.gz",
+      "log_sha256": "d3c5f0ac3e7e7f19f2a0e3b7d4ab4e57b07262652611d25fa3568a5cdc0ae3bd"
+    },
+    {
+      "duration_ms": 317,
+      "exit_code": 0,
+      "command": "cargo tree -p chess-ui --features web --target wasm32-unknown-unknown --locked -e features",
+      "name": "web-graph",
+      "log": "web-graph.log.gz",
+      "log_sha256": "3d619677f6bf11191114d979adb600f92ba431056bdbcca0ad5a775da694d861"
+    },
+    {
+      "duration_ms": 606,
+      "exit_code": 0,
+      "command": "cargo clippy -p chess-ui --features web --all-targets --target wasm32-unknown-unknown --locked -- -D warnings",
+      "name": "web",
+      "log": "web.log.gz",
+      "log_sha256": "978063f4bb952ed4c45d7fa7a1f0e8f2231f7a754c5d8e78c37004856772aff2"
+    },
+    {
+      "duration_ms": 180,
+      "exit_code": 0,
+      "command": "cargo tree -p chess-bot --features web-worker --target wasm32-unknown-unknown --locked -e features",
+      "name": "worker-graph",
+      "log": "worker-graph.log.gz",
+      "log_sha256": "1852826ea632cd970dc6b04d1ad4869a6f328350fef727d35327ea1d6743f401"
+    },
+    {
+      "duration_ms": 311,
+      "exit_code": 0,
+      "command": "cargo clippy -p chess-bot --bin compat-worker --no-default-features --features web-worker --target wasm32-unknown-unknown --locked -- -D warnings",
+      "name": "worker",
+      "log": "worker.log.gz",
+      "log_sha256": "908fea70d3b2365da9ce513b3901b2e3f07d32557cb63008448c73f8713d9768"
+    },
+    {
+      "name": "audit",
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B -u scripts/milestone-audit.py",
+      "exit_code": 0,
+      "log": "audit.log.gz",
+      "log_sha256": "58e193c4c34945aa5cc8df3f4784feda332b680e42078fe8dd921fbd2856efa4"
+    },
+    {
+      "name": "board",
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B -u scripts/milestone-browser.py board target/task21-dist target/milestone/board",
+      "exit_code": 0,
+      "log": "board.log.gz",
+      "log_sha256": "f24bc5420be75542d462404267a3bb2e5c909f7fd9a0f213851c1c7e094b19d9"
+    },
+    {
+      "name": "arena",
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B -u scripts/milestone-browser.py arena target/task21-dist target/milestone/arena",
+      "exit_code": 0,
+      "log": "arena.log.gz",
+      "log_sha256": "69ae052098f776e1c8607d80ddcf30546193fed4f78a3fcb49ced671cf748a58"
+    }
+  ],
+  "ui_wasm": {
+    "name": "chess-ui-a8a850bf42e91353_bg.wasm",
+    "sha256": "3bba5b1507ef5b86b7e44625d146b38e4949c52e799a12a8164c8b8d290a831a",
+    "raw": 4290200,
+    "gzip": 1200633,
+    "brotli": 832802,
+    "imports": [
+      "./chess-ui_bg.js"
+    ]
+  },
+  "total_wasm": {
+    "raw": 10765876,
+    "gzip": 1826158,
+    "brotli": 1103606
+  }
+}
