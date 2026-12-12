@@ -367,6 +367,15 @@ pub struct LocalSnapshot {
     pub time_control: Option<TimeControl>,
     pub remaining_ms: Option<[u64; 2]>,
     pub draw_offer: Option<crate::Side>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub practice: Option<LocalPractice>,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct LocalPractice {
+    pub opponent: crate::universe::PracticeOpponent,
+    pub human: crate::Side,
 }
 
 impl LocalSnapshot {
@@ -395,6 +404,7 @@ impl LocalSnapshot {
                 .collect(),
             time_control: game.clock().map(|clock| clock.time_control()),
             remaining_ms: game.clock_view(now)?.map(|view| view.remaining_ms),
+            practice: None,
             draw_offer: game.draw_offer().map(|side| match side {
                 Color::White => crate::Side::White,
                 Color::Black => crate::Side::Black,
@@ -408,6 +418,13 @@ impl LocalSnapshot {
             return Err(GameError::InvalidState);
         }
         let id = crate::record::parse_game_id(&self.game_id).map_err(|_| GameError::WrongGame)?;
+        if self
+            .practice
+            .as_ref()
+            .is_some_and(|practice| !practice.opponent.valid(id))
+        {
+            return Err(GameError::InvalidState);
+        }
         let initial = Position::from_variant_fen(self.variant, &self.initial_fen)?;
         if initial.to_string() != self.initial_fen {
             return Err(GameError::InvalidState);
@@ -428,6 +445,15 @@ impl LocalSnapshot {
         let mut game = ChessGame::start(command)?;
         for entry in &self.moves {
             let mover = game.position().side_to_move();
+            if let Some(practice) = &self.practice {
+                let human = match practice.human {
+                    crate::Side::White => Color::White,
+                    crate::Side::Black => Color::Black,
+                };
+                if (mover == human) != (entry.provenance == MoveProvenance::Human) {
+                    return Err(GameError::InvalidState);
+                }
+            }
             match (game.clock, entry.clock_after_ms) {
                 (None, None) => (),
                 (Some(clock), Some(remaining)) => {

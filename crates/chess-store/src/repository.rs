@@ -159,7 +159,7 @@ pub(crate) mod sealed {
 }
 
 pub struct Repository<B> {
-    backend: B,
+    pub(crate) backend: B,
     trust: ReceiptTrust,
 }
 
@@ -383,6 +383,48 @@ impl<B: Backend> Repository<B> {
         Ok(())
     }
 
+    /// Save a local variation tree and its immutable replay source in one commit.
+    pub async fn save_study_tree(
+        &self,
+        source: &chess_core::GameRecordDto,
+        tree: &Record,
+        expected: Option<u64>,
+    ) -> Result<()> {
+        use crate::records::Kind;
+        let Data::AnalysisTree(dto) = &tree.data else {
+            return Err(StorageError::Invalid);
+        };
+        if source.mode != chess_core::GameMode::Casual || dto.game_id != source.id {
+            return Err(StorageError::Invalid);
+        }
+        self.validate_revision(tree, expected)?;
+        let snapshot = self.snapshot().await?;
+        let mut records = by_key(snapshot.records);
+        let source = Record {
+            id: source.id.clone(),
+            revision: source.revision,
+            data: Data::Game(source.clone()),
+        };
+        if records.contains_key(&Key::new(Kind::ActiveGame, &source.id))
+            || records.get(&tree.key()).map(|record| record.revision) != expected
+        {
+            return Err(StorageError::Conflict);
+        }
+        let mut writes = Writes::new();
+        match records.get(&source.key()) {
+            Some(current) if current != &source => return Err(StorageError::Conflict),
+            Some(_) => (),
+            None => {
+                add_record(&mut writes, &source)?;
+                records.insert(source.key(), source);
+            }
+        }
+        add_record(&mut writes, tree)?;
+        records.insert(tree.key(), tree.clone());
+        validate_set(&records, &self.trust)?;
+        self.backend.commit(snapshot.generation, writes).await
+    }
+
     pub async fn finalize_local(&self, expected: u64, record: &Record) -> Result<()> {
         use crate::records::Kind;
         use chess_core::RecordSource;
@@ -418,6 +460,45 @@ impl<B: Backend> Repository<B> {
         let mut writes = Writes::new();
         add_record(&mut writes, record)?;
         writes.insert(active_key.storage()?, None);
+        if let Some(practice) = active.practice
+            && game.outcome.result != chess_core::GameResult::Unfinished
+        {
+            use chess_core::universe::{OpponentProfiles, PracticeRecord};
+
+            let key = Key::new(Kind::Profile, "opponent-profiles-v1");
+            let existing = self.get(&key).await?;
+            let mut profile = match existing.as_ref().map(|row| &row.data) {
+                Some(Data::Profile(profile)) => profile.clone(),
+                _ => crate::records::Profile {
+                    id: key.id.clone(),
+                    display_name: String::new(),
+                    practice: None,
+                },
+            };
+            let mut projection = OpponentProfiles::from_practice_history(
+                profile.practice.take().unwrap_or_default(),
+            )
+            .map_err(|_| StorageError::Invalid)?;
+            projection
+                .append_record(PracticeRecord {
+                    opponent: practice.opponent,
+                    human: practice.human,
+                    game: game.clone(),
+                })
+                .map_err(|_| StorageError::Invalid)?;
+            profile.practice = Some(
+                projection
+                    .practice_history()
+                    .map_err(|_| StorageError::Invalid)?,
+            );
+            let record = Record {
+                id: key.id,
+                revision: existing.map_or(0, |row| row.revision.saturating_add(1)),
+                data: Data::Profile(profile),
+            };
+            record.validate(&self.trust)?;
+            add_record(&mut writes, &record)?;
+        }
         self.backend.commit(generation, writes).await
     }
 
@@ -448,6 +529,7 @@ impl<B: Backend> Repository<B> {
         if writes.is_empty() {
             return Ok(());
         }
+        crate::history::index_with_receipt(&mut writes, game, Some(attestation), false)?;
         self.backend.commit(generation, writes).await
     }
 
@@ -497,11 +579,20 @@ impl<B: Backend> Repository<B> {
                 if let Some(index) = library_key(record) {
                     writes.insert(index, None);
                 }
+                crate::history::index_with_receipt(
+                    &mut writes,
+                    record,
+                    receipt_for(&old, record),
+                    true,
+                )?;
             }
         }
         for (key, record) in &new {
             if old.get(key) != Some(record) {
                 add_record(&mut writes, record)?;
+                if let Some(receipt) = receipt_for(&new, record) {
+                    crate::history::index_with_receipt(&mut writes, record, Some(receipt), false)?;
+                }
             }
         }
         if writes.is_empty() {
@@ -571,6 +662,13 @@ impl<B: Backend> Repository<B> {
         }
         for entry in &state.encounters {
             let game = &entry.game;
+            if self
+                .get(&Key::new(crate::records::Kind::ActiveGame, &game.id))
+                .await?
+                .is_some()
+            {
+                return Err(StorageError::Conflict);
+            }
             let key = Key::new(crate::records::Kind::Game, &game.id);
             match self.get(&key).await? {
                 None => add_record(
@@ -660,7 +758,21 @@ pub(crate) fn by_key(records: Vec<Record>) -> BTreeMap<Key, Record> {
         .collect()
 }
 
-fn library_key(record: &Record) -> Option<String> {
+fn receipt_for<'a>(
+    records: &'a BTreeMap<Key, Record>,
+    record: &Record,
+) -> Option<&'a crate::receipt::ServerHistory> {
+    if !matches!(record.data, Data::Game(_)) {
+        return None;
+    }
+    let key = Key::new(crate::records::Kind::ServerReceipt, &record.id);
+    match &records.get(&key)?.data {
+        Data::ServerReceipt(receipt) => Some(receipt),
+        _ => None,
+    }
+}
+
+pub(crate) fn library_key(record: &Record) -> Option<String> {
     let Data::Game(game) = &record.data else {
         return None;
     };
@@ -682,6 +794,7 @@ fn add_record(writes: &mut Writes, record: &Record) -> Result<()> {
         writes.insert(index, Some(value.clone()));
     }
     writes.insert(record.key().storage()?, Some(value));
+    crate::history::index(writes, record, false)?;
     Ok(())
 }
 

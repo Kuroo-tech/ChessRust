@@ -39,6 +39,7 @@ impl ProfileUpdate<'_> {
 }
 
 pub mod backup;
+pub mod history;
 pub mod ipc;
 pub mod receipt;
 pub mod records;

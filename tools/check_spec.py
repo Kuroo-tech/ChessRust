@@ -112,7 +112,7 @@ require(len(all_ids)==120, 'Expected 120 acceptance IDs')
 link_count = 0
 for p in sorted(ROOT.rglob('*.md')):
     s=p.read_text(encoding='utf-8')
-    require(not re.search(r'\b(?:[Vv][67](?:\.\d+)?|7\.0)\b',s),f'Obsolete project label: {p.name}')
+    require(not re.search(r'\b(?:[Vv][67](?:\.\d+)?|7\.0(?!\.\d))\b',s),f'Obsolete project label: {p.name}')
     for link in re.findall(r'\]\(([^)\s]+)\)',s):
         if re.match(r'^[a-zA-Z][a-zA-Z0-9+.-]*:',link) or link.startswith('#'):
             continue

@@ -133,47 +133,174 @@ async fn native_invoke(
         })
 }
 
+async fn native_repository(
+    bridge: &JsValue,
+    invoke: &Function,
+    request: crate::ipc::Request,
+) -> StoreResult<crate::ipc::Response> {
+    let args = Object::new();
+    let payload = serde_json::to_string(&request).map_err(|_| StorageError::Invalid)?;
+    Reflect::set(
+        &args,
+        &JsValue::from_str("payload"),
+        &JsValue::from_str(&payload),
+    )
+    .map_err(js_error)?;
+    let encoded = native_invoke(bridge, invoke, "local_repository", &args)
+        .await?
+        .as_string()
+        .ok_or(StorageError::Invalid)?;
+    serde_json::from_str(&encoded).map_err(|_| StorageError::Invalid)
+}
+
+pub async fn load_study_tree(id: &str) -> StoreResult<Option<crate::records::Record>> {
+    use crate::{
+        Key, Repository,
+        ipc::{Request, Response},
+        records::Kind,
+    };
+    let key = Key::new(Kind::AnalysisTree, id);
+    if let Some((bridge, invoke)) = native_ipc() {
+        match native_repository(&bridge, &invoke, Request::Read { key }).await? {
+            Response::Record(record) => Ok(record.map(|record| *record)),
+            _ => Err(StorageError::Invalid),
+        }
+    } else {
+        let repo = Repository::new(
+            IndexedDb::open().await?,
+            crate::receipt::ReceiptTrust::default(),
+        );
+        repo.get(&key).await
+    }
+}
+
+pub async fn save_study_tree(
+    source: &chess_core::GameRecordDto,
+    tree: crate::records::Record,
+    expected_revision: Option<u64>,
+) -> StoreResult<()> {
+    use crate::{
+        Repository,
+        ipc::{Request, Response},
+    };
+    if let Some((bridge, invoke)) = native_ipc() {
+        let request = Request::SaveStudyTree {
+            source: Box::new(source.clone()),
+            tree: Box::new(tree),
+            expected_revision,
+        };
+        match native_repository(&bridge, &invoke, request).await? {
+            Response::Committed => Ok(()),
+            _ => Err(StorageError::Invalid),
+        }
+    } else {
+        let repo = Repository::new(
+            IndexedDb::open().await?,
+            crate::receipt::ReceiptTrust::default(),
+        );
+        repo.save_study_tree(source, &tree, expected_revision).await
+    }
+}
+
+pub async fn display_preferences(
+    update: Option<crate::records::DisplayPreferences>,
+) -> StoreResult<crate::records::DisplayPreferences> {
+    use crate::{
+        Key, Repository,
+        ipc::{Request, Response},
+        records::{Data, DisplayPreferences, Kind, Record, Setting},
+    };
+
+    enum Adapter {
+        Native(JsValue, Function),
+        Browser(Repository<IndexedDb>),
+    }
+
+    impl Adapter {
+        async fn read(&self, id: &str) -> StoreResult<Option<Record>> {
+            let key = Key::new(Kind::Setting, id);
+            match self {
+                Self::Native(bridge, invoke) => {
+                    match native_repository(bridge, invoke, Request::Read { key }).await? {
+                        Response::Record(record) => Ok(record.map(|record| *record)),
+                        _ => Err(StorageError::Invalid),
+                    }
+                }
+                Self::Browser(repo) => repo.get(&key).await,
+            }
+        }
+
+        async fn persist(&self, expected_revision: Option<u64>, record: Record) -> StoreResult<()> {
+            match self {
+                Self::Native(bridge, invoke) => match native_repository(
+                    bridge,
+                    invoke,
+                    Request::Persist {
+                        expected_revision,
+                        record: Box::new(record),
+                    },
+                )
+                .await?
+                {
+                    Response::Committed => Ok(()),
+                    _ => Err(StorageError::Invalid),
+                },
+                Self::Browser(repo) => repo.persist(expected_revision, &record).await,
+            }
+        }
+    }
+
+    let adapter = match native_ipc() {
+        Some((bridge, invoke)) => Adapter::Native(bridge, invoke),
+        None => Adapter::Browser(Repository::new(
+            IndexedDb::open().await?,
+            crate::receipt::ReceiptTrust::default(),
+        )),
+    };
+    let id = DisplayPreferences::ID;
+    if let Some(preferences) = update {
+        // A different repository transaction can advance the shared generation.
+        for _ in 0..3 {
+            let revision = adapter.read(id).await?.map(|record| record.revision);
+            let record = Record {
+                id: id.into(),
+                revision: revision.map_or(0, |revision| revision.saturating_add(1)),
+                data: Data::Setting(Setting::DisplayPreferences(preferences)),
+            };
+            match adapter.persist(revision, record).await {
+                Err(StorageError::Conflict) => {}
+                result => return result.map(|()| preferences),
+            }
+        }
+        return Err(StorageError::Conflict);
+    }
+
+    if let Some(Record {
+        data: Data::Setting(Setting::DisplayPreferences(preferences)),
+        ..
+    }) = adapter.read(id).await?
+    {
+        return Ok(preferences);
+    }
+    let flipped = matches!(
+        adapter.read("board_flipped").await?,
+        Some(Record {
+            data: Data::Setting(Setting::BoardFlipped(true)),
+            ..
+        })
+    );
+    Ok(DisplayPreferences {
+        flipped,
+        ..DisplayPreferences::default()
+    })
+}
+
 async fn native_practice(
     bridge: &JsValue,
     invoke: &Function,
     update: Option<crate::PracticeUpdate>,
 ) -> StoreResult<Option<chess_core::universe::PracticeHistory>> {
-    async fn query(
-        bridge: &JsValue,
-        invoke: &Function,
-        request: crate::ipc::Request,
-    ) -> StoreResult<Option<chess_core::universe::PracticeHistory>> {
-        use serde::Deserialize;
-
-        #[derive(Deserialize)]
-        #[serde(
-            tag = "result",
-            content = "data",
-            rename_all = "snake_case",
-            deny_unknown_fields
-        )]
-        enum Response {
-            PracticeProfiles(Option<chess_core::universe::PracticeHistory>),
-        }
-
-        let args = Object::new();
-        let payload = serde_json::to_string(&request).map_err(|_| StorageError::Invalid)?;
-        Reflect::set(
-            &args,
-            &JsValue::from_str("payload"),
-            &JsValue::from_str(&payload),
-        )
-        .map_err(js_error)?;
-        let result = native_invoke(bridge, invoke, "local_repository", &args)
-            .await?
-            .as_string()
-            .ok_or(StorageError::Invalid)?;
-        let Response::PracticeProfiles(profiles) =
-            serde_json::from_str(&result).map_err(|_| StorageError::Invalid)?;
-        Ok(profiles)
-    }
-
-    let current = query(
+    let crate::ipc::Response::PracticeProfiles(current) = native_repository(
         bridge,
         invoke,
         crate::ipc::Request::PracticeProfiles {
@@ -181,7 +308,10 @@ async fn native_practice(
             legacy: None,
         },
     )
-    .await?;
+    .await?
+    else {
+        return Err(StorageError::Invalid);
+    };
     let legacy = if current.is_none() {
         legacy_practice().await?
     } else {
@@ -190,12 +320,16 @@ async fn native_practice(
     if update.is_none() && legacy.is_none() {
         return Ok(current);
     }
-    query(
+    let crate::ipc::Response::PracticeProfiles(profiles) = native_repository(
         bridge,
         invoke,
         crate::ipc::Request::PracticeProfiles { update, legacy },
     )
-    .await
+    .await?
+    else {
+        return Err(StorageError::Invalid);
+    };
+    Ok(profiles)
 }
 
 use std::{cell::Cell, rc::Rc};
@@ -636,5 +770,172 @@ impl Backend for BrowserStorage {
             Self::IndexedDb(adapter) => adapter.capability(),
             Self::Memory(adapter) => adapter.capability(),
         }
+    }
+}
+
+/// The same local game operations are dispatched to Rust IPC in the native wrapper.
+pub async fn local_game(
+    request: crate::ipc::Request,
+) -> StoreResult<Option<crate::records::Record>> {
+    match local_game_request(request).await? {
+        crate::ipc::Response::Record(record) => Ok(record.map(|record| *record)),
+        crate::ipc::Response::Committed => Ok(None),
+        _ => Err(StorageError::Invalid),
+    }
+}
+
+pub async fn active_games(after: Option<String>) -> StoreResult<crate::Page> {
+    match local_game_request(crate::ipc::Request::ActiveGames { after }).await? {
+        crate::ipc::Response::Library(page) => Ok(page),
+        _ => Err(StorageError::Invalid),
+    }
+}
+
+async fn local_game_request(request: crate::ipc::Request) -> StoreResult<crate::ipc::Response> {
+    use crate::{
+        Repository,
+        ipc::{Request, Response},
+        records::Kind,
+    };
+    if let Some((bridge, invoke)) = native_ipc() {
+        return native_repository(&bridge, &invoke, request).await;
+    }
+    let repo = Repository::new(
+        IndexedDb::open().await?,
+        crate::receipt::ReceiptTrust::default(),
+    );
+    match request {
+        Request::Read { key } => Ok(Response::Record(repo.get(&key).await?.map(Box::new))),
+        Request::HistoryVersion {} => Ok(Response::HistoryVersion(repo.history_version().await?)),
+        Request::TrainingCounts { now } => {
+            Ok(Response::TrainingCounts(repo.training_counts(now).await?))
+        }
+        Request::HistoryIndex {} => Ok(Response::HistoryIndex(repo.history_index_step().await?)),
+        Request::HistoryPage {
+            bot,
+            variant,
+            time,
+            after,
+        } => Ok(Response::HistoryPage(
+            repo.history_page(bot, variant, time, after.as_deref())
+                .await?,
+        )),
+        Request::HistoryReplay { id } => Ok(Response::HistoryReplay(
+            repo.history_replay(&id).await?.map(Box::new),
+        )),
+        Request::ActiveGames { after } => Ok(Response::Library(
+            repo.page(Kind::ActiveGame, after.as_deref(), 10).await?,
+        )),
+        Request::Persist {
+            expected_revision,
+            record,
+        } => {
+            repo.persist(expected_revision, &record).await?;
+            Ok(Response::Committed)
+        }
+        Request::FinalizeLocal {
+            expected_revision,
+            record,
+        } => {
+            repo.finalize_local(expected_revision, &record).await?;
+            Ok(Response::Committed)
+        }
+        _ => Err(StorageError::Invalid),
+    }
+}
+
+pub async fn history_index_step() -> StoreResult<bool> {
+    match local_game_request(crate::ipc::Request::HistoryIndex {}).await? {
+        crate::ipc::Response::HistoryIndex(done) => Ok(done),
+        _ => Err(StorageError::Invalid),
+    }
+}
+
+pub async fn history_page(
+    bot: Option<chess_core::BotId>,
+    variant: Option<chess_core::Variant>,
+    time: crate::history::TimeFilter,
+    after: Option<String>,
+) -> StoreResult<crate::history::Page> {
+    match local_game_request(crate::ipc::Request::HistoryPage {
+        bot,
+        variant,
+        time,
+        after,
+    })
+    .await?
+    {
+        crate::ipc::Response::HistoryPage(page) => Ok(page),
+        _ => Err(StorageError::Invalid),
+    }
+}
+
+pub async fn history_replay(id: String) -> StoreResult<Option<crate::history::Replay>> {
+    match local_game_request(crate::ipc::Request::HistoryReplay { id }).await? {
+        crate::ipc::Response::HistoryReplay(game) => Ok(game.map(|game| *game)),
+        _ => Err(StorageError::Invalid),
+    }
+}
+
+pub async fn tracked_rivals(
+    update: Option<(chess_core::BotId, bool)>,
+) -> StoreResult<Vec<chess_core::BotId>> {
+    use crate::{
+        Key,
+        ipc::Request,
+        records::{Data, Kind, Record, Setting},
+    };
+    let key = || Key::new(Kind::Setting, "rival_bots");
+    for _ in 0..3 {
+        let (revision, mut bots) = match local_game(Request::Read { key: key() }).await? {
+            None => (None, Vec::new()),
+            Some(Record {
+                revision,
+                data: Data::Setting(Setting::RivalBots(bots)),
+                ..
+            }) => (Some(revision), bots),
+            Some(_) => return Err(StorageError::Invalid),
+        };
+        let Some((id, selected)) = update else {
+            return Ok(bots);
+        };
+        match (bots.binary_search(&id), selected) {
+            (Ok(index), false) => {
+                bots.remove(index);
+            }
+            (Err(index), true) => bots.insert(index, id),
+            _ => return Ok(bots),
+        }
+        let record = Record {
+            id: key().id,
+            revision: revision.map_or(0, |revision| revision.saturating_add(1)),
+            data: Data::Setting(Setting::RivalBots(bots.clone())),
+        };
+        match local_game(Request::Persist {
+            expected_revision: revision,
+            record: Box::new(record),
+        })
+        .await
+        {
+            Err(StorageError::Conflict) => (),
+            result => return result.map(|_| bots),
+        }
+    }
+    Err(StorageError::Conflict)
+}
+
+pub async fn history_version() -> StoreResult<u64> {
+    match local_game_request(crate::ipc::Request::HistoryVersion {}).await? {
+        crate::ipc::Response::HistoryVersion(version) => Ok(version),
+        _ => Err(StorageError::Invalid),
+    }
+}
+
+pub async fn training_counts(
+    now: chess_core::trainer::UtcSeconds,
+) -> StoreResult<crate::history::TrainingCounts> {
+    match local_game_request(crate::ipc::Request::TrainingCounts { now }).await? {
+        crate::ipc::Response::TrainingCounts(counts) => Ok(counts),
+        _ => Err(StorageError::Invalid),
     }
 }

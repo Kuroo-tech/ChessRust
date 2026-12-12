@@ -118,6 +118,7 @@ pub(crate) fn continues(active: &ActiveGame, previous: &ActiveGame) -> bool {
         && active.initial_fen == previous.initial_fen
         && active.indexed_start == previous.indexed_start
         && active.time_control == previous.time_control
+        && active.practice == previous.practice
         && (active.game_revision > previous.game_revision
             || (active.game_revision == previous.game_revision && active.moves == previous.moves))
         && active.moves.len().abs_diff(previous.moves.len()) <= 1
@@ -217,14 +218,75 @@ pub enum ReviewScore {
 )]
 pub enum Setting {
     BoardFlipped(bool),
+    DisplayPreferences(DisplayPreferences),
     SoundEnabled(bool),
+    RivalBots(Vec<chess_core::BotId>),
 }
 
 impl Setting {
     fn name(&self) -> &'static str {
         match self {
             Self::BoardFlipped(_) => "board_flipped",
+            Self::DisplayPreferences(_) => DisplayPreferences::ID,
             Self::SoundEnabled(_) => "sound_enabled",
+            Self::RivalBots(_) => "rival_bots",
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Theme {
+    #[default]
+    System,
+    Light,
+    Dark,
+}
+
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum BoardPalette {
+    #[default]
+    Sage,
+    Clay,
+}
+
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum PieceSet {
+    #[default]
+    Classic,
+    Geometric,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct DisplayPreferences {
+    pub theme: Theme,
+    pub palette: BoardPalette,
+    pub pieces: PieceSet,
+    pub coordinates: bool,
+    pub highlights: bool,
+    pub legal_targets: bool,
+    pub animation: bool,
+    pub flipped: bool,
+}
+
+impl DisplayPreferences {
+    pub const ID: &'static str = "display_preferences";
+}
+
+impl Default for DisplayPreferences {
+    fn default() -> Self {
+        Self {
+            theme: Theme::System,
+            palette: BoardPalette::Sage,
+            pieces: PieceSet::Classic,
+            coordinates: true,
+            highlights: true,
+            legal_targets: true,
+            animation: true,
+            flipped: false,
         }
     }
 }
@@ -343,6 +405,14 @@ impl Record {
             }
             Data::FsrsEvent(event) => encoded_id(event.id())?,
             Data::FsrsSchedule(state) => hex(&state.puzzle_id),
+            Data::Setting(Setting::RivalBots(bots))
+                if bots.windows(2).any(|pair| pair[0] >= pair[1])
+                    || bots
+                        .iter()
+                        .any(|id| chess_core::universe::BotProfile::by_id(*id).is_none()) =>
+            {
+                return Err(StorageError::Invalid);
+            }
             Data::Setting(setting) => setting.name().to_owned(),
             Data::BotRoster(roster) => roster.roster_version.clone(),
             Data::BotReference(reference)

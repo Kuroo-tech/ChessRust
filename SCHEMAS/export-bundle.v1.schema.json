@@ -1000,6 +1000,20 @@
             }
           ]
         },
+        "practice": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "opponent": {"$ref": "#/$defs/practice_pin"},
+                "human": {"enum": ["White", "Black"]}
+              },
+              "required": ["opponent", "human"],
+              "additionalProperties": false
+            },
+            {"type": "null"}
+          ]
+        },
         "game_revision": {
           "type": "integer",
           "minimum": 0,
@@ -1590,6 +1604,88 @@
             },
             "value": {
               "type": "boolean"
+            }
+          },
+          "required": [
+            "key",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "key": {"const": "rival_bots"},
+            "value": {
+              "type": "array",
+              "maxItems": 24,
+              "uniqueItems": true,
+              "items": {
+                "type": "array",
+                "minItems": 16,
+                "maxItems": 16,
+                "items": {"type": "integer", "minimum": 0, "maximum": 255}
+              }
+            }
+          },
+          "required": ["key", "value"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "key": {
+              "const": "display_preferences"
+            },
+            "value": {
+              "type": "object",
+              "properties": {
+                "theme": {
+                  "enum": [
+                    "system",
+                    "light",
+                    "dark"
+                  ]
+                },
+                "palette": {
+                  "enum": [
+                    "sage",
+                    "clay"
+                  ]
+                },
+                "pieces": {
+                  "enum": [
+                    "classic",
+                    "geometric"
+                  ]
+                },
+                "coordinates": {
+                  "type": "boolean"
+                },
+                "highlights": {
+                  "type": "boolean"
+                },
+                "legal_targets": {
+                  "type": "boolean"
+                },
+                "animation": {
+                  "type": "boolean"
+                },
+                "flipped": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "theme",
+                "palette",
+                "pieces",
+                "coordinates",
+                "highlights",
+                "legal_targets",
+                "animation",
+                "flipped"
+              ],
+              "additionalProperties": false
             }
           },
           "required": [

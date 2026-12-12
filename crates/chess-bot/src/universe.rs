@@ -130,6 +130,15 @@ impl PendingPractice {
         self.selected
     }
 
+    pub fn setup(&self) -> (Variant, Option<RealtimePreset>) {
+        let variant = match &self.position {
+            StartPosition::Standard => Variant::Standard,
+            StartPosition::Chess960(_) => Variant::Chess960,
+            StartPosition::Custom(position) => position.variant(),
+        };
+        (variant, self.time)
+    }
+
     pub fn ready(&self, now: MonotonicMs) -> bool {
         now.0 >= self.ready_at.0
     }
@@ -156,6 +165,10 @@ impl PendingPractice {
 }
 
 impl PracticeGame {
+    pub fn into_local(self) -> (ChessGame, PracticeOpponent, Color, AiRoute) {
+        (self.game, self.opponent, self.human, self.route)
+    }
+
     pub fn game(&self) -> &ChessGame {
         &self.game
     }

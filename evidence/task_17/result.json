@@ -1,0 +1,1091 @@
+{
+  "schema_version": 1,
+  "spec_id": "chessrust",
+  "task_id": 17,
+  "status": "verified-local",
+  "source_identity": {
+    "git_commit": "4253f43ede06fe2eb00a25d80a9b69882320129f",
+    "tree_sha256": "96dfdfc382949ca22f33e19613abf37886ca5021e7ea3dd06039df041e7183ef",
+    "diff_sha256": "32bcef53da4332aeec8a32eefd10c1a8c71756acaaa0a3a2740a4f1b1a4fa546",
+    "spec_sha256": "8c33e21805ca304bf203f8ba0e1a754f215a78c29898021c05b9a804a30ac5a7",
+    "scope_sha256": "5f56a8417413c854e7f765b6900a4bb8d7361a19b943975b4f8ad095b137e808",
+    "scope_paths": [
+      ".github/workflows/task1.yml",
+      ".gitignore",
+      "AGENTS.md",
+      "CONTRACTS/01-product.md",
+      "CONTRACTS/02-architecture.md",
+      "CONTRACTS/03-chess-rules.md",
+      "CONTRACTS/04-unified-elo.md",
+      "CONTRACTS/05-engine.md",
+      "CONTRACTS/06-review-training.md",
+      "CONTRACTS/07-gameplay-ux.md",
+      "CONTRACTS/08-storage.md",
+      "CONTRACTS/09-universe-study.md",
+      "CONTRACTS/10-online-private.md",
+      "CONTRACTS/11-runtime-distribution.md",
+      "CONTRACTS/12-quality-release.md",
+      "Cargo.lock",
+      "Cargo.toml",
+      "SCHEMAS/README.md",
+      "SCHEMAS/export-bundle.v1.schema.json",
+      "SCHEMAS/match-receipt.v1.schema.json",
+      "SCHEMAS/online-protocol.v1.schema.json",
+      "SCHEMAS/signed-envelope.v1.schema.json",
+      "SCHEMAS/task-manifest.schema.json",
+      "SCHEMAS/task-result.v1.schema.json",
+      "SCHEMAS/worker-protocol.v1.schema.json",
+      "TASKS/tasks_1.md",
+      "TASKS/tasks_10.md",
+      "TASKS/tasks_11.md",
+      "TASKS/tasks_12.md",
+      "TASKS/tasks_13.md",
+      "TASKS/tasks_14.md",
+      "TASKS/tasks_15.md",
+      "TASKS/tasks_16.md",
+      "TASKS/tasks_17.md",
+      "TASKS/tasks_18.md",
+      "TASKS/tasks_19.md",
+      "TASKS/tasks_2.md",
+      "TASKS/tasks_20.md",
+      "TASKS/tasks_21.md",
+      "TASKS/tasks_22.md",
+      "TASKS/tasks_23.md",
+      "TASKS/tasks_24.md",
+      "TASKS/tasks_25.md",
+      "TASKS/tasks_26.md",
+      "TASKS/tasks_27.md",
+      "TASKS/tasks_28.md",
+      "TASKS/tasks_29.md",
+      "TASKS/tasks_3.md",
+      "TASKS/tasks_30.md",
+      "TASKS/tasks_4.md",
+      "TASKS/tasks_5.md",
+      "TASKS/tasks_6.md",
+      "TASKS/tasks_7.md",
+      "TASKS/tasks_8.md",
+      "TASKS/tasks_9.md",
+      "TASKS/tasks_manifest.json",
+      "TASKS/tasks_roadmap.md",
+      "Trunk.toml",
+      "assets/bot-avatars/README.md",
+      "assets/bot-avatars/basalt-heron.svg",
+      "assets/bot-avatars/cinder-kite.svg",
+      "assets/bot-avatars/copper-comet.svg",
+      "assets/bot-avatars/ember-pike.svg",
+      "assets/bot-avatars/flint-moth.svg",
+      "assets/bot-avatars/glacier-fern.svg",
+      "assets/bot-avatars/granite-quill.svg",
+      "assets/bot-avatars/indigo-ford.svg",
+      "assets/bot-avatars/ivory-tern.svg",
+      "assets/bot-avatars/juniper-loom.svg",
+      "assets/bot-avatars/marble-finch.svg",
+      "assets/bot-avatars/moss-lantern.svg",
+      "assets/bot-avatars/ochre-latch.svg",
+      "assets/bot-avatars/opal-thimble.svg",
+      "assets/bot-avatars/orbit-wren.svg",
+      "assets/bot-avatars/porcelain-reef.svg",
+      "assets/bot-avatars/prism-nettle.svg",
+      "assets/bot-avatars/quartz-jackal.svg",
+      "assets/bot-avatars/saffron-cairn.svg",
+      "assets/bot-avatars/silver-vesper.svg",
+      "assets/bot-avatars/slate-shell.svg",
+      "assets/bot-avatars/teal-kestrel.svg",
+      "assets/bot-avatars/umber-dune.svg",
+      "assets/bot-avatars/velvet-rook.svg",
+      "assets/bot-corpus/README.md",
+      "assets/bot-corpus/v1/games.jsonl",
+      "assets/bot-corpus/v1/manifest.json",
+      "assets/bot-corpus/v1/manifest.sha256",
+      "assets/opponents.css",
+      "crates/chess-bot/Cargo.toml",
+      "crates/chess-bot/examples/task10_policy.rs",
+      "crates/chess-bot/examples/task12_corpus.rs",
+      "crates/chess-bot/examples/task13_review.rs",
+      "crates/chess-bot/examples/task2_parity.rs",
+      "crates/chess-bot/examples/task3_parity.rs",
+      "crates/chess-bot/examples/task4_parity.rs",
+      "crates/chess-bot/examples/task5_parity.rs",
+      "crates/chess-bot/examples/task6_scalar.rs",
+      "crates/chess-bot/examples/task8_eval.rs",
+      "crates/chess-bot/examples/task9_wire.rs",
+      "crates/chess-bot/src/bin/compat-worker.rs",
+      "crates/chess-bot/src/bin/task1-worker.rs",
+      "crates/chess-bot/src/eval.rs",
+      "crates/chess-bot/src/lib.rs",
+      "crates/chess-bot/src/matchmaking.rs",
+      "crates/chess-bot/src/policy.rs",
+      "crates/chess-bot/src/review/mod.rs",
+      "crates/chess-bot/src/review/model.rs",
+      "crates/chess-bot/src/review/puzzle.rs",
+      "crates/chess-bot/src/search/mod.rs",
+      "crates/chess-bot/src/search/tt.rs",
+      "crates/chess-bot/src/universe.rs",
+      "crates/chess-bot/src/worker.rs",
+      "crates/chess-bot/tests/task11_universe.rs",
+      "crates/chess-bot/tests/task13_review.rs",
+      "crates/chess-bot/tests/task14_training.rs",
+      "crates/chess-bot/tests/task5_matchmaking.rs",
+      "crates/chess-bot/tests/task6_search.rs",
+      "crates/chess-bot/tests/task8_evaluation.rs",
+      "crates/chess-connect/Cargo.toml",
+      "crates/chess-connect/src/lib.rs",
+      "crates/chess-core/Cargo.toml",
+      "crates/chess-core/examples/task14_trainer.rs",
+      "crates/chess-core/src/adjudication.rs",
+      "crates/chess-core/src/clock.rs",
+      "crates/chess-core/src/corpus.rs",
+      "crates/chess-core/src/game.rs",
+      "crates/chess-core/src/lib.rs",
+      "crates/chess-core/src/pgn/lexer.rs",
+      "crates/chess-core/src/pgn/mod.rs",
+      "crates/chess-core/src/pgn/write.rs",
+      "crates/chess-core/src/position.rs",
+      "crates/chess-core/src/queue.rs",
+      "crates/chess-core/src/rating.rs",
+      "crates/chess-core/src/record.rs",
+      "crates/chess-core/src/review_data.rs",
+      "crates/chess-core/src/search_position.rs",
+      "crates/chess-core/src/trainer/attempt.rs",
+      "crates/chess-core/src/trainer/log.rs",
+      "crates/chess-core/src/trainer/mod.rs",
+      "crates/chess-core/src/trainer/queue.rs",
+      "crates/chess-core/src/trainer/scheduler.rs",
+      "crates/chess-core/src/tree.rs",
+      "crates/chess-core/src/universe.rs",
+      "crates/chess-core/src/variant.rs",
+      "crates/chess-core/src/worker.rs",
+      "crates/chess-core/tests/chess960.rs",
+      "crates/chess-core/tests/records.rs",
+      "crates/chess-core/tests/standard.rs",
+      "crates/chess-core/tests/support/task14.rs",
+      "crates/chess-core/tests/task12_corpus.rs",
+      "crates/chess-core/tests/task14_trainer.rs",
+      "crates/chess-core/tests/task5_policy.rs",
+      "crates/chess-server/Cargo.toml",
+      "crates/chess-server/src/main.rs",
+      "crates/chess-server/tests/bot_policy.rs",
+      "crates/chess-server/tests/postgres.rs",
+      "crates/chess-store/Cargo.toml",
+      "crates/chess-store/examples/task15_repository.rs",
+      "crates/chess-store/src/backup.rs",
+      "crates/chess-store/src/backup/copy.rs",
+      "crates/chess-store/src/ipc.rs",
+      "crates/chess-store/src/lib.rs",
+      "crates/chess-store/src/native.rs",
+      "crates/chess-store/src/native/tests.rs",
+      "crates/chess-store/src/receipt.rs",
+      "crates/chess-store/src/receipt/transcript.rs",
+      "crates/chess-store/src/records.rs",
+      "crates/chess-store/src/repository.rs",
+      "crates/chess-store/src/web.rs",
+      "crates/chess-store/tests/process_kill.rs",
+      "crates/chess-store/tests/task11_profiles.rs",
+      "crates/chess-store/tests/task17_study.rs",
+      "crates/chess-ui/Cargo.toml",
+      "crates/chess-ui/examples/task16_transitions.rs",
+      "crates/chess-ui/examples/task17_trace.rs",
+      "crates/chess-ui/src/board.rs",
+      "crates/chess-ui/src/board_model.rs",
+      "crates/chess-ui/src/history.rs",
+      "crates/chess-ui/src/interaction.rs",
+      "crates/chess-ui/src/lib.rs",
+      "crates/chess-ui/src/main.rs",
+      "crates/chess-ui/src/opponents.rs",
+      "crates/chess-ui/src/settings.rs",
+      "crates/chess-ui/src/study_marks.rs",
+      "crates/chess-ui/src/web.rs",
+      "crates/chess-ui/src/worker_client.rs",
+      "crates/chess-ui/tests/support/interaction_trace.rs",
+      "crates/chess-ui/tests/task17.rs",
+      "docs.md",
+      "docs/purity-exceptions.md",
+      "docs/task-1-adr.md",
+      "docs/task-1-reproduction.md",
+      "docs/task-16-design.md",
+      "index.html",
+      "rust-toolchain.toml",
+      "scripts/task1-ablation.sh",
+      "scripts/task1-browser.py",
+      "scripts/task1-bundles.mjs",
+      "scripts/task1-deps.py",
+      "scripts/task1-diff.py",
+      "scripts/task1-env.sh",
+      "scripts/task1-evidence.py",
+      "scripts/task1-gates.sh",
+      "scripts/task1-postgres.sh",
+      "scripts/task1-purity.py",
+      "scripts/task1-record.py",
+      "scripts/task1-server.py",
+      "scripts/task10-browser.py",
+      "scripts/task10-calibrate.py",
+      "scripts/task10-evidence.py",
+      "scripts/task10-gates.sh",
+      "scripts/task10-platform.py",
+      "scripts/task10-prerequisite.py",
+      "scripts/task10-record.py",
+      "scripts/task10-wire.py",
+      "scripts/task11-assets.mjs",
+      "scripts/task11-browser.py",
+      "scripts/task11-evidence.py",
+      "scripts/task11-gates.sh",
+      "scripts/task11-platform.py",
+      "scripts/task11-prerequisite.py",
+      "scripts/task12-assets.mjs",
+      "scripts/task12-browser.py",
+      "scripts/task12-evidence.py",
+      "scripts/task12-gates.sh",
+      "scripts/task12-generate.sh",
+      "scripts/task12-prerequisite.py",
+      "scripts/task13-browser.py",
+      "scripts/task13-evidence.py",
+      "scripts/task13-gates.sh",
+      "scripts/task13-prerequisite.py",
+      "scripts/task13-reference.py",
+      "scripts/task14-browser.py",
+      "scripts/task14-evidence.py",
+      "scripts/task14-gates.sh",
+      "scripts/task14-native-metrics.py",
+      "scripts/task14-reference.py",
+      "scripts/task15-browser.py",
+      "scripts/task15-disk-full.sh",
+      "scripts/task15-evidence.py",
+      "scripts/task15-gates.sh",
+      "scripts/task15-ipc.sh",
+      "scripts/task15-schema-parity.py",
+      "scripts/task16-browser.py",
+      "scripts/task16-evidence.py",
+      "scripts/task16-gates.sh",
+      "scripts/task17-browser.py",
+      "scripts/task17-evidence.py",
+      "scripts/task17-gates.sh",
+      "scripts/task2-evidence.py",
+      "scripts/task2-parity.py",
+      "scripts/task2-reference.py",
+      "scripts/task3-evidence.py",
+      "scripts/task3-parity.py",
+      "scripts/task3-reference.py",
+      "scripts/task4-evidence.py",
+      "scripts/task4-parity.py",
+      "scripts/task4-reference.py",
+      "scripts/task5-evidence.py",
+      "scripts/task5-parity.py",
+      "scripts/task5-reference.py",
+      "scripts/task6-browser.py",
+      "scripts/task6-evidence.py",
+      "scripts/task6-prerequisite.py",
+      "scripts/task6-reference.py",
+      "scripts/task6-size.mjs",
+      "scripts/task7-replay.sh",
+      "scripts/task7-summary.py",
+      "scripts/task8-evidence.py",
+      "scripts/task8-gates.sh",
+      "scripts/task8-prerequisite.py",
+      "scripts/task8-reference.py",
+      "scripts/task9-browser.py",
+      "scripts/task9-evidence.py",
+      "scripts/task9-gates.sh",
+      "scripts/task9-prerequisite.py",
+      "scripts/task9-wire.py",
+      "src-tauri/Cargo.lock",
+      "src-tauri/Cargo.toml",
+      "src-tauri/build.rs",
+      "src-tauri/capabilities/task1-local.json",
+      "src-tauri/icons/icon.png",
+      "src-tauri/src/lib.rs",
+      "src-tauri/src/main.rs",
+      "src-tauri/tauri.conf.json",
+      "tests/fixtures/fsrs6.json",
+      "tools/README.md",
+      "tools/check_spec.py"
+    ]
+  },
+  "prerequisite_evidence": [
+    {
+      "task_id": 3,
+      "path": "evidence/task_3/result.json",
+      "sha256": "8e1dd2240f75d8f42a6c59d6ebb3edbeffdeba5f4604ad53d90f5d29a2ddeb6d"
+    },
+    {
+      "task_id": 5,
+      "path": "evidence/task_5/result.json",
+      "sha256": "c4e4ac692bf8c967f9bcad09620ddc0419e9b94fc5ed5e73bba3d38276fbd4a4"
+    },
+    {
+      "task_id": 16,
+      "path": "evidence/task_16/result.json",
+      "sha256": "ae0b9a154bc6e95ecd2bd196e4b277e33d19f5b260e2ce34a18de66b3c6b82a5"
+    }
+  ],
+  "commands": [
+    {
+      "command": "cargo check -p chess-ui -p chess-store --features chess-store/native --target aarch64-linux-android --locked",
+      "exit_code": 0,
+      "duration_ms": 19635,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/aarch64-linux-android.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo check --workspace --all-targets --locked",
+      "exit_code": 0,
+      "duration_ms": 409,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/check.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo clippy --workspace --all-targets --locked -- -D warnings",
+      "exit_code": 0,
+      "duration_ms": 448,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/clippy.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "duration_ms": 16,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/diff.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "/home/ubuntu/Projects/chessrust-venv/bin/python -B -u scripts/task17-browser.py target/task17-dist target/task16-dist target/task17/trace target/release/examples/task17_trace",
+      "exit_code": 0,
+      "duration_ms": 12426,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/e2e.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "bash scripts/task11-gates.sh environment",
+      "exit_code": 0,
+      "duration_ms": 347,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/environment.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "wasm-bindgen --target web --out-dir target/task17/fixture target/wasm32-unknown-unknown/release/examples/task16_transitions.wasm",
+      "exit_code": 0,
+      "duration_ms": 186,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/fixture-bindings.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo build -p chess-ui --example task16_transitions --features web --target wasm32-unknown-unknown --release --locked",
+      "exit_code": 0,
+      "duration_ms": 11803,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/fixture-build.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo fmt --all -- --check",
+      "exit_code": 0,
+      "duration_ms": 612,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/fmt.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo tree -p chess-ui --target wasm32-unknown-unknown --features web --locked -e features",
+      "exit_code": 0,
+      "duration_ms": 147,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/graph-web.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo tree -p chess-bot --target wasm32-unknown-unknown --features web-worker --locked -e features",
+      "exit_code": 0,
+      "duration_ms": 89,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/graph-worker.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "/home/ubuntu/Projects/chessrust-venv/bin/python -B -u scripts/task16-browser.py target/task17-dist target/task17/fixture target/task17/screenshots --interactive-input",
+      "exit_code": 0,
+      "duration_ms": 10761,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/layout.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo metadata --locked --format-version 1 --no-deps",
+      "exit_code": 0,
+      "duration_ms": 41,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/metadata.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo test -p chess-store --features native --locked",
+      "exit_code": 0,
+      "duration_ms": 362,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/native.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "bash scripts/task11-gates.sh postgres-local",
+      "exit_code": 0,
+      "duration_ms": 5386,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/postgres.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "/home/ubuntu/Projects/chessrust-venv/bin/python -B -u scripts/task11-browser.py target/task17-dist",
+      "exit_code": 0,
+      "duration_ms": 10388,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/preserved-practice.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "/home/ubuntu/Projects/chessrust-venv/bin/python -B -u scripts/task12-browser.py target/task17-dist",
+      "exit_code": 0,
+      "duration_ms": 5298,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/preserved-replay.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "/home/ubuntu/Projects/chessrust-venv/bin/python -B scripts/task1-purity.py --dist target/task17-dist",
+      "exit_code": 0,
+      "duration_ms": 84,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/purity.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo fmt --manifest-path src-tauri/Cargo.toml -- --check",
+      "exit_code": 0,
+      "duration_ms": 99,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/shell-fmt.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo tree --manifest-path src-tauri/Cargo.toml --locked -e features",
+      "exit_code": 0,
+      "duration_ms": 184,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/shell-graph.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "bash scripts/task15-ipc.sh",
+      "exit_code": 0,
+      "duration_ms": 22324,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/shell-ipc.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "env TAURI_CONFIG=\\{\\\"build\\\":\\{\\\"frontendDist\\\":\\\"/home/ubuntu/Projects/ChessRust/target/task17-dist\\\"\\}\\} cargo check --manifest-path src-tauri/Cargo.toml --all-targets --locked",
+      "exit_code": 0,
+      "duration_ms": 4152,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/shell.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "node scripts/task1-bundles.mjs target/task17-dist",
+      "exit_code": 0,
+      "duration_ms": 12330,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/sizes-after.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "node scripts/task1-bundles.mjs target/task16-dist",
+      "exit_code": 0,
+      "duration_ms": 12933,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/sizes-before.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "/home/ubuntu/Projects/chessrust-venv/bin/python -B tools/check_spec.py",
+      "exit_code": 0,
+      "duration_ms": 670,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/spec.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo test --workspace --locked",
+      "exit_code": 0,
+      "duration_ms": 13341,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/test.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "wasm-bindgen --target web --out-dir target/task17/trace target/wasm32-unknown-unknown/release/examples/task17_trace.wasm",
+      "exit_code": 0,
+      "duration_ms": 38,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/trace-bindings.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo build -p chess-ui --example task17_trace --release --locked",
+      "exit_code": 0,
+      "duration_ms": 82,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/trace-native.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo build -p chess-ui --example task17_trace --features web --target wasm32-unknown-unknown --release --locked",
+      "exit_code": 0,
+      "duration_ms": 138,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/trace-wasm.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "trunk build --release --locked --dist target/task17-dist",
+      "exit_code": 0,
+      "duration_ms": 18662,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/trunk.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo check -p chess-core -p chess-bot -p chess-store -p chess-connect -p chess-ui --target wasm32-unknown-unknown --locked",
+      "exit_code": 0,
+      "duration_ms": 92,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/wasm.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo clippy -p chess-ui --all-targets --no-default-features --features web --target wasm32-unknown-unknown --locked -- -D warnings",
+      "exit_code": 0,
+      "duration_ms": 1897,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/web.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo check -p chess-bot --bin compat-worker --no-default-features --features web-worker --target wasm32-unknown-unknown --locked",
+      "exit_code": 0,
+      "duration_ms": 128,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/worker.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo check -p chess-ui -p chess-store --features chess-store/native --target x86_64-linux-android --locked",
+      "exit_code": 0,
+      "duration_ms": 8322,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/x86_64-linux-android.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo check -p chess-ui -p chess-store --features chess-store/native --target x86_64-pc-windows-gnu --locked",
+      "exit_code": 0,
+      "duration_ms": 10116,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/x86_64-pc-windows-gnu.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "/home/ubuntu/Projects/chessrust-venv/bin/python -B - <<'PY'\nfrom pathlib import Path\nscope = {}\nsource = Path(\"scripts/task13-prerequisite.py\").read_text().replace('set(manifest[13][\"dependencies\"]) | {12}', 'set(manifest[17][\"dependencies\"])')\nexec(compile(source, \"scripts/task13-prerequisite.py\", \"exec\"), scope)\nscope[\"snapshots\"].update({13:\"c22ce9f\",14:\"d5ee658\",15:\"7ab380b\",16:\"4253f43\"})\nscope[\"git\"](\"merge-base\", \"--is-ancestor\", \"4253f43\", \"HEAD\")\nscope[\"audit\"](True)\nsource = scope[\"prior\"][\"shared\"][\"identity\"]()\nprior = scope[\"read\"](\"evidence/task_16/result.json\")[\"source_identity\"]\nfor key in (\"spec_sha256\",\"scope_sha256\",\"scope_paths\"):\n    assert source[key] == prior[key], key\nprint(\"Task 16 scope membership and both fingerprints match exactly\")\nPY",
+      "exit_code": 0,
+      "duration_ms": null,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/preflight.log.gz",
+      "reason": "Passed before editing on the clean checkout."
+    },
+    {
+      "command": "cargo test -p chess-core --locked --test chess960 --test standard --test task5_policy",
+      "exit_code": 0,
+      "duration_ms": null,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/smoke-core.log.gz",
+      "reason": "Passed before editing on the clean checkout."
+    },
+    {
+      "command": "/home/ubuntu/Projects/chessrust-venv/bin/python -B -u scripts/task11-browser.py target/task16-dist",
+      "exit_code": 0,
+      "duration_ms": null,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "pass",
+      "evidence_path": "evidence/task_17/logs/smoke-browser.log.gz",
+      "reason": "Passed before editing on the clean checkout."
+    },
+    {
+      "command": "/home/ubuntu/Projects/chessrust-venv/bin/python -B tools/check_spec.py",
+      "exit_code": 1,
+      "duration_ms": null,
+      "environment": "Linux x86_64, Intel Core i5-12450H, Rust 1.100.1, Trunk 0.22.2, Chromium 160.0.8195.19, Python 3.14.4",
+      "status": "fail",
+      "evidence_path": "evidence/task_17/logs/spec-before.log.gz",
+      "reason": "The original branding regex matched a kernel version in the Task 16 report. The final spec gate reruns with the corrected regex."
+    },
+    {
+      "command": "Windows and Android package runtime, physical Android rotation and system back",
+      "exit_code": null,
+      "duration_ms": null,
+      "environment": "Windows WebView2 and Android arm64",
+      "status": "not-run",
+      "evidence_path": "evidence/task_17/report.md",
+      "reason": "Task 29 owns package qualification. This task checks the available native client targets and Linux IPC."
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "17-A",
+      "status": "pass",
+      "reason": "Real Chromium mouse, touch, pen and keyboard input, threshold, capture, cancelled gestures, outside drop and promotion focus. Click and drag use one move path.",
+      "evidence_paths": [
+        "evidence/task_17/logs/test.log.gz",
+        "evidence/task_17/logs/e2e.log.gz",
+        "evidence/task_17/logs/layout.log.gz"
+      ]
+    },
+    {
+      "id": "17-B",
+      "status": "pass",
+      "reason": "Right marks, Draw tool, Alt and colors, keyboard and touch alternatives, flip and zoom, bounded overlays and explicit node saves in IndexedDB and redb.",
+      "evidence_paths": [
+        "evidence/task_17/logs/e2e.log.gz",
+        "evidence/task_17/logs/native.log.gz",
+        "evidence/task_17/logs/layout.log.gz"
+      ]
+    },
+    {
+      "id": "17-C",
+      "status": "pass",
+      "reason": "Timed AI practice and native/WASM fixtures cover acknowledgement, elapsed time, increment, flag, legality, en passant, Chess960 castling, chosen promotion and cancellation.",
+      "evidence_paths": [
+        "evidence/task_17/logs/test.log.gz",
+        "evidence/task_17/logs/e2e.log.gz",
+        "evidence/task_17/logs/preserved-practice.log.gz"
+      ]
+    },
+    {
+      "id": "17-D",
+      "status": "pass",
+      "reason": "Identical native and Chromium WASM trace, normal authority intent only, correspondence premove blocked, production replay, explicit study persistence, and zero offline egress in the tested flow.",
+      "evidence_paths": [
+        "evidence/task_17/logs/test.log.gz",
+        "evidence/task_17/logs/e2e.log.gz",
+        "evidence/task_17/logs/trunk.log.gz",
+        "evidence/task_17/logs/purity.log.gz",
+        "evidence/task_17/logs/shell-ipc.log.gz",
+        "evidence/task_17/logs/preserved-replay.log.gz"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "pointer-keyboard",
+      "tier": "Core",
+      "status": "verified",
+      "reason": "Real Chromium mouse, touch, pen and keyboard input, threshold, capture, cancelled gestures, outside drop and promotion focus. Click and drag use one move path.",
+      "evidence_paths": [
+        "evidence/task_17/logs/test.log.gz",
+        "evidence/task_17/logs/e2e.log.gz",
+        "evidence/task_17/logs/layout.log.gz"
+      ]
+    },
+    {
+      "id": "manual-annotations",
+      "tier": "Core",
+      "status": "verified",
+      "reason": "Right marks, Draw tool, Alt and colors, keyboard and touch alternatives, flip and zoom, bounded overlays and explicit node saves in IndexedDB and redb.",
+      "evidence_paths": [
+        "evidence/task_17/logs/e2e.log.gz",
+        "evidence/task_17/logs/native.log.gz",
+        "evidence/task_17/logs/layout.log.gz"
+      ]
+    },
+    {
+      "id": "premove",
+      "tier": "Core",
+      "status": "verified",
+      "reason": "Timed AI practice and native/WASM fixtures cover acknowledgement, elapsed time, increment, flag, legality, en passant, Chess960 castling, chosen promotion and cancellation.",
+      "evidence_paths": [
+        "evidence/task_17/logs/test.log.gz",
+        "evidence/task_17/logs/e2e.log.gz",
+        "evidence/task_17/logs/preserved-practice.log.gz"
+      ]
+    },
+    {
+      "id": "reducer-authority",
+      "tier": "Core",
+      "status": "verified",
+      "reason": "Identical native and Chromium WASM trace, normal authority intent only, correspondence premove blocked, production replay, explicit study persistence, and zero offline egress in the tested flow.",
+      "evidence_paths": [
+        "evidence/task_17/logs/test.log.gz",
+        "evidence/task_17/logs/e2e.log.gz",
+        "evidence/task_17/logs/trunk.log.gz",
+        "evidence/task_17/logs/purity.log.gz",
+        "evidence/task_17/logs/shell-ipc.log.gz",
+        "evidence/task_17/logs/preserved-replay.log.gz"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "evidence/task_17/report.md",
+      "sha256": "5c9975c768f30d2992aca6b8811722ddb492e30d38e6a31505420b4ff95af344",
+      "bytes": 8980
+    },
+    {
+      "path": "evidence/task_17/logs/aarch64-linux-android.log.gz",
+      "sha256": "3d9545ec447f01f68feda5ba727823aba286d4b77d5835877b7f4e89842fb96c",
+      "bytes": 529
+    },
+    {
+      "path": "evidence/task_17/logs/check.log.gz",
+      "sha256": "96fc66a66b46a5ce0f4e439dac6adb77f75d652fc65451b0f4bdcf84a94d7a57",
+      "bytes": 91
+    },
+    {
+      "path": "evidence/task_17/logs/clippy.log.gz",
+      "sha256": "7e115869a65542852f416c3350ef893acc3a8e0dcb56787f3e998ff1075a39c3",
+      "bytes": 91
+    },
+    {
+      "path": "evidence/task_17/logs/diff.log.gz",
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/task_17/logs/e2e.log.gz",
+      "sha256": "a0a8de718ab2b3c7c3805ce81563a20336c8d8d295c03ea624f38d48d1a55617",
+      "bytes": 1067
+    },
+    {
+      "path": "evidence/task_17/logs/environment.log.gz",
+      "sha256": "f4599679afa8f638924c66ae62821826a33d8d7cdd4894a816cf40a9c4f05fc6",
+      "bytes": 302
+    },
+    {
+      "path": "evidence/task_17/logs/fixture-bindings.log.gz",
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/task_17/logs/fixture-build.log.gz",
+      "sha256": "ec3204df763dfc6d521c0526ff58f9ae242fe9de7060fec8defa77e7a9546139",
+      "bytes": 141
+    },
+    {
+      "path": "evidence/task_17/logs/fmt.log.gz",
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/task_17/logs/graph-web.log.gz",
+      "sha256": "9bf666d588b7bcc61c28de92075bfb4d91588981cf63b182fb0aa40c2c19ad7d",
+      "bytes": 11813
+    },
+    {
+      "path": "evidence/task_17/logs/graph-worker.log.gz",
+      "sha256": "181d8d621ce5cc5bad6870bc342dfb8d8d8fd615f7866b9373a846e689c375ad",
+      "bytes": 1634
+    },
+    {
+      "path": "evidence/task_17/logs/layout.log.gz",
+      "sha256": "aba4903f970bc2e4c945dc55d258ef9f80d40e25eb78240b494091cb8fb063b1",
+      "bytes": 2149
+    },
+    {
+      "path": "evidence/task_17/logs/metadata.log.gz",
+      "sha256": "aaab06201d04e6b3b3c9106249ebc55fe5c2ca6a751e626fe74c5dfedea41c36",
+      "bytes": 2153
+    },
+    {
+      "path": "evidence/task_17/logs/native.log.gz",
+      "sha256": "28b4333b62bc2d69e285626e66fc0a36d9456437c516b5c2ae02443eadaf8558",
+      "bytes": 644
+    },
+    {
+      "path": "evidence/task_17/logs/postgres.log.gz",
+      "sha256": "2a9a4bf3ae78c909160cccbd1d40cc4e02dcfa608eb61a59047a66bed9229e69",
+      "bytes": 412
+    },
+    {
+      "path": "evidence/task_17/logs/preflight.log.gz",
+      "sha256": "c2db6879a7ecb79a4bdfa857b84ac877af0ce35a13f8a32cbbf1071013e3ed8b",
+      "bytes": 2007
+    },
+    {
+      "path": "evidence/task_17/logs/preserved-practice.log.gz",
+      "sha256": "6d7c02f8e08c93490b735a443eab424490bdd94c4c27ae8fdf7c5cabd43a2bca",
+      "bytes": 260
+    },
+    {
+      "path": "evidence/task_17/logs/preserved-replay.log.gz",
+      "sha256": "e9ed8fbfc7445a61c30404f676a3ce42a627a2d4b07ade504f926d5bd8137cb2",
+      "bytes": 260
+    },
+    {
+      "path": "evidence/task_17/logs/purity.log.gz",
+      "sha256": "b28851ffa1cb9438ca70f762ee47998f62ca56168b300d659c2d99e5943c8992",
+      "bytes": 206
+    },
+    {
+      "path": "evidence/task_17/logs/shell-fmt.log.gz",
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/task_17/logs/shell-graph.log.gz",
+      "sha256": "06e01b033edfc7d7d1734a30f8cc29410c7589000dc8e779183cd48e578357f5",
+      "bytes": 12785
+    },
+    {
+      "path": "evidence/task_17/logs/shell-ipc.log.gz",
+      "sha256": "d468e882b4e7b4e6c443490bea810333b0418c9f7916b65607395b38f5824143",
+      "bytes": 1336
+    },
+    {
+      "path": "evidence/task_17/logs/shell.log.gz",
+      "sha256": "026e53f17a398b5399eaaea8a26d3b9463479012bafb4585d492ef81491194a7",
+      "bytes": 208
+    },
+    {
+      "path": "evidence/task_17/logs/sizes-after.log.gz",
+      "sha256": "dc793cf2cf36f518473ebeca4ec861a12835b0a2fa6d876834f7520470b57da9",
+      "bytes": 723
+    },
+    {
+      "path": "evidence/task_17/logs/sizes-before.log.gz",
+      "sha256": "f7ac0b372d2257a9dbc4124bd19cec061cdfb650e5e6e04cda115328c4967553",
+      "bytes": 723
+    },
+    {
+      "path": "evidence/task_17/logs/smoke-browser.log.gz",
+      "sha256": "6d7c02f8e08c93490b735a443eab424490bdd94c4c27ae8fdf7c5cabd43a2bca",
+      "bytes": 260
+    },
+    {
+      "path": "evidence/task_17/logs/smoke-core.log.gz",
+      "sha256": "677c7787ccf25b0245924c96f698b35ae1d769f3c91b09355185fc0f33fa8997",
+      "bytes": 1017
+    },
+    {
+      "path": "evidence/task_17/logs/spec-before.log.gz",
+      "sha256": "79f4d9dd940caa709b910509f4e5640b81fbd1ea9f71ea5cdd2484ae3ea814b3",
+      "bytes": 261
+    },
+    {
+      "path": "evidence/task_17/logs/spec.log.gz",
+      "sha256": "2a934ea83ea64556296568fbf8d9c6d34b3f1531f880aeac0c331a27a9ed1703",
+      "bytes": 244
+    },
+    {
+      "path": "evidence/task_17/logs/test.log.gz",
+      "sha256": "54ddb7a79a1196fa49c97c4f50f079a8a1aa1dd6c73ab1227ec0ce60a368aa06",
+      "bytes": 3298
+    },
+    {
+      "path": "evidence/task_17/logs/trace-bindings.log.gz",
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/task_17/logs/trace-native.log.gz",
+      "sha256": "2bf89d1f57eb6996395727187599d56483aae8c4bd1592a3cd0a3da194a542f3",
+      "bytes": 82
+    },
+    {
+      "path": "evidence/task_17/logs/trace-wasm.log.gz",
+      "sha256": "1b9858859694e834d9b2065787899d4b77bdeee98fd87866c10410f7b8a97ffd",
+      "bytes": 82
+    },
+    {
+      "path": "evidence/task_17/logs/trunk.log.gz",
+      "sha256": "78c1cabae5febd35027bb7a19246824c35502b52aa30853e75ceede74c92cbab",
+      "bytes": 150
+    },
+    {
+      "path": "evidence/task_17/logs/wasm.log.gz",
+      "sha256": "3f3b25ce574996100f6bd92af281748c3eed3f7b6a479c18ad5e9b947484d2e2",
+      "bytes": 271
+    },
+    {
+      "path": "evidence/task_17/logs/web.log.gz",
+      "sha256": "56e91ff77f43c04dc849edefe1d43c00e1ef7ed4dfcb43908f1b9d55cc60be77",
+      "bytes": 145
+    },
+    {
+      "path": "evidence/task_17/logs/worker.log.gz",
+      "sha256": "0964c207edd2e43a938361c555e36eb95d4661319d16b5b9880c8e1b275b3750",
+      "bytes": 91
+    },
+    {
+      "path": "evidence/task_17/logs/x86_64-linux-android.log.gz",
+      "sha256": "bc71e77ab2e1ef9472c95136f072fe43bb0bd3a3a5798676418a239bcfefcc66",
+      "bytes": 497
+    },
+    {
+      "path": "evidence/task_17/logs/x86_64-pc-windows-gnu.log.gz",
+      "sha256": "c599c8d8215acccbf7018b6767bc4289ea248defaeab48cf7385c8deaad420dd",
+      "bytes": 396
+    },
+    {
+      "path": "target/task17-dist/chess-ui-19de80224b61842.js",
+      "sha256": "1fa825f665e4d7cdda7eee68b7761ed12ca123c9d8bef1df6b10f5b900915ae9",
+      "bytes": 61141
+    },
+    {
+      "path": "target/task17-dist/chess-ui-79feac4eadfad62d_bg.wasm",
+      "sha256": "d4fc8b8e335a60bbc10861a814dcac5072bf99e5085c27acc03a53e820b6f9c6",
+      "bytes": 11132393
+    },
+    {
+      "path": "target/task17-dist/compat-worker.js",
+      "sha256": "991b97cc2c12e211bb838c3ccd3799e6b511505c8690765c3ee68fe50acb9475",
+      "bytes": 12131
+    },
+    {
+      "path": "target/task17-dist/compat-worker_bg.wasm",
+      "sha256": "e0f7ddc4f43f5552df926fd6e5f38573205cf97043b7c57c88e6e90cb06128b3",
+      "bytes": 5133919
+    },
+    {
+      "path": "target/task17-dist/compat-worker_loader.js",
+      "sha256": "31d0214cf6a09da27241332eb3b70601a9a60b47fef5ecf8efae7e04668f22bc",
+      "bytes": 51
+    },
+    {
+      "path": "target/task17-dist/index.html",
+      "sha256": "8169410df422a33925894386921a09a3d1dc72219a8429d9711214c81b6038a6",
+      "bytes": 1039
+    },
+    {
+      "path": "target/task17-dist/opponents-1c62d6f473aa82f8.css",
+      "sha256": "26246590f236d839a47486783ba9c7d0335b8426fde0d6b4ef6b8502b9752677",
+      "bytes": 13621
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "keyboard_double_raf_ms",
+      "configuration": {
+        "profile": "Trunk release",
+        "viewport": "1440x900",
+        "browser": "Chromium",
+        "samples": 30,
+        "before": {
+          "samples": 30,
+          "p50": 25.6,
+          "p95": 27.1
+        },
+        "after": {
+          "samples": 30,
+          "p50": 25.4,
+          "p95": 27.8
+        }
+      },
+      "evidence_path": "evidence/task_17/logs/e2e.log.gz",
+      "summary": "p95 27.1 → 27.8"
+    },
+    {
+      "name": "keyboard_renderer_cpu_ms",
+      "configuration": {
+        "profile": "Trunk release",
+        "viewport": "1440x900",
+        "browser": "Chromium",
+        "samples": 30,
+        "before": {
+          "samples": 30,
+          "p50": 2.46,
+          "p95": 3.54
+        },
+        "after": {
+          "samples": 30,
+          "p50": 2.43,
+          "p95": 4.05
+        }
+      },
+      "evidence_path": "evidence/task_17/logs/e2e.log.gz",
+      "summary": "p95 3.54 → 4.05"
+    },
+    {
+      "name": "js_heap_bytes",
+      "configuration": {
+        "profile": "Trunk release",
+        "viewport": "1440x900",
+        "browser": "Chromium",
+        "samples": 30,
+        "before": {
+          "samples": 30,
+          "p50": 3865458.0,
+          "p95": 4206252
+        },
+        "after": {
+          "samples": 30,
+          "p50": 4020578.0,
+          "p95": 4368300
+        }
+      },
+      "evidence_path": "evidence/task_17/logs/e2e.log.gz",
+      "summary": "p95 4206252 → 4368300"
+    }
+  ],
+  "blockers": [],
+  "branch_blockers": [],
+  "rollback": "Revert the Task 17 commit to restore the earlier board component. The study notes are existing analysis-tree comments in Repository records and remain readable and exportable after rollback.",
+  "purity": {
+    "status": "pass",
+    "evidence_path": "evidence/task_17/logs/purity.log.gz",
+    "reason": "Rust interaction, domain and local storage, plus existing platform APIs and CSS."
+  },
+  "offline_egress": {
+    "status": "pass",
+    "evidence_path": "evidence/task_17/logs/e2e.log.gz",
+    "reason": "Loopback-only requests during startup and zero requests during the offline study flow."
+  }
+}

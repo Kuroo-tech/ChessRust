@@ -62,10 +62,10 @@ def history(browser, url):
         expect(page.locator("#simulated-replay")).to_contain_text("Simulated AI game")
         expect(page.locator("#simulated-replay")).to_contain_text("Untimed")
         expect(page.locator("#simulated-ply")).to_contain_text("Ply 0 of ")
-        start_position = page.locator("#simulated-replay table").inner_text()
+        start_position = page.locator("#simulated-replay [data-piece]").evaluate_all("(tiles) => tiles.map(tile => [tile.closest('button').dataset.square, tile.dataset.piece])")
         page.get_by_role("link", name="Next move").click()
         expect(page.locator("#simulated-ply")).to_contain_text("Ply 1 of ")
-        assert start_position != page.locator("#simulated-replay table").inner_text()
+        assert start_position != page.locator("#simulated-replay [data-piece]").evaluate_all("(tiles) => tiles.map(tile => [tile.closest('button').dataset.square, tile.dataset.piece])")
         expect(page.locator("#simulated-replay img")).to_have_count(2)
         page.get_by_text("Canonical PGN", exact=True).click()
         expect(page.locator("#simulated-replay pre")).to_contain_text('[Event "Simulated AI game"]')
@@ -81,7 +81,7 @@ def history(browser, url):
     context.set_offline(False)
     start(page, replay_url)
     expect(page.locator("#simulated-ply")).to_contain_text("Ply 1 of ")
-    page.locator("#simulated-replay button").last.click()
+    page.locator("#simulated-replay button.identity").last.click()
     expect(page.locator("#bot-profile")).to_be_visible()
     page.locator("#history-variant").select_option("")
     expect(page.locator("#simulated-count")).to_contain_text("2 simulated games")
@@ -95,7 +95,12 @@ def history(browser, url):
     expect(page.locator("#simulated-replay")).to_be_visible()
     assert page.locator("#practice-game").get_attribute("data-game-id") == game_id
     assert page.get_by_role("button", name="Generate more AI games").count() == 0
-    page.locator("#cancel-opponent").click()
+    if page.locator("#local-save-status").count():
+        page.locator("#abort-game").click()
+        page.locator("#confirm-end-game").click()
+        expect(page.locator("#local-save-status")).to_have_text("Saved on this device")
+    else:
+        page.locator("#cancel-opponent").click()
     assert errors == [], errors
     context.close()
     print("Offline 20/4 paging, 16/8 variant filtering, canonical PGN, both replays, missing revision, direct reload, opponent navigation and practice preserved. Zero history requests.")
@@ -126,6 +131,8 @@ def corrupt(browser, url, manifest_hash):
     page.locator("#challenge-bot").click()
     expect(page.locator("#resign-practice")).to_be_enabled()
     page.locator("#resign-practice").click()
+    if page.locator("#local-save-status").count():
+        page.locator("#confirm-end-game").click()
     expect(page.locator("#personal-history")).to_contain_text("1 losses")
     assert len(hits) == 1
     context.close()
