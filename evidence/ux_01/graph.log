@@ -1,0 +1,197 @@
+allocator-api2 v0.2.22 | MIT OR Apache-2.0 | links=None | build=False
+arc-swap v1.9.5 | MIT OR Apache-2.0 | links=None | build=False
+argon2 v0.5.3 | MIT OR Apache-2.0 | links=None | build=False
+atoi v2.0.0 | MIT | links=None | build=False
+atomic-waker v1.1.2 | Apache-2.0 OR MIT | links=None | build=False
+autocfg v1.5.1 | Apache-2.0 OR MIT | links=None | build=False
+axum v0.8.9 | MIT | links=None | build=False
+axum-core v0.5.6 | MIT | links=None | build=False
+axum-server v0.9.2 | MIT | links=None | build=False
+base64 v0.22.1 | MIT OR Apache-2.0 | links=None | build=False
+base64ct v1.8.3 | Apache-2.0 OR MIT | links=None | build=False
+bitflags v2.13.2 | MIT OR Apache-2.0 | links=None | build=False
+blake2 v0.10.6 | MIT OR Apache-2.0 | links=None | build=False
+block-buffer v0.10.4 | MIT OR Apache-2.0 | links=None | build=False
+byteorder v1.5.1 | Unlicense OR MIT | links=None | build=False
+bytes v1.12.2 | MIT | links=None | build=False
+cc v1.13.0 | MIT OR Apache-2.0 | links=None | build=False
+cfg-if v1.0.5 | MIT OR Apache-2.0 | links=None | build=False
+chess-core v0.1.0 | None | links=None | build=False
+chess-server v0.1.0 | None | links=None | build=False
+chess-store v0.1.0 | None | links=None | build=False
+cozy-chess v0.3.4 | MIT | links=None | build=True
+cozy-chess-types v0.2.2 | MIT | links=None | build=False
+cpufeatures v0.2.17 | MIT OR Apache-2.0 | links=None | build=False
+crc v3.4.0 | MIT OR Apache-2.0 | links=None | build=False
+crc-catalog v2.5.0 | MIT OR Apache-2.0 | links=None | build=False
+crossbeam-queue v0.3.14 | MIT OR Apache-2.0 | links=None | build=False
+crossbeam-utils v0.8.23 | MIT OR Apache-2.0 | links=None | build=True
+crypto-common v0.1.7 | MIT OR Apache-2.0 | links=None | build=False
+curve25519-dalek v4.1.3 | BSD-3-Clause | links=None | build=True
+curve25519-dalek-derive v0.1.1 | MIT/Apache-2.0 | links=None | build=False
+data-encoding v2.11.1 | MIT | links=None | build=False
+deranged v0.5.9 | MIT OR Apache-2.0 | links=None | build=False
+digest v0.10.7 | MIT OR Apache-2.0 | links=None | build=False
+displaydoc v0.2.7 | MIT OR Apache-2.0 | links=None | build=False
+dotenvy v0.15.7 | MIT | links=None | build=False
+ed25519 v2.2.3 | Apache-2.0 OR MIT | links=None | build=False
+ed25519-dalek v2.1.1 | BSD-3-Clause | links=None | build=False
+either v1.19.0 | MIT OR Apache-2.0 | links=None | build=False
+equivalent v1.0.3 | Apache-2.0 OR MIT | links=None | build=False
+etcetera v0.8.0 | MIT OR Apache-2.0 | links=None | build=False
+event-listener v5.4.2 | Apache-2.0 OR MIT | links=None | build=False
+find-msvc-tools v0.1.17 | MIT OR Apache-2.0 | links=None | build=False
+fnv v1.0.7 | Apache-2.0 / MIT | links=None | build=False
+foldhash v0.1.5 | Zlib | links=None | build=False
+form_urlencoded v1.2.3 | MIT OR Apache-2.0 | links=None | build=False
+fs-err v3.3.2 | MIT OR Apache-2.0 | links=None | build=True
+futures-channel v0.3.34 | MIT OR Apache-2.0 | links=None | build=False
+futures-core v0.3.34 | MIT OR Apache-2.0 | links=None | build=False
+futures-intrusive v0.5.0 | MIT OR Apache-2.0 | links=None | build=False
+futures-io v0.3.34 | MIT OR Apache-2.0 | links=None | build=False
+futures-sink v0.3.34 | MIT OR Apache-2.0 | links=None | build=False
+futures-task v0.3.34 | MIT OR Apache-2.0 | links=None | build=False
+futures-util v0.3.34 | MIT OR Apache-2.0 | links=None | build=False
+generic-array v0.14.7 | MIT | links=None | build=True
+getrandom v0.2.17 | MIT OR Apache-2.0 | links=None | build=False
+getrandom v0.3.4 | MIT OR Apache-2.0 | links=None | build=True
+h2 v0.4.21 | MIT | links=None | build=False
+hashbrown v0.15.5 | MIT OR Apache-2.0 | links=None | build=False
+hashbrown v0.17.2 | MIT OR Apache-2.0 | links=None | build=False
+hashlink v0.10.0 | MIT OR Apache-2.0 | links=None | build=False
+hex v0.4.3 | MIT OR Apache-2.0 | links=None | build=False
+hkdf v0.12.4 | MIT OR Apache-2.0 | links=None | build=False
+hmac v0.12.1 | MIT OR Apache-2.0 | links=None | build=False
+home v0.5.12 | MIT OR Apache-2.0 | links=None | build=False
+http v1.6.0 | MIT OR Apache-2.0 | links=None | build=False
+http-body v1.1.0 | MIT | links=None | build=False
+http-body-util v0.1.5 | MIT | links=None | build=False
+httparse v1.10.1 | MIT OR Apache-2.0 | links=None | build=True
+httpdate v1.0.3 | MIT OR Apache-2.0 | links=None | build=False
+hyper v1.13.1 | MIT | links=None | build=False
+hyper-util v0.1.22 | MIT | links=None | build=False
+icu_collections v2.4.0 | Unicode-3.0 | links=None | build=False
+icu_locale_core v2.4.0 | Unicode-3.0 | links=None | build=False
+icu_normalizer v2.4.0 | Unicode-3.0 | links=None | build=False
+icu_normalizer_data v2.4.0 | Unicode-3.0 | links=None | build=True
+icu_properties v2.4.0 | Unicode-3.0 | links=None | build=False
+icu_properties_data v2.4.0 | Unicode-3.0 | links=None | build=True
+icu_provider v2.4.0 | Unicode-3.0 | links=None | build=False
+idna v1.1.0 | MIT OR Apache-2.0 | links=None | build=False
+idna_adapter v1.2.2 | Apache-2.0 OR MIT | links=None | build=False
+indexmap v2.14.2 | Apache-2.0 OR MIT | links=None | build=False
+itoa v1.0.19 | MIT OR Apache-2.0 | links=None | build=False
+libm v0.2.16 | MIT | links=None | build=True
+litemap v0.8.3 | Unicode-3.0 | links=None | build=False
+lock_api v0.4.14 | MIT OR Apache-2.0 | links=None | build=False
+log v0.4.35 | MIT OR Apache-2.0 | links=None | build=False
+matchit v0.8.4 | MIT AND BSD-3-Clause | links=None | build=False
+md-5 v0.10.6 | MIT OR Apache-2.0 | links=None | build=False
+memchr v2.8.4 | Unlicense OR MIT | links=None | build=False
+mime v0.3.18 | MIT OR Apache-2.0 | links=None | build=False
+mio v1.2.5 | MIT | links=None | build=False
+num-conv v0.2.2 | MIT OR Apache-2.0 | links=None | build=False
+num-traits v0.2.19 | MIT OR Apache-2.0 | links=None | build=True
+once_cell v1.21.4 | MIT OR Apache-2.0 | links=None | build=False
+parking v2.2.1 | Apache-2.0 OR MIT | links=None | build=False
+parking_lot v0.12.5 | MIT OR Apache-2.0 | links=None | build=False
+parking_lot_core v0.9.12 | MIT OR Apache-2.0 | links=None | build=True
+password-hash v0.5.0 | MIT OR Apache-2.0 | links=None | build=False
+percent-encoding v2.3.2 | MIT OR Apache-2.0 | links=None | build=False
+pin-project-lite v0.2.19 | Apache-2.0 OR MIT | links=None | build=False
+potential_utf v0.1.6 | Unicode-3.0 | links=None | build=False
+powerfmt v0.2.1 | MIT OR Apache-2.0 | links=None | build=False
+ppv-lite86 v0.2.21 | MIT OR Apache-2.0 | links=None | build=False
+proc-macro2 v1.0.107 | MIT OR Apache-2.0 | links=None | build=True
+quote v1.0.47 | MIT OR Apache-2.0 | links=None | build=True
+rand v0.8.8 | MIT OR Apache-2.0 | links=None | build=False
+rand v0.9.5 | MIT OR Apache-2.0 | links=None | build=False
+rand_chacha v0.3.1 | MIT OR Apache-2.0 | links=None | build=False
+rand_chacha v0.9.0 | MIT OR Apache-2.0 | links=None | build=False
+rand_core v0.6.4 | MIT OR Apache-2.0 | links=None | build=False
+rand_core v0.9.5 | MIT OR Apache-2.0 | links=None | build=False
+ring v0.17.14 | Apache-2.0 AND ISC | links=ring_core_0_17_14_ | build=True
+rustc_version v0.4.1 | MIT OR Apache-2.0 | links=None | build=False
+rustls v0.23.48 | Apache-2.0 OR ISC OR MIT | links=None | build=True
+rustls-pki-types v1.16.0 | MIT OR Apache-2.0 | links=None | build=False
+rustls-webpki v0.103.17 | ISC | links=None | build=False
+rustversion v1.0.23 | MIT OR Apache-2.0 | links=None | build=True
+ryu v1.0.23 | Apache-2.0 OR BSL-1.0 | links=None | build=False
+ryu-js v1.0.3 | Apache-2.0 OR BSL-1.0 | links=None | build=False
+scopeguard v1.2.0 | MIT OR Apache-2.0 | links=None | build=False
+semver v1.0.28 | MIT OR Apache-2.0 | links=None | build=False
+serde v1.0.230 | MIT OR Apache-2.0 | links=None | build=True
+serde_core v1.0.230 | MIT OR Apache-2.0 | links=None | build=True
+serde_derive v1.0.230 | MIT OR Apache-2.0 | links=None | build=False
+serde_json v1.0.157 | MIT OR Apache-2.0 | links=None | build=True
+serde_path_to_error v0.1.20 | MIT OR Apache-2.0 | links=None | build=False
+serde_urlencoded v0.7.1 | MIT/Apache-2.0 | links=None | build=False
+sha1 v0.10.7 | MIT OR Apache-2.0 | links=None | build=False
+sha2 v0.10.9 | MIT OR Apache-2.0 | links=None | build=False
+shlex v2.0.1 | MIT OR Apache-2.0 | links=None | build=False
+signature v2.2.0 | Apache-2.0 OR MIT | links=None | build=False
+slab v0.4.12 | MIT | links=None | build=False
+smallvec v1.16.6 | MIT OR Apache-2.0 | links=None | build=False
+socket2 v0.6.5 | MIT OR Apache-2.0 | links=None | build=False
+sqlx v0.8.6 | MIT OR Apache-2.0 | links=None | build=False
+sqlx-core v0.8.6 | MIT OR Apache-2.0 | links=None | build=False
+sqlx-postgres v0.8.6 | MIT OR Apache-2.0 | links=None | build=False
+stable_deref_trait v1.2.1 | MIT OR Apache-2.0 | links=None | build=False
+stringprep v0.1.5 | MIT/Apache-2.0 | links=None | build=False
+subtle v2.6.1 | BSD-3-Clause | links=None | build=False
+syn v2.0.119 | MIT OR Apache-2.0 | links=None | build=False
+syn v3.0.10 | MIT OR Apache-2.0 | links=None | build=False
+sync_wrapper v1.0.3 | Apache-2.0 | links=None | build=False
+synstructure v0.14.0 | MIT | links=None | build=False
+thiserror v2.0.21 | MIT OR Apache-2.0 | links=None | build=True
+thiserror-impl v2.0.21 | MIT OR Apache-2.0 | links=None | build=False
+time v0.3.55 | MIT OR Apache-2.0 | links=None | build=False
+time-core v0.1.9 | MIT OR Apache-2.0 | links=None | build=False
+tinystr v0.8.5 | Unicode-3.0 | links=None | build=False
+tinyvec v1.13.3 | Zlib OR Apache-2.0 OR MIT | links=None | build=False
+tokio v1.54.1 | MIT | links=None | build=False
+tokio-macros v2.7.2 | MIT | links=None | build=False
+tokio-rustls v0.26.6 | MIT OR Apache-2.0 | links=None | build=False
+tokio-stream v0.1.19 | MIT | links=None | build=False
+tokio-tungstenite v0.29.0 | MIT | links=None | build=False
+tokio-util v0.7.20 | MIT | links=None | build=False
+tower v0.5.3 | MIT | links=None | build=False
+tower-layer v0.3.3 | MIT | links=None | build=False
+tower-service v0.3.3 | MIT | links=None | build=False
+tracing v0.1.44 | MIT | links=None | build=False
+tracing-attributes v0.1.31 | MIT | links=None | build=False
+tracing-core v0.1.36 | MIT | links=None | build=False
+tungstenite v0.29.0 | MIT OR Apache-2.0 | links=None | build=False
+typenum v1.20.1 | MIT OR Apache-2.0 | links=None | build=False
+unicode-bidi v0.3.18 | MIT OR Apache-2.0 | links=None | build=False
+unicode-ident v1.0.27 | (MIT OR Apache-2.0) AND Unicode-3.0 | links=None | build=False
+unicode-normalization v0.1.26 | (MIT OR Apache-2.0) AND Unicode-3.0 | links=None | build=False
+unicode-properties v0.1.5 | (MIT OR Apache-2.0) AND Unicode-3.0 | links=None | build=False
+untrusted v0.9.0 | ISC | links=None | build=False
+url v2.5.9 | MIT OR Apache-2.0 | links=None | build=False
+utf8_iter v1.1.0 | Apache-2.0 OR MIT | links=None | build=False
+utf_types v1.0.0 | Apache-2.0 OR MIT | links=None | build=False
+uuid v1.29.3 | Apache-2.0 OR MIT | links=None | build=False
+version_check v0.9.5 | MIT/Apache-2.0 | links=None | build=False
+webpki-roots v0.26.11 | CDLA-Permissive-2.0 | links=None | build=False
+webpki-roots v1.0.12 | CDLA-Permissive-2.0 | links=None | build=False
+whoami v1.6.1 | Apache-2.0 OR BSL-1.0 OR MIT | links=None | build=False
+windows-link v0.2.1 | MIT OR Apache-2.0 | links=None | build=False
+windows-sys v0.48.0 | MIT OR Apache-2.0 | links=None | build=False
+windows-sys v0.61.2 | MIT OR Apache-2.0 | links=None | build=False
+windows-targets v0.48.5 | MIT OR Apache-2.0 | links=None | build=False
+windows_x86_64_msvc v0.48.5 | MIT OR Apache-2.0 | links=None | build=True
+writeable v0.6.4 | Unicode-3.0 | links=None | build=False
+yoke v0.8.4 | Unicode-3.0 | links=None | build=False
+yoke-derive v0.8.4 | Unicode-3.0 | links=None | build=False
+zerocopy v0.8.66 | BSD-2-Clause OR Apache-2.0 OR MIT | links=None | build=True
+zerofrom v0.1.8 | Unicode-3.0 | links=None | build=False
+zerofrom-derive v0.1.8 | Unicode-3.0 | links=None | build=False
+zeroize v1.9.2 | Apache-2.0 OR MIT | links=None | build=False
+zerotrie v0.2.5 | Unicode-3.0 | links=None | build=False
+zerovec v0.11.9 | Unicode-3.0 | links=None | build=False
+zerovec-derive v0.11.7 | Unicode-3.0 | links=None | build=False
+zmij v1.0.23 | MIT | links=None | build=True
+chess-server x86_64-pc-windows-msvc: 186 reachable packages, target\task22\chess-server-features.txt
+chess-ui wasm32-unknown-unknown: 198 reachable packages, target\task22\chess-ui-features.txt
+chess-bot wasm32-unknown-unknown: 42 reachable packages, target\task22\chess-bot-features.txt

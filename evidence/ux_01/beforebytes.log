@@ -1,0 +1,109 @@
+{
+  "node": "v26.15.0",
+  "full": {
+    "files": [
+      {
+        "name": "chess-ui-2c4c3944aaccdfab.js",
+        "sha256": "b5b5672d16df351486295a44bbfaa4c65355f1cda703d952945445bde7e23b29",
+        "raw": 69806,
+        "gzip": 11399,
+        "brotli": 9695
+      },
+      {
+        "name": "chess-ui-515013346938eb8b_bg.wasm",
+        "sha256": "3b6c1fd114409f8c110055da8fead9034655ead504b6d9ebde33ee2f25f26705",
+        "raw": 4302307,
+        "gzip": 1204496,
+        "brotli": 835569,
+        "imports": [
+          "./chess-ui_bg.js"
+        ]
+      },
+      {
+        "name": "chessrust-c4783ccdfb36876eddcf.webmanifest",
+        "sha256": "c4783ccdfb36876eddcfb148b5bc3c8e3c202ad131698b7383473e6fb10614c1",
+        "raw": 352,
+        "gzip": 218,
+        "brotli": 184
+      },
+      {
+        "name": "compat-worker-cb75c4c96ab62f1f783c.wasm",
+        "sha256": "cb75c4c96ab62f1f783c5f1c1f427505ac57da3749e7ac2f9447c6c40b115b7d",
+        "raw": 6475676,
+        "gzip": 625525,
+        "brotli": 270804,
+        "imports": [
+          "./compat-worker_bg.js"
+        ]
+      },
+      {
+        "name": "compat-worker-d89d9c52a6a494f80558.js",
+        "sha256": "d89d9c52a6a494f80558f223e5d0d3fc330c3e3c377a5f7b82dac48af7a57b8f",
+        "raw": 12151,
+        "gzip": 3276,
+        "brotli": 2912
+      },
+      {
+        "name": "compat-worker-loader-9ac06666a5a1e71b53d9.js",
+        "sha256": "9ac06666a5a1e71b53d9851c71f206f163f7dd08eb6988b348bacbdf1628c124",
+        "raw": 71,
+        "gzip": 87,
+        "brotli": 66
+      },
+      {
+        "name": "index.html",
+        "sha256": "392f1f501cd29e795b8018aaebf90fe1f95929fb12b7b9fe933c10c1632af553",
+        "raw": 1027,
+        "gzip": 656,
+        "brotli": 522
+      },
+      {
+        "name": "opponents-56eebf561ea654e2.css",
+        "sha256": "179337f318ecede38f0a3ecabe2a7934c6e66c5817a1c7692f91ad00756f1606",
+        "raw": 17243,
+        "gzip": 4587,
+        "brotli": 3951
+      },
+      {
+        "name": "rook-891d95d21af805a3f9d7.png",
+        "sha256": "891d95d21af805a3f9d72d5a7c410e6cf850a228a57bf3240c8b3ec84002c075",
+        "raw": 2480,
+        "gzip": 561,
+        "brotli": 546
+      },
+      {
+        "name": "rook-eb64d861eca96706fab6.png",
+        "sha256": "eb64d861eca96706fab68b4b2a5a4c496e923c00ab04e7e79a9ec0c4067637e1",
+        "raw": 570,
+        "gzip": 230,
+        "brotli": 234
+      },
+      {
+        "name": "start-c29f9d33d50f394440c2.js",
+        "sha256": "c29f9d33d50f394440c2bb05d87da165aaf15e7c574e284abd346c068d6bc98c",
+        "raw": 264,
+        "gzip": 220,
+        "brotli": 190
+      },
+      {
+        "name": "sw.js",
+        "sha256": "4ae9ef1c4f2f63848f8089000473ed82d363b0390a1f4ff654675323b1f7aa32",
+        "raw": 5759,
+        "gzip": 2391,
+        "brotli": 1985
+      }
+    ],
+    "wasm": {
+      "raw": 10777983,
+      "gzip": 1830021,
+      "brotli": 1106373
+    },
+    "install": {
+      "raw": 10887706,
+      "gzip": 1853646,
+      "brotli": 1126658
+    }
+  },
+  "ablation": null,
+  "pgnDelta": null
+}

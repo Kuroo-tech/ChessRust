@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File ".\scripts\milestone-browser.py", line 48, in <module>
+    arena(Path(dist), Path(output))
+  File ".\scripts\milestone-browser.py", line 40, in arena
+    runpy.run_path(str(path), run_name="__main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File ".\scripts\task18-browser.py", line 20, in <module>
+    SPEC = run_path("tools/check_spec.py")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "tools/check_spec.py", line 120, in <module>
+    require(target.is_relative_to(ROOT) and target.exists(),f'Broken local link: {p.relative_to(ROOT)} → {link}')
+  File "tools/check_spec.py", line 19, in require
+    raise ValueError(message)
+ValueError: Broken local link: target\ux\libs\playwright\driver\package\lib\tools\skills\playwright-cli\references\pr-attachments.md → ./settings-after.png

@@ -1,0 +1,5 @@
+import subprocess,sys,time,json,pathlib
+name,*args=sys.argv[1:]
+t=time.monotonic()
+r=subprocess.run(args)
+pathlib.Path('target/ux/'+name+'.json').write_text(json.dumps(dict(command=args,exit=r.returncode,seconds=round(time.monotonic()-t,2))))
