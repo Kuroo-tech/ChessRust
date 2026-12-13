@@ -1,0 +1,92 @@
+"""Exercise preference recovery, localized reset and rendered contrast in Chromium."""
+from importlib import import_module
+import sys
+
+from playwright.sync_api import expect, sync_playwright
+
+ui = import_module("task16-browser")
+
+
+def luminance(rgb):
+    def linear(value):
+        n = int(value) / 255
+        return n / 12.92 if n <= .04045 else ((n + .055) / 1.055) ** 2.4
+    return sum(linear(v) * w for v, w in zip(rgb[4:-1].split(","), [.2126, .7152, .0722], strict=True))
+
+
+def contrast(page):
+    pairs = page.evaluate("""() => {
+      const read = (selector, prop) => getComputedStyle(document.querySelector(selector))[prop];
+      const surface = read('.app-header','backgroundColor');
+      const actual = {
+        link: [read('nav a','color'),surface],
+        word: [read('h1 span','color'),surface],
+        action: [read('#find-opponent','color'),read('#find-opponent','backgroundColor')],
+        field: [read('#opponent-time','color'),read('#opponent-time','backgroundColor')],
+        border: [read('#opponent-time','borderTopColor'),surface],
+        focus: [read('nav a','outlineColor'),surface]
+      };
+      const probe = document.createElement('span');
+      document.querySelector('.app').append(probe);
+      for(const role of ['danger','info','success','warning','muted']) {
+        probe.style.color = 'var(--'+role+')';
+        actual[role] = [getComputedStyle(probe).color,surface];
+      }
+      probe.remove();
+      return actual;
+    }""")
+    for name, pair in pairs.items():
+        lo, hi = sorted(map(luminance, pair))
+        ratio = (hi + .05) / (lo + .05)
+        print(name, pair, round(ratio, 2))
+        assert ratio >= (3 if name in ("focus", "border") else 4.5)
+
+
+with sync_playwright() as pw, ui.serve(sys.argv[1]) as url:
+    browser = pw.chromium.launch()
+    for locale, scheme, reset in [("en-US", "light", "Reset display"), ("vi-VN", "dark", "Đặt lại hiển thị")]:
+        page = browser.new_page(locale=locale, color_scheme=scheme, viewport={"width": 390, "height": 844})
+        page.goto(url)
+        expect(page.locator("#worker")).to_have_text("compat")
+        page.keyboard.press("Tab")
+        expect(page.locator("nav a").first).to_be_focused()
+        contrast(page)
+        ui.new_game(page, url)
+        game = page.locator(ui.GAME)
+        initial = ui.snapshot(page)
+        identity = game.get_attribute("data-game-id")
+        ui.settings(page)
+        page.evaluate("""() => {
+          const put = IDBObjectStore.prototype.put;
+          IDBObjectStore.prototype.put = function(...args) {
+            const result = put.apply(this,args);
+            if(this.name === 'repository' && String(args[1]).includes('display_preferences')) {
+              IDBObjectStore.prototype.put = put;
+              this.transaction.abort();
+            }
+            return result;
+          };
+        }""")
+        ui.menu(page, "Board palette", "clay")
+        expect(page.locator(".app")).to_have_attribute("data-palette","clay")
+        page.get_by_role("button", name="Save current preferences").click(timeout=5000)
+        expect(page.locator("#settings [role=status]")).to_have_text("")
+        ui.menu(page, "Theme", "dark" if scheme == "light" else "light")
+        page.set_viewport_size({"width": 844, "height": 390})
+        expect(game).to_have_attribute("data-game-id", identity)
+        assert ui.snapshot(page) == initial
+        expect(page.locator("#settings [role=status]")).to_have_text("")
+        page.reload()
+        expect(page.locator(".app")).to_have_attribute("data-palette","clay")
+        ui.settings(page)
+        page.get_by_text(reset,exact=True).click()
+        page.locator("#settings details button").click()
+        expect(page.locator(".app")).to_have_attribute("data-palette","sage")
+        expect(page.locator("#settings [role=status]")).to_have_text("")
+        page.reload()
+        expect(page.locator("#worker")).to_have_text("compat")
+        expect(page.locator(".app")).to_have_attribute("data-theme","system")
+        expect(page.locator(".app")).to_have_attribute("data-palette","sage")
+        print(locale, "abort, retry, rotate, reload and preference reset passed")
+        page.close()
+    browser.close()

@@ -104,6 +104,20 @@ impl Settings {
     }
 
     pub fn controls(self) -> impl IntoView {
+        let vi = window().navigator().language().is_some_and(|tag| {
+            tag.split('-')
+                .next()
+                .is_some_and(|lang| lang.eq_ignore_ascii_case("vi"))
+        });
+        let (language, reset, confirm) = if vi {
+            (
+                "vi",
+                "Đặt lại hiển thị",
+                "Khôi phục mặc định và giữ lại các ván cờ",
+            )
+        } else {
+            ("en", "Reset display", "Restore defaults and keep all games")
+        };
         view! {
             <details class="panel settings" id="settings">
                 <summary>"Board settings"</summary>
@@ -117,6 +131,13 @@ impl Settings {
                     {self.toggle("Legal targets", |p| &mut p.legal_targets)}
                     {self.toggle("Move animation", |p| &mut p.animation)}
                 </fieldset>
+                <details lang=language>
+                    <summary>{reset}</summary>
+                    <button type="button" disabled=move || self.loading() || self.writing.get()
+                        on:click=move |_| self.preferences.set(DisplayPreferences::default())>
+                        {confirm}
+                    </button>
+                </details>
                 <p role="status">{move || if self.loading() { "Loading display preferences…" }
                     else if self.writing.get() { "Saving display preferences…" } else { self.error.get() }}</p>
                 {move || (!self.error.get().is_empty()).then(|| view! {
