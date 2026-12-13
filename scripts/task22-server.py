@@ -34,15 +34,20 @@ def run(*args, **kwargs):
     return result.stdout.strip()
 
 
+def pg_bin(pg, name):
+    return pg / (name + (".exe" if os.name == "nt" else ""))
+
+
 @contextmanager
 def postgres(directory, pg):
     cluster = directory / "cluster"
     db_port = port()
-    run(pg / "initdb.exe", "-D", cluster, "-U", "task22_owner", "--auth-host=trust",
+    run(pg_bin(pg, "initdb"), "-D", cluster, "-U", "task22_owner", "--auth-host=trust",
         "--auth-local=trust", "--no-locale", "-E", "UTF8")
+    pg_opts = f"-h 127.0.0.1 -p {db_port}" if os.name == "nt" else f"-h 127.0.0.1 -p {db_port} -k {directory}"
     with (directory / "pg_ctl.log").open("wb") as log:
-        subprocess.run([pg / "pg_ctl.exe", "-D", cluster, "-l", directory / "postgres.log", "-o",
-                        f"-h 127.0.0.1 -p {db_port}", "-w", "start"],
+        subprocess.run([pg_bin(pg, "pg_ctl"), "-D", cluster, "-l", directory / "postgres.log", "-o",
+                        pg_opts, "-w", "start"],
                        check=True, stdout=log, stderr=log)
     try:
         def url(db, user="task22_owner"):
@@ -50,7 +55,7 @@ def postgres(directory, pg):
 
         def sql(statement, db="postgres", user="task22_owner", check=True):
             result = subprocess.run(
-                [pg / "psql.exe", "-XAtw", "-v", "ON_ERROR_STOP=1", "-d", url(db, user), "-c", statement],
+                [pg_bin(pg, "psql"), "-XAtw", "-v", "ON_ERROR_STOP=1", "-d", url(db, user), "-c", statement],
                 check=False, capture_output=True, text=True,
             )
             if check:
@@ -63,7 +68,7 @@ def postgres(directory, pg):
         sql("CREATE DATABASE task22")
         yield pg, url, sql
     finally:
-        run(pg / "pg_ctl.exe", "-D", cluster, "-m", "fast", "-w", "stop")
+        run(pg_bin(pg, "pg_ctl"), "-D", cluster, "-m", "fast", "-w", "stop")
 
 
 class Client:
@@ -353,7 +358,7 @@ def main():
 
             run(binary, "migrate", env=database("task22"))
             run(binary, "migrate", env=database("task22"))
-            run(pg / "psql.exe", "-Xw", "-d", url("task22"), "-v", "runtime=task22_service", "-f",
+            run(pg_bin(pg, "psql"), "-Xw", "-d", url("task22"), "-v", "runtime=task22_service", "-f",
                 "crates/chess-server/migrations/runtime-grants.psql")
             assert subprocess.run([binary, "serve"], env=database("task22"), capture_output=True).returncode == 1
             with service(binary, database("task22", "task22_service"), listen) as client:
@@ -362,9 +367,9 @@ def main():
             with service(binary, database("task22", "task22_service"), listen) as client:
                 client.request("GET", "/v1/account", 200, credential=outsider)
             dump = directory / "backup.dump"
-            run(pg / "pg_dump.exe", "-Fc", "-f", dump, url("task22"))
+            run(pg_bin(pg, "pg_dump"), "-Fc", "-f", dump, url("task22"))
             sql("CREATE DATABASE restored")
-            run(pg / "pg_restore.exe", "--exit-on-error", "--single-transaction", "-d", url("restored"), dump)
+            run(pg_bin(pg, "pg_restore"), "--exit-on-error", "--single-transaction", "-d", url("restored"), dump)
             with service(binary, database("restored", "task22_service"), listen) as client:
                 client.request("GET", "/v1/account", 200, credential=outsider)
             run(binary, "revert", env=database("restored"))

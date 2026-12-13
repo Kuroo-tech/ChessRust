@@ -18,7 +18,7 @@ from websockets.exceptions import ConnectionClosed
 
 
 foundation = runpy.run_path("scripts/task22-server.py")
-postgres, service, run, port = (foundation[key] for key in ("postgres", "service", "run", "port"))
+postgres, pg_bin, service, run, port = (foundation[key] for key in ("postgres", "pg_bin", "service", "run", "port"))
 wire, receipt_schema = (
     Draft202012Validator(json.loads(Path(f"SCHEMAS/{name}.v1.schema.json").read_bytes()),
                          format_checker=FormatChecker())
@@ -356,7 +356,7 @@ def main():
             run(binary, "migrate", env=owner)
             for role, name, flag in (("task22_service", "runtime", "runtime"),
                                      ("task23_writer", "match", "writer")):
-                run(pg / "psql.exe", "-Xw", "-d", url("task22"), "-v", f"{flag}={role}", "-f",
+                run(pg_bin(pg, "psql"), "-Xw", "-d", url("task22"), "-v", f"{flag}={role}", "-f",
                     f"crates/chess-server/migrations/{name}-grants.psql")
             sql("UPDATE chess.accounts SET rating=4000", "task22", "task22_service", check=False)
             sql("DELETE FROM chess.rating_events", "task22", "task23_writer", check=False)

@@ -217,11 +217,12 @@ def main():
     with TemporaryDirectory() as directory, sync_playwright() as runner:
         temp = Path(directory)
         key, cert = temp / "key.pem", temp / "cert.pem"
-        subprocess.run(["C:/Program Files/Git/usr/bin/openssl.exe", "req", "-x509", "-newkey", "rsa:2048",
+        openssl = shutil.which("openssl") or "C:/Program Files/Git/usr/bin/openssl.exe"
+        subprocess.run([openssl, "req", "-x509", "-newkey", "rsa:2048",
                         "-nodes", "-subj", "/CN=127.0.0.1", "-days", "1", "-keyout", key, "-out", cert],
                        check=True, capture_output=True)
         global pin
-        public = subprocess.check_output(["C:/Program Files/Git/usr/bin/openssl.exe", "pkey", "-in", key,
+        public = subprocess.check_output([openssl, "pkey", "-in", key,
                                           "-pubout", "-outform", "DER"])
         pin = base64.b64encode(hashlib.sha256(public).digest()).decode()
         tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
@@ -264,7 +265,10 @@ def updates(context, page, host, temp):
     context.set_offline(False)
     original = host.files
     source = temp / "trunk"
-    shutil.copytree(output.parent / "task27-dist", source, ignore=shutil.ignore_patterns(".stage"))
+    dist_source = output.with_name(output.name + "-dist")
+    if not dist_source.exists():
+        dist_source = output.parent / "task27-dist"
+    shutil.copytree(dist_source, source, ignore=shutil.ignore_patterns(".stage"))
     index = source / "index.html"
     index.write_bytes(index.read_bytes().replace(b"<title>ChessRust", b"<title>Update fixture"))
     second = temp / "next"
