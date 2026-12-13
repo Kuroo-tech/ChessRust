@@ -20,7 +20,7 @@ sha2 = "0.10"
 base64 = "0.22"
 thiserror = "2"
 ryu-js = "1"
-ed25519-dalek = { version = "=2.1.1", default-features = false, features = ["std"] }
+ed25519-dalek = { version = "=2.2.0", default-features = false, features = ["std"] }
 time = { version = "0.3", features = ["parsing"] }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
