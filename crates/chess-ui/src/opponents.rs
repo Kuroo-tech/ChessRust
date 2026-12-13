@@ -910,7 +910,7 @@ pub fn view(
         <section id="opponents" aria-labelledby="opponents-heading">
             <h2 id="opponents-heading">"Offline play"</h2>
             <div class="practice-setup panel">
-                <p>"AI practice target 1200 · Offline games are unrated"</p>
+                <p><strong>"Unrated"</strong>" Offline games never change Elo. AI practice target 1200."</p>
                 <label for="opponent-variant">"Practice variant"</label>
                 <select id="opponent-variant" on:change=move |event| {
                     arena.variant.set(if event_target_value(&event) == "960" { Variant::Chess960 } else { Variant::Standard });
@@ -958,12 +958,13 @@ pub fn view(
                         format!("{}+{}", control.base_ms / 60_000, control.increment_ms / 1_000)
                     });
                     Some(view! {
-                        <div id="match-intro">
+                        <div id="match-intro" role="status">
                             <span class="initials" aria-hidden="true">"Y"</span>
                             <span>{format!("You · {:?} · target {}", details.human_color, details.target.get())}</span>
                             <img src=avatar(bot) alt="" width="40" height="40"/>
                             <span>{format!("{} · AI · {} · {:?}", bot.handle, bot.difficulty(), !details.human_color)}</span>
                             <span>{format!("{variant:?} · {time}")}</span>
+                            {(details.route == AiRoute::WidenedPractice).then_some("Wider range · no nearby AI available")}
                         </div>
                     })
                 })}
@@ -1267,6 +1268,10 @@ fn quick_sheet(arena: Arena, color: Color) -> impl IntoView + use<> {
     view! {
         <aside class="local-quick-sheet panel" role="dialog" aria-label="Player profile">
             <button autofocus on:click=move |_| arena.close_profile()>"Close profile"</button>
+            {move || arena.game.with(|g| g.as_ref().and_then(|game| {
+                (game.board.status() == GameStatus::Ongoing && game.board.clock()?.anchor().is_some())
+                    .then(|| view! { <p class="profile-clock" role="status">"Clock running while you view this profile"</p> })
+            }))}
             {bot.map_or_else(
                 || view! { <p>{format!("{color:?} · Local player · Unrated")}</p> }.into_any(),
                 |bot| view! { <img src=avatar(bot) width="44" height="44" alt=""/>

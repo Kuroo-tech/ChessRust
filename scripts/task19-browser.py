@@ -83,6 +83,12 @@ def explore(page, context, origin, requests, screenshots):
     before = clock.inner_text()
     game.locator("button.identity").filter(has_text=c).click()
     expect(page.locator(".local-quick-sheet")).to_be_visible()
+    expect(page.locator(".profile-clock")).to_contain_text("Clock running")
+    sheet = page.locator(".local-quick-sheet").bounding_box()
+    for timer in game.locator("#player-clock, #opponent-clock").all():
+        rect = timer.bounding_box()
+        assert rect["y"] + rect["height"] <= sheet["y"] or rect["y"] >= sheet["y"] + sheet["height"]
+    page.screenshot(path=str(screenshots / "mobile-live-profile.png"))
     expect(clock).not_to_have_text(before, timeout=4_000)
     assert page.evaluate("window.task19Searches") == 0
     page.keyboard.press("Escape")
