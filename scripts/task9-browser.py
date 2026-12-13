@@ -382,7 +382,11 @@ def measure_cancel(browser, origin, samples):
         context.add_init_script(PROXY)
         page = context.new_page()
         startup(page, origin)
-        return page.evaluate("""async samples => {
+        return cancel_samples(page, samples)
+
+
+def cancel_samples(page, samples):
+    return page.evaluate("""async samples => {
           const nextFrame = () => new Promise(requestAnimationFrame);
           const until = async check => {
             const deadline = performance.now() + 4000;

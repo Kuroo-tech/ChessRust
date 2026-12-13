@@ -8,11 +8,22 @@ import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
 function measure(directory) {
   const files = readdirSync(directory).sort();
   assert(files.includes('index.html'));
-  const workerName = files.includes('compat-worker_loader.js') ? 'compat-worker' : 'task1-worker';
-  assert(files.includes(`${workerName}_loader.js`));
-  const workerFiles = new Set([`${workerName}.js`, `${workerName}_loader.js`, `${workerName}_bg.wasm`]);
-  assert(files.every(name => /^(index\.html|chess-ui[-_][\w-]+\.(js|wasm)|opponents-[a-f0-9]+\.css)$/.test(name)
-    || workerFiles.has(name)), files.join(', '));
+  const packaged = files.includes('sw.js');
+  const workerName = packaged || files.includes('compat-worker_loader.js') ? 'compat-worker' : 'task1-worker';
+  if (packaged) {
+    const release = JSON.parse(readFileSync(join(directory, 'sw.js'), 'utf8').split('\n')[0].slice(16,-1));
+    assert.deepEqual(files, [...release.files.map(item => item.path.slice(1)), 'sw.js'].sort());
+    for (const item of release.files) {
+      const bytes = readFileSync(join(directory, item.path.slice(1)));
+      assert.equal(createHash('sha256').update(bytes).digest('hex'), item.sha256);
+      assert.equal(bytes.length, item.bytes);
+    }
+  } else {
+    assert(files.includes(`${workerName}_loader.js`));
+    const workerFiles = new Set([`${workerName}.js`, `${workerName}_loader.js`, `${workerName}_bg.wasm`]);
+    assert(files.every(name => /^(index\.html|chess-ui[-_][\w-]+\.(js|wasm)|opponents-[a-f0-9]+\.css)$/.test(name)
+      || workerFiles.has(name)), files.join(', '));
+  }
   const measurements = files.map(name => {
     const bytes = readFileSync(join(directory, name));
     const result = {

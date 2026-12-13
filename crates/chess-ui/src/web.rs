@@ -26,6 +26,7 @@ pub fn mount() {
             storage.set(chess_store::web::probe().await.unwrap_or("error"));
         });
         let arena_active = RwSignal::new(false);
+        let install = crate::update::browser::panel(arena_active);
         let opponent_decision = RwSignal::new(None);
         let worker_failure = RwSignal::new(0_u64);
         let handle = clock.and_then(|clock| {
@@ -287,6 +288,7 @@ pub fn mount() {
                 </div>
                 </section>
                 {settings.controls()}
+                {install}
             </main>
             </div>
         }

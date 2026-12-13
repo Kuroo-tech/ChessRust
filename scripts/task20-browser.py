@@ -104,7 +104,7 @@ def records(page):
     }""")
 
 
-def workflow(page, context, origin, output, requests):
+def workflow(page, context, origin, output, requests, reopen=reload_loopback):
     page.goto(origin)
     expect(page.locator("#worker")).to_have_text("compat", timeout=25_000)
     context.set_offline(True)
@@ -136,7 +136,7 @@ def workflow(page, context, origin, output, requests):
     expect(review.locator("#review-status")).to_have_text("Partial review saved", timeout=20_000)
     count = int(review.locator("#review-coverage").text_content().split()[0])
     assert 0 < count < 20, count
-    reload_loopback(page, context)
+    reopen(page, context)
     expect(review.locator("#review-coverage")).to_have_text(f"{count} / 20 plies processed")
     offline_requests = len(requests)
     review_started = perf_counter()
@@ -176,7 +176,7 @@ def workflow(page, context, origin, output, requests):
     assert "d4" in pgn and "e4" in pgn and "Task 20 study comment" in pgn and "chessrust-marks" in pgn
 
     assert len(requests) == offline_requests
-    reload_loopback(page, context)
+    reopen(page, context)
     expect(board.locator("#study-node")).to_have_text("d4")
     expect(board.get_by_label("Node comment")).to_have_value("Task 20 study comment")
     expect(board.locator("svg.annotations > *")).not_to_have_count(0)
@@ -239,7 +239,7 @@ def workflow(page, context, origin, output, requests):
     assert sum("fsrs_event" in key for key in records(page)) == 1
     assert len(requests) == offline_requests
 
-    reload_loopback(page, context)
+    reopen(page, context)
     expect(trainer.get_by_role("button", name="Undo latest grade")).to_be_enabled()
     offline_requests = len(requests)
     trainer.get_by_role("button", name="Undo latest grade").click()

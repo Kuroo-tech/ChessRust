@@ -104,3 +104,17 @@ and the psql scripts assign separate account and match writer roles. Test-only
 SQL injects a rollback fault and an isolated anchor fixture. OpenSSL verifies
 the receipt signatures in the test harness. These tools and the private receipt
 seed are outside the client artifacts.
+
+## Task 27 offline preview
+
+Rust owns update readiness and the visible installation controls. The only
+additional shipped JavaScript source is [the service worker](../pwa/sw.js).
+It handles installation, SHA-256 checks through the browser's SubtleCrypto
+API, generation retirement and exact static cache routing. It has no game,
+storage repository, account, signature or rating logic. Trunk's generated
+module bootstrap is externalized unchanged. The compat loader and binding
+use content-addressed paths. All required pieces, avatars, corpus and
+evaluation data remain local in the existing Rust build. The rook icons
+are original geometric artwork. Python packaging, Node compression, local
+TLS keys and Chromium probes are development inputs only. No new crate,
+native interface, model, provider, remote font or analytics service is used.
