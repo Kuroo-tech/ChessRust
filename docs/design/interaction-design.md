@@ -67,3 +67,18 @@ Nguồn: CONTRACTS/06, /09; evidence Tasks 13, 20, 21. Great/Brilliant bị vô 
 | Motion | 180 ms travel and typed special-move transitions | Stop interpolation on resize or flip. Reduced motion is immediate. |
 
 Auto-queen is opt-in for the mounted board, including its premove chooser. Remounting starts with explicit choice. The default portable preference record has no auto-queen field. Do not overload another preference. The same reducer admits the chosen piece and checks the current context before it reaches the game.
+
+## Reading a completed Review
+
+Read the mover’s score and White’s graph separately. Blue marks the best line and gold the played move. The larger graph point follows the selected report. A hollow point means the engine reported mate. The comparison panel exposes bounds and mate verification. Gaps do not imply equality.
+
+| English | Vietnamese | v1 display meaning |
+| --- | --- | --- |
+| Best | Tốt nhất | Same move or smallest loss band |
+| Accurate | Chính xác | Next band |
+| Inaccuracy | Thiếu chính xác | Small error |
+| Mistake | Sai lầm | Larger error |
+| Blunder | Sai lầm nghiêm trọng | Highest loss band |
+| Unknown | Chưa phân loại | Evidence is insufficient. Show the reason and omit loss. |
+
+The [v1 model](../../crates/chess-bot/src/review/model.rs) owns the thresholds. Loss is a dimensionless model difference at the same root. Never read it as calibrated odds. Play advances one legal move every 900 ms on explicit request. Pause preserves the position. Stop returns to the comparison root. Selecting another report or loading another checkpoint invalidates playback. A saved variation requires a separate action. Reduced motion suppresses transitions and manual stepping stays available.

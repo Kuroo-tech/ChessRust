@@ -1,6 +1,8 @@
 use chess_core::{
     Color, GameRecordDto, RecordedGame,
-    review_data::{Assessment, Checkpoint, Eval, LineEvidence, Profile, ScoreBound, browser_job},
+    review_data::{
+        Assessment, Checkpoint, Eval, LineEvidence, MoveClass, Profile, ScoreBound, browser_job,
+    },
 };
 use chess_store::{
     Key,
@@ -381,23 +383,23 @@ fn review(
                     let evaluation = report.played.as_ref().filter(|line| line.bound == ScoreBound::Exact);
                     let value = evaluation.map_or(50.0, |line| 50.0 + 45.0 * height(line.white_score));
                     let comparison = |line: Option<&LineEvidence>| line.map_or("Unavailable".into(),
-                        |line| format!("{} · {:?} · {:?}", score(line.white_score), line.bound, line.mate));
+                        |line| format!("Mover {} · White {} · {:?} · {:?}", score(line.mover_score), score(line.white_score), line.bound, line.mate));
                     let best = comparison(report.best.as_ref());
                     let played = comparison(report.played.as_ref());
-                    let class = match report.assessment {
-                        Assessment::Confident { class, .. } => format!("{class:?}"),
-                        Assessment::Unknown(reason) => format!("Unclassified · {reason:?}"),
-                    };
+                    let (class, explanation) = describe(report.assessment);
                     let variation = report.best.as_ref().map(|best| best.pv.clone());
                     let save = Callback::new(move |()| save_puzzles(run, report.ply));
                     view! {
                         <article id="review-evidence">
                             <h4>{format!("Ply {} · {:?} · {class}", report.ply, report.mover)}</h4>
+                            <p class="move-note">{explanation}</p>
                             {evaluation.is_some().then(|| view! {
                                 <meter aria-label="White evaluation indication" min=0 max=100 value=value />
                             })}
+                            <details><summary>"Compare scores and search depth"</summary>
                             <p>{format!("Best (blue) {best} · Played (gold) {played}")}</p>
                             <p>{format!("Depth {} · {} nodes · {} ms", report.evidence_depth, report.total_nodes, report.total_wall_ms)}</p>
+                            </details>
                             {variation.map(|moves| crate::study::preview(run.game, report.ply, moves))}
                             <button on:click=move |_| save.run(()) disabled=move || run.busy.get()>
                                 "Save puzzle from this ply"
@@ -408,6 +410,37 @@ fn review(
             </div>
         </div>
     }
+}
+
+fn describe(assessment: Assessment) -> (&'static str, String) {
+    let lang = crate::settings::display_language();
+    let (class, loss) = match assessment {
+        Assessment::Unknown(reason) => {
+            return (
+                lang.label("Unknown", "Chưa phân loại"),
+                format!(
+                    "{} · {reason:?}",
+                    lang.label(
+                        "Insufficient evidence for a comparison",
+                        "Chưa đủ dữ liệu để so sánh"
+                    )
+                ),
+            );
+        }
+        Assessment::Confident { class, loss } => (class, loss),
+    };
+    let name = match class {
+        MoveClass::Best => lang.label("Best", "Tốt nhất"),
+        MoveClass::Accurate => lang.label("Accurate", "Chính xác"),
+        MoveClass::Inaccuracy => lang.label("Inaccuracy", "Thiếu chính xác"),
+        MoveClass::Mistake => lang.label("Mistake", "Sai lầm"),
+        MoveClass::Blunder => lang.label("Blunder", "Sai lầm nghiêm trọng"),
+    };
+    let text = lang.label(
+        "Model score loss against the best line from this position",
+        "Mức giảm điểm mô hình so với phương án tốt nhất từ thế cờ này",
+    );
+    (name, format!("{text} · {loss:.3}"))
 }
 
 fn height(score: Eval) -> f64 {
@@ -436,7 +469,7 @@ fn graph(state: &Checkpoint, ply: RwSignal<usize>) -> impl IntoView + use<> {
         let y = 40.0 - 33.0 * height(line.white_score);
         let index = report.ply;
         Some(view! {
-            <circle cx=x cy=y r=3 class:mate=matches!(line.white_score, Eval::Mate { .. })
+            <circle cx=x cy=y r=move || if ply.get() == index { 5 } else { 3 } class:current=move || ply.get() == index class:mate=matches!(line.white_score, Eval::Mate { .. })
                 on:click=move |_| ply.set(index)><title>{format!("Ply {index}: {}", score(line.white_score))}</title></circle>
         })
     }).collect_view();

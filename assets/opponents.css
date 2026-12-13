@@ -585,6 +585,10 @@ main:has(#practice-game.zen) > :not(#opponents),
   fill: currentColor;
   cursor: pointer;
 }
+.review-graph circle.current { color: var(--accent); }
+#review-evidence { display: grid; gap: var(--s2); }
+.move-note { border-inline-start: 3px solid var(--info); padding-inline-start: var(--s2); }
+#pv-position { font-variant-numeric: tabular-nums; }
 .review-graph circle.mate {
   stroke: currentColor;
   fill: transparent;

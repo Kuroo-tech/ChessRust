@@ -185,6 +185,32 @@ fn editor(
     study.load();
     let reviewing = RwSignal::new(false);
     let preview_step = RwSignal::new(0_usize);
+    let playing = RwSignal::new(false);
+    // A new report or a cleared checkpoint invalidates the old line even at the same ply.
+    Effect::new(move |_| {
+        variation.track();
+        playing.set(false);
+        preview_step.set(0);
+    });
+    Effect::new(move |_| {
+        if !playing.get() {
+            return;
+        }
+        let end = variation.with(|line| line.as_ref().map_or(0, Vec::len));
+        let step = preview_step.get();
+        if step >= end || !reviewing.get() {
+            playing.set(false);
+            return;
+        }
+        let timer = leptos::leptos_dom::helpers::set_timeout_with_handle(
+            move || preview_step.set(step + 1),
+            std::time::Duration::from_millis(900),
+        );
+        match timer {
+            Ok(handle) => on_cleanup(move || handle.clear()),
+            Err(_) => playing.set(false),
+        }
+    });
     let line = Memo::new(move |_| {
         study.tree.with(|tree| {
             tree.as_ref().map_or_else(Vec::new, |tree| {
@@ -261,6 +287,7 @@ fn editor(
     Effect::new(move |previous: Option<usize>| {
         let current = ply.get();
         if previous.is_some() {
+            playing.set(false);
             preview_step.set(0);
             reviewing.set(current != 0);
         }
@@ -320,6 +347,7 @@ fn editor(
         })
     });
     let select = move |node| {
+        playing.set(false);
         reviewing.set(false);
         preview_step.set(0);
         study.node.set(node);
@@ -369,10 +397,19 @@ fn editor(
                 let len = moves.len();
                 view! {
                     <div class="actions" aria-label="Best line replay">
+                        <span id="pv-position">{move || format!("PV {} / {len}", preview_step.get())}</span>
+                        <button disabled=move || len == 0 || playing.get() on:click=move |_| {
+                            if preview_step.get_untracked() >= len { preview_step.set(0); }
+                            playing.set(true);
+                        }>"Play line"</button>
+                        <button disabled=move || !playing.get() on:click=move |_| playing.set(false)>"Pause line"</button>
+                        <button on:click=move |_| { playing.set(false); preview_step.set(0); }>"Stop line"</button>
                         <button disabled=move || preview_step.get() == 0 on:click=move |_| {
+                            playing.set(false);
                             preview_step.update(|step| *step = step.saturating_sub(1));
                         }>"Previous PV move"</button>
                         <button disabled=move || preview_step.get() == len on:click=move |_| {
+                            playing.set(false);
                             preview_step.update(|step| *step = (*step + 1).min(len));
                         }>"Next PV move"</button>
                         <button disabled=study.pending on:click=move |_| {
