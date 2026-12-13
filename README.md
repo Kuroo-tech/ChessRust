@@ -1,32 +1,59 @@
 # ChessRust
 
-ChessRust is a local-first chess application with a shared Rust rules engine for Standard and Chess960. Tasks 1–21 cover the offline application. The Windows milestone audit verified the production browser build, native redb storage, and Tauri compilation. Installed offline launch and packaged runtime qualification are scheduled for Tasks 27 and 29. [Offline milestone audit](docs/offline-milestone.md)
+ChessRust is a local-first chess application written in Rust (native and WebAssembly) with a single canonical rules engine for Standard and Chess960, local client storage (`IndexedDB` on Web, `redb` on native), and an authoritative Rust game/rating server (`chess-server`).
 
-## Play and study offline
+> [!IMPORTANT]
+> **Project Status:** Development milestone only — **no public release, no production server deployment, and no committed `LICENSE` file yet** (owner licensing/DCO confirmation is pending; see [CONTRIBUTING.md](CONTRIBUTING.md)).
+> **Supported Targets:** Web/PWA, Windows, Linux, and Android only (no Apple platform support).
 
-- Play the local AI or share a board in hotseat mode. Use clocks, board rotation, manual arrows, and eligible premoves. Local games are unrated and require no account.
-- Browse fictional bot profiles, follow their simulated game history from one opponent to another, and view statistics from local play.
-- Review saved games with the local engine, save and edit variations, and practice with an FSRS trainer that supports grade corrections.
-- Create a Study from a saved game, PGN, or custom FEN. Add notes and tags, edit legal branches, and export original and annotated PGN. Opening Explorer counts mainline positions and moves from your library or the verified simulated corpus, with source filters and finished-game denominators.
-- Use the Library to import PGN and export or restore a portable local backup. The browser uses IndexedDB, and the native storage adapter uses redb.
+## Implementation & Qualification Status
 
-World Explorer is disabled because no compatible licensed dataset or qualified opt-in provider is configured. The local Opening Explorer works offline. The shipped engine uses scalar WASM and handcrafted evaluation. NNUE, SIMD and threaded engine profiles, advanced WDL, Great and Brilliant classifications, and Syzygy are unqualified in this milestone. [Evaluation evidence](evidence/task_8/report.md) · [Runtime evidence](evidence/task_9/report.md) · [Review evidence](evidence/task_13/report.md) · [Study evidence](evidence/task_21/report.md)
+| Milestone / Scope | Branch / Location | Status | Notes |
+| --- | --- | --- | --- |
+| Offline App & PWA (Tasks 1–21, 27) | `work` | **Accepted (Disabled Capabilities)** | Local play, Review, FSRS Trainer, Study, Opening Explorer, Library backup/restore, and PWA offline update safety verified on Windows Chromium. |
+| Authoritative Server & Match Actor (Tasks 22–23) | `work` | **Accepted (Loopback Qualified)** | Argon2id auth, `__Host-` cookies + CSRF, PostgreSQL 16 migrations/grants, WSS match actor, atomic two-player Elo, and Ed25519 receipts verified on disposable PostgreSQL 16. |
+| Matchmaking, Friend Rooms & Ranked AI (Task 24) | `wip/task-24-local-complete` | **Blocked** | Local matchmaking, friend rooms, bounded native bot pool, and 30m soak passed with `fixture-anchors`; blocked pending authorized staging and consented human calibration pilot (0 observations). |
+| Offline Native Packaging (Task 29) | `wip/task-29-native-recovery` / detached worktree | **Blocked** | Windows NSIS dev installers and local tests exist, and Linux CI/AppImage checks are in progress; blocked pending physical Android hardware qualification, Android arm64 APK, interactive Linux desktop qualification, and Windows disk-full/cold-offline checks. |
+| Correspondence / Online UX / Security / Release (Tasks 25, 26, 28, 30) | — | **Not Started** | Blocked by upstream prerequisites (Tasks 24 and 29). |
 
-## Build and test locally
+### Disabled & Unqualified Capabilities
 
-Use the Rust toolchain pinned in [rust-toolchain.toml](rust-toolchain.toml), Trunk 0.22.2, and Git. The browser build uses `wasm32-unknown-unknown`. Python with `jsonschema` and Playwright Chromium is used for development tests. Node.js is used to measure bundle sizes.
+- **World Explorer**: Disabled (no licensed dataset or opt-in provider configured; local Opening Explorer works offline).
+- **Engine Acceleration & Advanced Review**: Shipped client uses scalar WASM and handcrafted evaluation (`scalar-search-1`, `scalar-hce-1`). NNUE, SIMD, multi-threaded WASM workers, advanced WDL, Great/Brilliant classifications, and Syzygy tablebases remain disabled/unqualified.
+- **Server Ranked AI**: Default server returns `practice_only`; zero roster anchors are qualified for ranked play.
+
+## Architecture
+
+| Component | Responsibility |
+| --- | --- |
+| `crates/chess-core` | Canonical Standard & Chess960 rules, clocks, PGN/FEN, variation trees, FSRS equations, and unified Elo domain |
+| `crates/chess-bot` | Scalar engine, deterministic bot policy, Review analyzer, and WASM `compat-worker` |
+| `crates/chess-store` | `IndexedDB` and `redb` persistence, portable `ExportBundle` v1, Study/Opening indexes, and scoped native IPC |
+| `crates/chess-ui` | Leptos CSR interface with shared board reducer, local workflows, and PWA update readiness |
+| `crates/chess-connect` | Client connectivity crate boundary |
+| `crates/chess-server` | Authoritative Axum/Rustls HTTPS/WSS server, Argon2id accounts, PostgreSQL 16 transactions, match actor, and Ed25519 receipts |
+| `src-tauri` | Thin Tauri v2 native shell exposing scoped `local_repository` IPC over app-private `redb` |
+| `pwa/sw.js` | SubtleCrypto SHA-256 verified Service Worker with all-clients-closed generation barrier |
+
+## Build & Verify Locally
+
+### Prerequisites
+
+- Git with SHA-256 object format support (`git --version`)
+- Rust toolchain pinned in [rust-toolchain.toml](rust-toolchain.toml) (`1.100.1`, `clippy`, `rustfmt`, `wasm32-unknown-unknown`)
+- [Trunk](https://trunkrs.dev/) `0.22.2` (`cargo install trunk --locked --version 0.22.2`)
+- Node.js (for `scripts/task1-bundles.mjs` Brotli/gzip measurements)
+- Python 3.12+ virtual environment with `jsonschema==4.26.0`, `playwright` + Chromium, and `websockets` (for browser and server tests)
+- PostgreSQL 16 and OpenSSL (for `chess-server` integration tests)
+- Linux Tauri builds also require WebKitGTK/GTK system dev packages (see `.github/workflows/native.yml`)
+
+### Host, Native Storage & WASM Gates (Windows / Linux)
 
 ```sh
-rustup target add wasm32-unknown-unknown
-cargo install trunk --locked --version 0.22.2
-trunk serve --locked
-```
-
-Open the loopback address printed by Trunk. Use `trunk build --release --locked --dist target/offline-dist` for a production build. Run the same locked Rust gates on Windows or Linux.
-
-```sh
+python tools/check_spec.py
 git diff --check
 cargo fmt --all -- --check
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
 cargo check --workspace --all-targets --locked
 cargo clippy --workspace --all-targets --locked -- -D warnings
 cargo test --workspace --locked
@@ -34,33 +61,44 @@ cargo test -p chess-store --features native --locked
 cargo check -p chess-core -p chess-bot -p chess-store -p chess-connect -p chess-ui --target wasm32-unknown-unknown --locked
 ```
 
-On Windows, the audit uses the Python environment outside the checkout at `C:\Projects\chessrust-venv\Scripts\python.exe`. Run these commands from the repository root.
-
-```powershell
-& C:/Projects/chessrust-venv/Scripts/python.exe -B tools/check_spec.py
-& C:/Projects/chessrust-venv/Scripts/python.exe -B -u scripts/task21-browser.py target/offline-dist target/offline-study
-```
-
-On Linux, use an external environment that has `jsonschema` and Playwright Chromium installed. Point the command at that environment's Python.
+### Production Web & PWA Verification
 
 ```sh
-PYTHON=../chessrust-venv/bin/python
-"$PYTHON" -B tools/check_spec.py
-"$PYTHON" -B -u scripts/task21-browser.py target/offline-dist target/offline-study
+trunk build --release --locked --dist target/offline-dist
+python -B scripts/package-pwa.py target/offline-dist target/offline/site
+node scripts/task1-bundles.mjs target/offline/site
+python -B -u scripts/task27-browser.py target/offline/site
 ```
 
-The audited production build measured **813.3 KiB Brotli** for the UI WASM and **1.05 MiB Brotli** for all WASM files. The Windows Chromium sweep verified keyboard workflows and viewports from 320 to 1440 CSS px, with zero unauthorized network requests. [Audit and bundle details](docs/offline-milestone.md)
+Set `PYTHON` to your virtual environment's Python executable (for example `.venv/bin/python` on Linux or `.venv\Scripts\python.exe` on Windows). For interactive local preview only:
 
-## Architecture and next milestones
+```sh
+trunk serve --locked
+```
 
-| Component | Responsibility |
-| --- | --- |
-| `chess-core` | Shared rules, clocks, game records, notation, variation trees, FSRS, and rating types |
-| `chess-bot` | Rust engine, local bot policy, Review, and the compatibility WASM worker |
-| `chess-store` | IndexedDB and redb repository, portable backup, and local indexes |
-| `chess-ui` | Leptos client with a shared board and local workflows |
-| `chess-connect` | Client connectivity boundary, reserved for the online work |
-| `chess-server` | Rust server workspace package, ahead of account and service implementation |
-| `src-tauri` | Thin native shell with scoped local storage IPC |
+### Authoritative Server Integration (Disposable Local PostgreSQL 16)
 
-Task 22 begins the online milestone with the server, accounts, authentication, and PostgreSQL. Official ranked play, account Elo, and signed correspondence require the later online tasks. Task 27 is independently eligible on the offline branch and addresses PWA installation and update safety. [Task dependency graph](TASKS/tasks_manifest.json)
+```sh
+cargo build --release --locked -p chess-server
+python -B -u scripts/task22-server.py target/release/chess-server /path/to/postgres16/bin /path/to/openssl
+python -B -u scripts/task23-server.py target/release/chess-server /path/to/postgres16/bin /path/to/openssl
+```
+
+## Continuous Integration
+
+Because this repository uses Git's `sha256` object format, workflows require `actions/checkout` version 6 or newer. Five least-privilege workflows run on `ubuntu-24.04` (and `windows-latest` for `src-tauri` CI checks):
+
+- `.github/workflows/ci.yml`: Spec validation, formatting, workspace checks/clippy/tests, native `redb` + Linux `tmpfs` ENOSPC disk-full test, WASM checks, and worker wire protocol tests.
+- `.github/workflows/web.yml`: Production Trunk release build, Brotli size budgets, static purity, offline browser suites, and PWA update safety.
+- `.github/workflows/server.yml`: Disposable PostgreSQL 16 + Task 22 & Task 23 HTTPS/WSS integration suites.
+- `.github/workflows/native.yml`: Windows and Linux `src-tauri` CI compilation and unit checks (explicitly CI-only; not physical-device or desktop runtime qualification).
+- `.github/workflows/security.yml`: `cargo-audit` lockfile scan with explicit reachability assertions, unsafe/secret hygiene.
+
+## Governance & Documentation
+
+- [TASKS/tasks_roadmap.md](TASKS/tasks_roadmap.md) & [TASKS/tasks_manifest.json](TASKS/tasks_manifest.json) — Canonical 30-task DAG
+- [docs/purity-exceptions.md](docs/purity-exceptions.md) — Rust purity inventory and external boundaries
+- [SECURITY.md](SECURITY.md) — Threat boundaries and vulnerability reporting
+- [CONTRIBUTING.md](CONTRIBUTING.md) — Contribution rules, branch model, and pending license notice
+- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) — Locked Cargo dependency license inventory
+- [CHANGELOG.md](CHANGELOG.md) — Milestone and stabilization history
