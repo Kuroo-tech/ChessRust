@@ -1,0 +1,1516 @@
+{
+  "schema_version": 1,
+  "spec_id": "chessrust",
+  "task_id": 29,
+  "status": "blocked",
+  "source_identity": {
+    "git_commit": "704ba993660c473a13f2635dc62f8157716a1a7f216a167b6dad42853f696b8c",
+    "tree_sha256": "aaef4a7748ca80fb0838f287c630abfdadd7d897cfdb41125f343f5e06fc56e5",
+    "diff_sha256": "1ad5e6967a7d7884ebd633f89396536dea40ee19fb340a9506f7d61f42367b9a",
+    "spec_sha256": "4bc504a4639d0a391940bd240197727458434c6a3ee7e9a179d63f981c17c9cf",
+    "scope_sha256": "dccbecd22f08dde5aa2028e3c480c936763ea68c53a88a5bb034adcec559c174",
+    "scope_paths": [
+      ".github/workflows/task1.yml",
+      ".gitignore",
+      "AGENTS.md",
+      "CONTRACTS/01-product.md",
+      "CONTRACTS/02-architecture.md",
+      "CONTRACTS/03-chess-rules.md",
+      "CONTRACTS/04-unified-elo.md",
+      "CONTRACTS/05-engine.md",
+      "CONTRACTS/06-review-training.md",
+      "CONTRACTS/07-gameplay-ux.md",
+      "CONTRACTS/08-storage.md",
+      "CONTRACTS/09-universe-study.md",
+      "CONTRACTS/10-online-private.md",
+      "CONTRACTS/11-runtime-distribution.md",
+      "CONTRACTS/12-quality-release.md",
+      "Cargo.lock",
+      "Cargo.toml",
+      "SCHEMAS/README.md",
+      "SCHEMAS/export-bundle.v1.schema.json",
+      "SCHEMAS/match-receipt.v1.schema.json",
+      "SCHEMAS/online-protocol.v1.schema.json",
+      "SCHEMAS/signed-envelope.v1.schema.json",
+      "SCHEMAS/task-manifest.schema.json",
+      "SCHEMAS/task-result.v1.schema.json",
+      "SCHEMAS/worker-protocol.v1.schema.json",
+      "TASKS/tasks_1.md",
+      "TASKS/tasks_10.md",
+      "TASKS/tasks_11.md",
+      "TASKS/tasks_12.md",
+      "TASKS/tasks_13.md",
+      "TASKS/tasks_14.md",
+      "TASKS/tasks_15.md",
+      "TASKS/tasks_16.md",
+      "TASKS/tasks_17.md",
+      "TASKS/tasks_18.md",
+      "TASKS/tasks_19.md",
+      "TASKS/tasks_2.md",
+      "TASKS/tasks_20.md",
+      "TASKS/tasks_21.md",
+      "TASKS/tasks_22.md",
+      "TASKS/tasks_23.md",
+      "TASKS/tasks_24.md",
+      "TASKS/tasks_25.md",
+      "TASKS/tasks_26.md",
+      "TASKS/tasks_27.md",
+      "TASKS/tasks_28.md",
+      "TASKS/tasks_29.md",
+      "TASKS/tasks_3.md",
+      "TASKS/tasks_30.md",
+      "TASKS/tasks_4.md",
+      "TASKS/tasks_5.md",
+      "TASKS/tasks_6.md",
+      "TASKS/tasks_7.md",
+      "TASKS/tasks_8.md",
+      "TASKS/tasks_9.md",
+      "TASKS/tasks_manifest.json",
+      "TASKS/tasks_roadmap.md",
+      "Trunk.toml",
+      "assets/bot-avatars/README.md",
+      "assets/bot-avatars/basalt-heron.svg",
+      "assets/bot-avatars/cinder-kite.svg",
+      "assets/bot-avatars/copper-comet.svg",
+      "assets/bot-avatars/ember-pike.svg",
+      "assets/bot-avatars/flint-moth.svg",
+      "assets/bot-avatars/glacier-fern.svg",
+      "assets/bot-avatars/granite-quill.svg",
+      "assets/bot-avatars/indigo-ford.svg",
+      "assets/bot-avatars/ivory-tern.svg",
+      "assets/bot-avatars/juniper-loom.svg",
+      "assets/bot-avatars/marble-finch.svg",
+      "assets/bot-avatars/moss-lantern.svg",
+      "assets/bot-avatars/ochre-latch.svg",
+      "assets/bot-avatars/opal-thimble.svg",
+      "assets/bot-avatars/orbit-wren.svg",
+      "assets/bot-avatars/porcelain-reef.svg",
+      "assets/bot-avatars/prism-nettle.svg",
+      "assets/bot-avatars/quartz-jackal.svg",
+      "assets/bot-avatars/saffron-cairn.svg",
+      "assets/bot-avatars/silver-vesper.svg",
+      "assets/bot-avatars/slate-shell.svg",
+      "assets/bot-avatars/teal-kestrel.svg",
+      "assets/bot-avatars/umber-dune.svg",
+      "assets/bot-avatars/velvet-rook.svg",
+      "assets/bot-corpus/README.md",
+      "assets/bot-corpus/v1/games.jsonl",
+      "assets/bot-corpus/v1/manifest.json",
+      "assets/bot-corpus/v1/manifest.sha256",
+      "assets/opponents.css",
+      "crates/chess-bot/Cargo.toml",
+      "crates/chess-bot/examples/task10_policy.rs",
+      "crates/chess-bot/examples/task12_corpus.rs",
+      "crates/chess-bot/examples/task13_review.rs",
+      "crates/chess-bot/examples/task2_parity.rs",
+      "crates/chess-bot/examples/task3_parity.rs",
+      "crates/chess-bot/examples/task4_parity.rs",
+      "crates/chess-bot/examples/task5_parity.rs",
+      "crates/chess-bot/examples/task6_scalar.rs",
+      "crates/chess-bot/examples/task8_eval.rs",
+      "crates/chess-bot/examples/task9_wire.rs",
+      "crates/chess-bot/src/bin/compat-worker.rs",
+      "crates/chess-bot/src/bin/task1-worker.rs",
+      "crates/chess-bot/src/eval.rs",
+      "crates/chess-bot/src/lib.rs",
+      "crates/chess-bot/src/matchmaking.rs",
+      "crates/chess-bot/src/policy.rs",
+      "crates/chess-bot/src/review/mod.rs",
+      "crates/chess-bot/src/review/model.rs",
+      "crates/chess-bot/src/review/puzzle.rs",
+      "crates/chess-bot/src/search/mod.rs",
+      "crates/chess-bot/src/search/tt.rs",
+      "crates/chess-bot/src/universe.rs",
+      "crates/chess-bot/src/worker.rs",
+      "crates/chess-bot/tests/task11_universe.rs",
+      "crates/chess-bot/tests/task13_review.rs",
+      "crates/chess-bot/tests/task14_training.rs",
+      "crates/chess-bot/tests/task5_matchmaking.rs",
+      "crates/chess-bot/tests/task6_search.rs",
+      "crates/chess-bot/tests/task8_evaluation.rs",
+      "crates/chess-connect/Cargo.toml",
+      "crates/chess-connect/src/lib.rs",
+      "crates/chess-core/Cargo.toml",
+      "crates/chess-core/examples/task14_trainer.rs",
+      "crates/chess-core/src/adjudication.rs",
+      "crates/chess-core/src/clock.rs",
+      "crates/chess-core/src/corpus.rs",
+      "crates/chess-core/src/game.rs",
+      "crates/chess-core/src/lib.rs",
+      "crates/chess-core/src/pgn/lexer.rs",
+      "crates/chess-core/src/pgn/mod.rs",
+      "crates/chess-core/src/pgn/write.rs",
+      "crates/chess-core/src/position.rs",
+      "crates/chess-core/src/queue.rs",
+      "crates/chess-core/src/rating.rs",
+      "crates/chess-core/src/record.rs",
+      "crates/chess-core/src/review_data.rs",
+      "crates/chess-core/src/search_position.rs",
+      "crates/chess-core/src/trainer/attempt.rs",
+      "crates/chess-core/src/trainer/log.rs",
+      "crates/chess-core/src/trainer/mod.rs",
+      "crates/chess-core/src/trainer/queue.rs",
+      "crates/chess-core/src/trainer/scheduler.rs",
+      "crates/chess-core/src/tree.rs",
+      "crates/chess-core/src/universe.rs",
+      "crates/chess-core/src/variant.rs",
+      "crates/chess-core/src/worker.rs",
+      "crates/chess-core/tests/chess960.rs",
+      "crates/chess-core/tests/records.rs",
+      "crates/chess-core/tests/standard.rs",
+      "crates/chess-core/tests/support/task14.rs",
+      "crates/chess-core/tests/task12_corpus.rs",
+      "crates/chess-core/tests/task14_trainer.rs",
+      "crates/chess-core/tests/task5_policy.rs",
+      "crates/chess-server/Cargo.toml",
+      "crates/chess-server/migrations/0001_foundation.down.sql",
+      "crates/chess-server/migrations/0001_foundation.up.sql",
+      "crates/chess-server/migrations/0002_live_authority.down.sql",
+      "crates/chess-server/migrations/0002_live_authority.up.sql",
+      "crates/chess-server/migrations/match-grants.psql",
+      "crates/chess-server/migrations/runtime-grants.psql",
+      "crates/chess-server/src/auth.rs",
+      "crates/chess-server/src/db.rs",
+      "crates/chess-server/src/game_wire.rs",
+      "crates/chess-server/src/main.rs",
+      "crates/chess-server/src/match_game.rs",
+      "crates/chess-server/src/match_rating.rs",
+      "crates/chess-server/src/match_service.rs",
+      "crates/chess-server/src/protocol.rs",
+      "crates/chess-server/tests/bot_policy.rs",
+      "crates/chess-server/tests/postgres.rs",
+      "crates/chess-store/Cargo.toml",
+      "crates/chess-store/examples/task15_repository.rs",
+      "crates/chess-store/src/backup.rs",
+      "crates/chess-store/src/backup/copy.rs",
+      "crates/chess-store/src/ipc.rs",
+      "crates/chess-store/src/lib.rs",
+      "crates/chess-store/src/native.rs",
+      "crates/chess-store/src/native/tests.rs",
+      "crates/chess-store/src/opening.rs",
+      "crates/chess-store/src/personal.rs",
+      "crates/chess-store/src/receipt.rs",
+      "crates/chess-store/src/receipt/transcript.rs",
+      "crates/chess-store/src/records.rs",
+      "crates/chess-store/src/repository.rs",
+      "crates/chess-store/src/web.rs",
+      "crates/chess-store/tests/process_kill.rs",
+      "crates/chess-store/tests/task11_profiles.rs",
+      "crates/chess-store/tests/task17_study.rs",
+      "crates/chess-store/tests/task18_gameplay.rs",
+      "crates/chess-store/tests/task21_opening.rs",
+      "crates/chess-store/tests/task21_study.rs",
+      "crates/chess-ui/Cargo.toml",
+      "crates/chess-ui/examples/task16_transitions.rs",
+      "crates/chess-ui/examples/task17_trace.rs",
+      "crates/chess-ui/src/audio.rs",
+      "crates/chess-ui/src/board.rs",
+      "crates/chess-ui/src/board_model.rs",
+      "crates/chess-ui/src/explorer.rs",
+      "crates/chess-ui/src/game_lease.rs",
+      "crates/chess-ui/src/history.rs",
+      "crates/chess-ui/src/interaction.rs",
+      "crates/chess-ui/src/lib.rs",
+      "crates/chess-ui/src/library.rs",
+      "crates/chess-ui/src/local_game.rs",
+      "crates/chess-ui/src/local_review.rs",
+      "crates/chess-ui/src/main.rs",
+      "crates/chess-ui/src/opponents.rs",
+      "crates/chess-ui/src/personal_stats.rs",
+      "crates/chess-ui/src/settings.rs",
+      "crates/chess-ui/src/study.rs",
+      "crates/chess-ui/src/study_marks.rs",
+      "crates/chess-ui/src/study_workspace.rs",
+      "crates/chess-ui/src/trainer.rs",
+      "crates/chess-ui/src/update.rs",
+      "crates/chess-ui/src/web.rs",
+      "crates/chess-ui/src/worker_client.rs",
+      "crates/chess-ui/tests/support/interaction_trace.rs",
+      "crates/chess-ui/tests/task17.rs",
+      "docs.md",
+      "docs/offline-milestone.md",
+      "docs/offline-preview.md",
+      "docs/purity-exceptions.md",
+      "docs/task-1-adr.md",
+      "docs/task-1-reproduction.md",
+      "docs/task-16-design.md",
+      "docs/task-22-server.md",
+      "index.html",
+      "pwa/sw.js",
+      "rust-toolchain.toml",
+      "scripts/milestone-audit.py",
+      "scripts/milestone-browser.py",
+      "scripts/package-pwa.py",
+      "scripts/task1-ablation.sh",
+      "scripts/task1-browser.py",
+      "scripts/task1-bundles.mjs",
+      "scripts/task1-deps.py",
+      "scripts/task1-diff.py",
+      "scripts/task1-env.sh",
+      "scripts/task1-evidence.py",
+      "scripts/task1-gates.sh",
+      "scripts/task1-postgres.sh",
+      "scripts/task1-purity.py",
+      "scripts/task1-record.py",
+      "scripts/task1-server.py",
+      "scripts/task10-browser.py",
+      "scripts/task10-calibrate.py",
+      "scripts/task10-evidence.py",
+      "scripts/task10-gates.sh",
+      "scripts/task10-platform.py",
+      "scripts/task10-prerequisite.py",
+      "scripts/task10-record.py",
+      "scripts/task10-wire.py",
+      "scripts/task11-assets.mjs",
+      "scripts/task11-browser.py",
+      "scripts/task11-evidence.py",
+      "scripts/task11-gates.sh",
+      "scripts/task11-platform.py",
+      "scripts/task11-prerequisite.py",
+      "scripts/task12-assets.mjs",
+      "scripts/task12-browser.py",
+      "scripts/task12-evidence.py",
+      "scripts/task12-gates.sh",
+      "scripts/task12-generate.sh",
+      "scripts/task12-prerequisite.py",
+      "scripts/task13-browser.py",
+      "scripts/task13-evidence.py",
+      "scripts/task13-gates.sh",
+      "scripts/task13-prerequisite.py",
+      "scripts/task13-reference.py",
+      "scripts/task14-browser.py",
+      "scripts/task14-evidence.py",
+      "scripts/task14-gates.sh",
+      "scripts/task14-native-metrics.py",
+      "scripts/task14-reference.py",
+      "scripts/task15-browser.py",
+      "scripts/task15-disk-full.sh",
+      "scripts/task15-evidence.py",
+      "scripts/task15-gates.sh",
+      "scripts/task15-ipc.sh",
+      "scripts/task15-schema-parity.py",
+      "scripts/task16-browser.py",
+      "scripts/task16-evidence.py",
+      "scripts/task16-gates.sh",
+      "scripts/task17-browser.py",
+      "scripts/task17-evidence.py",
+      "scripts/task17-gates.sh",
+      "scripts/task18-browser.py",
+      "scripts/task18-evidence.py",
+      "scripts/task18-gates.sh",
+      "scripts/task18-prerequisite.py",
+      "scripts/task19-browser.py",
+      "scripts/task19-evidence.py",
+      "scripts/task19-gates.ps1",
+      "scripts/task2-evidence.py",
+      "scripts/task2-parity.py",
+      "scripts/task2-reference.py",
+      "scripts/task20-browser.py",
+      "scripts/task20-evidence.py",
+      "scripts/task20-gates.ps1",
+      "scripts/task21-browser.py",
+      "scripts/task21-evidence.py",
+      "scripts/task21-gates.ps1",
+      "scripts/task21-prerequisite.py",
+      "scripts/task22-evidence.py",
+      "scripts/task22-gates.ps1",
+      "scripts/task22-graph.py",
+      "scripts/task22-server.py",
+      "scripts/task23-evidence.py",
+      "scripts/task23-prerequisite.py",
+      "scripts/task23-server.py",
+      "scripts/task27-audit.py",
+      "scripts/task27-browser.py",
+      "scripts/task27-evidence.py",
+      "scripts/task27-gates.ps1",
+      "scripts/task29-evidence.py",
+      "scripts/task29-gates.ps1",
+      "scripts/task29-graph.py",
+      "scripts/task29-windows.py",
+      "scripts/task3-evidence.py",
+      "scripts/task3-parity.py",
+      "scripts/task3-reference.py",
+      "scripts/task4-evidence.py",
+      "scripts/task4-parity.py",
+      "scripts/task4-reference.py",
+      "scripts/task5-evidence.py",
+      "scripts/task5-parity.py",
+      "scripts/task5-reference.py",
+      "scripts/task6-browser.py",
+      "scripts/task6-evidence.py",
+      "scripts/task6-prerequisite.py",
+      "scripts/task6-reference.py",
+      "scripts/task6-size.mjs",
+      "scripts/task7-replay.sh",
+      "scripts/task7-summary.py",
+      "scripts/task8-evidence.py",
+      "scripts/task8-gates.sh",
+      "scripts/task8-prerequisite.py",
+      "scripts/task8-reference.py",
+      "scripts/task9-browser.py",
+      "scripts/task9-evidence.py",
+      "scripts/task9-gates.sh",
+      "scripts/task9-prerequisite.py",
+      "scripts/task9-wire.py",
+      "src-tauri/Cargo.lock",
+      "src-tauri/Cargo.toml",
+      "src-tauri/build.rs",
+      "src-tauri/capabilities/offline.json",
+      "src-tauri/icons/icon.ico",
+      "src-tauri/icons/icon.png",
+      "src-tauri/src/lib.rs",
+      "src-tauri/src/main.rs",
+      "src-tauri/tauri.conf.json",
+      "tests/fixtures/fsrs6.json",
+      "tools/README.md",
+      "tools/check_spec.py"
+    ]
+  },
+  "prerequisite_evidence": [
+    {
+      "task_id": 1,
+      "path": "evidence/task_1/result.json",
+      "sha256": "d73a23e059f3c62e91f5d5ce4f801cbfdd1dfd1fd403e81ae89296abd802381c"
+    },
+    {
+      "task_id": 15,
+      "path": "evidence/task_15/result.json",
+      "sha256": "ffb6da1571186f66883bcd5c1ccd6e3d535cdd79c8bb1d7da393cddaab2dba7c"
+    },
+    {
+      "task_id": 16,
+      "path": "evidence/task_16/result.json",
+      "sha256": "ae0b9a154bc6e95ecd2bd196e4b277e33d19f5b260e2ce34a18de66b3c6b82a5"
+    },
+    {
+      "task_id": 17,
+      "path": "evidence/task_17/result.json",
+      "sha256": "ef11104bed495013b46a474e6bfa770a12d289c6c9019678f098ec72d78b946d"
+    },
+    {
+      "task_id": 18,
+      "path": "evidence/task_18/result.json",
+      "sha256": "76950bf33ea3e1abb82f98c6d4ae5b341dcf2e257f359f89116341ba13d458e6"
+    },
+    {
+      "task_id": 19,
+      "path": "evidence/task_19/result.json",
+      "sha256": "53fcdc69f39e9ec6f1d42ef10f1fc340e83af7dae86124cee79ed95f85383fd4"
+    },
+    {
+      "task_id": 20,
+      "path": "evidence/task_20/result.json",
+      "sha256": "b7101be1d32bf88370c5216764b17fabae1c5bd0b3d8c246221ac50adb93e8ec"
+    },
+    {
+      "task_id": 21,
+      "path": "evidence/task_21/result.json",
+      "sha256": "25df43d18a7abbf155b4816ddb996e999b7251bfda81d0f332371ce8894f71af"
+    },
+    {
+      "task_id": 27,
+      "path": "evidence/task_27/result.json",
+      "sha256": "aca056f640ce19a2c7c24fb71723ea7d1260ab109d5705e811b4a9f801b43fbf"
+    }
+  ],
+  "commands": [
+    {
+      "duration_ms": 6782,
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B scripts/task22-graph.py --advisories",
+      "exit_code": 0,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/advisory.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B -u scripts/milestone-browser.py arena target/task29-dist target/task29/arena",
+      "duration_ms": 102914,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/arena.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B scripts/task27-audit.py",
+      "duration_ms": 5236,
+      "exit_code": 0,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/audit.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B -u scripts/milestone-browser.py board target/task29-dist target/task29/board",
+      "duration_ms": 12253,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/board.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "command": "cargo test --locked -p chess-store --features native --test process_kill -- --nocapture",
+      "duration_ms": 76396,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/boundaries.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "command": "node scripts/task1-bundles.mjs target/task29/bundle-21980",
+      "duration_ms": 24023,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/bundle.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "command": "cargo check --workspace --all-targets --locked",
+      "duration_ms": 75996,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/check.log.gz",
+      "reason": ""
+    },
+    {
+      "duration_ms": 1943,
+      "exit_code": 0,
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B -u scripts/task29-windows.py \"C:\\Users\\doann\\AppData\\Local/ChessRust Offline Dev/chessrust-native.exe\" grade",
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/cleananswer.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "command": "cargo clippy --workspace --all-targets --locked -- -D warnings",
+      "duration_ms": 13027,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/clippy.log.gz",
+      "reason": ""
+    },
+    {
+      "duration_ms": 119,
+      "command": "git diff --check",
+      "exit_code": 0,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/diff.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "command": "git diff --check HEAD",
+      "duration_ms": 78,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/difference.log.gz",
+      "reason": ""
+    },
+    {
+      "duration_ms": 3104,
+      "command": "cargo check --workspace --all-targets --locked",
+      "exit_code": 0,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/finalcheck.log.gz",
+      "reason": ""
+    },
+    {
+      "duration_ms": 2838,
+      "command": "cargo clippy --workspace --all-targets --locked -- -D warnings",
+      "exit_code": 0,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/finallint.log.gz",
+      "reason": ""
+    },
+    {
+      "duration_ms": 3957,
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B tools/check_spec.py",
+      "exit_code": 0,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/finalspec.log.gz",
+      "reason": ""
+    },
+    {
+      "duration_ms": 45478,
+      "command": "cargo test --workspace --locked",
+      "exit_code": 0,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/finaltests.log.gz",
+      "reason": ""
+    },
+    {
+      "duration_ms": 3883,
+      "command": "cargo fmt --all -- --check",
+      "exit_code": 0,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/fmt.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "command": "cargo fmt --all -- --check",
+      "duration_ms": 692,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/format.log.gz",
+      "reason": ""
+    },
+    {
+      "duration_ms": 11745,
+      "exit_code": 1,
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B -u scripts/task29-windows.py \"C:\\Users\\doann\\AppData\\Local/ChessRust Offline Dev/chessrust-native.exe\" grade",
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "fail",
+      "evidence_path": "evidence/task_29/logs/grade.log.gz",
+      "reason": "See retained output and report."
+    },
+    {
+      "exit_code": 0,
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B scripts/task22-graph.py",
+      "duration_ms": 4622,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/graph.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 1,
+      "duration_ms": 88852,
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B -u scripts/task27-browser.py target/task29/headsite installed headed",
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "fail",
+      "evidence_path": "evidence/task_29/logs/headed.log.gz",
+      "reason": "See retained output and report."
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 1984,
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B scripts/package-pwa.py target/task29-dist target/task29/headsite",
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/headpack.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 49008,
+      "command": "node scripts/task1-bundles.mjs target/task29/headsite",
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/headsize.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "command": "cargo check --workspace --all-targets --locked",
+      "duration_ms": 2444,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/hostcheck.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "command": "cargo clippy --workspace --all-targets --locked -- -D warnings",
+      "duration_ms": 2420,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/hostlint.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "C:\\Users\\doann\\.codex\\worktrees\\task29\\ChessRust\\src-tauri\\target\\x86_64-pc-windows-msvc\\release\\bundle\\nsis\\ChessRust Offline Dev_0.1.0_x64-setup.exe /S",
+      "exit_code": 0,
+      "duration_ms": 12901,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/install.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B -u scripts/task27-browser.py target/task29/site installed",
+      "duration_ms": 5664,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/installed.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B -u scripts/task29-windows.py \"C:\\Users\\doann\\AppData\\Local/ChessRust Offline Dev/chessrust-native.exe\"",
+      "duration_ms": 10180,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/installedwindows.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "C:\\Users\\doann\\AppData\\Local\\Temp/chessrust-task29-cli/node_modules/.bin/tauri.cmd build --ci --bundles nsis --target x86_64-pc-windows-msvc --config C:\\Users\\doann\\.codex\\worktrees\\task29\\ChessRust\\target\\task29\\windows.json -- --locked",
+      "exit_code": 0,
+      "duration_ms": 105376,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/installer.log.gz",
+      "reason": ""
+    },
+    {
+      "duration_ms": 5201,
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B scripts/task29-graph.py",
+      "exit_code": 0,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/nativegraph.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B scripts/package-pwa.py target/task29-dist target/task29/site",
+      "duration_ms": 221,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/package.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 183,
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -c \"from pathlib import Path;import os,hashlib;a=Path('src-tauri/target/x86_64-pc-windows-msvc/release/chessrust-native.exe').read_bytes();b=(Path(os.environ['LOCALAPPDATA'])/'ChessRust Offline Dev/chessrust-native.exe').read_bytes();print(hashlib.sha256(a).hexdigest(),hashlib.sha256(b).hexdigest());assert a.count(b'_TYPE_VAR_UNK')==1 and a.replace(b'_TYPE_VAR_UNK',b'_TYPE_VAR_NSS')==b;print('Only NSIS marker differs')\"",
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/packagedbytes.log.gz",
+      "reason": ""
+    },
+    {
+      "duration_ms": 9152,
+      "command": "pwsh -NoProfile -Command \"Get-CimInstance Win32_OperatingSystem | Select-Object Caption,Version,OSArchitecture; Get-CimInstance Win32_Processor | ForEach-Object Name; rustc -Vv; rustup target list --installed; trunk --version; Get-Command java,adb,sdkmanager,docker -ErrorAction SilentlyContinue; Test-Path \"$env:LOCALAPPDATA/Android/Sdk\"; Get-ChildItem \"C:/Program Files (x86)/Microsoft/EdgeWebView/Application\" -Name; Get-PnpDevice -PresentOnly | Where-Object {$_.FriendlyName -match \"Android|ADB Interface\"} | Select-Object Class,Status\"",
+      "exit_code": 0,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/platform.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B -u scripts/task29-windows.py \"C:\\Users\\doann\\AppData\\Local/ChessRust Offline Dev/chessrust-native.exe\" portable",
+      "duration_ms": 6471,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/portable.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 84,
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -c \"from pathlib import Path;import os,hashlib;d=Path(os.environ['LOCALAPPDATA']);assert not (d/'ChessRust Offline Dev/chessrust-native.exe').exists();db=d/'dev.chessrust.offline/repository/chess_rust.redb';assert hashlib.sha256(db.read_bytes()).hexdigest()=='AB45412283D9584D85C150D7C69604F07A489D6EE391E75CF70B0ACA68C14253'.lower();print('Removed binary. Database SHA-256 unchanged: AB45412283D9584D85C150D7C69604F07A489D6EE391E75CF70B0ACA68C14253')\"",
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/preservation.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B scripts/task1-purity.py --dist target/task29-dist",
+      "duration_ms": 305,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/purity.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B -u scripts/task29-windows.py \"C:\\Users\\doann\\AppData\\Local/ChessRust Offline Dev/chessrust-native.exe\" recover",
+      "exit_code": 0,
+      "duration_ms": 2269,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/recover.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "command": "cargo test --workspace --locked",
+      "duration_ms": 45116,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/regression.log.gz",
+      "reason": ""
+    },
+    {
+      "duration_ms": 82678,
+      "command": "cargo test -p chess-store --locked --features native -- --nocapture",
+      "exit_code": 0,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/repository.log.gz",
+      "reason": ""
+    },
+    {
+      "duration_ms": 42226,
+      "command": "cargo clippy -p chess-store --features native --all-targets --locked -- -D warnings",
+      "exit_code": 0,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/repositorylint.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B -u scripts/task27-browser.py target/task29/site",
+      "duration_ms": 76919,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/runtime.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo fmt --manifest-path src-tauri/Cargo.toml -- --check",
+      "exit_code": 0,
+      "duration_ms": 798,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/shellfmt.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo clippy --all-targets --manifest-path src-tauri/Cargo.toml --locked --target x86_64-pc-windows-msvc --release -- -D warnings",
+      "exit_code": 0,
+      "duration_ms": 140307,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/shelllint.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo test --lib --manifest-path src-tauri/Cargo.toml --locked --target x86_64-pc-windows-msvc --release",
+      "exit_code": 0,
+      "duration_ms": 6430,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/shelltest.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 599,
+      "command": "pwsh -NoProfile -Command \"Get-ChildItem src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe | ForEach-Object { $_.Name; (Get-AuthenticodeSignature -LiteralPath $_.FullName).Status; (Get-FileHash -LiteralPath $_.FullName).Hash }; (Get-Item \"$env:LOCALAPPDATA/ChessRust Offline Dev/chessrust-native.exe\").VersionInfo.ProductVersion; (Get-FileHash \"$env:LOCALAPPDATA/ChessRust Offline Dev/chessrust-native.exe\").Hash; (Get-FileHash \"$env:LOCALAPPDATA/dev.chessrust.offline/repository/chess_rust.redb\").Hash\"",
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/signature.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "command": "node scripts/task1-bundles.mjs target/task29/site",
+      "duration_ms": 11691,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/size.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo test -p chess-core -p chess-bot -p chess-store --features chess-store/native --locked",
+      "duration_ms": 11426,
+      "exit_code": 0,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/smoke.log.gz",
+      "reason": ""
+    },
+    {
+      "duration_ms": 5404,
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B tools/check_spec.py",
+      "exit_code": 0,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/spec.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B tools/check_spec.py",
+      "duration_ms": 1540,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/specfinal.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B -u scripts/task21-browser.py target/task29-dist target/task29/study",
+      "duration_ms": 9602,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/study.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "command": "cargo test --workspace --locked",
+      "duration_ms": 177289,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/tests.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "command": "trunk build --release --locked --dist target/task29-dist",
+      "duration_ms": 538832,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/trunk.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 5769,
+      "command": "C:\\Users\\doann\\AppData\\Local/ChessRust Offline Dev/uninstall.exe /S",
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/uninstall.log.gz",
+      "reason": ""
+    },
+    {
+      "duration_ms": 7139,
+      "command": "C:\\Users\\doann\\.codex\\worktrees\\task29\\ChessRust\\src-tauri\\target\\x86_64-pc-windows-msvc\\release\\bundle\\nsis\\ChessRust Offline Dev_0.1.1_x64-setup.exe /S",
+      "exit_code": 0,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/upgrade.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "C:\\Users\\doann\\AppData\\Local\\Temp/chessrust-task29-cli/node_modules/.bin/tauri.cmd build --ci --bundles nsis --target x86_64-pc-windows-msvc --config C:\\Users\\doann\\.codex\\worktrees\\task29\\ChessRust\\target\\task29\\upgrade.json -- --locked",
+      "exit_code": 0,
+      "duration_ms": 58407,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/upgradebuild.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 8037,
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B -u scripts/task29-windows.py \"C:\\Users\\doann\\AppData\\Local/ChessRust Offline Dev/chessrust-native.exe\" portable",
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/upgraded.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "command": "cargo check -p chess-core -p chess-bot -p chess-store -p chess-connect -p chess-ui --target wasm32-unknown-unknown --locked",
+      "duration_ms": 69870,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/wasm.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "command": "cargo clippy -p chess-ui --features web --all-targets --target wasm32-unknown-unknown --locked -- -D warnings",
+      "duration_ms": 139105,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/web.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "command": "cargo check --manifest-path src-tauri/Cargo.toml --all-targets --locked --target x86_64-pc-windows-msvc",
+      "duration_ms": 219934,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/windows-shell.log.gz",
+      "reason": ""
+    },
+    {
+      "duration_ms": 15292,
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B -u scripts/task29-windows.py src-tauri/target/x86_64-pc-windows-msvc/release/chessrust-native.exe",
+      "exit_code": 0,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/windowsruntime.log.gz",
+      "reason": ""
+    },
+    {
+      "exit_code": 0,
+      "command": "cargo clippy -p chess-bot --bin compat-worker --no-default-features --features web-worker --target wasm32-unknown-unknown --locked -- -D warnings",
+      "duration_ms": 19617,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/logs/worker.log.gz",
+      "reason": ""
+    },
+    {
+      "duration_ms": 38,
+      "command": "wsl --list --quiet",
+      "exit_code": 1,
+      "environment": "Windows-11-10.0.26300-SP0 MSVC Rust 1.100.1",
+      "status": "fail",
+      "evidence_path": "evidence/task_29/logs/wsl.log.gz",
+      "reason": "See retained output and report."
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "29-A",
+      "status": "not-run",
+      "reason": "Physical Android, Linux and isolated disk-full/upgrade matrix incomplete.",
+      "evidence_paths": [
+        "evidence/task_29/report.md"
+      ]
+    },
+    {
+      "id": "29-B",
+      "status": "not-run",
+      "reason": "Cross-target workflows and portable restore incomplete.",
+      "evidence_paths": [
+        "evidence/task_29/report.md"
+      ]
+    },
+    {
+      "id": "29-C",
+      "status": "not-run",
+      "reason": "Target-wide IPC, picker, permission and disconnected egress qualification incomplete.",
+      "evidence_paths": [
+        "evidence/task_29/report.md"
+      ]
+    },
+    {
+      "id": "29-D",
+      "status": "not-run",
+      "reason": "No AppImage, arm64 APK or physical Android timing and thermal samples.",
+      "evidence_paths": [
+        "evidence/task_29/report.md"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "native-install",
+      "tier": "Core",
+      "status": "blocked",
+      "reason": "Physical Android, Linux and isolated disk-full/upgrade matrix incomplete.",
+      "evidence_paths": [
+        "evidence/task_29/report.md"
+      ]
+    },
+    {
+      "id": "portable-restore",
+      "tier": "Core",
+      "status": "blocked",
+      "reason": "Cross-target workflows and portable restore incomplete.",
+      "evidence_paths": [
+        "evidence/task_29/report.md"
+      ]
+    },
+    {
+      "id": "native-isolation",
+      "tier": "Core",
+      "status": "blocked",
+      "reason": "Target-wide IPC, picker, permission and disconnected egress qualification incomplete.",
+      "evidence_paths": [
+        "evidence/task_29/report.md"
+      ]
+    },
+    {
+      "id": "device-matrix",
+      "tier": "Core",
+      "status": "blocked",
+      "reason": "No AppImage, arm64 APK or physical Android timing and thermal samples.",
+      "evidence_paths": [
+        "evidence/task_29/report.md"
+      ]
+    },
+    {
+      "id": "accelerated-workers",
+      "tier": "Qualified",
+      "status": "disabled-with-reason",
+      "reason": "Scalar compat retained. No qualified SIMD or thread builds.",
+      "evidence_paths": [
+        "evidence/task_29/report.md"
+      ]
+    }
+  ],
+  "blockers": [
+    "Physical Android, Linux and isolated disk-full/upgrade matrix incomplete.",
+    "Cross-target workflows and portable restore incomplete.",
+    "Target-wide IPC, picker, permission and disconnected egress qualification incomplete.",
+    "No AppImage, arm64 APK or physical Android timing and thermal samples."
+  ],
+  "branch_blockers": [],
+  "rollback": "Close the development app. Preserve its private directory. Restore baseline source and rebuild. Never downgrade a populated database.",
+  "purity": {
+    "status": "not-run",
+    "reason": "Target-wide IPC, picker, permission and disconnected egress qualification incomplete.",
+    "evidence_path": "evidence/task_29/report.md"
+  },
+  "offline_egress": {
+    "status": "not-run",
+    "reason": "Target-wide IPC, picker, permission and disconnected egress qualification incomplete.",
+    "evidence_path": "evidence/task_29/report.md"
+  },
+  "artifacts": [
+    {
+      "path": "evidence/task_29/logs/advisory.log.gz",
+      "sha256": "afeded9abd3857d38748f57e47ea75f8752aa67b44ddb7ada17e82e915d6febd",
+      "bytes": 2388
+    },
+    {
+      "path": "evidence/task_29/logs/arena.log.gz",
+      "sha256": "b14e8226f8fca44066fa4b7001f0d24987f4db26d21a29346d2d4cd142783853",
+      "bytes": 806
+    },
+    {
+      "path": "evidence/task_29/logs/audit.log.gz",
+      "sha256": "47397d94da1b5d35e4f3a7d70c83686ddb996fce03b8ccd6e7e9c7abba5b7fde",
+      "bytes": 3634
+    },
+    {
+      "path": "evidence/task_29/logs/board.log.gz",
+      "sha256": "f24bc5420be75542d462404267a3bb2e5c909f7fd9a0f213851c1c7e094b19d9",
+      "bytes": 437
+    },
+    {
+      "path": "evidence/task_29/logs/boundaries.log.gz",
+      "sha256": "821c8e1a9a18638aab81fa90cc2904c1f8920700ae3ce35eb03e8fd3980ef1d9",
+      "bytes": 678
+    },
+    {
+      "path": "evidence/task_29/logs/bundle.log.gz",
+      "sha256": "d401a713fb1aacc0d71cc621628b9a850d289711c31a7f08167fdac3b27127fc",
+      "bytes": 725
+    },
+    {
+      "path": "evidence/task_29/logs/check.log.gz",
+      "sha256": "a0014bc30a5aca88d9814389c06b9887b31a1b0ffce628e99d19d2babfa9c24d",
+      "bytes": 1972
+    },
+    {
+      "path": "evidence/task_29/logs/chess-bot-features.txt.gz",
+      "sha256": "206dfe7e2fd79ae3cdd9085a3b696d5c0c302403d1ebe0849742b89c0d884a57",
+      "bytes": 1656
+    },
+    {
+      "path": "evidence/task_29/logs/chess-server-features.txt.gz",
+      "sha256": "786cfcb9875c6f54b5930815b88147494c0e4bba1a974d2c66c571166f555e07",
+      "bytes": 8461
+    },
+    {
+      "path": "evidence/task_29/logs/chess-ui-features.txt.gz",
+      "sha256": "479a353c5250d131591bc033656b1bcad2248d551e9183c8745a4805de74d59d",
+      "bytes": 12248
+    },
+    {
+      "path": "evidence/task_29/logs/cleananswer.log.gz",
+      "sha256": "1cdd0a83434558efebdc92339fa82443b3027afcc0010b1ce3f00222acc50014",
+      "bytes": 276
+    },
+    {
+      "path": "evidence/task_29/logs/clippy.log.gz",
+      "sha256": "f17e79bc7361b1cc5693995b31e761c1281b68973f5161359da5537c0900d502",
+      "bytes": 212
+    },
+    {
+      "path": "evidence/task_29/logs/diff.log.gz",
+      "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/task_29/logs/difference.log.gz",
+      "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/task_29/logs/finalcheck.log.gz",
+      "sha256": "8d71af8af91c1304af9dcabe45eb6f87b28eddd2945c953b4cc09882dab7b688",
+      "bytes": 92
+    },
+    {
+      "path": "evidence/task_29/logs/finallint.log.gz",
+      "sha256": "a64ee0f02c7a2aa11831f38ae0897f7bc04e1c612f851025836cfd7aeea67c19",
+      "bytes": 92
+    },
+    {
+      "path": "evidence/task_29/logs/finalspec.log.gz",
+      "sha256": "723f0d5ed62d1d5fd73b0f6bf5d04c3debe4eb90911a4948bc27deb620e76c9c",
+      "bytes": 244
+    },
+    {
+      "path": "evidence/task_29/logs/finaltests.log.gz",
+      "sha256": "9a4a35c1a34310aff8c54c014656d4dd125dc6325880e73a4b923b184c3e2267",
+      "bytes": 3504
+    },
+    {
+      "path": "evidence/task_29/logs/fmt.log.gz",
+      "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/task_29/logs/format.log.gz",
+      "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/task_29/logs/grade.log.gz",
+      "sha256": "91609478de07917b6d746d9e9cf3ad9f5cc74f7e3aece1b8461a0dcc47507bb5",
+      "bytes": 911
+    },
+    {
+      "path": "evidence/task_29/logs/graph.log.gz",
+      "sha256": "0d7b77bc1c02719abb89523a99db96d4a54a6fc84ccb0d2177ee2a7d0c3139e5",
+      "bytes": 2159
+    },
+    {
+      "path": "evidence/task_29/logs/headed-content.png",
+      "sha256": "3f3573b19b25a68dd67e29eedcfc7125aef65cfd63d9db3062479a21cec4dd31",
+      "bytes": 66757
+    },
+    {
+      "path": "evidence/task_29/logs/headed.log.gz",
+      "sha256": "e1e0b1ddb79ed84f392dd3d42920466dba61f10ffefbd80b631830a40100eb7c",
+      "bytes": 443
+    },
+    {
+      "path": "evidence/task_29/logs/headpack.log.gz",
+      "sha256": "e2c0005723c8ba177a528408d0ae48f128944757b5ac1e33f90227f717297326",
+      "bytes": 899
+    },
+    {
+      "path": "evidence/task_29/logs/headsize.log.gz",
+      "sha256": "c273bd71a8803e44b7beed8b76dcd6e434247c76cfe3ac57e8a58dd11e7eedba",
+      "bytes": 1048
+    },
+    {
+      "path": "evidence/task_29/logs/hostcheck.log.gz",
+      "sha256": "38a1dfb3ae7a5638f267ccaaa6547df903cdec6ec22270eb3d16e6359412caf0",
+      "bytes": 166
+    },
+    {
+      "path": "evidence/task_29/logs/hostlint.log.gz",
+      "sha256": "67046f4c96d5665cd81f0a8c326b248623f75c87ab718e1399324ed20520113c",
+      "bytes": 165
+    },
+    {
+      "path": "evidence/task_29/logs/install.log.gz",
+      "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/task_29/logs/installed.log.gz",
+      "sha256": "ae3df1b0c7acf230f0943aa3ae919ae95cc00be1955b68977289ebbadcd49ef2",
+      "bytes": 224
+    },
+    {
+      "path": "evidence/task_29/logs/installedwindows.log.gz",
+      "sha256": "53e23bdc4373b6e4e416d163d9e25802e1e8ab9f184d47c7f802c0871808082d",
+      "bytes": 402
+    },
+    {
+      "path": "evidence/task_29/logs/installer.log.gz",
+      "sha256": "0e297b1a7e829dec457a567f3f843325694db5936a5e14b57b3655429bf65e62",
+      "bytes": 489
+    },
+    {
+      "path": "evidence/task_29/logs/nativegraph.log.gz",
+      "sha256": "e42820eecfdc574d5f8040f69cfc6269a14ccc452744fcb3b22dcd5a61b7b0de",
+      "bytes": 18612
+    },
+    {
+      "path": "evidence/task_29/logs/package.log.gz",
+      "sha256": "e2c0005723c8ba177a528408d0ae48f128944757b5ac1e33f90227f717297326",
+      "bytes": 899
+    },
+    {
+      "path": "evidence/task_29/logs/packagedbytes.log.gz",
+      "sha256": "c561aa73ee0007be70475faeb212c9107f200c018d8be8be76e853a5af544c04",
+      "bytes": 143
+    },
+    {
+      "path": "evidence/task_29/logs/platform.log.gz",
+      "sha256": "fcba0c78dc94258e7172e608e01ed7ca8cde5eb618de01640b6d2ddd5153bf52",
+      "bytes": 343
+    },
+    {
+      "path": "evidence/task_29/logs/portable.log.gz",
+      "sha256": "84560585dbe783b7507ea1114244cd026333e4947fa5d78a7d94e1200dc6545c",
+      "bytes": 284
+    },
+    {
+      "path": "evidence/task_29/logs/preservation.log.gz",
+      "sha256": "feacea87458bb2a53777b75ee9e80a50e5bb2322f92795152df0435f59e27ba5",
+      "bytes": 125
+    },
+    {
+      "path": "evidence/task_29/logs/purity.log.gz",
+      "sha256": "7d1a3a079ffad5f212b00cc391d33ac6d02072553cc9139898fc180971e4598b",
+      "bytes": 208
+    },
+    {
+      "path": "evidence/task_29/logs/recover.log.gz",
+      "sha256": "a7aab03c1d759d084f28c15f9cb1b42a9209218978347e0891a8b1248ac0966d",
+      "bytes": 410
+    },
+    {
+      "path": "evidence/task_29/logs/regression.log.gz",
+      "sha256": "28c0fe1c487fdc5919b724380e74668dd712606c5153e3402fd1a6d52c196e42",
+      "bytes": 3573
+    },
+    {
+      "path": "evidence/task_29/logs/repository.log.gz",
+      "sha256": "599640504dc04a6482fd4238fe614306f093ab013ec313af62ec5060f0cba32a",
+      "bytes": 995
+    },
+    {
+      "path": "evidence/task_29/logs/repositorylint.log.gz",
+      "sha256": "7d29c6d598be9bbf4d6d93b6fb8a07d61b1955aa274354f37247b53347bf7ae7",
+      "bytes": 415
+    },
+    {
+      "path": "evidence/task_29/logs/runtime.log.gz",
+      "sha256": "531e394842b14ad69109f7ec35dd8adbd8c4a6aab256ba0fa05395707d2c5893",
+      "bytes": 2532
+    },
+    {
+      "path": "evidence/task_29/logs/rustsec-workspace.json.gz",
+      "sha256": "1fe4389cc2328e446064b91d48ab3586fbf8e70803571253988f8661d022ae0f",
+      "bytes": 3870
+    },
+    {
+      "path": "evidence/task_29/logs/shellfmt.log.gz",
+      "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/task_29/logs/shelllint.log.gz",
+      "sha256": "2a7872d3328f7a7a59efd9b9733daf6036be4ff309ab5ce611be9a77093be265",
+      "bytes": 1509
+    },
+    {
+      "path": "evidence/task_29/logs/shelltest.log.gz",
+      "sha256": "beb0cc9b39554fca532c8742f2ad5e3424c6fc3258652941b05656ce055d5bcb",
+      "bytes": 363
+    },
+    {
+      "path": "evidence/task_29/logs/signature.log.gz",
+      "sha256": "6d5c6b86421dff00e71dd381db935f34d3031b5e3060d1917bdfc2aeb0b3b7b9",
+      "bytes": 261
+    },
+    {
+      "path": "evidence/task_29/logs/size.log.gz",
+      "sha256": "c273bd71a8803e44b7beed8b76dcd6e434247c76cfe3ac57e8a58dd11e7eedba",
+      "bytes": 1048
+    },
+    {
+      "path": "evidence/task_29/logs/smoke.log.gz",
+      "sha256": "d066a9d133dfbd9832fd01c9034a03528e93a672e8d7678ad6a25bffece0f02c",
+      "bytes": 3251
+    },
+    {
+      "path": "evidence/task_29/logs/spec-initial.log.gz",
+      "sha256": "88209b9fd6ca25231ea2c5ee5b1eaabaea48c8f5f9ad8d9cad3cea582258e6d7",
+      "bytes": 280
+    },
+    {
+      "path": "evidence/task_29/logs/spec.log.gz",
+      "sha256": "723f0d5ed62d1d5fd73b0f6bf5d04c3debe4eb90911a4948bc27deb620e76c9c",
+      "bytes": 244
+    },
+    {
+      "path": "evidence/task_29/logs/specfinal.log.gz",
+      "sha256": "723f0d5ed62d1d5fd73b0f6bf5d04c3debe4eb90911a4948bc27deb620e76c9c",
+      "bytes": 244
+    },
+    {
+      "path": "evidence/task_29/logs/study.log.gz",
+      "sha256": "d1b2420a0c0b628f757f22673505f214a6f7db9c85b8a9d2807084f54e08da90",
+      "bytes": 219
+    },
+    {
+      "path": "evidence/task_29/logs/tests.log.gz",
+      "sha256": "1d5625a9d1d99a63e8dc57e8e858e2a9eeb248a3b56ed62608d0d9432f6ebb5f",
+      "bytes": 5085
+    },
+    {
+      "path": "evidence/task_29/logs/trunk.log.gz",
+      "sha256": "55ae8a6316b6213a618cb918457b229d1006bc98dda84e290b430047101be481",
+      "bytes": 2256
+    },
+    {
+      "path": "evidence/task_29/logs/uninstall.log.gz",
+      "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/task_29/logs/upgrade.json.gz",
+      "sha256": "c2aa5ca4095a734bd1a9e40eb37f06bac3b05751db81a78286df6b94b5bc8fc6",
+      "bytes": 85
+    },
+    {
+      "path": "evidence/task_29/logs/upgrade.log.gz",
+      "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/task_29/logs/upgradebuild.log.gz",
+      "sha256": "99a489340712ba3a808abfa7ddc3a1f067901ff2668e2724a77a508f06034e0e",
+      "bytes": 383
+    },
+    {
+      "path": "evidence/task_29/logs/upgraded.log.gz",
+      "sha256": "cc9baf18679c5d59b7611a53778cacb355748fc95ab948feb78561e9af9c27db",
+      "bytes": 283
+    },
+    {
+      "path": "evidence/task_29/logs/verify.log.gz",
+      "sha256": "a118873947edb00a8218b642ca00d58ea413b621888ecfd2b966657c83381101",
+      "bytes": 132
+    },
+    {
+      "path": "evidence/task_29/logs/wasm.log.gz",
+      "sha256": "b947d14bb694f0d8ee0e8c3262073acd44d0b820872c23479e6a6bc7206792c0",
+      "bytes": 938
+    },
+    {
+      "path": "evidence/task_29/logs/web.log.gz",
+      "sha256": "bcd5c7727291b6ed693f7d3978cd21d2d692ccfd1a0f5871b92a60788e6dec46",
+      "bytes": 1775
+    },
+    {
+      "path": "evidence/task_29/logs/windows-shell.log.gz",
+      "sha256": "887f05a4dbedbb85cf85e976b132dfc7a1354c5a967b0a51069d51c2ef165745",
+      "bytes": 2330
+    },
+    {
+      "path": "evidence/task_29/logs/windows.json.gz",
+      "sha256": "805b082c6f7f06295a297d95dff5491d0ddc29a488d6b7101a2579b8fe7f2396",
+      "bytes": 68
+    },
+    {
+      "path": "evidence/task_29/logs/windowsruntime.log.gz",
+      "sha256": "0f2a92279c0f5c761403d598148c6f1ee4cc935a37076966c072c02cd6e2a3f8",
+      "bytes": 674
+    },
+    {
+      "path": "evidence/task_29/logs/worker.log.gz",
+      "sha256": "36c48db19fcf5e61b5cee053862f79cf931670bf724b3ff50bb1ccab5e1db4a0",
+      "bytes": 225
+    },
+    {
+      "path": "evidence/task_29/logs/wsl.log.gz",
+      "sha256": "fe0fee8a01c7180ac450ccb83dd48b6a3b86bd44a54dca9f67e22e60728b5d4a",
+      "bytes": 191
+    },
+    {
+      "path": "evidence/task_29/report.md",
+      "sha256": "b0d11e6201033f4c0d3fdb0db3b3f70861c30c1e416ae39a96b0b2447a74f718",
+      "bytes": 11394
+    },
+    {
+      "path": "src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/ChessRust Offline Dev_0.1.0_x64-setup.exe",
+      "sha256": "6f99bb783d3430ecd2284032eb4956e9e5b242b76257c5d8d0e6a1c74e65967b",
+      "bytes": 3998233
+    },
+    {
+      "path": "src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/ChessRust Offline Dev_0.1.1_x64-setup.exe",
+      "sha256": "b7401333f94dfad4dd969b65781a1d1634260d21e09137facb80c8febe273e85",
+      "bytes": 3997420
+    },
+    {
+      "path": "src-tauri/target/x86_64-pc-windows-msvc/release/chessrust-native.exe",
+      "sha256": "107ff317bb7016773b3b415077c7ca2e2438bf0fa544dfc677a9669556863909",
+      "bytes": 27618816
+    },
+    {
+      "path": "target/task29/site/chess-ui-750ef87bf3fab3c9.js",
+      "sha256": "689c2df26ac7670bf387cbe3ec1da056d8fe706c9286d758b4e4af72e5af4df5",
+      "bytes": 69806
+    },
+    {
+      "path": "target/task29/site/chess-ui-7bf94616faf54431_bg.wasm",
+      "sha256": "35053b4557a7c2b4c8a0d2973c79f3805462fb88a8a03e66032e4c4285564125",
+      "bytes": 4301735
+    },
+    {
+      "path": "target/task29/site/chessrust-c4783ccdfb36876eddcf.webmanifest",
+      "sha256": "c4783ccdfb36876eddcfb148b5bc3c8e3c202ad131698b7383473e6fb10614c1",
+      "bytes": 352
+    },
+    {
+      "path": "target/task29/site/compat-worker-cb75c4c96ab62f1f783c.wasm",
+      "sha256": "cb75c4c96ab62f1f783c5f1c1f427505ac57da3749e7ac2f9447c6c40b115b7d",
+      "bytes": 6475676
+    },
+    {
+      "path": "target/task29/site/compat-worker-d89d9c52a6a494f80558.js",
+      "sha256": "d89d9c52a6a494f80558f223e5d0d3fc330c3e3c377a5f7b82dac48af7a57b8f",
+      "bytes": 12151
+    },
+    {
+      "path": "target/task29/site/compat-worker-loader-9ac06666a5a1e71b53d9.js",
+      "sha256": "9ac06666a5a1e71b53d9851c71f206f163f7dd08eb6988b348bacbdf1628c124",
+      "bytes": 71
+    },
+    {
+      "path": "target/task29/site/index.html",
+      "sha256": "be0c6734db4ece268e4e821fbe42edf286125dd53ef5e98f676fc51e67d168a6",
+      "bytes": 1027
+    },
+    {
+      "path": "target/task29/site/opponents-56eebf561ea654e2.css",
+      "sha256": "179337f318ecede38f0a3ecabe2a7934c6e66c5817a1c7692f91ad00756f1606",
+      "bytes": 17243
+    },
+    {
+      "path": "target/task29/site/rook-891d95d21af805a3f9d7.png",
+      "sha256": "891d95d21af805a3f9d72d5a7c410e6cf850a228a57bf3240c8b3ec84002c075",
+      "bytes": 2480
+    },
+    {
+      "path": "target/task29/site/rook-eb64d861eca96706fab6.png",
+      "sha256": "eb64d861eca96706fab68b4b2a5a4c496e923c00ab04e7e79a9ec0c4067637e1",
+      "bytes": 570
+    },
+    {
+      "path": "target/task29/site/start-bc02a423e04bb83ee7e9.js",
+      "sha256": "bc02a423e04bb83ee7e9ab9b2d5805d5495bfc578f58f38f81d2885431245ecd",
+      "bytes": 264
+    },
+    {
+      "path": "target/task29/site/sw.js",
+      "sha256": "886ace644a6f281f6db566d067af3ebb5cef51ed30f2cb1629d4b2f378ded5af",
+      "bytes": 5497
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "Release WASM",
+      "configuration": {
+        "profile": "release compat"
+      },
+      "evidence_path": "evidence/task_29/logs/size.log.gz",
+      "summary": "{'raw': 10777411, 'gzip': 1829578, 'brotli': 1106251}"
+    },
+    {
+      "name": "Chromium desktop",
+      "configuration": {
+        "profile": "release compat"
+      },
+      "evidence_path": "evidence/task_29/logs/runtime.log.gz",
+      "summary": "Summary ms {\"connected\": {\"p50\": 232.98499999940395, \"p95\": 272.1650000065565}, \"offline\": {\"p50\": 242.85499998927116, \"p95\": 366.51500000059605}, \"paint\": {\"p50\": 33.45000000298023, \"p95\": 34.96500000357628}, \"frames\": {\"p50\": 16.664999999999964, \"p95\": 16.670000000000073}, \"ack\": {\"p50\": 36.29000000655651, \"p95\": 87.3449999988079}, \"terminate\": {\"p50\": 0.07999999821186066, \"p95\": 0.09999999403953552}, \"recreate\": {\"p50\": 90.97999998927116, \"p95\": 161.91000001132488}}"
+    }
+  ]
+}
