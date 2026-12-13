@@ -1,6 +1,5 @@
 use std::{
     io::{BufRead, BufReader, Write},
-    os::unix::{fs::PermissionsExt, process::ExitStatusExt},
     path::Path,
     process::{Command, Stdio},
     sync::mpsc,
@@ -83,7 +82,14 @@ fn repository_process_death() {
         });
         let marker = receive.recv_timeout(Duration::from_secs(15));
         child.kill().unwrap();
-        assert_eq!(child.wait().unwrap().signal(), Some(9));
+        let status = child.wait().unwrap();
+        #[cfg(unix)]
+        assert_eq!(
+            std::os::unix::process::ExitStatusExt::signal(&status),
+            Some(9)
+        );
+        #[cfg(windows)]
+        assert!(!status.success());
         reader.join().unwrap();
         marker.unwrap();
         let recovered = Repository::new(Redb::open(&path).unwrap(), ReceiptTrust::default());
@@ -94,7 +100,7 @@ fn repository_process_death() {
                 .revision,
             revision
         );
-        println!("{boundary}: SIGKILL left revision {revision}");
+        println!("{boundary}: {status} left revision {revision}");
     }
 }
 
@@ -133,8 +139,10 @@ fn future_redb_schema_and_upgrade_rollback() {
     assert_eq!(table.get(GENERATION).unwrap().unwrap().value(), "1");
 }
 
+#[cfg(unix)]
 #[test]
 fn application_directory_permissions() {
+    use std::os::unix::fs::PermissionsExt;
     let temp = tempfile::tempdir().unwrap();
     let directory = temp.path().join("read-only");
     std::fs::create_dir(&directory).unwrap();

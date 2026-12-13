@@ -178,7 +178,7 @@ def installed_app(runner, profile, host):
     """Exercise Chromium's actual app registry in an isolated disposable profile."""
     def browser(offline):
         return runner.chromium.launch_persistent_context(
-            profile, channel="chromium", offline=offline,
+            profile, channel="chromium", offline=offline, headless="headed" not in sys.argv,
             args=["--ignore-certificate-errors-spki-list=" + pin])
 
     app = {"manifestId": host.url + "/"}
@@ -208,6 +208,9 @@ def installed_app(runner, profile, host):
         print("Registered app cold launch without HTTPS listener, worker and database ready",
               window.evaluate("performance.now()"), "ms, standalone media query",
               window.evaluate("matchMedia('(display-mode: standalone)').matches"))
+        if "headed" in sys.argv:
+            window.screenshot(path=output / "headed-content.png")
+            assert window.evaluate("matchMedia('(display-mode: standalone)').matches")
     finally:
         session.send("PWA.uninstall", app)
         context.close()

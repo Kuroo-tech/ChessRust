@@ -1,0 +1,7 @@
+{
+  "identifier": "offline",
+  "description": "Bounded repository operations for the bundled main window",
+  "local": true,
+  "windows": ["main"],
+  "permissions": ["allow-local-repository"]
+}

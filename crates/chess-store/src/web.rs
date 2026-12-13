@@ -6,13 +6,10 @@ const VALUE: &str = "retained-value";
 
 pub async fn probe() -> Result<&'static str, rexie::Error> {
     if let Some((bridge, invoke)) = native_ipc() {
-        let value =
-            native_invoke(&bridge, &invoke, "read_task1_probe", &js_sys::Object::new()).await;
         return Ok(
-            if value.ok().and_then(|value| value.as_string()).as_deref() == Some(VALUE) {
-                "reopened"
-            } else {
-                "error"
+            match native_repository(&bridge, &invoke, crate::ipc::Request::Capability {}).await {
+                Ok(crate::ipc::Response::Capability(crate::Capability::Durable)) => "durable",
+                _ => "error",
             },
         );
     }
