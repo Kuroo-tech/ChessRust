@@ -190,6 +190,7 @@ def installed_app(runner, profile, host):
     session = context.new_cdp_session(page)
     assert not session.send("Page.getInstallabilityErrors")["installabilityErrors"]
     session.send("PWA.install", app)
+    session.send("PWA.changeAppUserSettings", {**app, "displayMode": "standalone"})
     print("Installed", context.browser.version, session.send("PWA.getOsAppState", app))
     context.close()
     host.disconnect()

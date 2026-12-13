@@ -2,6 +2,7 @@
 from contextlib import contextmanager
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import os
 from pathlib import Path
 from runpy import run_path
 import sys
@@ -478,8 +479,8 @@ def degrade(browser, missing):
 
 
 with sync_playwright() as playwright:
-    system_chromium = Path("/usr/bin/chromium")
-    browser = playwright.chromium.launch(executable_path=system_chromium if system_chromium.is_file() else None)
+    chromium = os.environ.get("CHESSRUST_CHROMIUM")
+    browser = playwright.chromium.launch(executable_path=chromium if chromium else None)
     print(f"Chromium {browser.version}")
     with release_server() as local:
         checks = sys.argv[3:] or ["hotseat", "practice", "recovery", "flag", "degrade"]
