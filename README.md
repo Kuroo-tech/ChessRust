@@ -10,10 +10,10 @@ ChessRust is a local-first chess application written in Rust (native and WebAsse
 
 | Milestone / Scope | Branch / Location | Status | Notes |
 | --- | --- | --- | --- |
-| Offline App & PWA (Tasks 1–21, 27) | `work` | **Accepted (Disabled Capabilities)** | Local play, Review, FSRS Trainer, Study, Opening Explorer, Library backup/restore, and PWA offline update safety verified on Windows Chromium. |
-| Authoritative Server & Match Actor (Tasks 22–23) | `work` | **Accepted (Loopback Qualified)** | Argon2id auth, `__Host-` cookies + CSRF, PostgreSQL 16 migrations/grants, WSS match actor, atomic two-player Elo, and Ed25519 receipts verified on disposable PostgreSQL 16. |
-| Matchmaking, Friend Rooms & Ranked AI (Task 24) | `wip/task-24-local-complete` | **Blocked** | Local matchmaking, friend rooms, bounded native bot pool, and 30m soak passed with `fixture-anchors`; blocked pending authorized staging and consented human calibration pilot (0 observations). |
-| Offline Native Packaging (Task 29) | `wip/task-29-native-recovery` / detached worktree | **Blocked** | Windows NSIS dev installers and local tests exist, and Linux CI/AppImage checks are in progress; blocked pending physical Android hardware qualification, Android arm64 APK, interactive Linux desktop qualification, and Windows disk-full/cold-offline checks. |
+| Offline App & PWA (Tasks 1–21, 27) | `main` & `work` | **Accepted (Disabled Capabilities)** | Local play, Review, FSRS Trainer, Study, Opening Explorer, Library backup/restore, and PWA offline update safety verified on Windows & Linux CI Chromium. |
+| Authoritative Server & Match Actor (Tasks 22–23) | `main` & `work` | **Accepted (Loopback Qualified)** | Argon2id auth, `__Host-` cookies + CSRF, PostgreSQL 16 migrations/grants, WSS match actor, atomic two-player Elo, and Ed25519 receipts verified on disposable PostgreSQL 16. |
+| Matchmaking, Friend Rooms & Ranked AI (Task 24) | `archive/task-24-local-complete` | **Blocked** | Local matchmaking, friend rooms, bounded native bot pool, and 30m soak passed with `fixture-anchors`; archived cleanly pending authorized staging and consented human calibration pilot (0 observations). |
+| Offline Native Packaging (Task 29) | `archive/task-29-native-recovery` | **Blocked** | Windows NSIS dev installers, local tests, and Linux compile/storage checks exist; archived cleanly pending AppImage icon fix, physical Android hardware qualification, interactive Linux desktop qualification, and Windows disk-full/cold-offline checks. |
 | Correspondence / Online UX / Security / Release (Tasks 25, 26, 28, 30) | — | **Not Started** | Blocked by upstream prerequisites (Tasks 24 and 29). |
 
 ### Disabled & Unqualified Capabilities
