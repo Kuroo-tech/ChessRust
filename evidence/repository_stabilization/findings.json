@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "audit_commit": "4e08727121950e74cca038aabaabddc3ebd51895541a2a081d43c6552878dac2",
+  "audit_date": "2026-12-13",
+  "findings": [
+    {
+      "id": "F-01",
+      "priority": "P0",
+      "classification": "verified_defect",
+      "title": "All 42 historical GitHub Actions CI runs failed during repository checkout due to SHA-1 vs SHA-256 object-format mismatch",
+      "locations": [
+        ".github/workflows/task1.yml"
+      ],
+      "details": "The repository uses Git object format sha256 (64-char OIDs). actions/checkout@v4.2.2 executed 'git init' (SHA-1) and then attempted to fetch a 64-char SHA-256 commit ref, failing with exit 128 'fatal: couldn't find remote ref ...'. Reproduced locally via disposable git init vs git init --object-format=sha256.",
+      "verification_status": "resolved",
+      "resolution": "Replaced .github/workflows/task1.yml with pinned actions/checkout version 6 (commit d23441a48e516b6c34aea4fa41551a30e30af803) and explicit SHA-256 object-format/HEAD verification across 5 least-privilege workflows (ci.yml, web.yml, server.yml, native.yml, security.yml)."
+    },
+    {
+      "id": "F-02",
+      "priority": "P0",
+      "classification": "environmental_blocker",
+      "title": "Task 29 remains blocked across Android, Linux desktop, and Windows low-space/cold-offline hardware gates",
+      "locations": [
+        "TASKS/tasks_29.md",
+        "src-tauri/tauri.conf.json",
+        "crates/chess-store/src/native/tests.rs"
+      ],
+      "details": "No physical Android device, Android SDK/NDK/JDK/Gradle/ADB, WSL2, or interactive Linux WebKitGTK desktop host exists locally. Windows host lacks elevated privileges for disposable VHDX disk-full testing. Linux CI builds and headless Xvfb probes do not substitute for interactive desktop and physical Android device qualification.",
+      "verification_status": "preserved_blocked",
+      "resolution": "Preserved all Task 29 source, patch, and evidence in target/recovery/stabilization-2026-12-13/ and isolated branch wip/task-29-native-recovery; kept Task 29 strictly excluded from work/main and prepared exact owner runbooks."
+    },
+    {
+      "id": "F-03",
+      "priority": "P0",
+      "classification": "environmental_blocker",
+      "title": "Task 24 remains blocked with zero qualified ranked bot anchors and zero consented human pilot observations",
+      "locations": [
+        "crates/chess-server/src/bot_pool.rs",
+        "crates/chess-server/src/admission.rs",
+        "docs/task-24-server.md"
+      ],
+      "details": "Local matchmaking, friend rooms, bounded native bot pool, and 30-minute soak passed on wip/task-24-local-complete (6a76a4b) using compile-gated fixture-anchors (verified loopback-only and absent from default builds). Default server returns practice_only. Authorized staging and consented human calibration pilot (24-C) have 0 observations.",
+      "verification_status": "preserved_blocked",
+      "resolution": "Preserved wip/task-24-local-complete intact and unmerged; prepared statistical sample-size evaluation and staging pilot checklist."
+    },
+    {
+      "id": "F-04",
+      "priority": "P1",
+      "classification": "verified_defect",
+      "title": "Windows headed Chromium PWA standalone failure caused by missing CDP displayMode user setting",
+      "locations": [
+        "scripts/task27-browser.py"
+      ],
+      "details": "Manifest display='standalone' and installabilityChecks passed, but CDP PWA.install registers apps in browser-tab display mode unless PWA.changeAppUserSettings(displayMode='standalone') is called. This caused matchMedia('(display-mode: standalone)').matches to return False on launch.",
+      "verification_status": "resolved",
+      "resolution": "Added session.send('PWA.changeAppUserSettings', {**app, 'displayMode': 'standalone'}) in scripts/task27-browser.py installed_app(). Verified standalone=True, browser=False on Chromium 160.0.8195.19, Edge 159.0.4402.55, and Chrome 159.0.8154.59, including offline cold reopen."
+    },
+    {
+      "id": "F-05",
+      "priority": "P1",
+      "classification": "verified_defect",
+      "title": "Cross-platform path and binary assumptions in browser and PostgreSQL test runners",
+      "locations": [
+        "scripts/task27-browser.py",
+        "scripts/task22-server.py",
+        "scripts/task23-server.py",
+        "scripts/task18-browser.py"
+      ],
+      "details": "task27-browser.py hardcoded C:/Program Files/Git/usr/bin/openssl.exe and output.parent/'task27-dist'; task22-server.py and task23-server.py hardcoded .exe on PostgreSQL binaries and omitted -k socket directory on Linux; task18-browser.py forced /usr/bin/chromium (158.0.8127.0 on Ubuntu 24.04) instead of Playwright Chromium (160.0.8195.19), failing 960 practice as black in CI.",
+      "verification_status": "resolved",
+      "resolution": "Updated scripts to resolve openssl cross-platform, gate .exe/-k by os.name, and default task18-browser.py to Playwright Chromium unless CHESSRUST_CHROMIUM is set. Re-verified Windows PostgreSQL 16.16 suites and local browser suites."
+    },
+    {
+      "id": "F-06",
+      "priority": "P1",
+      "classification": "verified_limitation",
+      "title": "Missing repository LICENSE file and unconfirmed DCO/licensing governance",
+      "locations": [
+        "Cargo.toml",
+        "CONTRIBUTING.md"
+      ],
+      "details": "GitHub repository licenseInfo is null, no LICENSE file exists at repository root, and workspace Cargo.toml omits SPDX license metadata. Owner confirmation of GPL-3.0-or-later and DCO policy is required before external distribution.",
+      "verification_status": "open_owner_action",
+      "resolution": "Added CONTRIBUTING.md, SECURITY.md, CODE_OF_CONDUCT.md, THIRD_PARTY_NOTICES.md (526 crates inventoried, 5 MPL-2.0 crates flagged), CHANGELOG.md, and templates without fabricating a LICENSE file."
+    },
+    {
+      "id": "F-07",
+      "priority": "P1",
+      "classification": "verified_limitation",
+      "title": "Branch governance gaps: unprotected main branch and 3-commit lag behind work",
+      "locations": [
+        "evidence/repository_stabilization/branch-audit.md"
+      ],
+      "details": "GitHub rulesets and branch protection on main were empty/404. main (f02d289) sits at Task 21 while work holds accepted Tasks 22, 23, and 27 plus stabilization fixes.",
+      "verification_status": "open_owner_action",
+      "resolution": "Audited all branches including origin/wip/task-19 (verified 100% superseded by b7e377e..work). Prepared solo-maintainer GitHub ruleset JSON and merge verification checklist."
+    },
+    {
+      "id": "F-08",
+      "priority": "P2",
+      "classification": "verified_limitation",
+      "title": "RustSec advisories in lockfiles require ongoing reachability tracking",
+      "locations": [
+        "Cargo.lock",
+        "src-tauri/Cargo.lock",
+        ".github/workflows/security.yml"
+      ],
+      "details": "cargo-audit 0.23.0 reports RUSTSEC-2026-0620 (curve25519-dalek 4.1.3, nightly-only AVX-512 backend, inactive on pinned stable 1.100.1), RUSTSEC-2026-0459 (libsqlite3-sys 0.30.1, inactive in server/WASM profiles), RUSTSEC-2023-0071 (rsa 0.9.10, inactive in server/WASM profiles), and unmaintained warnings on paste 1.0.15 and chrono 0.4.46 (src-tauri).",
+      "verification_status": "monitored_in_ci",
+      "resolution": "security.yml runs cargo-audit on both lockfiles on every push/PR/weekly schedule and fails on any newly introduced or newly reachable vulnerability without hiding existing advisories."
+    },
+    {
+      "id": "F-09",
+      "priority": "P2",
+      "classification": "verified_limitation",
+      "title": "Synchronous redb I/O executes directly inside async Tauri command",
+      "locations": [
+        "src-tauri/src/lib.rs",
+        "crates/chess-store/src/native.rs"
+      ],
+      "details": "local_repository is an async #[tauri::command] calling ipc::execute over Redb, whose Backend trait methods execute blocking redb::Database transactions and fsync on Tokio runtime threads. Low impact in single-window offline mode, but should be wrapped in spawn_blocking before high-concurrency online/native use.",
+      "verification_status": "documented_deferred",
+      "resolution": "Documented for dedicated Task 28/29 native runtime hardening rather than modifying Task 27/29 baseline behavior unnecessarily."
+    },
+    {
+      "id": "F-10",
+      "priority": "P2",
+      "classification": "verified_limitation",
+      "title": "PWA update Readiness.online_match is hardcoded false in offline preview",
+      "locations": [
+        "crates/chess-ui/src/update.rs"
+      ],
+      "details": "update.rs line 63 sets online_match: false because online match client integration belongs to Task 26/28. Update deferral during active online ranked matches must be wired in Task 26/28.",
+      "verification_status": "documented_deferred",
+      "resolution": "Recorded explicitly as an integration requirement for Tasks 26 and 28."
+    },
+    {
+      "id": "F-11",
+      "priority": "P2",
+      "classification": "verified_limitation",
+      "title": "Cancellation p95 latency shift (66.52 ms Task 27 vs 87.34 ms Task 29) confirmed as measurement variance",
+      "locations": [
+        "scripts/task27-browser.py",
+        "scripts/task9-browser.py"
+      ],
+      "details": "3x30 idle benchmark runs (n=90) produced ack p95s of 26.63 ms, 25.85 ms, and 70.48 ms (pooled p50=21.01 ms, p95=55.34 ms at ceil(0.95*90)-1, max=107.01 ms, well under 150 ms budget). Task 29's 87.34 ms reflected concurrent build/test contention.",
+      "verification_status": "verified_no_regression",
+      "resolution": "No engine/worker code change needed; retain 150 ms budget and idle measurement discipline."
+    },
+    {
+      "id": "F-12",
+      "priority": "P3",
+      "classification": "recommended_future_improvement",
+      "title": "Consolidate per-task Python/PowerShell scripts around shared CI runners without altering historical task scripts",
+      "locations": [
+        "scripts/"
+      ],
+      "details": "Repository contains 100+ task-specific scripts referenced by historical evidence manifests (tasks 1-23, 27). Future tasks (24-30) can extract shared Rust integration helpers and thin pytest/CI wrappers while preserving historical scripts and evidence intact.",
+      "verification_status": "documented_deferred",
+      "resolution": "Established testing taxonomy in stabilization report without modifying or deleting historical scripts."
+    },
+    {
+      "id": "F-13",
+      "priority": "P1",
+      "classification": "verified_defect",
+      "title": "Cached-Trunk parallel cargo metadata invocations raced rustup toolchain installation on clean CI runners",
+      "locations": [
+        ".github/workflows/native.yml",
+        ".github/workflows/web.yml",
+        ".github/workflows/server.yml",
+        ".github/workflows/security.yml"
+      ],
+      "details": "When Trunk 0.22.2 was restored from cache on a fresh runner whose Cargo build bypassed cargo install, trunk build spawned concurrent cargo metadata calls for UI and compat-worker before rustup installed 1.100.1 from rust-toolchain.toml, failing on windows-latest (run 49098242004: lzma data error) and ubuntu-24.04 (run 49098237462 job 151030171290: could not rename .partial downloaded component).",
+      "verification_status": "resolved",
+      "resolution": "Added an explicit serialized Verify pinned Rust toolchain step (rustup show) immediately after checkout verification in native.yml, web.yml, server.yml, and security.yml (commit 4e08727), matching ci.yml. Subsequent ubuntu-24.04 and windows-latest Native CI Checks passed (run 49098800137)."
+    },
+    {
+      "id": "F-14",
+      "priority": "P1",
+      "classification": "verified_defect",
+      "title": "Task 29 Linux AppImage bundling panics due to missing square icon configuration",
+      "locations": [
+        "src-tauri/tauri.conf.json",
+        "src-tauri/icons/icon.png"
+      ],
+      "details": "On isolated branch wip/task-29-native-recovery (48f886c), Linux CI run 49098318994 compiled chessrust-native and passed chess-store native redb/SIGKILL tests and src-tauri unit checks, then aborted in tauri-bundler (crates/tauri-bundler/src/bundle/linux/appimage/linuxdeploy.rs:121:6: couldn't find a square icon to use as AppImage icon) because Task 29 enables bundle targets ['nsis', 'appimage'] without specifying bundle.icon.",
+      "verification_status": "open_task29_blocker",
+      "resolution": "Recorded as a verified Task 29 Linux packaging defect on wip/task-29-native-recovery so it is resolved cleanly when Task 29 resumes."
+    }
+  ]
+}
