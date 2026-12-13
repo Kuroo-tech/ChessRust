@@ -31,17 +31,29 @@ pub(crate) fn archive() -> Result<&'static Corpus<'static>, CorpusError> {
 }
 
 pub(crate) fn corpus_totals(bot: chess_core::BotId) -> String {
+    let lang = crate::settings::display_language();
     archive().map_or_else(
-        |_| "Simulated AI history unavailable".into(),
+        |_| {
+            lang.label(
+                "Simulated AI history unavailable",
+                "Chưa có lịch sử AI mô phỏng",
+            )
+            .into()
+        },
         |corpus| {
             let totals = corpus.totals(bot, None);
             format!(
-                "Simulated AI corpus v{} · {} games · {} wins · {} draws · {} losses",
+                "{} v{} · {} {} · {} {} · {} {} · {} {}",
+                lang.label("Simulated AI corpus", "Kho ván AI mô phỏng"),
                 corpus.version(),
                 totals.games(),
+                lang.label("games", "ván"),
                 totals.wins,
+                lang.label("wins", "thắng"),
                 totals.draws,
+                lang.label("draws", "hòa"),
                 totals.losses,
+                lang.label("losses", "thua"),
             )
         },
     )
@@ -257,6 +269,7 @@ pub fn view(
         event.prevent_default();
         visit(&link, replace, fragment);
     };
+    let lang = crate::settings::display_language();
     view! {
         {move || {
             let current = fragment.get();
@@ -264,7 +277,7 @@ pub fn view(
                 return if current.starts_with("#practice/") { missing_personal() } else { ().into_any() };
             };
             if loading.get() {
-                return view! { <p role="status">"Loading saved practice game"</p> }.into_any();
+                return view! { <p role="status">{lang.label("Loading saved practice game", "Đang tải ván đấu tập đã lưu")}</p> }.into_any();
             }
             personal_game.with(|game| {
                 let Some((entry, game, tree)) = game.as_deref().filter(|(entry, _, _)| entry.id == id) else {
@@ -278,17 +291,17 @@ pub fn view(
         }}
         {personal_stats::view(route, profiles, (filters, personal_expanded), update, focus, profile, move_link)}
         <section aria-labelledby="history-title">
-            <h3 id="history-title">"Simulated AI history"</h3>
+            <h3 id="history-title">{lang.label("Simulated AI history", "Lịch sử AI mô phỏng")}</h3>
             <button id="toggle-history" aria-expanded=move || expanded.get().to_string()
                 on:click=move |_| expanded.update(|shown| *shown = !*shown)>
-                {move || if expanded.get() { "Hide simulated history" } else { "Browse simulated history" }}
+                {move || if expanded.get() { lang.label("Hide simulated history", "Ẩn lịch sử mô phỏng") } else { lang.label("Browse simulated history", "Xem lịch sử mô phỏng") }}
             </button>
             {move || {
                 if !expanded.get() {
                     return ().into_any();
                 }
                 let Ok(corpus) = archive() else {
-                    return view! { <p role="status">"Simulated history is unavailable. Personal practice remains available."</p> }.into_any();
+                    return view! { <p role="status">{lang.label("Simulated history is unavailable. Personal practice remains available.", "Lịch sử mô phỏng chưa sẵn sàng. Đấu tập cá nhân vẫn khả dụng.")}</p> }.into_any();
                 };
                 let target = fragment.get();
                 if target.starts_with("#simulated/") {
@@ -307,7 +320,7 @@ pub fn view(
                 let total = corpus.count(bot, selected);
                 let current = state.page;
                 view! {
-                    <label>"History variant "
+                    <label>{lang.label("History variant ", "Biến thể lịch sử ")}
                         <select id="history-variant" prop:value=match selected {
                             Some(Variant::Standard) => "standard", Some(Variant::Chess960) => "960", None => "",
                         } on:change=move |event| {
@@ -316,13 +329,17 @@ pub fn view(
                             };
                             update(ListState { variant, page: 0, personal_page: 0, ..state });
                         }>
-                            <option value="">"Both variants"</option><option value="standard">"Standard"</option><option value="960">"Chess960"</option>
+                            <option value="">{lang.label("Both variants", "Cả hai biến thể")}</option><option value="standard">{lang.label("Standard", "Tiêu chuẩn")}</option><option value="960">"Chess960"</option>
                         </select>
                     </label>
                     <p id="simulated-count">{if let Some(id) = bot {
                         let stats = corpus.totals(id, selected);
-                        format!("{total} simulated games · {} wins · {} draws · {} losses", stats.wins, stats.draws, stats.losses)
-                    } else { format!("{total} simulated games") }}</p>
+                        format!("{total} {} · {} {} · {} {} · {} {}",
+                            lang.label("simulated games", "ván mô phỏng"),
+                            stats.wins, lang.label("wins", "thắng"),
+                            stats.draws, lang.label("draws", "hòa"),
+                            stats.losses, lang.label("losses", "thua"))
+                    } else { format!("{total} {}", lang.label("simulated games", "ván mô phỏng")) }}</p>
                     <ul id="simulated-games">{corpus.page(bot, selected, current).into_iter().map(|game| {
                         let link = replay_link(corpus.version(), &game.id, 0);
                         let anchor = format!("corpus-{}", game.id);
@@ -331,14 +348,18 @@ pub fn view(
                             <li><a id=anchor.clone() href=link on:click=move |event| {
                                 focus(anchor.clone());
                                 move_link(event, target.clone(), false);
-                            }>{format!("Replay · {:?} · {} · Untimed", game.variant, result_label(game.outcome.result))}</a>
+                            }>{format!("{} · {} · {} · {}",
+                                lang.label("Replay", "Xem lại"),
+                                lang.variant(game.variant),
+                                result_label(game.outcome.result),
+                                lang.label("Untimed", "Không đồng hồ"))}</a>
                             <span class="game-participants">{game.bots.into_iter().filter_map(BotProfile::by_id).map(|bot| view! {
                                 <button on:click=move |_| profile(bot.slug)>{bot.handle}</button>
                             }).collect_view()}</span></li>
                         }
                     }).collect_view()}</ul>
-                    <button disabled={current == 0} on:click=move |_| update(ListState { page: current - 1, ..state })>"Previous games"</button>
-                    <button disabled={(current + 1) * PAGE_SIZE >= total} on:click=move |_| update(ListState { page: current + 1, ..state })>"More games"</button>
+                    <button disabled={current == 0} on:click=move |_| update(ListState { page: current - 1, ..state })>{lang.label("Previous games", "Các ván trước")}</button>
+                    <button disabled={(current + 1) * PAGE_SIZE >= total} on:click=move |_| update(ListState { page: current + 1, ..state })>{lang.label("More games", "Thêm ván")}</button>
                 }.into_any()
             }}
         </section>
@@ -346,9 +367,10 @@ pub fn view(
 }
 
 fn missing_personal() -> AnyView {
+    let lang = crate::settings::display_language();
     view! {
-        <p role="status">"Saved practice game unavailable."</p>
-        <a href="#personal-statistics">"Back to personal games"</a>
+        <p role="status">{lang.label("Saved practice game unavailable.", "Không tìm thấy ván đấu tập đã lưu.")}</p>
+        <a href="#personal-statistics">{lang.label("Back to personal games", "Quay lại ván cá nhân")}</a>
     }
     .into_any()
 }
@@ -426,21 +448,28 @@ fn replay(
     let Ok(node) = tree.node(NodeId(ply)) else {
         return missing_replay();
     };
+    let lang = crate::settings::display_language();
     let (base, label, dom_id, ply_id, back, pgn) = match source {
         ReplaySource::Corpus(game) => (
             Color::White,
-            LABEL,
+            lang.label(LABEL, "Ván AI mô phỏng (chỉ tham khảo)"),
             "simulated-replay",
             "simulated-ply",
-            ("#simulated", "Back to simulated games"),
+            (
+                "#simulated",
+                lang.label("Back to simulated games", "Quay lại ván mô phỏng"),
+            ),
             Some(game.pgn().to_owned()),
         ),
         ReplaySource::Practice { human, .. } => (
             human,
-            "Personal practice game",
+            lang.label("Personal practice game", "Ván đấu tập cá nhân"),
             "personal-replay",
             "personal-ply",
-            ("#personal-statistics", "Back to personal games"),
+            (
+                "#personal-statistics",
+                lang.label("Back to personal games", "Quay lại ván cá nhân"),
+            ),
             None,
         ),
     };
@@ -486,7 +515,7 @@ fn replay(
         let bot = bot_id.and_then(BotProfile::by_id);
         Player {
             name: handle,
-            rating_label: "Practice only",
+            rating_label: lang.label("Practice only", "Chỉ đấu tập"),
             avatar: bot.map(avatar),
             open: bot.map(|bot| Callback::new(move |()| open(bot.slug))),
             clock_id: if color == Color::White {
@@ -515,8 +544,14 @@ fn replay(
         view! { <a href=href on:click=move |event| link(event, target.clone(), true)>{label}</a> }
     };
     let steps = [
-        (ply.checked_sub(1), "Previous move"),
-        ((ply < total).then_some(ply + 1), "Next move"),
+        (
+            ply.checked_sub(1),
+            lang.label("Previous move", "Nước trước"),
+        ),
+        (
+            (ply < total).then_some(ply + 1),
+            lang.label("Next move", "Nước sau"),
+        ),
     ]
     .into_iter()
     .filter_map(|(cursor, label)| cursor.map(|cursor| control(cursor, label)))
@@ -540,11 +575,11 @@ fn replay(
                     navigation.update_value(|cache| {
                         cache.remember(ViewKey::Replay(key.clone()), |entry| entry.flipped = flipped.get_untracked());
                     });
-                }>"Flip board"</button>
-            <p>{format!("{:?} · {time} · {} · {:?}", dto.variant, result_label(dto.outcome.result), dto.outcome.reason)}</p>
-            <p id=ply_id>{format!("Ply {ply} of {total}")}</p>
+                }>{lang.label("Flip board", "Lật bàn cờ")}</button>
+            <p>{format!("{} · {time} · {} · {:?}", lang.variant(dto.variant), result_label(dto.outcome.result), dto.outcome.reason)}</p>
+            <p id=ply_id>{format!("{} {ply} {} {total}", lang.label("Ply", "Nước thứ"), lang.label("of", "trên"))}</p>
             <div class="replay-steps">{steps}</div>
-            {pgn.map(|pgn| view! { <details><summary>"Canonical PGN"</summary><pre>{pgn}</pre></details> })}
+            {pgn.map(|pgn| view! { <details><summary>{lang.label("Canonical PGN", "PGN chuẩn")}</summary><pre>{pgn}</pre></details> })}
                 </div>
             </div>
         </article>
@@ -553,9 +588,10 @@ fn replay(
 }
 
 fn missing_replay() -> AnyView {
+    let lang = crate::settings::display_language();
     view! {
-        <p role="status">"Simulated game unavailable."</p>
-        <a href="#simulated">"Back to simulated games"</a>
+        <p role="status">{lang.label("Simulated game unavailable.", "Không tìm thấy ván mô phỏng.")}</p>
+        <a href="#simulated">{lang.label("Back to simulated games", "Quay lại ván mô phỏng")}</a>
     }
     .into_any()
 }

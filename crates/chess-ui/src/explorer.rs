@@ -26,13 +26,15 @@ struct Build {
 
 impl Build {
     fn rebuild(self) {
+        let lang = crate::settings::display_language();
         self.attempt.update_value(|attempt| *attempt += 1);
         let attempt = self.attempt.get_value();
         self.index.set_value(Index::default());
         self.ready.set(false);
         self.busy.set(true);
         self.checked.set(0);
-        self.status.set("Reading the local library");
+        self.status
+            .set(lang.label("Reading the local library", "Đang đọc thư viện cục bộ"));
         spawn_local(async move {
             let result = self.scan(attempt).await;
             if self.attempt.try_get_value() != Some(attempt) {
@@ -44,9 +46,12 @@ impl Build {
                     self.index.set_value(index);
                     self.ready.set(true);
                     self.status.set(if full {
-                        "Local index ready"
+                        lang.label("Local index ready", "Chỉ mục cục bộ đã sẵn sàng")
                     } else {
-                        "Partial index. The memory limit was reached. Counts cover only the scanned records."
+                        lang.label(
+                            "Partial index. The memory limit was reached. Counts cover only the scanned records.",
+                            "Chỉ mục một phần do chạm giới hạn bộ nhớ. Số liệu chỉ tính các bản ghi đã quét.",
+                        )
                     });
                 }
                 Ok(None) => (),
@@ -58,14 +63,23 @@ impl Build {
     fn cancel(self) {
         self.attempt.update_value(|attempt| *attempt += 1);
         self.busy.set(false);
-        self.status.set("Index rebuild cancelled");
+        self.status.set(
+            crate::settings::display_language()
+                .label("Index rebuild cancelled", "Đã hủy lập lại chỉ mục"),
+        );
     }
 
     async fn scan(self, attempt: u64) -> Result<Option<(Index, bool)>, &'static str> {
-        const UNREADABLE: &str = "Could not read the local library. Rebuild to retry.";
-        const INVALID: &str =
-            "A local source failed replay validation. The library was kept. Rebuild to retry.";
-        let generation = library_generation().await.map_err(|_| UNREADABLE)?;
+        let lang = crate::settings::display_language();
+        let unreadable = lang.label(
+            "Could not read the local library. Rebuild to retry.",
+            "Không thể đọc thư viện cục bộ. Hãy lập lại chỉ mục.",
+        );
+        let invalid = lang.label(
+            "A local source failed replay validation. The library was kept. Rebuild to retry.",
+            "Một nguồn cục bộ không vượt qua kiểm tra phát lại. Thư viện vẫn được giữ nguyên. Hãy lập lại chỉ mục.",
+        );
+        let generation = library_generation().await.map_err(|_| unreadable)?;
         let mut index = Index::default();
         let mut after = None;
         let mut checked = 0;
@@ -73,7 +87,7 @@ impl Build {
         'library: loop {
             let page = local_page(Request::OpeningGames { after })
                 .await
-                .map_err(|_| UNREADABLE)?;
+                .map_err(|_| unreadable)?;
             if self.attempt.try_get_value() != Some(attempt) {
                 return Ok(None);
             }
@@ -91,7 +105,7 @@ impl Build {
                         full = false;
                         break 'library;
                     }
-                    Err(IndexError::InvalidReplay) => return Err(INVALID),
+                    Err(IndexError::InvalidReplay) => return Err(invalid),
                 }
             }
             self.checked.set(checked);
@@ -102,8 +116,12 @@ impl Build {
             yield_to_input().await;
         }
         if full {
-            let corpus = crate::history::archive()
-                .map_err(|_| "The bundled corpus could not be verified.")?;
+            let corpus = crate::history::archive().map_err(|_| {
+                lang.label(
+                    "The bundled corpus could not be verified.",
+                    "Không thể xác minh kho ván cờ tích hợp.",
+                )
+            })?;
             'corpus: for page in 0..corpus
                 .count(None, None)
                 .div_ceil(chess_core::corpus::PAGE_SIZE)
@@ -112,9 +130,12 @@ impl Build {
                     if self.attempt.try_get_value() != Some(attempt) {
                         return Ok(None);
                     }
-                    let game = corpus
-                        .game(&summary.id)
-                        .map_err(|_| "A simulated game failed verification.")?;
+                    let game = corpus.game(&summary.id).map_err(|_| {
+                        lang.label(
+                            "A simulated game failed verification.",
+                            "Một ván mô phỏng không vượt qua kiểm tra.",
+                        )
+                    })?;
                     match self
                         .index_game(&mut index, game.record().dto(), Source::Simulated, attempt)
                         .await
@@ -125,15 +146,18 @@ impl Build {
                             full = false;
                             break 'corpus;
                         }
-                        Err(IndexError::InvalidReplay) => return Err(INVALID),
+                        Err(IndexError::InvalidReplay) => return Err(invalid),
                     }
                     self.checked.set(checked);
                     yield_to_input().await;
                 }
             }
         }
-        if library_generation().await.map_err(|_| UNREADABLE)? != generation {
-            return Err("The library changed during indexing. Rebuild to use the latest records.");
+        if library_generation().await.map_err(|_| unreadable)? != generation {
+            return Err(lang.label(
+                "The library changed during indexing. Rebuild to use the latest records.",
+                "Thư viện đã thay đổi khi đang lập chỉ mục. Hãy lập lại để dùng dữ liệu mới nhất.",
+            ));
         }
         if self.attempt.try_get_value() != Some(attempt) {
             return Ok(None);
@@ -237,10 +261,11 @@ pub(crate) fn view() -> impl IntoView {
     });
     build.rebuild();
     let settings = expect_context::<Settings>();
+    let lang = crate::settings::display_language();
     view! {
         <section id="explorer" class="panel">
-            <div class="actions"><a href="#study">"Studies"</a></div>
-            <h2>"Opening Explorer"</h2>
+            <div class="actions"><a href="#study">{lang.label("Studies", "Bài học")}</a></div>
+            <h2>{lang.label("Opening Explorer", "Khai cuộc")}</h2>
             <div class="workspace">
                 <div class="board-column">
                     {board::interactive_board(
@@ -254,8 +279,8 @@ pub(crate) fn view() -> impl IntoView {
                             let mut parent = None;
                             prefix.update_value(|line| parent = line.pop());
                             if let Some(parent) = parent { refresh(parent); }
-                        }>"Previous position"</button>
-                        <button on:click=move |_| reset(initial.get_untracked())>"Reset position"</button>
+                        }>{lang.label("Previous position", "Thế cờ trước")}</button>
+                        <button on:click=move |_| reset(initial.get_untracked())>{lang.label("Reset position", "Đặt lại thế cờ")}</button>
                     </div>
                 </div>
                 <div class="side-panel panel">
@@ -266,18 +291,18 @@ pub(crate) fn view() -> impl IntoView {
                         invalid_index.set(id.is_none());
                         if let Some(id) = id { reset(Start::Chess960(id)); }
                     }>
-                        <button type="button" on:click=move |_| { invalid_index.set(false); reset(Start::Standard); }>"Standard start"</button>
-                        <label for="explorer-start">"Chess960 start number (0–959)"</label>
+                        <button type="button" on:click=move |_| { invalid_index.set(false); reset(Start::Standard); }>{lang.label("Standard start", "Thế cờ tiêu chuẩn")}</button>
+                        <label for="explorer-start">{lang.label("Chess960 start number (0–959)", "Số thế cờ Chess960 (0–959)")}</label>
                         <input id="explorer-start" type="number" min="0" max="959" required prop:value=index_input
                             on:input=move |event| index_input.set(event_target_value(&event))/>
-                        <button>"Open Chess960 start"</button>
-                        <p role="status">{move || invalid_index.get().then_some("Enter a Chess960 start from 0 through 959.")}</p>
+                        <button>{lang.label("Open Chess960 start", "Mở thế cờ Chess960")}</button>
+                        <p role="status">{move || invalid_index.get().then_some(lang.label("Enter a Chess960 start from 0 through 959.", "Nhập mã Chess960 từ 0 đến 959."))}</p>
                     </form>
                     <p>{move || match initial.get() {
-                        Start::Standard => "Standard starting position".to_owned(),
-                        Start::Chess960(id) => format!("Chess960 start {}", id.get()),
+                        Start::Standard => lang.label("Standard starting position", "Thế cờ tiêu chuẩn ban đầu").to_owned(),
+                        Start::Chess960(id) => format!("{} {}", lang.label("Chess960 start", "Thế cờ Chess960 số"), id.get()),
                     }}</p>
-                    <label for="explorer-source">"Game source"</label>
+                    <label for="explorer-source">{lang.label("Game source", "Nguồn ván cờ")}</label>
                     <select id="explorer-source" on:change=move |event| {
                         filter.set(match event_target_value(&event).as_str() {
                             "ai" => Filter::Only(Source::PersonalAi),
@@ -290,18 +315,21 @@ pub(crate) fn view() -> impl IntoView {
                         });
                         after.set(None);
                     }>
-                        <option value="">"Personal games"</option>
-                        <option value="ai">"Personal AI games"</option>
-                        <option value="hotseat">"Local two-player games"</option>
-                        <option value="private">"Private games"</option>
-                        <option value="imported">"Imported PGN"</option>
-                        <option value="simulated">"Verified simulated AI corpus"</option>
-                        <option value="official">"Official history"</option>
+                        <option value="">{lang.label("Personal games", "Ván cá nhân")}</option>
+                        <option value="ai">{lang.label("Personal AI games", "Ván tập AI cá nhân")}</option>
+                        <option value="hotseat">{lang.label("Local two-player games", "Ván hai người tại chỗ")}</option>
+                        <option value="private">{lang.label("Private games", "Ván riêng tư")}</option>
+                        <option value="imported">{lang.label("Imported PGN", "PGN đã nhập")}</option>
+                        <option value="simulated">{lang.label("Verified simulated AI corpus", "Kho ván AI mô phỏng đã xác minh")}</option>
+                        <option value="official">{lang.label("Official history", "Lịch sử chính thức")}</option>
                     </select>
-                    <p role="status">{move || format!("{} · {} source records checked · Index v{VERSION}", build.status.get(), build.checked.get())}</p>
+                    <p role="status">{move || format!("{} · {} {} · {} v{VERSION}",
+                        build.status.get(), build.checked.get(),
+                        lang.label("source records checked", "bản ghi nguồn đã kiểm tra"),
+                        lang.label("Index", "Chỉ mục"))}</p>
                     <div class="actions">
-                        <button disabled=build.busy on:click=move |_| { after.set(None); build.rebuild(); }>"Rebuild local index"</button>
-                        <button disabled=move || !build.busy.get() on:click=move |_| build.cancel()>"Cancel rebuild"</button>
+                        <button disabled=build.busy on:click=move |_| { after.set(None); build.rebuild(); }>{lang.label("Rebuild local index", "Lập lại chỉ mục cục bộ")}</button>
+                        <button disabled=move || !build.busy.get() on:click=move |_| build.cancel()>{lang.label("Cancel rebuild", "Hủy lập chỉ mục")}</button>
                     </div>
                     {move || build.ready.get().then(|| {
                         let displayed_revision = revision.get();
@@ -316,29 +344,45 @@ pub(crate) fn view() -> impl IntoView {
                                     <button on:click=move |_| {
                                         if displayed_revision == revision.get_untracked() { move_to(mv); }
                                     }>{san}</button>
-                                    <span>{format!("{} games · White wins {} · Draws {} · Black wins {} · Unfinished {} · Finished denominator {}",
-                                                   count.total(), count.white, count.draw, count.black, count.unfinished, count.finished())}</span>
+                                    <span>{format!("{} {} · {} {} · {} {} · {} {} · {} {} · {} {}",
+                                        count.total(), lang.label("games", "ván"),
+                                        lang.label("White wins", "Trắng thắng"), count.white,
+                                        lang.label("Draws", "Hòa"), count.draw,
+                                        lang.label("Black wins", "Đen thắng"), count.black,
+                                        lang.label("Unfinished", "Chưa xong"), count.unfinished,
+                                        lang.label("Finished denominator", "Tổng đã kết thúc"), count.finished())}</span>
                                 </li>
                             })
                         }).collect_view();
                         let next = page.next;
                         view! {
-                            <p id="explorer-sample" role="status">{format!("{} matching games · {} finished", samples.total(), samples.finished())}</p>
-                            {(samples.total() == 0).then_some("No local games match this position and source.")}
-                            {(samples.total() > 0 && samples.total() < 10).then_some("Small sample. These are historical counts.")}
+                            <p id="explorer-sample" role="status">{format!("{} {} · {} {}",
+                                samples.total(), lang.label("matching games", "ván khớp"),
+                                samples.finished(), lang.label("finished", "đã kết thúc"))}</p>
+                            {(samples.total() == 0).then_some(lang.label(
+                                "No local games match this position and source.",
+                                "Không có ván cục bộ nào khớp thế cờ và nguồn này.",
+                            ))}
+                            {(samples.total() > 0 && samples.total() < 10).then_some(lang.label(
+                                "Small sample. These are historical counts.",
+                                "Mẫu nhỏ. Đây là số liệu thống kê lịch sử.",
+                            ))}
                             <ul class="library-list">{rows}</ul>
                             <div class="actions">
                                 {move || after.with(Option::is_some).then(|| view! {
-                                    <button on:click=move |_| after.set(None)>"First moves"</button>
+                                    <button on:click=move |_| after.set(None)>{lang.label("First moves", "Các nước đầu")}</button>
                                 })}
                                 {next.map(|next| view! {
-                                    <button on:click=move |_| after.set(Some(next.clone()))>"Next moves"</button>
+                                    <button on:click=move |_| after.set(Some(next.clone()))>{lang.label("Next moves", "Các nước tiếp theo")}</button>
                                 })}
                             </div>
                         }
                     })}
-                    <h3>"World Explorer"</h3>
-                    <p>"Unavailable. No compatible licensed dataset or qualified opt-in provider is configured. Opening Explorer uses local games and the verified simulated corpus."</p>
+                    <h3>{lang.label("World Explorer", "Khám phá Thế giới")}</h3>
+                    <p>{lang.label(
+                        "Unavailable. No compatible licensed dataset or qualified opt-in provider is configured. Opening Explorer uses local games and the verified simulated corpus.",
+                        "Chưa khả dụng. Chưa cấu hình bộ dữ liệu có bản quyền hoặc nhà cung cấp tham gia đạt chuẩn. Khai cuộc dùng ván cục bộ và kho ván mô phỏng đã xác minh.",
+                    )}</p>
                 </div>
             </div>
         </section>

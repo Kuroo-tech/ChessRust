@@ -38,10 +38,14 @@ impl Run {
     }
 
     fn load(self) {
+        let lang = crate::settings::display_language();
         self.busy.set(true);
         self.progress.set(None);
         self.revision.set_value(None);
-        self.status.set("Loading review checkpoint");
+        self.status.set(lang.label(
+            "Loading review checkpoint",
+            "Đang tải điểm kiểm tra phân tích",
+        ));
         let id = self.id();
         spawn_local(async move {
             let row = local_game(Request::Read {
@@ -72,20 +76,28 @@ impl Run {
                     });
                     self.revision.set_value(Some(revision));
                     if !valid {
-                        self.status.set("Review checkpoint is incompatible");
+                        self.status.set(lang.label(
+                            "Review checkpoint is incompatible",
+                            "Điểm kiểm tra phân tích không tương thích",
+                        ));
                         return;
                     }
                     self.status.set(
                         if saved.checkpoint.reports.len() == saved.checkpoint.total {
-                            "Review complete"
+                            lang.label("Review complete", "Phân tích hoàn tất")
                         } else {
-                            "Partial review saved"
+                            lang.label("Partial review saved", "Đã lưu phân tích một phần")
                         },
                     );
                     self.progress.set(Some(saved.checkpoint));
                 }
-                Ok(None) => self.status.set("Ready to review"),
-                _ => self.status.set("Could not read checkpoint. Retry loading."),
+                Ok(None) => self
+                    .status
+                    .set(lang.label("Ready to review", "Sẵn sàng phân tích")),
+                _ => self.status.set(lang.label(
+                    "Could not read checkpoint. Retry loading.",
+                    "Không thể đọc điểm kiểm tra. Hãy tải lại.",
+                )),
             }
         });
     }
@@ -97,6 +109,7 @@ impl Run {
         {
             return;
         }
+        let lang = crate::settings::display_language();
         self.busy.set(true);
         let game = self.game.with_value(|game| game.dto().clone());
         let key = self.id();
@@ -117,8 +130,10 @@ impl Run {
                         let Some(checkpoint) = reply else {
                             self.running.set(false);
                             self.busy.set(false);
-                            self.status
-                                .set("Review worker failed. Retry from the saved checkpoint.");
+                            self.status.set(lang.label(
+                                "Review worker failed. Retry from the saved checkpoint.",
+                                "Luồng phân tích gặp lỗi. Hãy thử lại từ điểm đã lưu.",
+                            ));
                             return;
                         };
                         let length = checkpoint.reports.len();
@@ -145,19 +160,24 @@ impl Run {
                         self.busy.set(false);
                         if result.is_err() {
                             self.running.set(false);
-                            self.status
-                                .set("Checkpoint could not be saved. Reload the saved checkpoint.");
+                            self.status.set(lang.label(
+                                "Checkpoint could not be saved. Reload the saved checkpoint.",
+                                "Không thể lưu điểm kiểm tra. Hãy tải lại điểm đã lưu.",
+                            ));
                             return;
                         }
                         self.revision.set_value(Some(revision));
                         self.progress.set(Some(checkpoint));
                         if length == total {
                             self.running.set(false);
-                            self.status.set("Review complete");
+                            self.status
+                                .set(lang.label("Review complete", "Phân tích hoàn tất"));
                         } else if self.running.get_untracked() && !self.active.get_untracked() {
                             self.step();
                         } else {
-                            self.status.set("Partial review saved");
+                            self.status.set(
+                                lang.label("Partial review saved", "Đã lưu phân tích một phần"),
+                            );
                         }
                     });
                 })
@@ -166,7 +186,10 @@ impl Run {
         if !dispatched {
             self.busy.set(false);
             self.running.set(false);
-            self.status.set("Engine is busy or starting. Retry Review.");
+            self.status.set(lang.label(
+                "Engine is busy or starting. Retry Review.",
+                "Máy cờ đang bận hoặc khởi động. Hãy thử phân tích lại.",
+            ));
         }
     }
 }
@@ -221,6 +244,7 @@ pub(super) fn view(
             }));
         });
     });
+    let lang = crate::settings::display_language();
     move || {
         route
             .with(|route| route.strip_prefix("#review/").map(str::to_owned))
@@ -231,24 +255,26 @@ pub(super) fn view(
                     .filter(|dto| dto.id == id)
                     .and_then(|dto| RecordedGame::from_dto(dto).ok());
                 let label = if active.get() {
-                    "Finish the active game before opening Review."
+                    lang.label("Finish the active game before opening Review.", "Hãy hoàn tất ván đang chơi trước khi mở Phân tích.")
                 } else if saving.get() || save_error.get().is_some() {
-                    "Review opens after the finished game is saved."
+                    lang.label("Review opens after the finished game is saved.", "Phân tích mở sau khi ván kết thúc được lưu.")
                 } else if game.with(Option::is_some) {
-                    "Saved game unavailable"
+                    lang.label("Saved game unavailable", "Không tìm thấy ván đã lưu")
                 } else {
-                    "Opening saved game"
+                    lang.label("Opening saved game", "Đang mở ván đã lưu")
                 };
                 let study = current.as_ref().map(|_| format!("#study/from/{id}"));
                 view! {
                     <section id="local-review" class="panel" data-game-id=id>
-                        <h3>"Review selected game"</h3>
+                        <h3>{lang.label("Review selected game", "Phân tích ván đã chọn")}</h3>
                         {current.map_or_else(
                             || view! { <p role="status">{label}</p> }.into_any(),
                             |game| review(game, worker, active).into_any(),
                         )}
-                        {study.map(|href| view! { <a href=href>"Study this game"</a> })}
-                        <a href="#opponents">"Return to Play"</a>
+                        <div class="actions">
+                            {study.map(|href| view! { <a href=href>{lang.label("Study this game", "Học ván này")}</a> })}
+                            <a href="#opponents">{lang.label("Return to Play", "Quay lại Chơi")}</a>
+                        </div>
                     </section>
                 }
             })
@@ -260,13 +286,15 @@ fn review(
     worker: StoredValue<Option<Handle>, LocalStorage>,
     active: RwSignal<bool>,
 ) -> impl IntoView {
+    let lang = crate::settings::display_language();
     let size = game.dto().moves.len();
     let finished = game.dto().outcome.result != chess_core::GameResult::Unfinished;
     let summary = format!(
-        "{:?} · {:?} · {} plies",
-        game.dto().variant,
+        "{} · {:?} · {} {}",
+        lang.variant(game.dto().variant),
         game.dto().outcome.result,
-        size
+        size,
+        lang.label("plies", "nước"),
     );
     let run = Run {
         worker,
@@ -277,7 +305,10 @@ fn review(
         revision: StoredValue::new(None),
         running: RwSignal::new(false),
         busy: RwSignal::new(false),
-        status: RwSignal::new("Loading review checkpoint"),
+        status: RwSignal::new(lang.label(
+            "Loading review checkpoint",
+            "Đang tải điểm kiểm tra phân tích",
+        )),
     };
     let ply = RwSignal::new(0_usize);
     run.load();
@@ -312,10 +343,13 @@ fn review(
     });
     view! {
         <p>{summary}</p>
-        {(!finished).then_some("Engine review is available for completed games. You can explore this position in Study.")}
+        {(!finished).then_some(lang.label(
+            "Engine review is available for completed games. You can explore this position in Study.",
+            "Phân tích máy chỉ áp dụng cho ván đã hoàn tất. Bạn có thể khám phá thế cờ trong mục Học.",
+        ))}
 
         <div class="actions">
-            <label for="review-profile">"Review profile"</label>
+            <label for="review-profile">{lang.label("Review profile", "Mức phân tích")}</label>
             <select id="review-profile" disabled=move || run.running.get() || run.busy.get()
                 on:change=move |event| {
                     run.profile.set(match event_target_value(&event).as_str() {
@@ -325,65 +359,73 @@ fn review(
                     });
                     run.load();
                 }>
-                <option value="quick">"Quick"</option>
-                <option value="standard">"Standard"</option>
-                <option value="deep">"Deep"</option>
+                <option value="quick">{lang.label("Quick", "Nhanh")}</option>
+                <option value="standard">{lang.label("Standard", "Chuẩn")}</option>
+                <option value="deep">{lang.label("Deep", "Sâu")}</option>
             </select>
             <button disabled=move || !finished || size == 0 || run.busy.get() || run.running.get()
                 || run.progress.with(|state| state.as_ref().is_some_and(|state| state.reports.len() == size))
-                on:click=move |_| { run.running.set(true); run.status.set("Review in progress"); run.step(); }>
-                {move || if run.progress.with(Option::is_some) { "Resume review" } else { "Run review" }}
+                on:click=move |_| { run.running.set(true); run.status.set(lang.label("Review in progress", "Đang phân tích")); run.step(); }>
+                {move || if run.progress.with(Option::is_some) { lang.label("Resume review", "Tiếp tục phân tích") } else { lang.label("Run review", "Chạy phân tích") }}
             </button>
             <button disabled=move || !finished || size == 0 || run.running.get() || run.busy.get()
                 || run.revision.with_value(Option::is_none) on:click=move |_| {
                     run.progress.set(None);
                     run.running.set(true);
-                    run.status.set("Review in progress");
+                    run.status.set(lang.label("Review in progress", "Đang phân tích"));
                     run.step();
-                }>"Start fresh review"</button>
+                }>{lang.label("Start fresh review", "Phân tích lại từ đầu")}</button>
             <button disabled=move || !run.running.get() on:click=move |_| {
                 run.running.set(false);
-                run.status.set("Cancelling after current ply");
-            }>"Cancel review"</button>
+                run.status.set(lang.label("Cancelling after current ply", "Đang hủy sau nước hiện tại"));
+            }>{lang.label("Cancel review", "Hủy phân tích")}</button>
             <button disabled=move || run.running.get() || run.busy.get() on:click=move |_| run.load()>
-                "Reload checkpoint"
+                {lang.label("Reload checkpoint", "Tải lại điểm kiểm tra")}
             </button>
         </div>
         <p id="review-status" role="status">{run.status}</p>
-        <progress aria-label="Reviewed plies" max=size.max(1) value=move || run.progress.with(|state|
+        <progress aria-label=lang.label("Reviewed plies", "Số nước đã phân tích") max=size.max(1) value=move || run.progress.with(|state|
             state.as_ref().map_or(0, |state| state.reports.len())) />
         <p id="review-coverage">{move || run.progress.with(|state| {
             let count = state.as_ref().map_or(0, |state| state.reports.len());
-            format!("{count} / {size} plies processed")
+            format!("{count} / {size} {}", lang.label("plies processed", "nước đã xử lý"))
         })}</p>
         <p>{move || run.progress.with(|state| state.as_ref().map(|state| {
             let key = &state.key;
-            format!("{} · {} · WinModel v{} · ≤ {} nodes, depth {}, {} ms per ply",
+            format!("{} · {} · WinModel v{} · ≤ {} {}, {} {}, {} ms {}",
                 key.versions.engine, key.versions.evaluator, key.model_version,
-                key.limits.nodes, key.limits.depth, key.limits.wall_ms)
+                key.limits.nodes, lang.label("nodes", "nút"),
+                lang.label("depth", "độ sâu"), key.limits.depth,
+                key.limits.wall_ms, lang.label("per ply", "mỗi nước"))
         }))}</p>
         <p id="review-accuracy">{move || run.progress.with(|state| {
             state.as_ref().and_then(|state| chess_bot::review::Checkpoint::from_portable(state.clone()).ok())
-                .map_or("ChessRust Accuracy unavailable".into(), |state| {
+                .map_or_else(|| lang.label("ChessRust Accuracy unavailable", "Chưa có Độ chính xác ChessRust").into(), |state| {
                     let side = |color| {
                         let coverage = state.coverage(color);
-                        let accuracy = coverage.accuracy.map_or("unavailable".into(), |score| format!("{score:.1}%"));
-                        format!("{color:?} {accuracy} ({}/{} classified)", coverage.classified, coverage.eligible)
+                        let accuracy = coverage.accuracy.map_or_else(|| lang.label("unavailable", "không có").into(), |score| format!("{score:.1}%"));
+                        format!("{} {accuracy} ({}/{} {})", lang.color(color), coverage.classified, coverage.eligible, lang.label("classified", "đã phân loại"))
                     };
-                    format!("ChessRust Accuracy · {} · {}", side(Color::White), side(Color::Black))
+                    format!("{} · {} · {}", lang.label("ChessRust Accuracy", "Độ chính xác ChessRust"), side(Color::White), side(Color::Black))
                 })
         })}</p>
         <div class="workspace task20-workspace">
             {crate::study::view(run.game, ply, arrows, principal_variation)}
             <div class="side-panel panel">
-                <h4>"Evaluation by ply"</h4>
-                <p>"White above the center line. Outlined points mark engine-reported mate. Gaps indicate unavailable evidence."</p>
+                <h4>{lang.label("Evaluation by ply", "Đánh giá theo từng nước")}</h4>
+                <p>{lang.label(
+                    "White above the center line. Outlined points mark engine-reported mate. Gaps indicate unavailable evidence.",
+                    "Trắng nằm trên đường giữa. Điểm viền rỗng là chiếu hết. Khoảng trống là chưa đủ dữ liệu.",
+                )}</p>
                 {move || run.progress.with(|state| state.as_ref().map(|state| graph(state, ply)))}
                 {move || report.get().map(|report| {
                     let evaluation = report.played.as_ref().filter(|line| line.bound == ScoreBound::Exact);
                     let value = evaluation.map_or(50.0, |line| 50.0 + 45.0 * height(line.white_score));
-                    let comparison = |line: Option<&LineEvidence>| line.map_or("Unavailable".into(),
-                        |line| format!("Mover {} · White {} · {:?} · {:?}", score(line.mover_score), score(line.white_score), line.bound, line.mate));
+                    let comparison = |line: Option<&LineEvidence>| line.map_or_else(|| lang.label("Unavailable", "Không có").into(),
+                        |line| format!("{} {} · {} {} · {:?} · {:?}",
+                            lang.label("Mover", "Bên đi"), score(line.mover_score, lang),
+                            lang.label("White", "Trắng"), score(line.white_score, lang),
+                            line.bound, line.mate));
                     let best = comparison(report.best.as_ref());
                     let played = comparison(report.played.as_ref());
                     let (class, explanation) = describe(report.assessment);
@@ -391,18 +433,18 @@ fn review(
                     let save = Callback::new(move |()| save_puzzles(run, report.ply));
                     view! {
                         <article id="review-evidence">
-                            <h4>{format!("Ply {} · {:?} · {class}", report.ply, report.mover)}</h4>
+                            <h4>{format!("{} {} · {} · {class}", lang.label("Ply", "Nước thứ"), report.ply, lang.color(report.mover))}</h4>
                             <p class="move-note">{explanation}</p>
                             {evaluation.is_some().then(|| view! {
-                                <meter aria-label="White evaluation indication" min=0 max=100 value=value />
+                                <meter aria-label=lang.label("White evaluation indication", "Chỉ báo đánh giá phía Trắng") min=0 max=100 value=value />
                             })}
-                            <details><summary>"Compare scores and search depth"</summary>
-                            <p>{format!("Best (blue) {best} · Played (gold) {played}")}</p>
-                            <p>{format!("Depth {} · {} nodes · {} ms", report.evidence_depth, report.total_nodes, report.total_wall_ms)}</p>
+                            <details><summary>{lang.label("Compare scores and search depth", "So sánh điểm và độ sâu tìm kiếm")}</summary>
+                            <p>{format!("{} {best} · {} {played}", lang.label("Best (blue)", "Tốt nhất (xanh dương)"), lang.label("Played (gold)", "Đã đi (vàng)"))}</p>
+                            <p>{format!("{} {} · {} {} · {} ms", lang.label("Depth", "Độ sâu"), report.evidence_depth, report.total_nodes, lang.label("nodes", "nút"), report.total_wall_ms)}</p>
                             </details>
                             {variation.map(|moves| crate::study::preview(run.game, report.ply, moves))}
                             <button on:click=move |_| save.run(()) disabled=move || run.busy.get()>
-                                "Save puzzle from this ply"
+                                {lang.label("Save puzzle from this ply", "Lưu bài tập từ nước này")}
                             </button>
                         </article>
                     }
@@ -453,14 +495,20 @@ fn height(score: Eval) -> f64 {
     }
 }
 
-fn score(value: Eval) -> String {
+fn score(value: Eval, lang: crate::settings::DisplayLanguage) -> String {
     match value {
         Eval::Cp(cp) => format!("Cp {cp:+}"),
-        Eval::Mate { side, plies } => format!("Mate · {side:?} · {plies} plies"),
+        Eval::Mate { side, plies } => format!(
+            "{} · {} · {plies} {}",
+            lang.label("Mate", "Chiếu hết"),
+            lang.color(side),
+            lang.label("plies", "nước")
+        ),
     }
 }
 
 fn graph(state: &Checkpoint, ply: RwSignal<usize>) -> impl IntoView + use<> {
+    let lang = crate::settings::display_language();
     let total = state.total.max(1);
     let stride = total.div_ceil(512);
     let dots = state.reports.chunks(stride).filter_map(|reports| reports.last()).filter_map(|report| {
@@ -470,11 +518,11 @@ fn graph(state: &Checkpoint, ply: RwSignal<usize>) -> impl IntoView + use<> {
         let index = report.ply;
         Some(view! {
             <circle cx=x cy=y r=move || if ply.get() == index { 5 } else { 3 } class:current=move || ply.get() == index class:mate=matches!(line.white_score, Eval::Mate { .. })
-                on:click=move |_| ply.set(index)><title>{format!("Ply {index}: {}", score(line.white_score))}</title></circle>
+                on:click=move |_| ply.set(index)><title>{format!("{} {index}: {}", lang.label("Ply", "Nước thứ"), score(line.white_score, lang))}</title></circle>
         })
     }).collect_view();
     view! {
-        <svg class="review-graph" viewBox="0 0 320 80" role="img" aria-label="Played evaluations from White’s perspective">
+        <svg class="review-graph" viewBox="0 0 320 80" role="img" aria-label=lang.label("Played evaluations from White’s perspective", "Đánh giá nước đã đi theo góc nhìn Trắng")>
             <line x1="0" y1="40" x2="320" y2="40" />
             {dots}
         </svg>
@@ -482,6 +530,7 @@ fn graph(state: &Checkpoint, ply: RwSignal<usize>) -> impl IntoView + use<> {
 }
 
 fn save_puzzles(run: Run, ply: usize) {
+    let lang = crate::settings::display_language();
     let Some(puzzle) = run.progress.with(|state| {
         state
             .as_ref()?
@@ -490,7 +539,10 @@ fn save_puzzles(run: Run, ply: usize) {
             .find(|puzzle| puzzle.provenance.iter().any(|source| source.ply == ply))
             .cloned()
     }) else {
-        run.status.set("No verified puzzle was found at this ply");
+        run.status.set(lang.label(
+            "No verified puzzle was found at this ply",
+            "Không tìm thấy bài tập đã xác minh tại nước này",
+        ));
         return;
     };
     run.busy.set(true);
@@ -498,9 +550,9 @@ fn save_puzzles(run: Run, ply: usize) {
         let result = crate::trainer::save_puzzle(puzzle).await;
         run.busy.try_set(false);
         run.status.try_set(if result.is_ok() {
-            "Puzzle saved in Library"
+            lang.label("Puzzle saved in Library", "Đã lưu bài tập vào Thư viện")
         } else {
-            "Puzzle could not be saved"
+            lang.label("Puzzle could not be saved", "Không thể lưu bài tập")
         });
     });
 }

@@ -32,6 +32,7 @@ pub(crate) fn routes(active: RwSignal<bool>, position: Signal<(Variant, String)>
     let route = RwSignal::new(fragment());
     let listener = window_event_listener(ev::hashchange, move |_| route.set(fragment()));
     on_cleanup(move || listener.remove());
+    let lang = crate::settings::display_language();
     move || {
         route.with(|route| {
             if route == "#library" {
@@ -39,7 +40,13 @@ pub(crate) fn routes(active: RwSignal<bool>, position: Signal<(Variant, String)>
             }
             if route == "#study" || route.starts_with("#study/") || route == "#explorer" {
                 if active.get() {
-                    return Some(view! { <p role="status">"Finish the active game before opening Study or Explorer."</p> }.into_any());
+                    return Some(
+                        view! { <p role="status">{lang.label(
+                            "Finish the active game before opening Study or Explorer.",
+                            "Hãy hoàn tất ván đang chơi trước khi mở Học hoặc Khai cuộc.",
+                        )}</p> }
+                        .into_any(),
+                    );
                 }
                 return Some(crate::study_workspace::route(route, position).into_any());
             }
@@ -50,8 +57,11 @@ pub(crate) fn routes(active: RwSignal<bool>, position: Signal<(Variant, String)>
             };
             if active.get() {
                 return Some(
-                    view! { <p role="status">"Finish the active game before opening Trainer."</p> }
-                        .into_any(),
+                    view! { <p role="status">{lang.label(
+                        "Finish the active game before opening Trainer.",
+                        "Hãy hoàn tất ván đang chơi trước khi mở Luyện tập.",
+                    )}</p> }
+                    .into_any(),
                 );
             }
             Some(crate::trainer::view(initial).into_any())
@@ -115,9 +125,10 @@ impl Library {
                     self.status.set("");
                     self.page.set(Some(page));
                 }
-                Err(_) => self
-                    .status
-                    .set("This page could not be read. Retry loading."),
+                Err(_) => self.status.set(crate::settings::display_language().label(
+                    "This page could not be read. Retry loading.",
+                    "Không thể đọc trang này. Hãy tải lại.",
+                )),
             }
         });
     }
@@ -139,57 +150,65 @@ fn library() -> impl IntoView {
         filter: RwSignal::new(GameFilter::default()),
     };
     library.load();
+    let lang = crate::settings::display_language();
     view! {
         <section id="library" class="panel">
-            <h3>"Personal library"</h3>
-            <a href="#study">"Open Study workspace"</a>
-            <div class="actions" role="group" aria-label="Library collection">
-                {[(Tab::Games, "Games"), (Tab::Studies, "Studies"), (Tab::Puzzles, "Puzzles")]
+            <h3>{lang.label("Personal library", "Thư viện cá nhân")}</h3>
+            <a href="#study">{lang.label("Open Study workspace", "Mở không gian Học")}</a>
+            <div class="actions" role="group" aria-label=lang.label("Library collection", "Bộ sưu tập thư viện")>
+                {[
+                    (Tab::Games, lang.label("Games", "Ván cờ")),
+                    (Tab::Studies, lang.label("Studies", "Bài học")),
+                    (Tab::Puzzles, lang.label("Puzzles", "Bài tập")),
+                ]
                     .into_iter().map(|(tab, label)| view! {
                         <button aria-pressed=move || (library.tab.get() == tab).to_string()
                             on:click=move |_| { library.filter.set(GameFilter::default()); library.tab.set(tab); library.reset(); }>{label}</button>
                     }).collect_view()}
             </div>
             {move || (library.tab.get() == Tab::Games).then(|| view! {
-                <div class="actions" aria-label="Game filters">
-                    <label for="library-variant">"Variant"</label><select id="library-variant" on:change=move |event| {
+                <div class="actions" aria-label=lang.label("Game filters", "Bộ lọc ván cờ")>
+                    <label for="library-variant">{lang.label("Variant", "Biến thể")}</label><select id="library-variant" on:change=move |event| {
                         library.filter.update(|filter| filter.variant = match event_target_value(&event).as_str() {
                             "standard" => Some(Variant::Standard), "960" => Some(Variant::Chess960), _ => None,
                         });
                         library.reset();
                     }>
-                        <option value="">"All"</option><option value="standard">"Standard"</option>
+                        <option value="">{lang.label("All", "Tất cả")}</option><option value="standard">{lang.label("Standard", "Tiêu chuẩn")}</option>
                         <option value="960">"Chess960"</option>
                     </select>
-                    <label for="library-source">"Source"</label><select id="library-source" on:change=move |event| {
+                    <label for="library-source">{lang.label("Source", "Nguồn")}</label><select id="library-source" on:change=move |event| {
                         library.filter.update(|filter| filter.source = match event_target_value(&event).as_str() {
                             "local" => Some(GameSource::Local), "pgn" => Some(GameSource::Pgn),
                             "official" => Some(GameSource::Official), _ => None,
                         });
                         library.reset();
                     }>
-                        <option value="">"All"</option><option value="local">"Local"</option>
-                        <option value="pgn">"Imported PGN"</option><option value="official">"Official history"</option>
+                        <option value="">{lang.label("All", "Tất cả")}</option><option value="local">{lang.label("Local", "Cục bộ")}</option>
+                        <option value="pgn">{lang.label("Imported PGN", "PGN đã nhập")}</option><option value="official">{lang.label("Official history", "Lịch sử chính thức")}</option>
                     </select>
-                    <label for="library-time">"Time control"</label><select id="library-time" on:change=move |event| {
+                    <label for="library-time">{lang.label("Time control", "Nhịp thời gian")}</label><select id="library-time" on:change=move |event| {
                         library.filter.update(|filter| filter.timed = match event_target_value(&event).as_str() {
                             "timed" => Some(true), "untimed" => Some(false), _ => None,
                         });
                         library.reset();
                     }>
-                        <option value="">"All"</option><option value="timed">"Timed"</option>
-                        <option value="untimed">"Untimed"</option>
+                        <option value="">{lang.label("All", "Tất cả")}</option><option value="timed">{lang.label("Timed", "Có đồng hồ")}</option>
+                        <option value="untimed">{lang.label("Untimed", "Không đồng hồ")}</option>
                     </select>
                 </div>
             })}
-            <p role="status">{move || if library.busy.get() { "Loading library" } else { library.status.get() }}</p>
+            <p role="status">{move || if library.busy.get() { lang.label("Loading library", "Đang tải thư viện") } else { library.status.get() }}</p>
             {move || library.page.with(|page| page.as_ref().map(|page| {
                 let rows = page.records.iter().map(|record| row(record, library.status)).collect::<Vec<_>>();
                 view! {
                     {rows.is_empty().then(|| view! {
                         <div class="empty-library">
-                            <p>"No matching records on this page. Check your filters or open Import and backup below."</p>
-                            <a href="#opponents">"Play offline"</a>
+                            <p>{lang.label(
+                                "No matching records on this page. Check your filters or open Import and backup below.",
+                                "Không có bản ghi phù hợp trên trang này. Hãy kiểm tra bộ lọc hoặc mở Nhập và sao lưu bên dưới.",
+                            )}</p>
+                            <a href="#opponents">{lang.label("Play offline", "Chơi ngoại tuyến")}</a>
                         </div>
                     })}
                     <ul class="library-list">{rows}</ul>
@@ -197,15 +216,15 @@ fn library() -> impl IntoView {
             }))}
             <div class="actions">
                 <button disabled=move || library.busy.get() || library.cursors.with(Vec::len) <= 1
-                    on:click=move |_| { library.cursors.update(|cursors| { cursors.pop(); }); library.load(); }>"Previous page"</button>
+                    on:click=move |_| { library.cursors.update(|cursors| { cursors.pop(); }); library.load(); }>{lang.label("Previous page", "Trang trước")}</button>
                 <button disabled=move || library.busy.get() || library.page.with(|page| page.as_ref().is_none_or(|page| page.next.is_none()))
                     on:click=move |_| {
                         if let Some(next) = library.page.with_untracked(|page| page.as_ref()?.next.clone()) {
                             library.cursors.update(|cursors| cursors.push(Some(next)));
                             library.load();
                         }
-                    }>"Next page"</button>
-                <button disabled=library.busy on:click=move |_| library.load()>"Reload library"</button>
+                    }>{lang.label("Next page", "Trang sau")}</button>
+                <button disabled=library.busy on:click=move |_| library.load()>{lang.label("Reload library", "Tải lại thư viện")}</button>
             </div>
             {transfer(library)}
         </section>
@@ -213,20 +232,21 @@ fn library() -> impl IntoView {
 }
 
 fn row(record: &Record, status: RwSignal<&'static str>) -> impl IntoView + use<> {
+    let lang = crate::settings::display_language();
     match &record.data {
         Data::Game(game) => {
             let id = game.id.clone();
             let href = format!("#review/{id}");
             let study = format!("study/from/{id}");
             let source = match game.source {
-                RecordSource::Local => "Local",
-                RecordSource::ImportedPgn => "Imported PGN",
-                RecordSource::OfficialMatch { .. } => "Official history",
+                RecordSource::Local => lang.label("Local", "Cục bộ"),
+                RecordSource::ImportedPgn => lang.label("Imported PGN", "PGN đã nhập"),
+                RecordSource::OfficialMatch { .. } => lang.label("Official history", "Lịch sử chính thức"),
             };
             view! {
                 <li>
-                    <a href=href>{format!("{:?} · {:?} · {} plies · ", game.variant, game.outcome.result, game.moves.len())}<span class="record-source">{source}</span></a>
-                    <button on:click=move |_| { let _ = window().location().set_hash(&study); }>"Study game"</button>
+                    <a href=href>{format!("{} · {:?} · {} {} · ", lang.variant(game.variant), game.outcome.result, game.moves.len(), lang.label("plies", "nước"))}<span class="record-source">{source}</span></a>
+                    <button on:click=move |_| { let _ = window().location().set_hash(&study); }>{lang.label("Study game", "Học ván này")}</button>
                     <button on:click=move |_| {
                         let key = Key::new(Kind::Game, &id);
                         spawn_local(async move {
@@ -240,17 +260,17 @@ fn row(record: &Record, status: RwSignal<&'static str>) -> impl IntoView + use<>
                                     .or_else(|| game.export_canonical_pgn().ok())?;
                                 download("game.pgn", &pgn).ok()
                             });
-                            if exported.is_none() { status.try_set("Could not export the game"); }
+                            if exported.is_none() { status.try_set(lang.label("Could not export the game", "Không thể xuất ván cờ")); }
                         });
-                    }>"Export PGN"</button>
+                    }>{lang.label("Export PGN", "Xuất PGN")}</button>
                 </li>
             }.into_any()
         }
         Data::AnalysisTree(tree) => view! {
-            <li><a href=format!("#review/{}", tree.game_id)>{format!("Study · {} positions · {}", tree.nodes.len(), tree.game_id)}</a></li>
+            <li><a href=format!("#review/{}", tree.game_id)>{format!("{} · {} {} · {}", lang.label("Study", "Bài học"), tree.nodes.len(), lang.label("positions", "thế cờ"), tree.game_id)}</a></li>
         }.into_any(),
         Data::Puzzle(puzzle) => view! {
-            <li><a href=format!("#train/{}", record.id)>{format!("{:?} puzzle · Ply {}", puzzle.variant, puzzle.ply + 1)}</a></li>
+            <li><a href=format!("#train/{}", record.id)>{format!("{} {} · {} {}", lang.variant(puzzle.variant), lang.label("puzzle", "bài tập"), lang.label("Ply", "Nước thứ"), puzzle.ply + 1)}</a></li>
         }.into_any(),
         _ => ().into_any(),
     }
@@ -298,6 +318,7 @@ async fn read_files(mut files: Vec<File>, pgn: bool) -> Result<Input, StorageErr
 }
 
 fn transfer(library: Library) -> impl IntoView {
+    let lang = crate::settings::display_language();
     let pending = expect_context::<crate::update::browser::Pending>();
     let message = RwSignal::new(String::new());
     let busy = RwSignal::new(false);
@@ -317,7 +338,13 @@ fn transfer(library: Library) -> impl IntoView {
             .filter_map(|index| files.get(index))
             .collect::<Vec<_>>();
         input.set_value("");
-        message.set("Checking files on this device…".into());
+        message.set(
+            lang.label(
+                "Checking files on this device…",
+                "Đang kiểm tra tệp trên thiết bị này…",
+            )
+            .into(),
+        );
         busy.set(true);
         let write = crate::update::browser::begin(pending);
         preview.set(None);
@@ -342,9 +369,18 @@ fn transfer(library: Library) -> impl IntoView {
                     preview_guard.set_value(Some(crate::update::browser::begin(pending)));
                     incoming.set_value(Some(input));
                     preview.set(Some(details));
-                    message.set("Preview ready. Existing conflicts will be kept.".into());
+                    message.set(
+                        lang.label(
+                            "Preview ready. Existing conflicts will be kept.",
+                            "Bản xem trước sẵn sàng. Xung đột hiện có sẽ được giữ lại.",
+                        )
+                        .into(),
+                    );
                 }
-                Err(error) => message.set(format!("Import preview failed ({error:?}).")),
+                Err(error) => message.set(format!(
+                    "{} ({error:?}).",
+                    lang.label("Import preview failed", "Xem trước bản nhập thất bại")
+                )),
             }
         });
     };
@@ -358,7 +394,13 @@ fn transfer(library: Library) -> impl IntoView {
         preview.set(None);
         incoming.set_value(None);
         preview_guard.set_value(None);
-        message.set("Saving records on this device…".into());
+        message.set(
+            lang.label(
+                "Saving records on this device…",
+                "Đang lưu bản ghi trên thiết bị này…",
+            )
+            .into(),
+        );
         busy.set(true);
         let write = crate::update::browser::begin(pending);
         spawn_local(async move {
@@ -370,26 +412,36 @@ fn transfer(library: Library) -> impl IntoView {
             busy.set(false);
             match result {
                 Ok(None) => {
-                    message.set("Import committed".into());
+                    message.set(lang.label("Import committed", "Đã ghi dữ liệu nhập").into());
                     library.reset();
                 }
-                _ => {
-                    message.set("Import failed or the library changed. Open a new preview.".into())
-                }
+                _ => message.set(
+                    lang.label(
+                        "Import failed or the library changed. Open a new preview.",
+                        "Nhập thất bại hoặc thư viện đã thay đổi. Hãy mở bản xem trước mới.",
+                    )
+                    .into(),
+                ),
             }
         });
     };
     view! {
         <details id="library-transfer">
-            <summary>"Import and backup"</summary>
-            <p>"Backups can contain private games and annotations. Files stay on this device until you share them."</p>
-            <label>"Preview PGN import "<input type="file" accept=".pgn" disabled=busy on:change=move |event| open(event, true) /></label>
-            <label>"Preview backup recovery "<input type="file" accept=".json" multiple disabled=busy on:change=move |event| open(event, false) /></label>
+            <summary>{lang.label("Import and backup", "Nhập và sao lưu")}</summary>
+            <p>{lang.label(
+                "Backups can contain private games and annotations. Files stay on this device until you share them.",
+                "Bản sao lưu có thể chứa ván cờ và chú thích riêng tư. Tệp chỉ nằm trên thiết bị này cho đến khi bạn chia sẻ.",
+            )}</p>
+            <label>{lang.label("Preview PGN import ", "Xem trước nhập PGN ")}<input type="file" accept=".pgn" disabled=busy on:change=move |event| open(event, true) /></label>
+            <label>{lang.label("Preview backup recovery ", "Xem trước khôi phục sao lưu ")}<input type="file" accept=".json" multiple disabled=busy on:change=move |event| open(event, false) /></label>
             <p role="status" id="library-transfer-status">{message}</p>
             {move || preview.get().map(|details| view! {
-                <p>{format!("{} records · {} already present · {} conflicts", details.records, details.identical, details.conflicts)}</p>
-                <button on:click=commit>"Confirm import and keep existing conflicts"</button>
-                <button on:click=move |_| { preview.set(None); incoming.set_value(None); preview_guard.set_value(None); message.set("Import cancelled".into()); }>"Cancel import"</button>
+                <p>{format!("{} {} · {} {} · {} {}",
+                    details.records, lang.label("records", "bản ghi"),
+                    details.identical, lang.label("already present", "đã có"),
+                    details.conflicts, lang.label("conflicts", "xung đột"))}</p>
+                <button on:click=commit>{lang.label("Confirm import and keep existing conflicts", "Xác nhận nhập và giữ xung đột hiện có")}</button>
+                <button on:click=move |_| { preview.set(None); incoming.set_value(None); preview_guard.set_value(None); message.set(lang.label("Import cancelled", "Đã hủy nhập").into()); }>{lang.label("Cancel import", "Hủy nhập")}</button>
             })}
             <button disabled=busy on:click=move |_| {
                 let Ok(id) = ReviewEventId::generate() else { return };
@@ -405,20 +457,20 @@ fn transfer(library: Library) -> impl IntoView {
                     match result {
                         Ok(files) => {
                             exports.set(files);
-                            message.set("Backup generated".into());
+                            message.set(lang.label("Backup generated", "Đã tạo bản sao lưu").into());
                         }
-                        Err(error) => message.set(format!("Backup failed ({error:?}).")),
+                        Err(error) => message.set(format!("{} ({error:?}).", lang.label("Backup failed", "Sao lưu thất bại"))),
                     }
                 });
-            }>"Prepare local backup"</button>
+            }>{lang.label("Prepare local backup", "Chuẩn bị sao lưu cục bộ")}</button>
             {move || exports.with(|files| (0..files.len()).map(|index| {
                 let filename = if files.len() == 1 { "chessrust-backup.json".into() } else {
                     format!("chessrust-backup-{index:04}.json")
                 };
-                let label = format!("Download {filename}");
+                let label = format!("{} {filename}", lang.label("Download", "Tải xuống"));
                 view! { <button on:click=move |_| exports.with_untracked(|files| {
                     if let Some(contents) = files.get(index) && download(&filename, contents).is_err() {
-                        message.set("Could not download backup file".into());
+                        message.set(lang.label("Could not download backup file", "Không thể tải tệp sao lưu").into());
                     }
                 })>{label}</button> }
             }).collect_view())}

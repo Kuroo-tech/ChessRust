@@ -12,6 +12,8 @@ pub(crate) struct Settings {
 
 impl Settings {
     pub fn mount() -> Self {
+        sync_html_lang();
+        let lang = display_language();
         let settings = Self {
             preferences: RwSignal::new(DisplayPreferences::default()),
             ready: RwSignal::new(false),
@@ -25,9 +27,10 @@ impl Settings {
                     settings.attempted.set(preferences);
                     settings.preferences.set(preferences);
                 }
-                Err(_) => settings
-                    .error
-                    .set("Saved display preferences could not be read."),
+                Err(_) => settings.error.set(lang.label(
+                    "Saved display preferences could not be read.",
+                    "Không thể đọc tùy chọn hiển thị đã lưu.",
+                )),
             }
             settings.ready.set(true);
         });
@@ -45,6 +48,7 @@ impl Settings {
     }
 
     fn save(self, desired: DisplayPreferences) {
+        let lang = display_language();
         self.writing.set(true);
         self.attempted.set(desired);
         spawn_local(async move {
@@ -54,7 +58,10 @@ impl Settings {
             self.error.set(if saved {
                 ""
             } else {
-                "Display preferences could not be saved."
+                lang.label(
+                    "Display preferences could not be saved.",
+                    "Không thể lưu tùy chọn hiển thị.",
+                )
             });
             self.writing.set(false);
         });
@@ -112,16 +119,38 @@ impl Settings {
         );
         view! {
             <details class="panel settings" id="settings">
-                <summary>"Board settings"</summary>
+                <summary>{language.label("Board settings", "Cài đặt bàn cờ")}</summary>
                 <fieldset class="settings-fields" disabled=move || self.loading()>
-                    <legend class="sr-only">"Board appearance"</legend>
-                    {self.choices("Theme", [("System", Theme::System), ("Light", Theme::Light), ("Dark", Theme::Dark)], |p| &mut p.theme)}
-                    {self.choices("Board palette", [("Sage", BoardPalette::Sage), ("Clay", BoardPalette::Clay)], |p| &mut p.palette)}
-                    {self.choices("Piece set", [("Classic", PieceSet::Classic), ("Geometric", PieceSet::Geometric)], |p| &mut p.pieces)}
-                    {self.toggle("Coordinates", |p| &mut p.coordinates)}
-                    {self.toggle("Last move and check", |p| &mut p.highlights)}
-                    {self.toggle("Legal targets", |p| &mut p.legal_targets)}
-                    {self.toggle("Move animation", |p| &mut p.animation)}
+                    <legend class="sr-only">{language.label("Board appearance", "Hiển thị bàn cờ")}</legend>
+                    {self.choices(
+                        language.label("Theme", "Giao diện"),
+                        [
+                            ("System", language.label("System", "Hệ thống"), Theme::System),
+                            ("Light", language.label("Light", "Sáng"), Theme::Light),
+                            ("Dark", language.label("Dark", "Tối"), Theme::Dark),
+                        ],
+                        |p| &mut p.theme,
+                    )}
+                    {self.choices(
+                        language.label("Board palette", "Bảng màu bàn cờ"),
+                        [
+                            ("Sage", language.label("Sage", "Xanh xám"), BoardPalette::Sage),
+                            ("Clay", language.label("Clay", "Đất nung"), BoardPalette::Clay),
+                        ],
+                        |p| &mut p.palette,
+                    )}
+                    {self.choices(
+                        language.label("Piece set", "Bộ quân cờ"),
+                        [
+                            ("Classic", language.label("Classic", "Cổ điển"), PieceSet::Classic),
+                            ("Geometric", language.label("Geometric", "Hình học"), PieceSet::Geometric),
+                        ],
+                        |p| &mut p.pieces,
+                    )}
+                    {self.toggle(language.label("Coordinates", "Tọa độ"), |p| &mut p.coordinates)}
+                    {self.toggle(language.label("Last move and check", "Nước đi cuối và chiếu"), |p| &mut p.highlights)}
+                    {self.toggle(language.label("Legal targets", "Ô đi hợp lệ"), |p| &mut p.legal_targets)}
+                    {self.toggle(language.label("Move animation", "Chuyển động quân"), |p| &mut p.animation)}
                 </fieldset>
                 <details lang=language.code()>
                     <summary>{reset}</summary>
@@ -130,13 +159,13 @@ impl Settings {
                         {confirm}
                     </button>
                 </details>
-                <p>{display_language().label("ChessRust · Local games and training stay on this device. Keep backup files private.",
+                <p>{language.label("ChessRust · Local games and training stay on this device. Keep backup files private.",
                     "ChessRust · Ván cờ và bài tập ngoại tuyến được lưu trên thiết bị này. Hãy giữ kín tệp sao lưu.")}</p>
-                <p role="status">{move || if self.loading() { "Loading display preferences…" }
-                    else if self.writing.get() { "Saving display preferences…" } else { self.error.get() }}</p>
+                <p role="status">{move || if self.loading() { language.label("Loading display preferences…", "Đang tải tùy chọn hiển thị…") }
+                    else if self.writing.get() { language.label("Saving display preferences…", "Đang lưu tùy chọn hiển thị…") } else { self.error.get() }}</p>
                 {move || (!self.error.get().is_empty()).then(|| view! {
                     <button type="button" disabled=move || self.writing.get()
-                        on:click=move |_| self.save(self.preferences.get_untracked())>"Save current preferences"</button>
+                        on:click=move |_| self.save(self.preferences.get_untracked())>{language.label("Save current preferences", "Lưu tùy chọn hiện tại")}</button>
                 })}
             </details>
         }
@@ -145,19 +174,19 @@ impl Settings {
     fn choices<T: Copy + PartialEq + Send + Sync + 'static, const N: usize>(
         self,
         label: &'static str,
-        options: [(&'static str, T); N],
+        options: [(&'static str, &'static str, T); N],
         field: fn(&mut DisplayPreferences) -> &mut T,
     ) -> impl IntoView {
         view! {
             <label><span>{label}</span>
                 <select on:change=move |event| {
                     let selected = event_target_value(&event);
-                    if let Some((_, value)) = options.into_iter().find(|(name, _)| *name == selected) {
+                    if let Some((_, _, value)) = options.into_iter().find(|(key, _, _)| *key == selected) {
                         self.preferences.update(|p| *field(p) = value);
                     }
                 }>
-                    {options.into_iter().map(|(name, value)| view! {
-                        <option value=name selected=move || *field(&mut self.preferences.get()) == value>{name}</option>
+                    {options.into_iter().map(|(key, text, value)| view! {
+                        <option value=key selected=move || *field(&mut self.preferences.get()) == value>{text}</option>
                     }).collect_view()}
                 </select>
             </label>
@@ -197,6 +226,12 @@ pub(crate) fn display_language() -> DisplayLanguage {
     }
 }
 
+pub(crate) fn sync_html_lang() {
+    if let Some(root) = document().document_element() {
+        let _ = root.set_attribute("lang", display_language().code());
+    }
+}
+
 impl DisplayLanguage {
     pub(crate) fn code(self) -> &'static str {
         self.label("en", "vi")
@@ -206,6 +241,22 @@ impl DisplayLanguage {
         match self {
             Self::English => english,
             Self::Vietnamese => vietnamese,
+        }
+    }
+
+    pub(crate) fn color(self, color: chess_core::Color) -> &'static str {
+        match color {
+            chess_core::Color::White => self.label("White", "Trắng"),
+            chess_core::Color::Black => self.label("Black", "Đen"),
+        }
+    }
+
+    // Used by chess-ui workspace modules; task16_transitions includes settings.rs standalone.
+    #[allow(dead_code)]
+    pub(crate) fn variant(self, variant: chess_core::Variant) -> &'static str {
+        match variant {
+            chess_core::Variant::Standard => self.label("Standard", "Tiêu chuẩn"),
+            chess_core::Variant::Chess960 => "Chess960",
         }
     }
 }

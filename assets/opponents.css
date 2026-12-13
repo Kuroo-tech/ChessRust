@@ -163,7 +163,7 @@ h3 { font-size: 1.125rem; letter-spacing: -.015em; }
 h4 { font-size: 1rem; }
 nav, .button-row { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
 button, input, select, textarea, summary { font: inherit; color: inherit; }
-button, input:not([type="checkbox"]), select, summary, nav a, #simulated-replay a, #simulated-games a {
+button, input:not([type="checkbox"]), select, summary, main a, nav a {
   min-block-size: var(--touch);
 }
 button, select, textarea, input:not([type="checkbox"]) {
@@ -206,6 +206,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   outline-offset: 2px;
 }
 a { color: var(--accent); text-underline-offset: .18em; }
+main a {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25em;
+}
 nav a, #simulated-replay a, #simulated-games a {
   display: inline-flex;
   align-items: center;
@@ -260,7 +266,7 @@ summary { align-content: center; font-weight: 650; }
   font-size: var(--small);
 }
 .workspace {
-  --board-max: min(43rem, max(17rem, calc(100svh - 12rem)));
+  --board-max: min(41rem, max(16rem, calc(100svh - 15.5rem)));
   display: grid;
   justify-content: center;
   grid-template-columns: minmax(0, 1fr);
@@ -291,6 +297,7 @@ summary { align-content: center; font-weight: 650; }
   margin: 0;
   min-inline-size: 0;
 }
+.settings > details { margin-block: var(--s2); }
 .settings > [role="status"]:not(:empty) { margin-block-start: var(--s2); }
 .settings-fields label { display: grid; gap: var(--s1); }
 .settings-fields .setting-toggle {
@@ -338,6 +345,7 @@ summary { align-content: center; font-weight: 650; }
 .player-meta, .material, .clock-state { font-size: var(--small); color: var(--muted); }
 .material { display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--s2); min-block-size: 1.25em; }
 .captures { overflow-wrap: anywhere; }
+.captures:empty { display: none; }
 .material-score { font-weight: 700; }
 .clock-block { display: grid; grid-template-rows: min-content min-content; justify-items: end; text-align: end; gap: var(--s1); }
 .clock-state { min-block-size: 1.45em; }
@@ -519,18 +527,26 @@ summary { align-content: center; font-weight: 650; }
   inset-inline: var(--s2);
   max-block-size: 100%;
   overflow: auto;
+  display: grid;
+  justify-items: start;
+  gap: var(--s2);
   box-shadow: var(--elevation);
 }
-.local-quick-sheet > * + * { margin-block-start: var(--s2); }
+.local-quick-sheet img { border-radius: 50%; }
 .local-moves { max-block-size: 14rem; overflow: auto; }
 .local-moves .moves { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); }
 .local-moves button[aria-pressed="true"] { outline: 2px solid currentColor; }
 #practice-game .board-column { position: relative; }
 #practice-game .zen-exit { display: none; }
 #practice-game.zen .side-panel { display: none; }
-#practice-game.zen .workspace { display: flex; justify-content: center; }
-#practice-game.zen .zen-exit { display: block; position: absolute; inset-block-start: -3rem; inset-inline-end: 0; }
 #practice-game.zen { padding-block-start: 3.25rem; }
+#practice-game.zen .workspace {
+  --board-max: min(41rem, max(16rem, calc(100svh - 20rem)));
+  display: grid;
+  grid-template-columns: minmax(0, var(--board-max));
+  justify-content: center;
+}
+#practice-game.zen .zen-exit { display: block; position: absolute; inset-block-start: -3rem; inset-inline-end: 0; }
 #opponents:has(#practice-game.zen) > :not(#practice-game),
 main:has(#practice-game.zen) > :not(#opponents),
 .app:has(#practice-game.zen) > .app-header { display: none; }

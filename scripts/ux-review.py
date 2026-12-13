@@ -23,8 +23,15 @@ with sync_playwright() as runner, ui.serve(Path(sys.argv[1]).resolve()) as origi
     ui.navigate(page, "library", "#library")
     library = page.locator("#library")
     library.locator("#library-transfer summary").click()
-    ui.import_pgn(library, "cycle.pgn", ui.STANDARD, True)
-    review = ui.open_review(page, library, r"Standard.*20 plies")
+    library.get_by_label("Xem trước nhập PGN").set_input_files(
+        {"name": "cycle.pgn", "mimeType": "application/x-chess-pgn", "buffer": ui.STANDARD}
+    )
+    expect(library.locator("#library-transfer-status")).to_contain_text("Bản xem trước sẵn sàng")
+    library.get_by_role("button", name="Xác nhận nhập").click()
+    expect(library.locator("#library-transfer-status")).to_have_text("Đã ghi dữ liệu nhập")
+    library.get_by_role("link", name=ui.re.compile(r"Tiêu chuẩn.*20 nước")).click()
+    review = page.locator("#local-review")
+    expect(review.locator("#review-status")).to_have_text("Sẵn sàng phân tích")
     status = review.locator("#review-status")
 
     def press(name):
@@ -34,22 +41,22 @@ with sync_playwright() as runner, ui.serve(Path(sys.argv[1]).resolve()) as origi
         review.get_by_role("button", name=button, exact=True).evaluate("b => b.click()")
         page.wait_for_function("""() => {
             const b = [...document.querySelectorAll('#local-review button')]
-                .find(b => b.textContent === 'Cancel review');
+                .find(b => b.textContent === 'Hủy phân tích');
             if (b.disabled) return false;
             b.click(); return true;
         }""")
-        expect(status).to_have_text("Partial review saved", timeout=15000)
+        expect(status).to_have_text("Đã lưu phân tích một phần", timeout=15000)
         return int(review.locator("#review-coverage").inner_text().split()[0])
 
     for index in range(20):
-        first = cancel("Start fresh review" if index else "Run review")
+        first = cancel("Phân tích lại từ đầu" if index else "Chạy phân tích")
         start = perf_counter()
-        resumed = cancel("Resume review")
+        resumed = cancel("Tiếp tục phân tích")
         assert first < resumed < 20
         print(index+1, first, resumed, round((perf_counter()-start)*1000, 1), "ms to saved partial")
-    press("Resume review")
-    expect(status).to_have_text("Review complete", timeout=30000)
-    press("Next ply")
+    press("Tiếp tục phân tích")
+    expect(status).to_have_text("Phân tích hoàn tất", timeout=30000)
+    press("Nước sau")
     expect(review.locator(".move-note")).to_contain_text("Mức giảm")
     def snapshot():
         rows = page.evaluate("""async () => {
@@ -71,33 +78,33 @@ with sync_playwright() as runner, ui.serve(Path(sys.argv[1]).resolve()) as origi
 
     original = snapshot()
     progress = review.locator("#pv-position")
-    press("Play line")
+    press("Chạy biến")
     expect(progress).to_contain_text("PV 1 /")
-    if review.get_by_role("button", name="Pause line").is_enabled():
-        press("Pause line")
+    if review.get_by_role("button", name="Tạm dừng").is_enabled():
+        press("Tạm dừng")
         page.wait_for_timeout(1100)
         expect(progress).to_contain_text("PV 1 /")
-    press("Stop line")
+    press("Dừng")
     expect(progress).to_contain_text("PV 0 /")
-    press("Play line")
-    press("Next ply")
+    press("Chạy biến")
+    press("Nước sau")
     page.wait_for_timeout(1050)
     expect(progress).to_contain_text("PV 0 /")
-    expect(review.locator("#review-evidence h4")).to_contain_text("Black")
+    expect(review.locator("#review-evidence h4")).to_contain_text("Đen")
     expect(review.locator(".review-graph .current")).to_have_count(1)
     review.locator("#review-evidence summary").click()
     review.locator("#review-evidence").screenshot(path=out/"vi.png")
     review.locator(".review-graph circle").first.click()
-    expect(review.locator("#review-evidence h4")).to_contain_text("White")
-    expect(review.get_by_label("Archived move")).to_have_value("1")
+    expect(review.locator("#review-evidence h4")).to_contain_text("Trắng")
+    expect(review.get_by_label("Nước đã lưu")).to_have_value("1")
     assert original == snapshot()
-    press("Play line")
+    press("Chạy biến")
     profile = review.locator("#review-profile")
     profile.select_option("deep")
-    expect(status).to_have_text("Ready to review")
+    expect(status).to_have_text("Sẵn sàng phân tích")
     expect(progress).to_have_count(0)
     profile.select_option("quick")
-    expect(status).to_have_text("Review complete")
+    expect(status).to_have_text("Phân tích hoàn tất")
     page.wait_for_timeout(1050)
     expect(progress).to_contain_text("PV 0 /")
     assert not errors and not requests, (errors, requests)

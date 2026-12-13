@@ -14,9 +14,10 @@ use crate::{
 pub fn mount() {
     mount_to_body(|| {
         let settings = Settings::mount();
+        let lang = crate::settings::display_language();
         let storage = RwSignal::new("opening");
         let worker_state = RwSignal::new("starting");
-        let status = RwSignal::new("Idle".to_owned());
+        let status = RwSignal::new(lang.label("Idle", "Chờ").to_owned());
         let result = RwSignal::new(String::new());
         let elapsed = RwSignal::new(0.0);
         let clock = web_sys::window().and_then(|window| window.performance());
@@ -37,38 +38,48 @@ pub fn mount() {
                 }
                 Notice::Started(priority, progress) => {
                     status.set(format!(
-                        "{} · Depth {} · {} nodes",
-                        label(priority),
+                        "{} · {} {} · {} {}",
+                        label(priority, lang),
+                        lang.label("Depth", "Độ sâu"),
                         progress.completed_depth,
-                        progress.nodes
+                        progress.nodes,
+                        lang.label("nodes", "nút"),
                     ));
                 }
                 Notice::Finished(priority, search) => {
                     if arena_active.get_untracked() {
                         return;
                     }
-                    status.set(format!("{} complete", label(priority)));
-                    result.set(
-                        search
-                            .best_move
-                            .unwrap_or_else(|| "Terminal position".into()),
-                    );
+                    status.set(format!(
+                        "{} {}",
+                        label(priority, lang),
+                        lang.label("complete", "hoàn tất"),
+                    ));
+                    result.set(search.best_move.unwrap_or_else(|| {
+                        lang.label("Terminal position", "Thế cờ kết thúc").into()
+                    }));
                 }
                 Notice::Practice(id, decision) if id != "local-position" => {
                     opponent_decision.set(Some((id, decision)));
                 }
                 Notice::Practice(_, decision) => {
-                    status.set("Practice decision".into());
+                    status.set(lang.label("Practice decision", "Nước đi luyện tập").into());
                     result.set(match decision.action {
                         worker::BotAction::Play { r#move } => r#move,
-                        worker::BotAction::ClaimDraw { .. } => "Claim draw".into(),
-                        worker::BotAction::AcceptDraw {} => "Accept draw".into(),
-                        worker::BotAction::Resign {} => "Resign".into(),
-                        worker::BotAction::Terminal {} => "Terminal position".into(),
+                        worker::BotAction::ClaimDraw { .. } => {
+                            lang.label("Claim draw", "Đòi hòa").into()
+                        }
+                        worker::BotAction::AcceptDraw {} => {
+                            lang.label("Accept draw", "Chấp nhận hòa").into()
+                        }
+                        worker::BotAction::Resign {} => lang.label("Resign", "Đầu hàng").into(),
+                        worker::BotAction::Terminal {} => {
+                            lang.label("Terminal position", "Thế cờ kết thúc").into()
+                        }
                     });
                 }
                 Notice::Cancelled => {
-                    status.set("Cancelled".into());
+                    status.set(lang.label("Cancelled", "Đã hủy").into());
                     result.set(String::new());
                 }
                 Notice::Failed(reason) => {
@@ -96,7 +107,7 @@ pub fn mount() {
                 let Ok(root) =
                     Position::from_variant_fen(variant.get_untracked(), &fen.get_untracked())
                 else {
-                    status.set("Invalid position".into());
+                    status.set(lang.label("Invalid position", "Thế cờ không hợp lệ").into());
                     return;
                 };
                 let request = worker::Search {
@@ -125,7 +136,7 @@ pub fn mount() {
                     },
                 };
                 result.set(String::new());
-                status.set("Queued".into());
+                status.set(lang.label("Queued", "Đang xếp hàng").into());
                 let bot = practice.then_some(worker::BotOptions {
                     policy_version: worker::BOT_POLICY_VERSION,
                     target: Rating::INITIAL,
@@ -226,19 +237,19 @@ pub fn mount() {
                 {crate::opponents::view(arena_worker, arena_active, opponent_decision, worker_failure)}
                 {crate::library::routes(arena_active, Signal::derive(move || (variant.get(), fen.get())))}
                 <section id="analysis" aria-labelledby="analysis-title">
-                <h2 id="analysis-title">"Position analysis"</h2>
+                <h2 id="analysis-title">{lang.label("Position analysis", "Phân tích thế cờ")}</h2>
                 <div class="workspace">
                 <div class="board-column">
                     {board::interactive_board(frame, facing, controls)}
-                    <p role="status">{move || frame.with(|f| f.is_none().then_some("Enter a valid FEN for this variant."))}</p>
+                    <p role="status">{move || frame.with(|f| f.is_none().then_some(lang.label("Enter a valid FEN for this variant.", "Nhập FEN hợp lệ cho biến thể này.")))}</p>
                 </div>
                 <div class="side-panel panel analysis-controls">
                 <dl class="system-status">
-                    <dt>"Local storage"</dt><dd id="storage">{storage}</dd>
-                    <dt>"Engine worker"</dt><dd id="worker">{worker_state}</dd>
+                    <dt>{lang.label("Local storage", "Lưu trữ cục bộ")}</dt><dd id="storage">{storage}</dd>
+                    <dt>{lang.label("Engine worker", "Luồng máy cờ")}</dt><dd id="worker">{worker_state}</dd>
                 </dl>
                 {board::flip_button(settings)}
-                <label for="variant">"Variant"</label>
+                <label for="variant">{lang.label("Variant", "Biến thể")}</label>
                 <select id="variant" on:change=move |event| {
                     variant.set(if event_target_value(&event) == "chess960" {
                         Variant::Chess960
@@ -248,21 +259,21 @@ pub fn mount() {
                     reset();
                     invalidate();
                 }>
-                    <option value="standard">"Standard"</option>
+                    <option value="standard">{lang.label("Standard", "Tiêu chuẩn")}</option>
                     <option value="chess960">"Chess960"</option>
                 </select>
-                <label for="position">"Position (FEN)"</label>
+                <label for="position">{lang.label("Position (FEN)", "Thế cờ (FEN)")}</label>
                 <input id="position" maxlength="256" prop:value=move || fen.get() on:input=move |event| {
                     fen.set(event_target_value(&event));
                     reset();
                     invalidate();
                 }/>
                 <div class="button-row">
-                    <a href="#study/position">"Study this position"</a>
-                    <button id="play" on:click=move |_| start(Priority::Play, false)>"Play search"</button>
-                    <button id="review" on:click=move |_| review(Priority::Review, false)>"Review search"</button>
-                    <button id="practice" on:click=move |_| practice(Priority::Play, true)>"AI practice move"</button>
-                    <button id="stop" on:click=move |_| invalidate()>"Stop"</button>
+                    <a href="#study/position">{lang.label("Study this position", "Học thế cờ này")}</a>
+                    <button id="play" on:click=move |_| start(Priority::Play, false)>{lang.label("Play search", "Tìm nước đi")}</button>
+                    <button id="review" on:click=move |_| review(Priority::Review, false)>{lang.label("Review search", "Phân tích sâu")}</button>
+                    <button id="practice" on:click=move |_| practice(Priority::Play, true)>{lang.label("AI practice move", "Nước tập AI")}</button>
+                    <button id="stop" on:click=move |_| invalidate()>{lang.label("Stop", "Dừng")}</button>
                 </div>
                 <p id="search-status" aria-live="polite">{status}</p>
                 <output id="search-result">{result}</output>
@@ -279,10 +290,10 @@ pub fn mount() {
     });
 }
 
-fn label(priority: Priority) -> &'static str {
+fn label(priority: Priority, lang: crate::settings::DisplayLanguage) -> &'static str {
     match priority {
-        Priority::Play => "Play",
-        Priority::Review => "Review",
+        Priority::Play => lang.label("Play", "Đấu"),
+        Priority::Review => lang.label("Review", "Xem lại"),
     }
 }
 

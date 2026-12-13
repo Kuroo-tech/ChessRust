@@ -37,6 +37,7 @@ impl Study {
     }
 
     fn load(self) {
+        let lang = crate::settings::display_language();
         self.pending.set(true);
         spawn_local(async move {
             let saved = chess_store::web::load_study_tree(&self.id()).await;
@@ -61,9 +62,11 @@ impl Study {
                 self.node.set(tree.cursor());
                 self.revision.set_value(revision);
                 self.tree.set(Some(tree));
-                self.status.set("Study ready");
+                self.status
+                    .set(lang.label("Study ready", "Bài học đã sẵn sàng"));
             } else {
-                self.status.set("Study could not be opened");
+                self.status
+                    .set(lang.label("Study could not be opened", "Không thể mở bài học"));
             }
         });
     }
@@ -80,8 +83,10 @@ impl Study {
             .and_then(|()| edit(&mut tree))
             .is_err()
         {
-            self.status
-                .set("This change could not be applied. The archived mainline is protected.");
+            self.status.set(crate::settings::display_language().label(
+                "This change could not be applied. The archived mainline is protected.",
+                "Không thể áp dụng thay đổi này. Nhánh chính đã lưu được bảo vệ.",
+            ));
             return;
         }
         self.commit(tree, true);
@@ -91,6 +96,7 @@ impl Study {
         if self.pending.get_untracked() {
             return;
         }
+        let lang = crate::settings::display_language();
         let id = self.id();
         let game = self.game.with_value(|game| game.dto().clone());
         let expected = self.revision.get_value();
@@ -101,7 +107,8 @@ impl Study {
             data: Data::AnalysisTree(tree.to_dto()),
         };
         self.pending.set(true);
-        self.status.set("Saving study");
+        self.status
+            .set(lang.label("Saving study", "Đang lưu bài học"));
         spawn_local(async move {
             let result = chess_store::web::save_study_tree(&game, record, expected).await;
             if self.tree.is_disposed() {
@@ -117,10 +124,12 @@ impl Study {
                 self.revision.set_value(Some(revision));
                 self.node.set(tree.cursor());
                 self.tree.set(Some(tree));
-                self.status.set("Study saved");
+                self.status.set(lang.label("Study saved", "Đã lưu bài học"));
             } else {
-                self.status
-                    .set("Study save failed. Reload before retrying.");
+                self.status.set(lang.label(
+                    "Study save failed. Reload before retrying.",
+                    "Lưu bài học thất bại. Hãy tải lại trước khi thử tiếp.",
+                ));
             }
         });
     }
@@ -172,6 +181,7 @@ fn editor(
     variation: PrincipalVariation,
     named_tree: Option<StoredValue<String>>,
 ) -> impl IntoView {
+    let lang = crate::settings::display_language();
     let study = Study {
         game,
         named_tree,
@@ -179,7 +189,7 @@ fn editor(
         revision: StoredValue::new(None),
         undo: StoredValue::new(None),
         pending: RwSignal::new(false),
-        status: RwSignal::new("Opening study"),
+        status: RwSignal::new(lang.label("Opening study", "Đang mở bài học")),
         node: RwSignal::new(NodeId(0)),
     };
     study.load();
@@ -379,20 +389,20 @@ fn editor(
                 Controls { access, interaction, play, premove: false, save: Some(save), suggestions: Some(suggestions) })}
             <div class="actions">
                 {board::flip_button(settings)}
-                <button on:click=move |_| review_ply(0)>"Start"</button>
+                <button on:click=move |_| review_ply(0)>{lang.label("Start", "Đầu ván")}</button>
                 <button on:click=move |_| review_ply(ply.get_untracked().saturating_sub(1))
-                    disabled=move || ply.get() == 0>"Previous ply"</button>
+                    disabled=move || ply.get() == 0>{lang.label("Previous ply", "Nước trước")}</button>
                 <button on:click=move |_| review_ply(ply.get_untracked() + 1)
-                    disabled=move || { ply.get() + 1 >= line.with(Vec::len) }>"Next ply"</button>
+                    disabled=move || { ply.get() + 1 >= line.with(Vec::len) }>{lang.label("Next ply", "Nước sau")}</button>
                 <button disabled=move || line.with(Vec::is_empty)
-                    on:click=move |_| review_ply(line.with_untracked(Vec::len).saturating_sub(1))>"Final ply"</button>
-                <button disabled=move || !reviewing.get() on:click=edit_branch>"Explore from this position"</button>
+                    on:click=move |_| review_ply(line.with_untracked(Vec::len).saturating_sub(1))>{lang.label("Final ply", "Nước cuối")}</button>
+                <button disabled=move || !reviewing.get() on:click=edit_branch>{lang.label("Explore from this position", "Thử biến từ thế cờ này")}</button>
             </div>
-            <label>"Archived move "<select prop:value=move || ply.get().to_string()
+            <label>{lang.label("Archived move ", "Nước đã lưu ")}<select prop:value=move || ply.get().to_string()
                 on:change=move |event| {
                     if let Ok(index) = event_target_value(&event).parse() { review_ply(index); }
                 }>
-                <option value="0">"Start"</option>
+                <option value="0">{lang.label("Start", "Đầu ván")}</option>
                 {move || study.tree.with(|tree| tree.as_ref().map(|tree| {
                     line.get().into_iter().enumerate().skip(1).filter_map(|(index, id)| {
                         let san = tree.node(id).ok()?.dto().san.as_ref()?;
@@ -403,22 +413,22 @@ fn editor(
             {move || reviewing.get().then(|| variation.get()).flatten().map(|moves| {
                 let len = moves.len();
                 view! {
-                    <div class="actions" aria-label="Best line replay">
+                    <div class="actions" aria-label=lang.label("Best line replay", "Phát lại phương án tốt nhất")>
                         <span id="pv-position">{move || format!("PV {} / {len}", preview_step.get())}</span>
                         <button disabled=move || len == 0 || playing.get() on:click=move |_| {
                             if preview_step.get_untracked() >= len { preview_step.set(0); }
                             playing.set(true);
-                        }>"Play line"</button>
-                        <button disabled=move || !playing.get() on:click=move |_| playing.set(false)>"Pause line"</button>
-                        <button on:click=move |_| { playing.set(false); preview_step.set(0); }>"Stop line"</button>
+                        }>{lang.label("Play line", "Chạy biến")}</button>
+                        <button disabled=move || !playing.get() on:click=move |_| playing.set(false)>{lang.label("Pause line", "Tạm dừng")}</button>
+                        <button on:click=move |_| { playing.set(false); preview_step.set(0); }>{lang.label("Stop line", "Dừng")}</button>
                         <button disabled=move || preview_step.get() == 0 on:click=move |_| {
                             playing.set(false);
                             preview_step.update(|step| *step = step.saturating_sub(1));
-                        }>"Previous PV move"</button>
+                        }>{lang.label("Previous PV move", "Nước PV trước")}</button>
                         <button disabled=move || preview_step.get() == len on:click=move |_| {
                             playing.set(false);
                             preview_step.update(|step| *step = (*step + 1).min(len));
-                        }>"Next PV move"</button>
+                        }>{lang.label("Next PV move", "Nước PV sau")}</button>
                         <button disabled=study.pending on:click=move |_| {
                             let Some(start) = line.with_untracked(|line| line.get(ply.get_untracked().saturating_sub(1)).copied())
                             else { return };
@@ -427,14 +437,14 @@ fn editor(
                                 for &mv in &moves { tree.add_move(mv)?; }
                                 Ok(())
                             });
-                        }>"Save best line as variation"</button>
+                        }>{lang.label("Save best line as variation", "Lưu phương án tốt nhất làm biến")}</button>
                     </div>
                 }
             })}
-            <h4 node_ref=tree_heading tabindex="-1">"Variation tree"</h4>
+            <h4 node_ref=tree_heading tabindex="-1">{lang.label("Variation tree", "Cây biến")}</h4>
             <p class="tree-mode">{move || if reviewing.get() {
-                "Review position · Explore to edit a copy"
-            } else { "Analysis copy · Original game unchanged" }}</p>
+                lang.label("Review position · Explore to edit a copy", "Thế cờ phân tích · Nhấn Thử biến để chỉnh sửa bản sao")
+            } else { lang.label("Analysis copy · Original game unchanged", "Bản sao phân tích · Ván gốc giữ nguyên") }}</p>
             <p role="status" id="study-status">{study.status}</p>
             {move || study.tree.with(|tree| {
                 let tree = tree.as_ref()?;
@@ -459,58 +469,60 @@ fn editor(
                 }).collect_view();
                 let variation = !line.with(|line| line.contains(&id));
                 Some(view! {
-                    <div class="study-path actions" role="group" aria-label="Recent positions">
-                        <button disabled=parent.is_none() on:click=move |_| jump(NodeId(0))>"Root"</button>
+                    <div class="study-path actions" role="group" aria-label=lang.label("Recent positions", "Các thế cờ gần đây")>
+                        <button disabled=parent.is_none() on:click=move |_| jump(NodeId(0))>{lang.label("Root", "Gốc")}</button>
                         {path}
                     </div>
-                    <p id="study-node" aria-live="polite">{node.dto().san.clone().unwrap_or("Root position".into())}</p>
+                    <p id="study-node" aria-live="polite">{node.dto().san.clone().unwrap_or_else(|| lang.label("Root position", "Thế cờ gốc").into())}</p>
                     <button disabled=parent.is_none() on:click=move |_| { if let Some(parent) = parent { jump(parent); } }>
-                        "Parent position"
+                        {lang.label("Parent position", "Thế cờ cha")}
                     </button>
                     <details open class="continuations">
-                        <summary>{format!("Continuations ({count})")}</summary>
+                        <summary>{format!("{} ({count})", lang.label("Continuations", "Nước tiếp theo"))}</summary>
                         <ul class="study-children">{children}</ul>
                     </details>
                     <div class="actions">
-                        <button disabled=move || !variation || reviewing.get() || study.pending.get() on:click=move |_| study.edit(|tree| tree.promote_branch(id))>"Promote branch"</button>
-                        <button disabled=move || !variation || reviewing.get() || study.pending.get() on:click=move |_| delete.set(true)>"Delete branch"</button>
+                        <button disabled=move || !variation || reviewing.get() || study.pending.get() on:click=move |_| study.edit(|tree| tree.promote_branch(id))>{lang.label("Promote branch", "Đẩy nhánh lên")}</button>
+                        <button disabled=move || !variation || reviewing.get() || study.pending.get() on:click=move |_| delete.set(true)>{lang.label("Delete branch", "Xóa nhánh")}</button>
                         {move || delete.get().then(|| view! {
-                            <button on:click=move |_| study.edit(|tree| tree.delete_branch(id, true))>"Confirm delete branch"</button>
-                            <button on:click=move |_| delete.set(false)>"Keep branch"</button>
+                            <button on:click=move |_| study.edit(|tree| tree.delete_branch(id, true))>{lang.label("Confirm delete branch", "Xác nhận xóa nhánh")}</button>
+                            <button on:click=move |_| delete.set(false)>{lang.label("Keep branch", "Giữ nhánh")}</button>
                         })}
                     </div>
                 })
             })}
-            <label for="study-comment">"Node comment"</label>
+            <label for="study-comment">{lang.label("Node comment", "Ghi chú nước đi")}</label>
             <textarea id="study-comment" rows="2" maxlength="262144" prop:value=comment
                 disabled=move || reviewing.get() || study.pending.get()
                 on:input=move |event| comment.set(event_target_value(&event))></textarea>
-            <button disabled=move || reviewing.get() || study.pending.get() on:click=move |_| {
-                study.edit(|tree| {
-                    let node = tree.cursor();
-                    let mut notes = tree.node(node)?.dto().notes.clone();
-                    let text = comment.get_untracked();
-                    let existing = notes.after.iter().position(|note| !study_marks::is_mark(note)
-                        && matches!(note, NodeNote::Comment(_)));
-                    match (existing, text.is_empty()) {
-                        (Some(index), true) => { notes.after.remove(index); }
-                        (Some(index), false) => notes.after[index] = NodeNote::Comment(text),
-                        (None, false) => notes.after.push(NodeNote::Comment(text)),
-                        (None, true) => {}
+            <div class="actions">
+                <button disabled=move || reviewing.get() || study.pending.get() on:click=move |_| {
+                    study.edit(|tree| {
+                        let node = tree.cursor();
+                        let mut notes = tree.node(node)?.dto().notes.clone();
+                        let text = comment.get_untracked();
+                        let existing = notes.after.iter().position(|note| !study_marks::is_mark(note)
+                            && matches!(note, NodeNote::Comment(_)));
+                        match (existing, text.is_empty()) {
+                            (Some(index), true) => { notes.after.remove(index); }
+                            (Some(index), false) => notes.after[index] = NodeNote::Comment(text),
+                            (None, false) => notes.after.push(NodeNote::Comment(text)),
+                            (None, true) => {}
+                        }
+                        tree.set_notes(node, notes)
+                    });
+                }>{lang.label("Save comment", "Lưu ghi chú")}</button>
+                <button disabled=move || study.pending.get() || study.undo.with_value(Option::is_none) on:click=move |_| {
+                    if let Some(tree) = study.undo.get_value() { study.commit(tree, false); }
+                }>{lang.label("Undo study edit", "Hoàn tác sửa bài học")}</button>
+                <button disabled=move || study.pending.get() on:click=move |_| study.load()>{lang.label("Reload study", "Tải lại bài học")}</button>
+                <button on:click=move |_| {
+                    let pgn = study.tree.with_untracked(|tree| game.with_value(|game| tree.as_ref()?.export_annotated_pgn(game).ok()));
+                    if let Some(pgn) = pgn && crate::library::download("study.pgn", &pgn).is_err() {
+                        study.status.set(lang.label("Could not export study", "Không thể xuất bài học"));
                     }
-                    tree.set_notes(node, notes)
-                });
-            }>"Save comment"</button>
-            <button disabled=move || study.pending.get() || study.undo.with_value(Option::is_none) on:click=move |_| {
-                if let Some(tree) = study.undo.get_value() { study.commit(tree, false); }
-            }>"Undo study edit"</button>
-            <button disabled=move || study.pending.get() on:click=move |_| study.load()>"Reload study"</button>
-            <button on:click=move |_| {
-                let pgn = study.tree.with_untracked(|tree| game.with_value(|game| tree.as_ref()?.export_annotated_pgn(game).ok()));
-                if let Some(pgn) = pgn && crate::library::download("study.pgn", &pgn).is_err() {
-                    study.status.set("Could not export study");
-                }
-            }>"Export annotated PGN"</button>
+                }>{lang.label("Export annotated PGN", "Xuất PGN có chú thích")}</button>
+            </div>
         </div>
     }
 }
@@ -520,6 +532,7 @@ pub(crate) fn preview(
     ply: usize,
     moves: Vec<Move>,
 ) -> impl IntoView {
+    let lang = crate::settings::display_language();
     let san = game.with_value(|game| {
         let mut position = game.initial_position().clone();
         for entry in game.dto().moves.iter().take(ply.saturating_sub(1)) {
@@ -532,5 +545,5 @@ pub(crate) fn preview(
         }
         Some(line.join(" "))
     });
-    view! { <p>{san.map(|line| format!("Best line · {line}"))}</p> }
+    view! { <p>{san.map(|line| format!("{} · {line}", lang.label("Best line", "Phương án tốt nhất")))}</p> }
 }

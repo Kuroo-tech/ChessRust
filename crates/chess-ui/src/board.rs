@@ -17,14 +17,14 @@ pub(crate) struct Frame {
     pub inspect_targets: bool,
 }
 
-fn name(piece: Piece) -> &'static str {
+fn name(piece: Piece, lang: crate::settings::DisplayLanguage) -> &'static str {
     match piece {
-        Piece::King => "King",
-        Piece::Queen => "Queen",
-        Piece::Rook => "Rook",
-        Piece::Bishop => "Bishop",
-        Piece::Knight => "Knight",
-        Piece::Pawn => "Pawn",
+        Piece::King => lang.label("King", "Vua"),
+        Piece::Queen => lang.label("Queen", "Hậu"),
+        Piece::Rook => lang.label("Rook", "Xe"),
+        Piece::Bishop => lang.label("Bishop", "Tượng"),
+        Piece::Knight => lang.label("Knight", "Mã"),
+        Piece::Pawn => lang.label("Pawn", "Tốt"),
     }
 }
 
@@ -91,10 +91,11 @@ pub(crate) fn facing(base: Color, settings: Settings) -> Signal<Color> {
 }
 
 pub(crate) fn flip_button(settings: Settings) -> impl IntoView {
+    let lang = crate::settings::display_language();
     view! {
         <button type="button" class="flip-board" disabled=move || settings.loading() aria-pressed=move || settings.flipped().to_string()
             on:click=move |_| settings.flip()>
-            <span aria-hidden="true">"⇅"</span>" Flip board"
+            <span aria-hidden="true">"⇅"</span>{lang.label(" Flip board", " Lật bàn cờ")}
         </button>
     }
 }
@@ -291,7 +292,7 @@ pub(crate) fn interactive_board(
         open
     });
     view! {
-        <div class="board" role="grid" aria-label="Chessboard" node_ref=grid
+        <div class="board" role="grid" aria-label=language.label("Chessboard", "Bàn cờ") node_ref=grid
             class:draw-active=move || state.with(BoardInteraction::tool) != DrawTool::Move
             class:motion-off=move || !settings.motion() || stopped.get() == change.get()
             on:pointerdown=move |event| {
@@ -412,10 +413,18 @@ pub(crate) fn interactive_board(
                                 <button type="button" data-slot=slot data-square=move || square().to_string()
                                     tabindex=move || if focus.get() == square() { 0 } else { -1 }
                                     aria-label=move || {
-                                        let description = occupied.get().map_or("empty".into(), |(color, piece)| format!("{color:?} {}", name(piece)));
-                                        let last = if last() { ", last move" } else { "" };
-                                        let check = if check() { ", in check" } else { "" };
-                                        let target = match target() { Some((_, true)) => ", castle target", Some((true, false)) => ", legal capture", Some((false, false)) => ", legal target", None => "" };
+                                        let description = occupied.get().map_or_else(
+                                            || language.label("empty", "trống").to_owned(),
+                                            |(color, piece)| format!("{} {}", language.color(color), name(piece, language)),
+                                        );
+                                        let last = if last() { language.label(", last move", ", nước vừa đi") } else { "" };
+                                        let check = if check() { language.label(", in check", ", đang chiếu") } else { "" };
+                                        let target = match target() {
+                                            Some((_, true)) => language.label(", castle target", ", ô nhập thành"),
+                                            Some((true, false)) => language.label(", legal capture", ", ăn quân hợp lệ"),
+                                            Some((false, false)) => language.label(", legal target", ", ô đi hợp lệ"),
+                                            None => "",
+                                        };
                                         format!("{}: {description}{last}{check}{target}", square())
                                     }
                                     on:focus=move |_| focus.set(at(slot, facing.get_untracked()))
@@ -500,19 +509,19 @@ pub(crate) fn interactive_board(
                 restore_focus();
             };
             view! {
-                <dialog node_ref=dialog class="promotion-choices" aria-label=format!("Promote on {target}")
+                <dialog node_ref=dialog class="promotion-choices" aria-label=format!("{} {target}", language.label("Promote on", "Phong cấp tại"))
                     on:keydown=move |event| { if event.key() == "Escape" { event.prevent_default(); event.stop_propagation(); dismiss(); } } on:cancel=move |event: web_sys::Event| { event.prevent_default(); dismiss(); }>
                     <strong>{format!("{} {target}", language.label("Promote on", "Phong cấp tại"))}</strong>
-                    <button autofocus on:click=move |_| pick(Promotion::Queen)>"Queen"</button>
-                    <button on:click=move |_| pick(Promotion::Rook)>"Rook"</button>
-                    <button on:click=move |_| pick(Promotion::Bishop)>"Bishop"</button>
-                    <button on:click=move |_| pick(Promotion::Knight)>"Knight"</button>
-                    <button on:click=move |_| dismiss()>"Cancel promotion"</button>
+                    <button autofocus on:click=move |_| pick(Promotion::Queen)>{language.label("Queen", "Hậu")}</button>
+                    <button on:click=move |_| pick(Promotion::Rook)>{language.label("Rook", "Xe")}</button>
+                    <button on:click=move |_| pick(Promotion::Bishop)>{language.label("Bishop", "Tượng")}</button>
+                    <button on:click=move |_| pick(Promotion::Knight)>{language.label("Knight", "Mã")}</button>
+                    <button on:click=move |_| dismiss()>{language.label("Cancel promotion", "Hủy phong cấp")}</button>
                 </dialog>
             }
         })}
         <div class="board-tools">
-            <label>"Board tool"
+            <label>{language.label("Board tool", "Công cụ bàn cờ")}
                 <select on:change=move |event| {
                     end_gesture();
                     let tool = match event_target_value(&event).as_str() {
@@ -520,37 +529,45 @@ pub(crate) fn interactive_board(
                     };
                     state.update(|input| input.set_tool(tool));
                 }>
-                    <option value="move">"Move"</option>
-                    <option value="arrow">"Draw arrow"</option>
-                    <option value="square">"Mark square"</option>
+                    <option value="move">{language.label("Move", "Đi quân")}</option>
+                    <option value="arrow">{language.label("Draw arrow", "Vẽ mũi tên")}</option>
+                    <option value="square">{language.label("Mark square", "Đánh dấu ô")}</option>
                 </select>
             </label>
-            <label>"Mark color"
+            <label>{language.label("Mark color", "Màu đánh dấu")}
                 <select on:change=move |event| {
                     let name = event_target_value(&event);
                     if let Some(ink) = Ink::ALL.into_iter().find(|ink| ink.label() == name) {
                         state.update(|input| input.set_ink(ink));
                     }
                 }>
-                    {Ink::ALL.into_iter().map(|ink| view! { <option>{ink.label()}</option> }).collect_view()}
+                    {Ink::ALL.into_iter().map(|ink| {
+                        let label = match ink {
+                            Ink::Green => language.label("Green", "Xanh lá"),
+                            Ink::Gold => language.label("Gold", "Vàng"),
+                            Ink::Blue => language.label("Blue", "Xanh lam"),
+                            Ink::Red => language.label("Red", "Đỏ"),
+                        };
+                        view! { <option value=ink.label()>{label}</option> }
+                    }).collect_view()}
                 </select>
             </label>
             <button type="button" disabled=move || state.with(|input| input.marks().is_empty())
-                on:click=move |_| state.update(BoardInteraction::clear_marks)>"Clear marks"</button>
+                on:click=move |_| state.update(BoardInteraction::clear_marks)>{language.label("Clear marks", "Xóa dấu")}</button>
             <label><input type="checkbox" on:change=move |event| {
                 state.update(|input| input.set_retain_marks(event_target_checked(&event)));
-            }/>"Keep marks after a move"</label>
+            }/>{language.label("Keep marks after a move", "Giữ dấu sau nước đi")}</label>
             {controls.save.map(|save| view! {
                 <button type="button" on:click=move |_| save.run(state.with_untracked(|input| input.marks().to_vec()))>
-                    "Save study annotations"
+                    {language.label("Save study annotations", "Lưu chú thích học")}
                 </button>
             })}
             {controls.premove.then(|| view! {
                 <label><input type="checkbox" on:change=move |event| {
                     state.update(|input| input.set_premove_enabled(event_target_checked(&event)));
-                }/>"Enable premove"</label>
+                }/>{language.label("Enable premove", "Bật đi trước")}</label>
                 <button type="button" disabled=move || state.with(|input| input.queued_squares().is_none())
-                    on:click=move |_| state.update(BoardInteraction::cancel_premove)>"Cancel premove"</button>
+                    on:click=move |_| state.update(BoardInteraction::cancel_premove)>{language.label("Cancel premove", "Hủy đi trước")}</button>
             })}
             {move || controls.access.get().is_some_and(|a| a.mode != Mode::Inspect).then(|| view! {
                 <label lang=language.code()><input type="checkbox" prop:checked=auto_queen
@@ -563,17 +580,24 @@ pub(crate) fn interactive_board(
                         "Giữ Shift hoặc tắt tự phong hậu để chọn quân.")}</span>
                 })}
             })}
-            <details><summary>"Drawing controls"</summary>
-                <p>"Right-click marks a square. Right-drag or Alt-drag draws an arrow."
-                " Shift uses gold, Ctrl uses blue and Shift+Ctrl uses red."
-                " To draw by touch or keyboard, choose a Board tool. Select the same mark again to erase it."</p>
+            <details><summary>{language.label("Drawing controls", "Hướng dẫn vẽ")}</summary>
+                <p>{language.label(
+                    "Right-click marks a square. Right-drag or Alt-drag draws an arrow. Shift uses gold, Ctrl uses blue and Shift+Ctrl uses red. To draw by touch or keyboard, choose a Board tool. Select the same mark again to erase it.",
+                    "Nhấn chuột phải để đánh dấu ô. Kéo chuột phải hoặc Alt+kéo để vẽ mũi tên. Shift dùng màu vàng, Ctrl dùng màu xanh lam và Shift+Ctrl dùng màu đỏ. Trên cảm ứng hoặc bàn phím, chọn Công cụ bàn cờ. Chọn lại dấu cũ để xóa.",
+                )}</p>
             </details>
-            <ul class="sr-only" aria-label="Board annotations">
+            <ul class="sr-only" aria-label=language.label("Board annotations", "Chú thích bàn cờ")>
                 {move || state.with(|input| input.marks().iter().map(|mark| {
+                    let color_label = match mark.ink {
+                        Ink::Green => language.label("Green", "Xanh lá"),
+                        Ink::Gold => language.label("Gold", "Vàng"),
+                        Ink::Blue => language.label("Blue", "Xanh lam"),
+                        Ink::Red => language.label("Red", "Đỏ"),
+                    };
                     let text = if mark.from == mark.to {
-                        format!("{} square mark on {}", mark.ink.label(), mark.from)
+                        format!("{color_label} {} {}", language.label("square mark on", "đánh dấu ô"), mark.from)
                     } else {
-                        format!("{} arrow from {} to {}", mark.ink.label(), mark.from, mark.to)
+                        format!("{color_label} {} {} {} {}", language.label("arrow from", "mũi tên từ"), mark.from, language.label("to", "đến"), mark.to)
                     };
                     view! { <li>{text}</li> }
                 }).collect_view())}
@@ -582,11 +606,11 @@ pub(crate) fn interactive_board(
         <span class:sr-only=move || state.with(BoardInteraction::feedback) == Feedback::None
             role="status">{move || state.with(|input| {
             match input.feedback() {
-                Feedback::None => input.selected().map(|square| format!("{square} selected")),
-                Feedback::Invalid => Some("Illegal move".into()),
-                Feedback::PremoveQueued => input.queued_squares().map(|(from, to)| format!("Premove queued from {from} to {to}")),
-                Feedback::PremoveCancelled => Some("Premove cancelled".into()),
-                Feedback::MarkLimit => Some("Board annotation limit reached".into()),
+                Feedback::None => input.selected().map(|square| format!("{square} {}", language.label("selected", "đã chọn"))),
+                Feedback::Invalid => Some(language.label("Illegal move", "Nước đi không hợp lệ").into()),
+                Feedback::PremoveQueued => input.queued_squares().map(|(from, to)| format!("{} {from} {} {to}", language.label("Premove queued from", "Đã đặt đi trước từ"), language.label("to", "đến"))),
+                Feedback::PremoveCancelled => Some(language.label("Premove cancelled", "Đã hủy đi trước").into()),
+                Feedback::MarkLimit => Some(language.label("Board annotation limit reached", "Đã đạt giới hạn chú thích bàn cờ").into()),
             }
         })}</span>
     }
@@ -740,6 +764,7 @@ pub(crate) fn strip(
     material: Signal<Material>,
     clock: Signal<Option<chess_core::ClockView>>,
 ) -> impl IntoView {
+    let lang = crate::settings::display_language();
     let initial = player.name.chars().next().unwrap_or('?');
     let identity = view! {
         <span class="avatar" aria-hidden="true">
@@ -793,30 +818,31 @@ pub(crate) fn strip(
                     Some(open) => view! { <button class="identity" type="button" on:click=move |_| open.run(())>{identity}</button> }.into_any(),
                     None => view! { <div class="identity">{identity}</div> }.into_any(),
                 }}
-                <div class="player-meta">{format!("{color:?}")}" · "{player.rating_label}</div>
+                <div class="player-meta">{lang.color(color)}" · "{player.rating_label}</div>
                 <div class="material">
                     <span class="sr-only">{move || {
-                        let list = captures().into_iter().map(|(piece, count)| format!("{count} {}", name(piece))).collect::<Vec<_>>();
-                        if list.is_empty() { "No captures".into() } else { format!("Captured {}", list.join(", ")) }
+                        let list = captures().into_iter().map(|(piece, count)| format!("{count} {}", name(piece, lang))).collect::<Vec<_>>();
+                        if list.is_empty() { lang.label("No captures", "Chưa ăn quân").into() }
+                        else { format!("{} {}", lang.label("Captured", "Đã ăn"), list.join(", ")) }
                     }}</span>
                     <span class="captures" aria-hidden="true">
                         {move || captures().into_iter().map(|(piece, count)| format!("{}{}", glyph(piece), if count > 1 { count.to_string() } else { String::new() })).collect::<Vec<_>>().join(" ")}
                     </span>
-                    <span title="Material difference" class="material-score"><span class="sr-only">"Material "</span>{material_text}</span>
+                    <span title=lang.label("Material difference", "Chênh lệch quân") class="material-score"><span class="sr-only">{lang.label("Material ", "Lực lượng ")}</span>{material_text}</span>
                 </div>
             </div>
             <div class="clock-block">
                 <span class="clock-state" class:urgent=move || clock_state().is_some_and(|(ms, _)| ms < 10_000)>
                     {move || match clock_state() {
-                        Some((0, _)) => "Time expired",
-                        Some((ms, true)) if ms < 10_000 => "Low time · Active",
-                        Some((ms, false)) if ms < 10_000 => "Low time",
-                        Some((_, true)) => "Active",
+                        Some((0, _)) => lang.label("Time expired", "Hết giờ"),
+                        Some((ms, true)) if ms < 10_000 => lang.label("Low time · Active", "Sắp hết giờ · Đang chạy"),
+                        Some((ms, false)) if ms < 10_000 => lang.label("Low time", "Sắp hết giờ"),
+                        Some((_, true)) => lang.label("Active", "Đang chạy"),
                         _ => "",
                     }}
                 </span>
                 <span class="clock" id=player.clock_id role="timer" class:active-clock=move || clock_state().is_some_and(|(_, running)| running)>
-                    {move || clock_state().map_or("Untimed".into(), |(ms, _)| {
+                    {move || clock_state().map_or_else(|| lang.label("Untimed", "Không đồng hồ").into(), |(ms, _)| {
                         if ms < 10_000 { format!("0:{:02}.{}", ms / 1000, (ms % 1000) / 100) }
                         else {
                             let seconds = ms.div_ceil(1000);

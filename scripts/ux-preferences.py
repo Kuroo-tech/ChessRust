@@ -69,11 +69,16 @@ with sync_playwright() as pw, ui.serve(sys.argv[1]) as url:
             return result;
           };
         }""")
-        ui.menu(page, "Board palette", "clay")
+        palette_label = "Bảng màu bàn cờ" if locale == "vi-VN" else "Board palette"
+        palette_value = "Đất nung" if locale == "vi-VN" else "Clay"
+        page.locator("#settings").get_by_role("combobox", name=palette_label, exact=True).select_option(label=palette_value)
         expect(page.locator(".app")).to_have_attribute("data-palette","clay")
-        page.get_by_role("button", name="Save current preferences").click(timeout=5000)
+        save_label = "Lưu tùy chọn hiện tại" if locale == "vi-VN" else "Save current preferences"
+        page.get_by_role("button", name=save_label).click(timeout=5000)
         expect(page.locator("#settings [role=status]")).to_have_text("")
-        ui.menu(page, "Theme", "dark" if scheme == "light" else "light")
+        theme_label = "Giao diện" if locale == "vi-VN" else "Theme"
+        next_theme = ("Sáng" if scheme == "dark" else "Tối") if locale == "vi-VN" else ("Light" if scheme == "dark" else "Dark")
+        page.locator("#settings").get_by_role("combobox", name=theme_label, exact=True).select_option(label=next_theme)
         page.set_viewport_size({"width": 844, "height": 390})
         expect(game).to_have_attribute("data-game-id", identity)
         assert ui.snapshot(page) == initial

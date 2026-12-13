@@ -1,7 +1,7 @@
 use std::collections::BTreeMap;
 
 use chess_core::{
-    Color, GameResult, RealtimePreset, TimeControl, Variant,
+    GameResult, RealtimePreset, TimeControl, Variant,
     corpus::{PAGE_SIZE, result_label},
     universe::{BotProfile, HeadToHead, OpponentProfiles, PracticeGameSummary},
 };
@@ -10,8 +10,9 @@ use leptos::{ev, prelude::*};
 use super::ListState;
 
 pub(super) fn time_label(time: Option<TimeControl>) -> String {
+    let lang = crate::settings::display_language();
     time.map_or_else(
-        || "Untimed".into(),
+        || lang.label("Untimed", "Không đồng hồ").into(),
         |time| {
             format!(
                 "{}+{}",
@@ -22,13 +23,17 @@ pub(super) fn time_label(time: Option<TimeControl>) -> String {
     )
 }
 
-fn describe(totals: HeadToHead) -> String {
+fn describe(totals: HeadToHead, lang: crate::settings::DisplayLanguage) -> String {
     format!(
-        "{} games · {} wins · {} draws · {} losses",
+        "{} {} · {} {} · {} {} · {} {}",
         totals.games(),
+        lang.label("games", "ván"),
         totals.wins,
+        lang.label("wins", "thắng"),
         totals.draws,
-        totals.losses
+        lang.label("draws", "hòa"),
+        totals.losses,
+        lang.label("losses", "thua"),
     )
 }
 
@@ -50,13 +55,14 @@ pub(super) fn view(
     open: impl Fn(&'static str) + Copy + Send + Sync + 'static,
     navigate: impl Fn(ev::MouseEvent, String, bool) + Copy + Send + Sync + 'static,
 ) -> impl IntoView {
+    let lang = crate::settings::display_language();
     let (filters, expanded) = section;
     view! {
         <section id="personal-statistics" aria-labelledby="personal-statistics-heading">
-            <h3 id="personal-statistics-heading">"Personal statistics"</h3>
+            <h3 id="personal-statistics-heading">{lang.label("Personal statistics", "Thống kê cá nhân")}</h3>
             <button hidden=move || !route.get().is_empty() aria-expanded=move || expanded.get().to_string()
                 on:click=move |_| expanded.update(|open| *open = !*open)>
-                {move || if expanded.get() { "Hide personal games" } else { "Browse personal games" }}
+                {move || if expanded.get() { lang.label("Hide personal games", "Ẩn ván cá nhân") } else { lang.label("Browse personal games", "Xem ván cá nhân") }}
             </button>
             {move || {
                 let slug = route.get();
@@ -67,7 +73,7 @@ pub(super) fn view(
                 let state = filters.get();
                 profiles.with(|profiles| {
                     let Some(profiles) = profiles else {
-                        return view! { <p role="status">"Personal history unavailable"</p> }.into_any();
+                        return view! { <p role="status">{lang.label("Personal history unavailable", "Chưa thể tải lịch sử cá nhân")}</p> }.into_any();
                     };
                     let select_value = match state.variant {
                         Some(Variant::Standard) => "standard", Some(Variant::Chess960) => "960", None => "",
@@ -92,8 +98,8 @@ pub(super) fn view(
                         }
                         seen += 1;
                         count(&mut total, game);
-                        let color = if game.human == Color::White { "White" } else { "Black" };
-                        let variant = match game.variant { Variant::Standard => "Standard", Variant::Chess960 => "Chess960" };
+                        let color = lang.color(game.human);
+                        let variant = lang.variant(game.variant);
                         let time = time_label(game.time);
                         count(breakdown.entry((variant, time, color)).or_default(), game);
                         if game.variant == Variant::Standard && let Some(first) = &game.first_move {
@@ -102,19 +108,23 @@ pub(super) fn view(
                     }
                     let sample: usize = openings.values().sum();
                     let first = openings.into_iter().max_by_key(|(_, count)| *count)
-                        .map(|(name, count)| format!("Most played Standard first move {name} · {count} of {sample} games with moves"));
+                        .map(|(name, count)| format!("{} {name} · {count} {} {sample} {}",
+                            lang.label("Most played Standard first move", "Nước đầu tiêu chuẩn hay đi nhất"),
+                            lang.label("of", "trên"),
+                            lang.label("games with moves", "ván có nước đi"),
+                        ));
                     view! {
-                        <h4>"Practice"</h4>
+                        <h4>{lang.label("Practice", "Luyện tập")}</h4>
                         <div class="history-filters">
-                            <label>"Personal game variant "
+                            <label>{lang.label("Personal game variant ", "Biến thể ván cá nhân ")}
                                 <select id="personal-variant" prop:value=select_value on:change=move |event| {
                                     let variant = match event_target_value(&event).as_str() {
                                         "standard" => Some(Variant::Standard), "960" => Some(Variant::Chess960), _ => None,
                                     };
                                     update(ListState { variant, page: 0, personal_page: 0, ..state });
-                                }><option value="">"Both variants"</option><option value="standard">"Standard"</option><option value="960">"Chess960"</option></select>
+                                }><option value="">{lang.label("Both variants", "Cả hai biến thể")}</option><option value="standard">{lang.label("Standard", "Tiêu chuẩn")}</option><option value="960">"Chess960"</option></select>
                             </label>
-                            <label>"Personal time control "
+                            <label>{lang.label("Personal time control ", "Nhịp thời gian cá nhân ")}
                                 <select id="personal-time" prop:value=time_value on:change=move |event| {
                                     let value = event_target_value(&event);
                                     let time = if value == "untimed" { Some(None) } else {
@@ -123,20 +133,23 @@ pub(super) fn view(
                                     };
                                     update(ListState { time, personal_page: 0, ..state });
                                 }>
-                                    <option value="">"All time controls"</option><option value="untimed">"Untimed"</option>
+                                    <option value="">{lang.label("All time controls", "Mọi nhịp thời gian")}</option><option value="untimed">{lang.label("Untimed", "Không đồng hồ")}</option>
                                     {RealtimePreset::ALL.into_iter().enumerate().map(|(index, preset)| view! {
                                         <option value=index.to_string()>{time_label(Some(preset.time_control()))}</option>
                                     }).collect_view()}
                                 </select>
                             </label>
                         </div>
-                        <p class="sample-source">"Completed AI practice games matching these filters. Simulated games and imports are excluded."</p>
-                        <p id="practice-totals">{describe(total)}</p>
+                        <p class="sample-source">{lang.label(
+                            "Completed AI practice games matching these filters. Simulated games and imports are excluded.",
+                            "Các ván đấu tập AI hoàn chỉnh khớp bộ lọc này. Không tính ván mô phỏng và ván nhập.",
+                        )}</p>
+                        <p id="practice-totals">{describe(total, lang)}</p>
                         <ul class="practice-breakdown">{breakdown.into_iter().map(|((variant, time, color), stats)| view! {
-                            <li>{format!("{variant} · {time} · {color} · {}", describe(stats))}</li>
+                            <li>{format!("{variant} · {time} · {color} · {}", describe(stats, lang))}</li>
                         }).collect_view()}</ul>
                         {first.map(|first| view! { <p>{first}</p> })}
-                        <p>"Weaknesses require classified review data."</p>
+                        <p>{lang.label("Weaknesses require classified review data.", "Điểm yếu cần dữ liệu phân tích đã phân loại.")}</p>
                         <ul id="personal-games">{rows.into_iter().map(|game| {
                             let target = format!("#practice/{:032x}/0", game.id.0);
                             let href = target.clone();
@@ -145,8 +158,13 @@ pub(super) fn view(
                                 <li><a id=anchor.clone() href=href on:click=move |event| {
                                     focus(anchor.clone());
                                     navigate(event, target.clone(), false);
-                                }>{format!("Replay · {:?} · {} · {} · You played {:?}",
-                                    game.variant, time_label(game.time), result_label(game.result), game.human)}</a>
+                                }>{format!("{} · {} · {} · {} · {} {}",
+                                    lang.label("Replay", "Xem lại"),
+                                    lang.variant(game.variant),
+                                    time_label(game.time),
+                                    result_label(game.result),
+                                    lang.label("You played", "Bạn cầm"),
+                                    lang.color(game.human))}</a>
                                 {BotProfile::by_id(game.bot).map(|opponent| view! {
                                     <button on:click=move |_| open(opponent.slug)>{opponent.handle}</button>
                                 })}</li>
@@ -154,12 +172,15 @@ pub(super) fn view(
                         }).collect_view()}</ul>
                         <button disabled={state.personal_page == 0} on:click=move |_| {
                             update(ListState { personal_page: state.personal_page.saturating_sub(1), ..state });
-                        }>"Previous personal games"</button>
+                        }>{lang.label("Previous personal games", "Ván cá nhân trước")}</button>
                         <button disabled={(state.personal_page + 1) * PAGE_SIZE >= seen} on:click=move |_| {
                             update(ListState { personal_page: state.personal_page + 1, ..state });
-                        }>"More personal games"</button>
-                        <h4>"Ranked"</h4>
-                        <p id="ranked-totals">"No signed ranked history for a connected account on this device."</p>
+                        }>{lang.label("More personal games", "Thêm ván cá nhân")}</button>
+                        <h4>{lang.label("Ranked", "Xếp hạng")}</h4>
+                        <p id="ranked-totals">{lang.label(
+                            "No signed ranked history for a connected account on this device.",
+                            "Chưa có lịch sử xếp hạng đã ký cho tài khoản nào trên thiết bị này.",
+                        )}</p>
                     }.into_any()
                 })
             }}

@@ -1,4 +1,5 @@
 """Windows Task 22 integration with an isolated PostgreSQL cluster and loopback TLS."""
+import asyncio
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 import base64
@@ -12,13 +13,14 @@ import ssl
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from uuid import uuid4
 
 from jsonschema import Draft202012Validator
 from playwright.sync_api import sync_playwright
+from websockets.asyncio.client import connect as async_connect
 from websockets.exceptions import ConnectionClosed, InvalidStatus
-from websockets.sync.client import connect
 
 
 def port():
@@ -71,6 +73,80 @@ def postgres(directory, pg):
         run(pg_bin(pg, "pg_ctl"), "-D", cluster, "-m", "fast", "-w", "stop")
 
 
+_LOOP_LOCK = threading.Lock()
+_LOOP = None
+
+
+def _ws_loop():
+    global _LOOP
+    with _LOOP_LOCK:
+        if _LOOP is None:
+            loop = asyncio.new_event_loop()
+            ready = threading.Event()
+            threading.Thread(
+                target=lambda: (asyncio.set_event_loop(loop), ready.set(), loop.run_forever()),
+                daemon=True,
+            ).start()
+            ready.wait()
+            _LOOP = loop
+        return _LOOP
+
+
+class _PingWaiter:
+    def __init__(self, future):
+        self._future = future
+
+    def wait(self, timeout=None):
+        try:
+            return bool(self._future.result(timeout=timeout))
+        except TimeoutError:
+            return False
+
+
+class _AsyncWsAdapter:
+    """Single-threaded asyncio TLS 1.3 WebSocket adapter for synchronous callers."""
+
+    def __init__(self, url, **kwargs):
+        self._connector = async_connect(url, **kwargs)
+        self._loop = _ws_loop()
+        self._ws = None
+
+    def __enter__(self):
+        self._ws = asyncio.run_coroutine_threadsafe(self._connector.__aenter__(), self._loop).result(timeout=12)
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        if self._ws is not None:
+            try:
+                asyncio.run_coroutine_threadsafe(self._ws.close(), self._loop).result(timeout=5)
+            except Exception:
+                pass
+            self._ws = None
+
+    @property
+    def subprotocol(self):
+        return self._ws.subprotocol
+
+    def ping(self, data=None):
+        async def _ping():
+            waiter = await self._ws.ping(data)
+            await waiter
+            return True
+
+        return _PingWaiter(asyncio.run_coroutine_threadsafe(_ping(), self._loop))
+
+    def send(self, frame):
+        asyncio.run_coroutine_threadsafe(self._ws.send(frame), self._loop).result(timeout=6)
+
+    def recv(self, timeout=None):
+        async def _recv():
+            if timeout is None:
+                return await self._ws.recv()
+            return await asyncio.wait_for(self._ws.recv(), timeout=timeout)
+
+        return asyncio.run_coroutine_threadsafe(_recv(), self._loop).result()
+
+
 class Client:
     def __init__(self, cert, listen):
         self.listen = listen
@@ -118,11 +194,13 @@ class Client:
         return ("Cookie", cookie.split(";", 1)[0]), result
 
     def ws(self, credential, origin=True, suffix="", protocol="chessrust.v1"):
-        return connect("wss://" + self.listen + "/v1/ws" + suffix,
-                       origin=self.url if origin is True else origin,
-                       ssl=self.tls, additional_headers=[credential] if credential else None,
-                       subprotocols=[protocol] if protocol else None, proxy=None,
-                       open_timeout=6, close_timeout=2)
+        return _AsyncWsAdapter(
+            "wss://" + self.listen + "/v1/ws" + suffix,
+            origin=self.url if origin is True else origin,
+            ssl=self.tls, additional_headers=[credential] if credential else None,
+            subprotocols=[protocol] if protocol else None, proxy=None,
+            open_timeout=6, close_timeout=2,
+        )
 
 
 @contextmanager

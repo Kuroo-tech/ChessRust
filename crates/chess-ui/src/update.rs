@@ -53,6 +53,7 @@ pub mod browser {
     }
 
     pub fn panel(game: RwSignal<bool>) -> Option<impl IntoView> {
+        let lang = crate::settings::display_language();
         let writes = RwSignal::new(0);
         provide_context(Pending(writes));
         document().get_element_by_id("offline-preview")?;
@@ -64,13 +65,17 @@ pub mod browser {
             }
             .can_update()
         };
-        let status = RwSignal::new("Offline copy not installed");
+        let status =
+            RwSignal::new(lang.label("Offline copy not installed", "Chưa cài bản ngoại tuyến"));
         let checking = RwSignal::new(false);
         let failed = RwSignal::new(false);
         let refresh = move |request: bool| {
             let navigator = window().navigator();
             if !js_sys::Reflect::has(&navigator, &"serviceWorker".into()).unwrap_or(false) {
-                status.set("Installation unavailable in this browser");
+                status.set(lang.label(
+                    "Installation unavailable in this browser",
+                    "Trình duyệt này không hỗ trợ cài đặt",
+                ));
                 return;
             }
             checking.set(true);
@@ -97,13 +102,21 @@ pub mod browser {
                     failed.set(registration.is_none());
                 }
                 status.set(match registration {
-                    Some(r) if r.waiting().is_some() => {
-                        "Update waiting. Finish work and close every ChessRust tab."
+                    Some(r) if r.waiting().is_some() => lang.label(
+                        "Update waiting. Finish work and close every ChessRust tab.",
+                        "Đã có bản cập nhật. Hãy hoàn tất thao tác và đóng mọi thẻ ChessRust.",
+                    ),
+                    Some(r) if r.installing().is_some() => {
+                        lang.label("Verifying offline files…", "Đang kiểm tra tệp ngoại tuyến…")
                     }
-                    Some(r) if r.installing().is_some() => "Verifying offline files…",
-                    Some(r) if r.active().is_some() => "Offline copy installed",
-                    _ if request => "Installation or update failed. Retry when connected.",
-                    _ => "Offline copy not installed",
+                    Some(r) if r.active().is_some() => {
+                        lang.label("Offline copy installed", "Đã cài bản ngoại tuyến")
+                    }
+                    _ if request => lang.label(
+                        "Installation or update failed. Retry when connected.",
+                        "Cài đặt hoặc cập nhật thất bại. Hãy thử lại khi có mạng.",
+                    ),
+                    _ => lang.label("Offline copy not installed", "Chưa cài bản ngoại tuyến"),
                 });
                 checking.set(false);
             });
@@ -126,15 +139,18 @@ pub mod browser {
         });
         Some(view! {
             <section class="panel" id="offline-install">
-                <h2>"Offline preview"</h2>
-                <p>"Browser storage can be cleared or evicted. Keep a backup from Library."</p>
+                <h2>{lang.label("Offline preview", "Bản xem trước ngoại tuyến")}</h2>
+                <p>{lang.label(
+                    "Browser storage can be cleared or evicted. Keep a backup from Library.",
+                    "Bộ nhớ trình duyệt có thể bị xóa hoặc thu hồi. Hãy giữ bản sao lưu từ Thư viện.",
+                )}</p>
                 <p role="status" id="install-status">{move || if ready() {
-                    if failed.get() { "Could not check files. Retry when connected." } else { status.get() }
+                    if failed.get() { lang.label("Could not check files. Retry when connected.", "Không thể kiểm tra tệp. Hãy thử lại khi có mạng.") } else { status.get() }
                 } else {
-                    "Update deferred during play, transfer or grading."
+                    lang.label("Update deferred during play, transfer or grading.", "Hoãn cập nhật khi đang đấu, nhập/xuất hoặc chấm điểm.")
                 }}</p>
                 <button id="install" disabled=move || !ready() || checking.get()
-                    on:click=move |_| refresh(true)>"Install offline or check for updates"</button>
+                    on:click=move |_| refresh(true)>{lang.label("Install offline or check for updates", "Cài ngoại tuyến hoặc kiểm tra cập nhật")}</button>
             </section>
         })
     }

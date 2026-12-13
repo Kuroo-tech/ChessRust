@@ -109,12 +109,14 @@ impl Audio {
     }
 
     pub fn controls(self) -> impl IntoView {
+        let lang = crate::settings::display_language();
         let haptics =
             js_sys::Reflect::has(&window().navigator(), &"vibrate".into()).unwrap_or(false);
         view! {
             <label><input type="checkbox" prop:checked=move || self.muted.get()
-                on:change=move |event| { self.unlock(); self.muted.set(event_target_checked(&event)); }/>" Mute game sounds"</label>
-            <label>"Volume " <input aria-label="Volume" type="range" min="0" max="100"
+                on:change=move |event| { self.unlock(); self.muted.set(event_target_checked(&event)); }/>
+                {lang.label(" Mute game sounds", " Tắt âm thanh ván cờ")}</label>
+            <label>{lang.label("Volume ", "Âm lượng ")}<input aria-label=lang.label("Volume", "Âm lượng") type="range" min="0" max="100"
                 prop:value=move || (self.volume.get() * 100.0).round().to_string()
                 on:input=move |event| {
                     self.unlock();
@@ -123,8 +125,9 @@ impl Audio {
                     }
                 }/></label>
             <label><input type="checkbox" disabled=!haptics prop:checked=move || self.haptic.get()
-                on:change=move |event| self.haptic.set(event_target_checked(&event))/>" Vibration"</label>
-            {(!haptics).then_some("Vibration unavailable on this device")}
+                on:change=move |event| self.haptic.set(event_target_checked(&event))/>
+                {lang.label(" Vibration", " Rung")}</label>
+            {(!haptics).then_some(lang.label("Vibration unavailable on this device", "Thiết bị này không hỗ trợ rung"))}
         }
     }
 }
