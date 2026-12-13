@@ -1,0 +1,488 @@
+{
+  "id": "UX-05",
+  "spec_id": "chessrust",
+  "baseline": "ac45c0348a4c084e80029b84098398409ed84afc6b050afe8f2d7a4f4dae859e",
+  "commit": "95a7db1f1874b2d7c1d5551d46399c50dfdd16048670867d9656c8c387d6f487",
+  "tree": "293421116ffb4c5d22531ffcde1fe462780a4fd3c1449efb3da387ac8b730feb",
+  "paths": [
+    "assets/opponents.css",
+    "crates/chess-ui/src/opponents.rs",
+    "scripts/task19-browser.py"
+  ],
+  "environment": [
+    "Windows-11-10.0.26300-SP0",
+    "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "3.12.10",
+    "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "Chromium 160.0.8195.19",
+    "Trunk 0.22.2",
+    "Playwright 1.66.0"
+  ],
+  "prerequisites": {
+    "evidence/task_1/result.json": "d73a23e059f3c62e91f5d5ce4f801cbfdd1dfd1fd403e81ae89296abd802381c",
+    "evidence/task_2/result.json": "35b9c6888805749bb26dc2f1494af3cbb29c9ac12e508fe20fdddc21d3ac370b",
+    "evidence/task_3/result.json": "8e1dd2240f75d8f42a6c59d6ebb3edbeffdeba5f4604ad53d90f5d29a2ddeb6d",
+    "evidence/task_4/result.json": "6038b5c2714c8b85b7cdfef43841f495e7e5d15fa2c2a4614772a0f50dafc1ab",
+    "evidence/task_5/result.json": "c4e4ac692bf8c967f9bcad09620ddc0419e9b94fc5ed5e73bba3d38276fbd4a4",
+    "evidence/task_6/result.json": "7c79c0e50e958c13b488aed45ea61340fe242a6bff4b33be56d734b3e07883a0",
+    "evidence/task_7/result.json": "63147ade49bfbfeae80387f619e4baa417e885366ed406c4f1ebfdad76a1aa9c",
+    "evidence/task_8/result.json": "bc753607d142bdfa3d79c4eae800fffbf06013fa26ecde2672a665b80063fe45",
+    "evidence/task_9/result.json": "835deacb5dbb43aa7ed5911ff03f38abdea9d94dc5de540fb4765780f72b15e2",
+    "evidence/task_10/result.json": "16afad96f94d7cc7230d62fb2d2130993ca2fe1d3bad747e7d295974b6faf5a4",
+    "evidence/task_11/result.json": "6cc0de77654e627ad9e621ac88e3304f1b80c5d6862a3e20a91e9b7a7e0ccdbd",
+    "evidence/task_12/result.json": "59546a6fa36b74871d77946fca695e68675169912fd68c23635124671a5fe534",
+    "evidence/task_13/result.json": "049060effdab526eaeca56ad658ee736d23a711e92618244f7c190b82a899f92",
+    "evidence/task_14/result.json": "cc9ec8a718bb833555fa2e9d046acabf4daadbf3117a54edb747d0a65ff62ad2",
+    "evidence/task_15/result.json": "ffb6da1571186f66883bcd5c1ccd6e3d535cdd79c8bb1d7da393cddaab2dba7c",
+    "evidence/task_16/result.json": "ae0b9a154bc6e95ecd2bd196e4b277e33d19f5b260e2ce34a18de66b3c6b82a5",
+    "evidence/task_17/result.json": "ef11104bed495013b46a474e6bfa770a12d289c6c9019678f098ec72d78b946d",
+    "evidence/task_18/result.json": "76950bf33ea3e1abb82f98c6d4ae5b341dcf2e257f359f89116341ba13d458e6",
+    "evidence/task_19/result.json": "53fcdc69f39e9ec6f1d42ef10f1fc340e83af7dae86124cee79ed95f85383fd4",
+    "evidence/task_20/result.json": "b7101be1d32bf88370c5216764b17fabae1c5bd0b3d8c246221ac50adb93e8ec",
+    "evidence/task_21/result.json": "25df43d18a7abbf155b4816ddb996e999b7251bfda81d0f332371ce8894f71af",
+    "evidence/task_22/result.json": "8efb10e55d0b81eb02ec873e516203918ef8da3fb86c5cbdf84531f683e3809f",
+    "evidence/task_23/result.json": "6258d53d52636e8c7cce7716beb931b952b0ca6d403cfc768030e43f8df40fe6",
+    "evidence/task_27/result.json": "aca056f640ce19a2c7c24fb71723ea7d1260ab109d5705e811b4a9f801b43fbf",
+    "evidence/ux_04/result.json": "7573b2e9105a35ddc9689e27fd6f3c56fb32005047dbfe4ddbd615001b8b023e"
+  },
+  "commands": [
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 0.03,
+      "id": "diff5"
+    },
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 0.61,
+      "id": "fmt5"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "tools/check_spec.py"
+      ],
+      "exit": 0,
+      "seconds": 1.78,
+      "id": "spec5"
+    },
+    {
+      "command": [
+        "cargo",
+        "check",
+        "--workspace",
+        "--all-targets",
+        "--locked"
+      ],
+      "exit": 0,
+      "seconds": 6.16,
+      "id": "check5"
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit": 0,
+      "seconds": 1.28,
+      "id": "clippy5"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked"
+      ],
+      "exit": 0,
+      "seconds": 25.25,
+      "id": "tests5"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "chess-store",
+        "--features",
+        "native",
+        "--locked"
+      ],
+      "exit": 0,
+      "seconds": 6.77,
+      "id": "native5"
+    },
+    {
+      "command": [
+        "cargo",
+        "check",
+        "-p",
+        "chess-core",
+        "-p",
+        "chess-bot",
+        "-p",
+        "chess-store",
+        "-p",
+        "chess-connect",
+        "-p",
+        "chess-ui",
+        "--target",
+        "wasm32-unknown-unknown",
+        "--locked"
+      ],
+      "exit": 0,
+      "seconds": 1.14,
+      "id": "wasm5"
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "-p",
+        "chess-ui",
+        "--features",
+        "web",
+        "--all-targets",
+        "--target",
+        "wasm32-unknown-unknown",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit": 0,
+      "seconds": 8.05,
+      "id": "web5"
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "-p",
+        "chess-bot",
+        "--bin",
+        "compat-worker",
+        "--no-default-features",
+        "--features",
+        "web-worker",
+        "--target",
+        "wasm32-unknown-unknown",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit": 0,
+      "seconds": 0.33,
+      "id": "worker5"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "scripts/task22-graph.py"
+      ],
+      "exit": 0,
+      "seconds": 1.36,
+      "id": "graph5"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/milestone-browser.py",
+        "arena",
+        "target/ux/ux5s-dist",
+        "target/ux/ux5s/arena"
+      ],
+      "exit": 0,
+      "seconds": 100.09,
+      "id": "arena5s"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/task21-browser.py",
+        "target/ux/ux5s-dist",
+        "target/ux/ux5s/study"
+      ],
+      "exit": 0,
+      "seconds": 4.86,
+      "id": "study5s"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/task19-browser.py",
+        "target/ux/ux5s-dist",
+        "target/ux/ux5s/profile"
+      ],
+      "exit": 0,
+      "seconds": 28.67,
+      "id": "profile5s"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/milestone-browser.py",
+        "board",
+        "target/ux/ux5s-dist",
+        "target/ux/ux5s/board"
+      ],
+      "exit": 0,
+      "seconds": 11.28,
+      "id": "board5s"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/ux-layout.py",
+        "target/ux/ux5s-dist",
+        "target/ux/ux5s/layout"
+      ],
+      "exit": 0,
+      "seconds": 12.27,
+      "id": "layout5s"
+    },
+    {
+      "command": [
+        "cargo",
+        "check",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "--all-targets",
+        "--locked",
+        "--target",
+        "x86_64-pc-windows-msvc"
+      ],
+      "exit": 0,
+      "seconds": 4.36,
+      "id": "shell5s"
+    },
+    {
+      "command": [
+        "trunk",
+        "build",
+        "--release",
+        "--locked",
+        "--dist",
+        "target/ux/ux5s-dist"
+      ],
+      "exit": 0,
+      "seconds": 1.94,
+      "id": "ux5sbuild"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/package-pwa.py",
+        "target/ux/ux5s-dist",
+        "target/ux/ux5s/site"
+      ],
+      "exit": 0,
+      "seconds": 0.08,
+      "id": "ux5spackage"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/task1-purity.py",
+        "--dist",
+        "target/ux/ux5s-dist"
+      ],
+      "exit": 0,
+      "seconds": 0.12,
+      "id": "ux5spurity"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/ux-screens.py",
+        "target/ux/ux5s-dist",
+        "target/ux/ux5s/shots"
+      ],
+      "exit": 0,
+      "seconds": 3.89,
+      "id": "ux5sview"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/task27-browser.py",
+        "target/ux/ux5s/site",
+        "installed"
+      ],
+      "exit": 0,
+      "seconds": 9.08,
+      "id": "ux5sinstalled"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/task27-browser.py",
+        "target/ux/ux5s/site"
+      ],
+      "exit": 0,
+      "seconds": 70.88,
+      "id": "ux5spwa"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/task1-bundles.mjs",
+        "target/ux/ux5s/site"
+      ],
+      "exit": 0,
+      "seconds": 10.03,
+      "id": "ux5sbytes"
+    }
+  ],
+  "artifacts": {
+    "after/dark-1024.png": "76e0de34759efa909814af602f6e66fedacd24775dbd447ddf9837ab4c47de11",
+    "after/dark-1440.png": "a07c1a9c605bc7117f608fe5d133b0ad43af05e59177527788197d065b8df9ba",
+    "after/dark-320.png": "a7b41deebaa8007fa71a326747e8965488ebecee72b1c9e8d698d394e9173b66",
+    "after/dark-360.png": "74c0fae5bebcf203489a692a0acddedddbf582d033208dde15985e3a737598f1",
+    "after/dark-390.png": "3a498c8a431b3f4aa3fc5beff84464bd31f26a45667e04e1981e6084b26972b2",
+    "after/dark-768.png": "3a8314bf2cd643658eb6c6adde81707ae31d3b6543f3c919500dd1450ac538b8",
+    "after/dark-844.png": "2f820109a601979c25ab69d0c660c87cad298c200888e82a2a3b834f4a57251b",
+    "after/light-1024.png": "7abd0ee7298190f9a713dd8e2ef9961a2c9aa88753484cd6610046ad5a692ff1",
+    "after/light-1440.png": "45c13c419fa0caa7e59f03972a5848b7d1e1db97953de16f23e38cb210d0535a",
+    "after/light-320.png": "ab486d2624b1ecd4351c062c92213c01429c65eaea415d224ac89be90c664b25",
+    "after/light-360.png": "8e7510ad4dfe731b703b21187231221a1f215efde60efcaed8821a5aa92772b5",
+    "after/light-390.png": "4731c963470d352f5fd2bebf120d96d0e6f217ea0a7cef46b54a974995aaec7b",
+    "after/light-768.png": "d6029cd4fa9c79ba3155e0d865718686b0f13b119538bd076801c8383a4af57d",
+    "after/light-844.png": "86eacf1559ce05def18802a2f4618bc862c7090fd3d9ecbd31e901337f1736d9",
+    "arena5s.log": "0ff1738e81c6f4ed43ce8b2580adba020c589f5c27e41e7cac87d0303cfd7089",
+    "board5s.log": "8940ef4a13d620b4b9a9e1e42b66c0e8e9e7ca05a29f1aa8a0c58daa525c583f",
+    "check5.log": "fa30cbfbf8ef72e054276faa9ce9fce50455472c0f95f20033876e0552dec6d7",
+    "clippy5.log": "4e857e8ebea43159b6f1acbd4b11448ae36294d66a6d373b8d0b78f089a3bf01",
+    "graph5.log": "f70fa3322ba942a613e98bca466584799063bc174ec3054681a5fd7b2fd135b4",
+    "layout/1024-dark.png": "b8f2c7720a8f6316b5ccfeffd23c7eab22a1de9c44e7a0d0ffb8e7d885bbd803",
+    "layout/1024-light.png": "039c01528ce7df8710caa0c825ca41cfa3db7623de7ab72573f997ab2fd387b0",
+    "layout/1440-dark.png": "f69ede96439c70e34d01219a09ca0010582fb46ffa1359706e60e7b74d8b98cb",
+    "layout/1440-light.png": "5715e29f1c11f1e772acb5bbbe0a09a247de69586ef955f08c8b3de8bf9e93cd",
+    "layout/320-dark.png": "1ad6d9a51d8b0bc8a13386e8f71466e40eaf19edb1872935d712009d47cbf8d5",
+    "layout/320-light.png": "9ab0e5f5f60face0159684ed1dd70c44e7151ec15519811e1592069889ee16d6",
+    "layout/360-dark.png": "90e48ef74aa4e6f1382b9e7273ba31b117c70c3b3fdf9dc758224487b8e1d60b",
+    "layout/360-light.png": "e30cd822280d3b88982c632ec9e1048aae2f7acb9cf75469803d1983c87316cf",
+    "layout/390-dark.png": "d6850dae5b365dd896c0602586ee692f0d7a2881cd3492b1f717dbe77c0390bd",
+    "layout/390-light.png": "450bdf593f78afacaff74c0ae1e1a065e17a778be1cb1ad24811bdf2ef773746",
+    "layout/768-dark.png": "ba039521bdc1a948d9cde90a6ad54fb6215e08afad7b6109bbe0dbea96994c94",
+    "layout/768-light.png": "d770cc7ee63704cf0a23f40302cacc065df08b93458158c2ef24d1d7c73ea933",
+    "layout/keyboard.png": "de007b5710e10573d8d6370a053c32ccd3fcee979ae2ac8f31baa2dc9b351904",
+    "layout/landscape-dark.png": "14c000618c2e60d0ef051192afe8e16e7f399d600157019e1823e64170f282f6",
+    "layout/landscape-light.png": "00a44ac3ed15cc2affbda3938c6c49ffbb3a1ffa6ab30f2a9f4c1087c97d057c",
+    "layout/shell-desktop.png": "d58b8c671785ccb818db92fa8641593f4334b315cef9be53cef97ba1beabcc73",
+    "layout/touch-pen-reduced-motion.png": "37d5b1dc0343db309ac4862d263b8358e2a3e29347a64e8e37dce51039c40810",
+    "layout/zoom-200-controls.png": "9687ea63235145a9bafdcb32ed9387006b71c0b06b93da20eccabc260d9dedae",
+    "layout/zoom-200.png": "bfdbda68b6c63c3f96c7630f70551cac13fcc548355bb682dcf1dcf2a6571ce2",
+    "layout5s.log": "538e5d3791c0f12c5ed41465f5e60211224c8e8025b0a8b5670e6482e62397ae",
+    "native5.log": "07b18ac1e93b80698123f4500d1e81165fa1461d7671b60357da60df03bbe644",
+    "occluded.png": "447a42d785ec27a537c347cf1007a27fe851c1c7f12a7ab79e62fc01584085e2",
+    "profile/mobile-live-profile.png": "0fc1363e3c1fb43152f37201c3c686ecbab2eb4885b01c08a2a8f061c1ee8c98",
+    "profile/mobile-personal-replay.png": "65827496940f8d289d94ab3d43e2a8d9eedfc3ef040c2fdfa578738b586d16b0",
+    "profile5s.log": "05d7cd1dfbabdd41e114a557c0d9a510c08d698848cd35bcddefdd3640030cf1",
+    "shell5s.log": "77987f8d71c90e9bdbc3fc0b230e6b0b146a9597911045c92df337403f4dbd8a",
+    "source.json": "6ac065ac7c0a1fe9c0062060099702f9f99933a65e676399575e3d3a7db7d24e",
+    "spec5.log": "5ea0133a07c82f81628da7e9f372626d93b22d202c1365db4158c97911d3691b",
+    "study5s.log": "0a8af0a3e6a0f46590ce63666faf9ffeef041b29b88fcc7bfff8a8f070dc9151",
+    "tests5.log": "ba1fb9bd375e61ac882b79ffb14f665f2247e50cfa65ef7bc40e6e0b5163c4f0",
+    "ux5sbuild.log": "0c0ee2db8685187825d1bbf2ce5decf8f84a55eeafba043f65c16cd0ffeb6679",
+    "ux5sbytes.log": "f69edc1c1c26d57a4de11786ea52b511670dabd298eaa04203390979381d3719",
+    "ux5sinstalled.log": "8ae7de9da75753595d310777503be875ce7f3fd36a9e69ff8ea04acb07a28be9",
+    "ux5spackage.log": "9217103cc215c586b6ec248d62ee9bce3f1fea672a11044310b882729dfc6177",
+    "ux5spurity.log": "43730c85222a070f48429df6d5784e989b84934ad9ae5144b9a70e0cfe3e7e2f",
+    "ux5spwa.log": "a3cec621918036f5b30bd5cf16d164ecf4fc43daa2215e87ac7b36bf8cf18c67",
+    "ux5sview.log": "377fa1f6fea8679f5654ea9bee2f1d1e85b59341d0640cb22fc374e241226cb3",
+    "wasm5.log": "e8967fd10f30fb397d721967f1da3037e9efa2f5e693bd4fb3087beb711ac999",
+    "web5.log": "179de39537ee3c311e4862895abefb6441b6dc5a0e924aefe3acc2666d93d780",
+    "worker5.log": "2bc683fb4e4f4f21ee9ee39e2b8ecce2efe20d3b1be57bda5316aa519ab3d30a"
+  },
+  "status": "verified-local",
+  "scope": "offline arena and discovery",
+  "tier": "Core",
+  "acceptance": [
+    {
+      "id": "UX-05-A",
+      "status": "pass",
+      "evidence": "report.md"
+    },
+    {
+      "id": "UX-05-B",
+      "status": "pass",
+      "evidence": "report.md"
+    },
+    {
+      "id": "UX-05-C",
+      "status": "pass",
+      "evidence": "report.md"
+    },
+    {
+      "id": "UX-05-D",
+      "status": "pass",
+      "evidence": "report.md"
+    }
+  ],
+  "blockers": [
+    "24-C live calibration",
+    "29 native runtime and packaging",
+    "Name and mark clearance before public release",
+    "Independent CI pending"
+  ],
+  "rollback": "Revert source change as a unit and reinstall compatible cached version. Preserve repository and preferences.",
+  "metrics": {
+    "p95_ms": {
+      "connected": 208.335,
+      "offline": 248.29,
+      "paint": 34.23,
+      "frames": 16.67,
+      "ack": 115.51,
+      "terminate": 0.11,
+      "recreate": 189.735
+    },
+    "wasm": {
+      "raw": 10815379,
+      "gzip": 1844938,
+      "brotli": 1114979
+    },
+    "install": {
+      "raw": 10956025,
+      "gzip": 1890078,
+      "brotli": 1156261
+    },
+    "ui_br": 844175
+  }
+}
