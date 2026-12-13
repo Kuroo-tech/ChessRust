@@ -1,6 +1,8 @@
 """Development-only WebView2 exercise. Requires an isolated dev repository."""
 from contextlib import contextmanager
 import os
+import json
+import socket
 from pathlib import Path
 import re
 import runpy
@@ -13,11 +15,18 @@ from playwright.sync_api import expect, sync_playwright
 
 
 @contextmanager
-def launch(runner, executable):
+def launch(runner, executable, samples=None):
     # Only the test process gets a loopback debugger. Never configure the package with it.
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile, socket.socket() as sink:
+        # Reserve a non-listening port before WebView2 starts. Never change host networking.
+        sink.bind(("127.0.0.1", 0))
+        proxy = f"127.0.0.1:{sink.getsockname()[1]}"
+        netlog = Path(profile) / "net.json"
         env = dict(os.environ, WEBVIEW2_USER_DATA_FOLDER=profile,
-                   WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS="--remote-debugging-port=0 --disable-background-networking")
+                   WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=(
+                       "--remote-debugging-port=0 --disable-background-networking --disable-quic "
+                       f'--proxy-server=http://{proxy} --proxy-bypass-list=<-loopback> '
+                       f'--host-resolver-rules="MAP * ~NOTFOUND" --log-net-log="{netlog}"'))
         start = time.monotonic()
         process = subprocess.Popen([executable], env=env)
         try:
@@ -34,8 +43,14 @@ def launch(runner, executable):
             page.set_default_timeout(10000)
             expect(page.locator("#storage")).to_have_text("durable", timeout=15000)
             expect(page.locator("#worker")).to_have_text("compat", timeout=15000)
-            print("Ready including harness ms", round((time.monotonic() - start) * 1000))
+            elapsed = round((time.monotonic() - start) * 1000, 2)
+            print("Ready including harness ms", elapsed)
+            if samples is not None:
+                samples.append(elapsed)
             assert page.url == "http://tauri.localhost/"
+            assert page.evaluate(r"""() => performance.getEntriesByType('resource')
+                .every(e => /^(http:\/\/(tauri|ipc)\.localhost\/|blob:|data:)/.test(e.name))""")
+            page.context.set_offline(True)
             assert page.evaluate("""async () => {
                 for (const [cmd, args] of [['read_task1_probe', {}], ['local_repository',{payload:'{}'}],
                      ['plugin:fs|read_file',{}]]) {
@@ -50,6 +65,17 @@ def launch(runner, executable):
             if process.poll() is None:
                 process.kill()
             process.wait(timeout=10)
+        for _ in range(50):
+            if netlog.exists() and netlog.read_bytes().rstrip().endswith(b"}"):
+                break
+            time.sleep(.1)
+        trace = json.loads(netlog.read_bytes())
+        assert proxy in trace["constants"]["clientInfo"]["command_line"]
+        types = trace["constants"]["logEventTypes"]
+        endpoints = [event["params"]["address"] for event in trace["events"]
+                     if event["type"] == types["TCP_CONNECT_ATTEMPT"] and "address" in event.get("params", {})]
+        assert all(address == proxy for address in endpoints), "Unexpected TCP destination"
+        print("Prelaunch proxy verified, WebView TCP attempts outside reserved port: 0, blocked:", len(endpoints))
 
 
 def run(executable):
@@ -175,6 +201,57 @@ def grade(executable):
         print("Recovered puzzle solved and grade saved offline after process kill")
 
 
+def premove(executable):
+    with sync_playwright() as runner, launch(runner, executable) as page:
+        page.set_viewport_size({"width": 1440, "height": 900})
+        runpy.run_path("scripts/task17-browser.py")["premove"](page)
+        print("Native premove execution and Escape cancellation passed")
+
+
+def board(executable):
+    checks = runpy.run_path("scripts/task17-browser.py")
+    with sync_playwright() as runner, launch(runner, executable) as page:
+        page.set_viewport_size({"width": 1440, "height": 900})
+        checks["gestures"](page)
+        checks["annotations"](page, page.context.new_cdp_session(page))
+
+
+def picker(executable, automated=False):
+    """Select target/task29/fixture-backup.json in the Windows Open dialog."""
+    with sync_playwright() as runner, launch(runner, executable) as page:
+        page.evaluate("location.hash='library'")
+        library = page.locator("#library")
+        library.locator("#library-transfer summary").click()
+        field = library.get_by_label("Preview backup recovery")
+        if automated:
+            with page.expect_file_chooser() as selected:
+                field.click()
+            selected.value.set_files({"name": "broken.json", "mimeType": "application/json", "buffer": b"{"})
+            expect(library.locator("#library-transfer-status")).to_contain_text("Import preview failed")
+            expect(library.get_by_role("button", name="Confirm import")).to_have_count(0)
+            with page.expect_file_chooser() as selected:
+                field.click()
+            selected.value.set_files("target/task29/fixture-backup.json")
+        else:
+            field.click(timeout=120000)
+        expect(library.locator("#library-transfer-status")).to_contain_text("Preview ready", timeout=120000)
+        expect(field).to_have_value("")
+        print("Playwright chooser" if automated else "System picker", "backup preview ready, no commit requested")
+
+
+def cold(executable):
+    samples = []
+    with sync_playwright() as runner:
+        for _ in range(30):
+            with launch(runner, executable, samples) as page:
+                page.evaluate("location.hash='library'")
+                expect(page.locator("#library .library-list li").filter(has_text="Chess960").first).to_be_visible()
+    print("Fresh profile ms", samples)
+    print("Summary ms", json.dumps(runpy.run_path("scripts/task9-browser.py")["percentiles"](samples)))
+
+
 if __name__ == "__main__":
-    suite = {"grade": grade, "portable": portable, "recover": recover, "play": run}
+    suite = {"grade": grade, "portable": portable, "recover": recover, "play": run,
+             "premove": premove, "board": board, "cold": cold, "picker": picker,
+             "chooser": lambda path: picker(path, automated=True)}
     suite[sys.argv[2] if len(sys.argv) > 2 else "play"](Path(sys.argv[1]).resolve(strict=True))
