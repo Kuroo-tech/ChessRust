@@ -1,0 +1,42 @@
+160.0.8195.19
+- banner:
+  - heading "ChessRust" [level=1]
+  - navigation "Main":
+    - link "Practice":
+      - /url: "#opponents"
+    - link "Library":
+      - /url: "#library"
+    - link "Train":
+      - /url: "#train"
+    - link "Study":
+      - /url: "#study"
+    - link "Position":
+      - /url: "#analysis"
+    - link "Settings":
+      - /url: "#settings"
+light 320 (5.29, 3.29)
+light 360 (5.29, 3.29)
+light 390 (5.29, 3.29)
+light 768 (5.29, 3.29)
+light 1024 (5.29, 3.29)
+light 1440 (5.29, 3.29)
+light 844 (5.29, 3.29)
+dark 320 (5.29, 3.29)
+dark 360 (5.29, 3.29)
+dark 390 (5.29, 3.29)
+dark 768 (5.29, 3.29)
+dark 1024 (5.29, 3.29)
+dark 1440 (5.29, 3.29)
+dark 844 (5.29, 3.29)
+320 {"width": 320, "scroll": 320, "board": [300, 300], "geometry": true, "sizing": [], "clipped": []}
+320 {"width": 320, "scroll": 320, "board": [300, 300], "geometry": true, "sizing": [], "clipped": []}
+360 {"width": 360, "scroll": 360, "board": [340, 340], "geometry": true, "sizing": [], "clipped": []}
+360 {"width": 360, "scroll": 360, "board": [340, 340], "geometry": true, "sizing": [], "clipped": []}
+390 {"width": 390, "scroll": 390, "board": [370, 370], "geometry": true, "sizing": [], "clipped": []}
+390 {"width": 390, "scroll": 390, "board": [370, 370], "geometry": true, "sizing": [], "clipped": []}
+768 {"width": 768, "scroll": 768, "board": [462.609375, 462.609375], "geometry": true, "sizing": [], "clipped": []}
+768 {"width": 768, "scroll": 768, "board": [462.609375, 462.609375], "geometry": true, "sizing": [], "clipped": []}
+1024 {"width": 1024, "scroll": 1024, "board": [624.828125, 624.828125], "geometry": true, "sizing": [], "clipped": []}
+1024 {"width": 1024, "scroll": 1024, "board": [624.828125, 624.828125], "geometry": true, "sizing": [], "clipped": []}
+1440 {"width": 1440, "scroll": 1440, "board": [628, 628], "geometry": true, "sizing": [], "clipped": []}
+1440 {"width": 1440, "scroll": 1440, "board": [628, 628], "geometry": true, "sizing": [], "clipped": []}

@@ -1,0 +1,3 @@
+   Compiling chess-store v0.1.0 (.\crates\chess-store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.62s
+     Running tests\ux_display.rs (target\debug\build\chess-store/2b69bdcab7690d3f\out\ux_display-2b69bdcab7690d3f.exe)
