@@ -1,0 +1,319 @@
+installed credentialless first connected ms 253.87000000011176
+Isolation, private cache exclusions, CORS, offline worker and lost module passed credentialless
+installed require-corp first connected ms 203.91500000003725
+Isolation, private cache exclusions, CORS, offline worker and lost module passed require-corp
+installed compat first connected ms 177.09999999962747
+Isolation, private cache exclusions, CORS, offline worker and lost module passed compat
+Chromium 160.0.8195.19
+installed require-corp first connected ms 220.81000000052154
+Storage estimate {'quota': 10748367431, 'usage': 10949191, 'usageDetails': {'caches': 10937088, 'indexedDB': 6021, 'serviceWorkerRegistrations': 6082}}
+Cold offline process restart ms 277.27999999932945
+Traceback (most recent call last):
+  File ".\scripts\task27-browser.py", line 439, in <module>
+    main()
+  File ".\scripts\task27-browser.py", line 238, in main
+    offline_suite(runner, temp, host)
+  File ".\scripts\task27-browser.py", line 362, in offline_suite
+    study.explorer_workflow(page, output)
+  File ".\scripts\task21-browser.py", line 112, in explorer_workflow
+    expect(study.locator("#study-status")).to_have_text("Study ready")
+  File "~\AppData\Local\Temp\chessrust-ux-libs-74f1d9f\playwright\sync_api\_generated.py", line 15745, in to_have_text
+    self._sync(
+  File "~\AppData\Local\Temp\chessrust-ux-libs-74f1d9f\playwright\_impl\_sync_base.py", line 125, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "~\AppData\Local\Temp\chessrust-ux-libs-74f1d9f\playwright\_impl\assertions.py", line 660, in to_have_text
+    await self._expect_impl(
+  File "~\AppData\Local\Temp\chessrust-ux-libs-74f1d9f\playwright\_impl\assertions.py", line 122, in _expect_impl
+    _record_soft_or_raise(
+  File "~\AppData\Local\Temp\chessrust-ux-libs-74f1d9f\playwright\_impl\_assertions.py", line 50, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to have text 'Study ready'
+Actual value: None
+Error: element(s) not found
+Call log:
+  - Expect "to_have_text" locator("#study").locator("#study-status") with timeout 5000ms
+  - waiting for locator("#study").locator("#study-status")
+
+Aria snapshot:
+- banner:
+  - heading "ChessRust" [level=1]
+  - navigation "Main":
+    - link "Play":
+      - /url: "#opponents"
+    - link "Library":
+      - /url: "#library"
+    - link "Train":
+      - /url: "#train"
+    - link "Study":
+      - /url: "#study"
+    - button "More"
+  - link "Settings":
+    - /url: "#settings"
+- main:
+  - region "Offline play":
+    - heading "Offline play" [level=2]
+    - paragraph: AI practice target 1200 · Offline games are unrated
+    - text: Practice variant
+    - combobox "Practice variant":
+      - option "Standard" [selected]
+      - option "Chess960"
+    - text: Time
+    - combobox "Time":
+      - option "Untimed" [selected]
+      - option "1+0"
+      - option "3+0"
+      - option "3+2"
+      - option "5+0"
+      - option "5+3"
+      - option "10+0"
+      - option "10+5"
+      - option "15+10"
+      - option "30+0"
+    - text: Play as
+    - combobox "Play as":
+      - option "White" [selected]
+      - option "Black"
+      - option "Random"
+    - button "Find practice AI"
+    - button "Local two players"
+    - paragraph
+    - group: Game audio and vibration
+    - heading "Bot Universe" [level=3]
+    - list:
+      - listitem:
+        - button "Cinder Kite"
+      - listitem:
+        - button "Ember Pike"
+      - listitem:
+        - button "Flint Moth"
+      - listitem:
+        - button "Copper Comet"
+      - listitem:
+        - button "Slate Shell"
+      - listitem:
+        - button "Moss Lantern"
+      - listitem:
+        - button "Porcelain Reef"
+      - listitem:
+        - button "Basalt Heron"
+      - listitem:
+        - button "Quartz Jackal"
+      - listitem:
+        - button "Silver Vesper"
+      - listitem:
+        - button "Ochre Latch"
+      - listitem:
+        - button "Teal Kestrel"
+    - button "Previous opponents" [disabled]
+    - button "More opponents"
+    - region "Personal statistics":
+      - heading "Personal statistics" [level=3]
+      - button "Browse personal games"
+    - region "Simulated AI history":
+      - heading "Simulated AI history" [level=3]
+      - button "Browse simulated history"
+  - link "Studies":
+    - /url: "#study"
+  - link "Opening Explorer":
+    - /url: "#explorer"
+  - heading "Offline Study" [level=2]
+  - heading "Create a study" [level=3]
+  - text: Title
+  - textbox "Title" [required]: From Library
+  - paragraph: Create a study from this archived game.
+  - button "Create study"
+  - heading "Saved studies" [level=3]
+  - text: Search titles and tags
+  - searchbox "Search titles and tags"
+  - button "Search"
+  - status
+  - list:
+    - listitem:
+      - link "Opening notebook":
+        - /url: "#study/5cf6f097f9c8e397ae8cb092b7ba7cd7"
+      - text: repertoire, test
+    - listitem:
+      - link "Custom root":
+        - /url: "#study/becae34190a1e5073cf70f94e0b597fe"
+  - region "Position analysis":
+    - heading "Position analysis" [level=2]
+    - grid "Chessboard":
+      - 'row "a8: Black Rook b8: Black Knight c8: Black Bishop d8: Black Queen e8: Black King f8: Black Bishop g8: Black Knight h8: Black Rook"':
+        - 'gridcell "a8: Black Rook"':
+          - 'button "a8: Black Rook"'
+        - 'gridcell "b8: Black Knight"':
+          - 'button "b8: Black Knight"'
+        - 'gridcell "c8: Black Bishop"':
+          - 'button "c8: Black Bishop"'
+        - 'gridcell "d8: Black Queen"':
+          - 'button "d8: Black Queen"'
+        - 'gridcell "e8: Black King"':
+          - 'button "e8: Black King"'
+        - 'gridcell "f8: Black Bishop"':
+          - 'button "f8: Black Bishop"'
+        - 'gridcell "g8: Black Knight"':
+          - 'button "g8: Black Knight"'
+        - 'gridcell "h8: Black Rook"':
+          - 'button "h8: Black Rook"'
+      - 'row "a7: Black Pawn b7: Black Pawn c7: Black Pawn d7: Black Pawn e7: Black Pawn f7: Black Pawn g7: Black Pawn h7: Black Pawn"':
+        - 'gridcell "a7: Black Pawn"':
+          - 'button "a7: Black Pawn"'
+        - 'gridcell "b7: Black Pawn"':
+          - 'button "b7: Black Pawn"'
+        - 'gridcell "c7: Black Pawn"':
+          - 'button "c7: Black Pawn"'
+        - 'gridcell "d7: Black Pawn"':
+          - 'button "d7: Black Pawn"'
+        - 'gridcell "e7: Black Pawn"':
+          - 'button "e7: Black Pawn"'
+        - 'gridcell "f7: Black Pawn"':
+          - 'button "f7: Black Pawn"'
+        - 'gridcell "g7: Black Pawn"':
+          - 'button "g7: Black Pawn"'
+        - 'gridcell "h7: Black Pawn"':
+          - 'button "h7: Black Pawn"'
+      - 'row "a6: empty b6: empty c6: empty d6: empty e6: empty f6: empty g6: empty h6: empty"':
+        - 'gridcell "a6: empty"':
+          - 'button "a6: empty"'
+        - 'gridcell "b6: empty"':
+          - 'button "b6: empty"'
+        - 'gridcell "c6: empty"':
+          - 'button "c6: empty"'
+        - 'gridcell "d6: empty"':
+          - 'button "d6: empty"'
+        - 'gridcell "e6: empty"':
+          - 'button "e6: empty"'
+        - 'gridcell "f6: empty"':
+          - 'button "f6: empty"'
+        - 'gridcell "g6: empty"':
+          - 'button "g6: empty"'
+        - 'gridcell "h6: empty"':
+          - 'button "h6: empty"'
+      - 'row "a5: empty b5: empty c5: empty d5: empty e5: empty f5: empty g5: empty h5: empty"':
+        - 'gridcell "a5: empty"':
+          - 'button "a5: empty"'
+        - 'gridcell "b5: empty"':
+          - 'button "b5: empty"'
+        - 'gridcell "c5: empty"':
+          - 'button "c5: empty"'
+        - 'gridcell "d5: empty"':
+          - 'button "d5: empty"'
+        - 'gridcell "e5: empty"':
+          - 'button "e5: empty"'
+        - 'gridcell "f5: empty"':
+          - 'button "f5: empty"'
+        - 'gridcell "g5: empty"':
+          - 'button "g5: empty"'
+        - 'gridcell "h5: empty"':
+          - 'button "h5: empty"'
+      - 'row "a4: empty b4: empty c4: empty d4: empty e4: empty f4: empty g4: empty h4: empty"':
+        - 'gridcell "a4: empty"':
+          - 'button "a4: empty"'
+        - 'gridcell "b4: empty"':
+          - 'button "b4: empty"'
+        - 'gridcell "c4: empty"':
+          - 'button "c4: empty"'
+        - 'gridcell "d4: empty"':
+          - 'button "d4: empty"'
+        - 'gridcell "e4: empty"':
+          - 'button "e4: empty"'
+        - 'gridcell "f4: empty"':
+          - 'button "f4: empty"'
+        - 'gridcell "g4: empty"':
+          - 'button "g4: empty"'
+        - 'gridcell "h4: empty"':
+          - 'button "h4: empty"'
+      - 'row "a3: empty b3: empty c3: empty d3: empty e3: empty f3: empty g3: empty h3: empty"':
+        - 'gridcell "a3: empty"':
+          - 'button "a3: empty"'
+        - 'gridcell "b3: empty"':
+          - 'button "b3: empty"'
+        - 'gridcell "c3: empty"':
+          - 'button "c3: empty"'
+        - 'gridcell "d3: empty"':
+          - 'button "d3: empty"'
+        - 'gridcell "e3: empty"':
+          - 'button "e3: empty"'
+        - 'gridcell "f3: empty"':
+          - 'button "f3: empty"'
+        - 'gridcell "g3: empty"':
+          - 'button "g3: empty"'
+        - 'gridcell "h3: empty"':
+          - 'button "h3: empty"'
+      - 'row "a2: White Pawn b2: White Pawn c2: White Pawn d2: White Pawn e2: White Pawn f2: White Pawn g2: White Pawn h2: White Pawn"':
+        - 'gridcell "a2: White Pawn"':
+          - 'button "a2: White Pawn"'
+        - 'gridcell "b2: White Pawn"':
+          - 'button "b2: White Pawn"'
+        - 'gridcell "c2: White Pawn"':
+          - 'button "c2: White Pawn"'
+        - 'gridcell "d2: White Pawn"':
+          - 'button "d2: White Pawn"'
+        - 'gridcell "e2: White Pawn"':
+          - 'button "e2: White Pawn"'
+        - 'gridcell "f2: White Pawn"':
+          - 'button "f2: White Pawn"'
+        - 'gridcell "g2: White Pawn"':
+          - 'button "g2: White Pawn"'
+        - 'gridcell "h2: White Pawn"':
+          - 'button "h2: White Pawn"'
+      - 'row "a1: White Rook b1: White Knight c1: White Bishop d1: White Queen e1: White King f1: White Bishop g1: White Knight h1: White Rook"':
+        - 'gridcell "a1: White Rook"':
+          - 'button "a1: White Rook"'
+        - 'gridcell "b1: White Knight"':
+          - 'button "b1: White Knight"'
+        - 'gridcell "c1: White Bishop"':
+          - 'button "c1: White Bishop"'
+        - 'gridcell "d1: White Queen"':
+          - 'button "d1: White Queen"'
+        - 'gridcell "e1: White King"':
+          - 'button "e1: White King"'
+        - 'gridcell "f1: White Bishop"':
+          - 'button "f1: White Bishop"'
+        - 'gridcell "g1: White Knight"':
+          - 'button "g1: White Knight"'
+        - 'gridcell "h1: White Rook"':
+          - 'button "h1: White Rook"'
+    - text: Board tool
+    - combobox "Board tool":
+      - option "Move" [selected]
+      - option "Draw arrow"
+      - option "Mark square"
+    - text: Mark color
+    - combobox "Mark color":
+      - option "Green" [selected]
+      - option "Gold"
+      - option "Blue"
+      - option "Red"
+    - button "Clear marks" [disabled]
+    - checkbox "Keep marks after a move"
+    - text: Keep marks after a move
+    - group: Drawing controls
+    - list "Board annotations"
+    - status
+    - status
+    - term: Local storage
+    - definition: reopened
+    - term: Engine worker
+    - definition: compat
+    - button "Flip board"
+    - text: Variant
+    - combobox "Variant":
+      - option "Standard" [selected]
+      - option "Chess960"
+    - text: Position (FEN)
+    - textbox "Position (FEN)": rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+    - link "Study this position":
+      - /url: "#study/position"
+    - button "Play search"
+    - button "Review search"
+    - button "AI practice move"
+    - button "Stop"
+    - paragraph: Idle
+    - status
+  - group: Board settings
+  - heading "Offline preview" [level=2]
+  - paragraph: Browser storage can be cleared or evicted. Keep a backup from Library.
+  - status: Offline copy installed
+  - button "Install offline or check for updates"

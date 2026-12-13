@@ -1,0 +1,705 @@
+{
+  "id": "UX-03",
+  "spec_id": "chessrust",
+  "baseline": "30ebe2dce01ba1e9943cd723a43d4100322fd89535bb97f54c410de9e2379946",
+  "commit": "54178653c826ed3b720886e6a73df438deeb8e7ab22cc0bb5696a0ecb67ee3f7",
+  "tree": "0dba7e499842dd7dfaaec6f3df0620e4f1899723da7753f649b0d854cd1b5bfb",
+  "paths": [
+    "assets/opponents.css",
+    "crates/chess-ui/src/settings.rs",
+    "crates/chess-ui/src/web.rs",
+    "docs/design/responsive-layout.md",
+    "scripts/ux-audit.py",
+    "scripts/ux-cancel.py",
+    "scripts/ux-journey.py",
+    "scripts/ux-navigation.py",
+    "scripts/ux-preferences.py"
+  ],
+  "environment": [
+    "Windows-11-10.0.26300-SP0",
+    "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "3.12.10",
+    "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "Chromium 160.0.8195.19",
+    "Trunk 0.22.2",
+    "Playwright 1.66.0"
+  ],
+  "prerequisites": {
+    "evidence/task_1/result.json": "d73a23e059f3c62e91f5d5ce4f801cbfdd1dfd1fd403e81ae89296abd802381c",
+    "evidence/task_2/result.json": "35b9c6888805749bb26dc2f1494af3cbb29c9ac12e508fe20fdddc21d3ac370b",
+    "evidence/task_3/result.json": "8e1dd2240f75d8f42a6c59d6ebb3edbeffdeba5f4604ad53d90f5d29a2ddeb6d",
+    "evidence/task_4/result.json": "6038b5c2714c8b85b7cdfef43841f495e7e5d15fa2c2a4614772a0f50dafc1ab",
+    "evidence/task_5/result.json": "c4e4ac692bf8c967f9bcad09620ddc0419e9b94fc5ed5e73bba3d38276fbd4a4",
+    "evidence/task_6/result.json": "7c79c0e50e958c13b488aed45ea61340fe242a6bff4b33be56d734b3e07883a0",
+    "evidence/task_7/result.json": "63147ade49bfbfeae80387f619e4baa417e885366ed406c4f1ebfdad76a1aa9c",
+    "evidence/task_8/result.json": "bc753607d142bdfa3d79c4eae800fffbf06013fa26ecde2672a665b80063fe45",
+    "evidence/task_9/result.json": "835deacb5dbb43aa7ed5911ff03f38abdea9d94dc5de540fb4765780f72b15e2",
+    "evidence/task_10/result.json": "16afad96f94d7cc7230d62fb2d2130993ca2fe1d3bad747e7d295974b6faf5a4",
+    "evidence/task_11/result.json": "6cc0de77654e627ad9e621ac88e3304f1b80c5d6862a3e20a91e9b7a7e0ccdbd",
+    "evidence/task_12/result.json": "59546a6fa36b74871d77946fca695e68675169912fd68c23635124671a5fe534",
+    "evidence/task_13/result.json": "049060effdab526eaeca56ad658ee736d23a711e92618244f7c190b82a899f92",
+    "evidence/task_14/result.json": "cc9ec8a718bb833555fa2e9d046acabf4daadbf3117a54edb747d0a65ff62ad2",
+    "evidence/task_15/result.json": "ffb6da1571186f66883bcd5c1ccd6e3d535cdd79c8bb1d7da393cddaab2dba7c",
+    "evidence/task_16/result.json": "ae0b9a154bc6e95ecd2bd196e4b277e33d19f5b260e2ce34a18de66b3c6b82a5",
+    "evidence/task_17/result.json": "ef11104bed495013b46a474e6bfa770a12d289c6c9019678f098ec72d78b946d",
+    "evidence/task_18/result.json": "76950bf33ea3e1abb82f98c6d4ae5b341dcf2e257f359f89116341ba13d458e6",
+    "evidence/task_19/result.json": "53fcdc69f39e9ec6f1d42ef10f1fc340e83af7dae86124cee79ed95f85383fd4",
+    "evidence/task_20/result.json": "b7101be1d32bf88370c5216764b17fabae1c5bd0b3d8c246221ac50adb93e8ec",
+    "evidence/task_21/result.json": "25df43d18a7abbf155b4816ddb996e999b7251bfda81d0f332371ce8894f71af",
+    "evidence/task_22/result.json": "8efb10e55d0b81eb02ec873e516203918ef8da3fb86c5cbdf84531f683e3809f",
+    "evidence/task_23/result.json": "6258d53d52636e8c7cce7716beb931b952b0ca6d403cfc768030e43f8df40fe6",
+    "evidence/task_27/result.json": "aca056f640ce19a2c7c24fb71723ea7d1260ab109d5705e811b4a9f801b43fbf",
+    "evidence/ux_02/result.json": "c736f8c6e25dce22dad47b5a30234e060df074f9f340a92c1304510b655aca37"
+  },
+  "commands": [
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 0.03,
+      "id": "diff3d"
+    },
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 0.74,
+      "id": "fmt3d"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "tools/check_spec.py"
+      ],
+      "exit": 0,
+      "seconds": 1.69,
+      "id": "spec3d"
+    },
+    {
+      "command": [
+        "cargo",
+        "check",
+        "--workspace",
+        "--all-targets",
+        "--locked"
+      ],
+      "exit": 0,
+      "seconds": 0.31,
+      "id": "check3d"
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit": 0,
+      "seconds": 0.44,
+      "id": "clippy3d"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked"
+      ],
+      "exit": 0,
+      "seconds": 9.14,
+      "id": "tests3d"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "chess-store",
+        "--features",
+        "native",
+        "--locked"
+      ],
+      "exit": 0,
+      "seconds": 1.05,
+      "id": "native3d"
+    },
+    {
+      "command": [
+        "cargo",
+        "check",
+        "-p",
+        "chess-core",
+        "-p",
+        "chess-bot",
+        "-p",
+        "chess-store",
+        "-p",
+        "chess-connect",
+        "-p",
+        "chess-ui",
+        "--target",
+        "wasm32-unknown-unknown",
+        "--locked"
+      ],
+      "exit": 0,
+      "seconds": 0.22,
+      "id": "wasm3d"
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "-p",
+        "chess-ui",
+        "--features",
+        "web",
+        "--all-targets",
+        "--target",
+        "wasm32-unknown-unknown",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit": 0,
+      "seconds": 5.16,
+      "id": "web3d"
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "-p",
+        "chess-bot",
+        "--bin",
+        "compat-worker",
+        "--no-default-features",
+        "--features",
+        "web-worker",
+        "--target",
+        "wasm32-unknown-unknown",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit": 0,
+      "seconds": 0.22,
+      "id": "worker3d"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "scripts/task22-graph.py"
+      ],
+      "exit": 0,
+      "seconds": 1.45,
+      "id": "graph3d"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/milestone-browser.py",
+        "arena",
+        "target/ux/ux3d-dist",
+        "target/ux/ux3d/arena"
+      ],
+      "exit": 1,
+      "seconds": 1.97,
+      "id": "arena3d"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/milestone-browser.py",
+        "arena",
+        "target/ux/ux3d-dist",
+        "target/ux/ux3d/arena"
+      ],
+      "exit": 0,
+      "seconds": 96.22,
+      "id": "arena3e"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/task21-browser.py",
+        "target/ux/ux3d-dist",
+        "target/ux/ux3d/study"
+      ],
+      "exit": 0,
+      "seconds": 4.59,
+      "id": "study3d"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "tools/check_spec.py"
+      ],
+      "exit": 0,
+      "seconds": 1.61,
+      "id": "spec3e"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/ux-navigation.py",
+        "target/ux/ux3d-dist",
+        "target/ux/ux3d/nav"
+      ],
+      "exit": 0,
+      "seconds": 13.08,
+      "id": "nav3d"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/task19-browser.py",
+        "target/ux/ux3d-dist",
+        "target/ux/ux3d/profile"
+      ],
+      "exit": 0,
+      "seconds": 26.84,
+      "id": "profile3d"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/task20-browser.py",
+        "target/ux/ux3d-dist",
+        "target/ux/ux3d/review"
+      ],
+      "exit": 0,
+      "seconds": 8.12,
+      "id": "review3d"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/ux-preferences.py",
+        "target/ux/ux3d-dist"
+      ],
+      "exit": 0,
+      "seconds": 7.31,
+      "id": "contrast3d"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/ux-journey.py",
+        "target/ux/ux2-dist",
+        "target/ux/ux3b/previous"
+      ],
+      "exit": 0,
+      "seconds": 6.12,
+      "id": "journey2"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/ux-journey.py",
+        "target/ux/ux3d-dist",
+        "target/ux/ux3d/current"
+      ],
+      "exit": 0,
+      "seconds": 5.23,
+      "id": "journey3d"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "target/ux/vietnamese.py"
+      ],
+      "exit": 0,
+      "seconds": 2.47,
+      "id": "viet3"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/task27-browser.py",
+        "target/ux/ux3/site"
+      ],
+      "exit": 1,
+      "seconds": 24.66,
+      "id": "ux3pwa"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/task27-browser.py",
+        "target/ux/ux3b/site"
+      ],
+      "exit": 1,
+      "seconds": 63.48,
+      "id": "ux3pwab"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/task27-browser.py",
+        "target/ux/ux3c/site"
+      ],
+      "exit": 0,
+      "seconds": 60.83,
+      "id": "ux3pwac"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/ux-cancel.py",
+        "target/ux/ux2-dist"
+      ],
+      "exit": 0,
+      "seconds": 11.88,
+      "id": "cancelbase"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/ux-cancel.py",
+        "target/ux/ux3c-dist"
+      ],
+      "exit": 0,
+      "seconds": 11.88,
+      "id": "cancel3"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/milestone-browser.py",
+        "board",
+        "target/ux/ux3d-dist",
+        "target/ux/ux3d/board"
+      ],
+      "exit": 0,
+      "seconds": 11.17,
+      "id": "board3d"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/ux-layout.py",
+        "target/ux/ux3d-dist",
+        "target/ux/ux3d/layout"
+      ],
+      "exit": 0,
+      "seconds": 10.05,
+      "id": "layout3d"
+    },
+    {
+      "command": [
+        "cargo",
+        "check",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "--all-targets",
+        "--locked",
+        "--target",
+        "x86_64-pc-windows-msvc"
+      ],
+      "exit": 0,
+      "seconds": 1.61,
+      "id": "shell3"
+    },
+    {
+      "command": [
+        "trunk",
+        "build",
+        "--release",
+        "--locked",
+        "--dist",
+        "target/ux/ux3d-dist"
+      ],
+      "exit": 0,
+      "seconds": 72.8,
+      "id": "ux3buildd"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/package-pwa.py",
+        "target/ux/ux3d-dist",
+        "target/ux/ux3d/site"
+      ],
+      "exit": 0,
+      "seconds": 0.09,
+      "id": "ux3packaged"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/task1-purity.py",
+        "--dist",
+        "target/ux/ux3d-dist"
+      ],
+      "exit": 0,
+      "seconds": 0.11,
+      "id": "ux3purityd"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/ux-screens.py",
+        "target/ux/ux3d-dist",
+        "target/ux/ux3d/shots"
+      ],
+      "exit": 0,
+      "seconds": 4.06,
+      "id": "ux3viewd"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/task27-browser.py",
+        "target/ux/ux3d/site",
+        "installed"
+      ],
+      "exit": 0,
+      "seconds": 11.73,
+      "id": "ux3installedd"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/task27-browser.py",
+        "target/ux/ux3d/site"
+      ],
+      "exit": 0,
+      "seconds": 63.41,
+      "id": "ux3pwad"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/task1-bundles.mjs",
+        "target/ux/ux3d/site"
+      ],
+      "exit": 0,
+      "seconds": 10.0,
+      "id": "ux3bytesd"
+    }
+  ],
+  "artifacts": {
+    "after/dark-1024.png": "43e23daa9c9e716820c4fd8f886e982c34b80df9327cafbbb1492ece1cdc7cc5",
+    "after/dark-1440.png": "984488a1869131252ea8f98049ea4f7f4b484d00e23c868ad9084aa6e09086f4",
+    "after/dark-320.png": "47028cd90941556252bf77205197313932c824a411a4f17cd26d143eba183846",
+    "after/dark-360.png": "fa5b1e6338ba2a6af9809afbceb83938f77c144b9ba6ee8a9ea765fa63689d11",
+    "after/dark-390.png": "2db26cdfaa5632aedc445714a02237e7854a4de778b7c681629d0ec2a68a0173",
+    "after/dark-768.png": "2ab6ef30a77955b037ee560ae94088346e33f98fd09e658d76260524987c1ac6",
+    "after/dark-844.png": "c6ec3066015750dd4c7ef2c47f1673b1a5605da27de9283d90313221ada462cf",
+    "after/light-1024.png": "3e7c7b86677ff6ea9beafdea5e9f04f74a54f3950619dcb364a7a16af1af8570",
+    "after/light-1440.png": "1ae31b20acd441bed9436975b07ff70f0982d4e09f14f1e673b07e75ba976899",
+    "after/light-320.png": "99e54da2a2ecd3aaeac0d9829b50313394938eb18e9d448f969993dc78eb6560",
+    "after/light-360.png": "2f74c99273557d67a559218721a91f34f2e3c6d6066392ca6df8839ebfda4039",
+    "after/light-390.png": "5c7375ae416d4021129f40f0959003ba79271c421a3c4e9af327e8174907679e",
+    "after/light-768.png": "a4f69d3cccff527f09917e4df539a4044460af82813b2cf1e9f29b5371a525f5",
+    "after/light-844.png": "6e947767b39c0c74f20e5cb8740d15b33585161b1a350d4463f780997a77c999",
+    "after/vi-1024.png": "99ffc1c2131336091a440ca5e3fc158a128c17595b02756999285e74a81368c4",
+    "after/vi-1440.png": "725f7ac5e1a20bff0150e1804adf3504fc70cbf326b1973bce0a9cc39f30c69c",
+    "after/vi-320.png": "6dab6f4f356bf2c554a8cd423334adea41792a9b966efb1ef26dfa69ff8a7417",
+    "after/vi-360.png": "1144a9d5c3580c3b92ecc2590832af4ac55e6e3138f441a6b49c6728c00cea89",
+    "after/vi-390.png": "2b2dce0fc7f560297e1de76bf228b884fcda3413b0a95015c9295d9b0d3fa5fd",
+    "after/vi-768.png": "a26cd4e004d126ccbcc1143ba8fb3d6d081d295230ea27eeb98b510e21692d8d",
+    "arena3d.log": "b017331593151109fca32bd166ec5128ca62959feae280b07f695191902018d9",
+    "arena3e.log": "e4c9f589feacd77beb9f8fea5c8ca30ce02285bd98da3b3620f192f190bc30ab",
+    "board3d.log": "8940ef4a13d620b4b9a9e1e42b66c0e8e9e7ca05a29f1aa8a0c58daa525c583f",
+    "cancel3.log": "c43a74c74bd2a3fe72eae4ec19dea293e972df34711998ce51ba1ecf272cb760",
+    "cancelbase.log": "4a2557d43f6c5a61c2305067d64556e9fd98be17755ad1ec0d48b54f131ef93d",
+    "check3d.log": "f591e097f22f91dd5c31fbbf7e587d80c0a4e0ed594f9c9012a544f38c52d926",
+    "clippy3d.log": "32d47f791eadf1ea833d9f8c84fbfea5cab1f438e113e93be05bd5b908e1c2ac",
+    "contrast3d.log": "5399dd1f82e3fffcf541ce164dc8d9b63e831edf4d77e2494494c915f3ea15ad",
+    "current/library-1440.png": "82f23e89c158532826af5ad32d49f625adc0cd8e63b3938bb9af9df9118cbad3",
+    "current/library-320.png": "1e9dff3a5eea8661d4aa752206f4ab799e6ad8a3446d3c9296377bd9e1aedffb",
+    "current/library-390.png": "9787074ef577a996fbd89f1f66c0aa129307fc0aaca6f58712005a842f95957f",
+    "current/library-844.png": "d97c859880566a1e4ddc0d50233c6aaa7bf166bbced3d55a430f66cbb8d2e871",
+    "current/study-1440.png": "c5ce9e769b4c629d3174f06036ea3724c9ec2d9ca911678eb2499d5a9ac080c3",
+    "current/study-320.png": "926bfc34e49db17f31d64509b185e70c4ba6483ad5b60561ceb72e1d662f133b",
+    "current/study-390.png": "9c99c7a17fdf0e5601c5d169b8311a1fe36e3be1919dd71ee9b44ea70e1b432f",
+    "current/study-844.png": "8fc1631438ace9a4d580e9b41289113e3cfe8fc2ad36aa3c628693211d0b3757",
+    "current/trainer-1440.png": "00e72b5c9353761032eaa01c6eb8fd3023cac88507853573990d7bc954b1cfb2",
+    "current/trainer-320.png": "1dc62a2ba82d06db80ce23b8211ba4ae92989c0a3feef11b1370714f2f929fbf",
+    "current/trainer-390.png": "0bcedc067a50a9d71cb251a83763c54cd0ecc3bc0d8c17beac2370fe15833fa7",
+    "current/trainer-844.png": "e5f6da7f0d473415437f232d20d9923f66d3ec06c477681e140ec1e4f9d4e3f7",
+    "graph3d.log": "f70fa3322ba942a613e98bca466584799063bc174ec3054681a5fd7b2fd135b4",
+    "journey2.log": "22fb8ef443e208b3d9d189ab9eacbeaa6afc50502f7763591da0cfcf4bed6263",
+    "journey3d.log": "7690f3cfa28481630e523cc805b360ab32eda6627ef86622dc1784d87003436d",
+    "layout/1024-dark.png": "f8f25e01959cd407b9ae2ae04f5c0e093e1333f9240c5cfd7d68d8747f63ca71",
+    "layout/1024-light.png": "f31fab6d9d5fde9e460b011caf6cca9491840ed0138c27c9e30f1f68ba24c00e",
+    "layout/1440-dark.png": "fae94279b931e24bba374eb31717ac086326520d6b9fe31ffddfeccb13c8f72c",
+    "layout/1440-light.png": "82f563195ff182f1a897588458684056e0fa6ffa327e964c5012b396ad167889",
+    "layout/320-dark.png": "91aa8d15c40603489d47b3aaaba093151c9abd943208615323881a0cd2921dc7",
+    "layout/320-light.png": "f16913d21b40683dcb4935e36b365ae9de3301c60f31a5fcc3a0d813888a8adb",
+    "layout/360-dark.png": "b4fac4c7df35287fa57e24c62ab9695c4811f2806b8b29e778b1a9ea699a7986",
+    "layout/360-light.png": "10cc1eb660cb69169dea18532896bca3493d63a79ce641e258fd17a32db6c042",
+    "layout/390-dark.png": "ac20d9fdbb7ad73bc962f5bbe4c0fded40d31bcef78f5e50845e003873d857e7",
+    "layout/390-light.png": "3637c3d5d57965e51ac965a6060cbbb5f87d5ee0b85e06f90601c3d5567b3333",
+    "layout/768-dark.png": "bcce3a018ef30353e36f2e7fca73a76cf295fea78fd1319597f0aa5387ab1cbd",
+    "layout/768-light.png": "de4c3acfeb6dda71928aad1cbf0f2bb0e7064816014dd06cd74049cf9774653d",
+    "layout/keyboard.png": "d5c45861ef5928418b99c234b7376b8b691bbed9570d2114508d5b9fa2514fe2",
+    "layout/landscape-dark.png": "c639163dde34155c9b0053b564711d3a35809cf38eb8154b9a1a2fa5078bdc6f",
+    "layout/landscape-light.png": "3947e149c88dc64c699888147588ea1de8d77ae255962cbac0123e37a1430b44",
+    "layout/shell-desktop.png": "d58b8c671785ccb818db92fa8641593f4334b315cef9be53cef97ba1beabcc73",
+    "layout/touch-pen-reduced-motion.png": "b28edc4954501237d4d979e864df049f9be5c6d3cb1cb33a36281e41f7ca1796",
+    "layout/zoom-200-controls.png": "9687ea63235145a9bafdcb32ed9387006b71c0b06b93da20eccabc260d9dedae",
+    "layout/zoom-200.png": "bfdbda68b6c63c3f96c7630f70551cac13fcc548355bb682dcf1dcf2a6571ce2",
+    "layout3d.log": "538e5d3791c0f12c5ed41465f5e60211224c8e8025b0a8b5670e6482e62397ae",
+    "native3d.log": "8b86a89a46df5fd8d3bd4a0a9d47bdb276aa1d180bbff922133614efb9f3e769",
+    "nav/library-1440.png": "5356ef79638ac36b4cf14b449616fc6e3d8ead32c97b43760ac43b5d5d005fc9",
+    "nav/library-320.png": "051482b02a2faaa602716d931d059245c7953d22963319c1c02253f438b498e0",
+    "nav/library-390.png": "b017e5b91452233f29492168fcdbe5d05085c394da5984379ab24fb91d63bb97",
+    "nav/library-844.png": "fdcf94c13a1141918e9e09132388ab52781445a629e04ec4b73a7042f78a31f2",
+    "nav/study-1440.png": "1753fb7c793aecab332f1522a7a7a57ec9e599835a6d68e3822fe8be4c02ce05",
+    "nav/study-320.png": "a12d7d29253abb824892ce49c8211c156b819dd4880c4e1980093ab983b146b0",
+    "nav/study-390.png": "99cda8c11fc4158cb44a042a3fe0c0d79e99cc3cb679cfaa61857b93da613742",
+    "nav/study-844.png": "8fc1631438ace9a4d580e9b41289113e3cfe8fc2ad36aa3c628693211d0b3757",
+    "nav/trainer-1440.png": "1755a332cc8ff29f3276926dafc7b51ee03ee1016db39c65dfc5b0d31230d029",
+    "nav/trainer-320.png": "1dc62a2ba82d06db80ce23b8211ba4ae92989c0a3feef11b1370714f2f929fbf",
+    "nav/trainer-390.png": "1bb86db31c071053818c604ca47b5ae954b216ee367f2da269ad5dd1370e886a",
+    "nav/trainer-844.png": "4240108155908d333078fcb27c678e34583e11d40ef385a4280df00490504955",
+    "nav3d.log": "4daa2fdfe7da9d4032faf36861a4b8155937e29f516f56af4a3378f2f0c66a41",
+    "previous/library-1440.png": "e9c181534189d81d4b899bd8e495417bb6ebf7abc3111e59227df7be4ede6cbf",
+    "previous/library-320.png": "aad9973996eb07f997be13162a7fd15093b6bbdb1d38c72f31d1ad4c1a703fc5",
+    "previous/library-390.png": "9c39e48c1d38c1b29ea27591afbd58cb021e10d5194de2c99464e313ae1af35e",
+    "previous/library-844.png": "1982d646e61bd5b07a691daa01f0e588b0af084763e5774a6beaf1c385c5967b",
+    "previous/study-1440.png": "d3396d158b58c1553f505e5d563fa9945933f933bc29c2e09db08a345f152df5",
+    "previous/study-320.png": "88674d6bc4c2e2b9debeb82327e24f26c8ff37f755d6804fd07c4de86e08d324",
+    "previous/study-390.png": "7ee0ae40eef459fa82160f9de9d6e14fb299a3d0c369db76c20475e08aad1739",
+    "previous/study-844.png": "0b2ab004ddd94598472dac5d7fbb934f288439e5a3773f5932d61ea3f5c3124e",
+    "previous/trainer-1440.png": "3fca54e41767a51518b8a377e13fbead7cb20a3098d306e273669ca2143e698b",
+    "previous/trainer-320.png": "f31f8a738f20eef2262bf12754cbe853df4f257f757f10dba4294a72cccf011f",
+    "previous/trainer-390.png": "381b277799d8c2ca2d2d3a6c9ade7a0556756b51a02236b744a2c2db89a1a103",
+    "previous/trainer-844.png": "621ca8b812d39d3f69032f0fd233471a1aa45aa67d15ae6fbfdcc53a41ede8b8",
+    "profile3d.log": "05d7cd1dfbabdd41e114a557c0d9a510c08d698848cd35bcddefdd3640030cf1",
+    "review3d.log": "132f6ccd075f8fa1245ea56158571039d94bcf5a4a40f33cf3d4c7803376dd58",
+    "shell3.log": "6dd64079400ef8726fa1b3edf937c9af7b89b2c646f070e5dc559e3c5673b3df",
+    "source.json": "f8d9a2afdf8cc45b58da1b63e7ed4e29dad1d5f81fd851406e351422c2cadd49",
+    "spec3d.log": "b249ce529dee971589c6d4b9d0fcb557fac584417f40855d98b4539ab9393793",
+    "spec3e.log": "b249ce529dee971589c6d4b9d0fcb557fac584417f40855d98b4539ab9393793",
+    "study3d.log": "10b7ee3d72f9e52639ffa21e9ec11a308875545fdc27ba047faa58d8e0f313bc",
+    "tests3d.log": "0640189f7b2135d243847a089c48020ba9c46dad6198db5503126b6a730899da",
+    "ux3buildd.log": "6788b12080cb449e8e1c19dad5937399adc6a342ef123be21b2657b80c1d1ac6",
+    "ux3bytesd.log": "c67b778fe45d561ee671f5518bd050e41b1449f5f017cc12a18e967b0d29b54d",
+    "ux3installedd.log": "b37d316bbea9d59e9dcd06414e9fee66bc565c0ee2b42529b2614ffcf877df60",
+    "ux3packaged.log": "d5172ec8582bea854368a516d203a2157c32173952187eefee68e9cbf271892b",
+    "ux3purityd.log": "43730c85222a070f48429df6d5784e989b84934ad9ae5144b9a70e0cfe3e7e2f",
+    "ux3pwa.log": "8723979704cff27fd512f8d6d83b675c1ae6b65b2af162e7ef406f24231493ef",
+    "ux3pwab.log": "87463449d14de7d01e740b8730efa56f0c981048812c1240a8f33805e870fa2e",
+    "ux3pwac.log": "19550cf66905fe23eb8608289da582b1799e5f8fdbdb7f5cdfc5afaa6db67c35",
+    "ux3pwad.log": "74d7847ec99d71bc8a59ab333497cfd0d84efa32b9f5c58b6764068dbb2d39ef",
+    "ux3viewd.log": "377fa1f6fea8679f5654ea9bee2f1d1e85b59341d0640cb22fc374e241226cb3",
+    "viet3.log": "4c3b921886f6a38856b217de31c4ed9009f9454a54bd52bdff6de7a3aebebdf7",
+    "vietnamese.py.txt": "696d9341a9593f716a647dbb7627dd014d7e1cb098acb0dfa55442bba6a401b8",
+    "wasm3d.log": "dad2e3f48a648fd3c6b00dd34a76a5807a319f480063c7c73a325d527c70b3a9",
+    "web3d.log": "ea4475e0c232a5f536e1881084a6e28de440bbc144e450a2edda3321cdd826b9",
+    "worker3d.log": "22e0df986057b9ba5be07526ac5fb348862a3dedef42108383cc3e088acbb889"
+  },
+  "status": "verified-local",
+  "scope": "Web navigation and workspace layout",
+  "tier": "Core",
+  "acceptance": [
+    {
+      "id": "UX-03-A",
+      "status": "pass",
+      "evidence": "report.md"
+    },
+    {
+      "id": "UX-03-B",
+      "status": "pass",
+      "evidence": "report.md"
+    },
+    {
+      "id": "UX-03-C",
+      "status": "pass",
+      "evidence": "report.md"
+    },
+    {
+      "id": "UX-03-D",
+      "status": "pass",
+      "evidence": "report.md"
+    }
+  ],
+  "blockers": [
+    "24-C live calibration",
+    "29 native runtime and packaging",
+    "Name and mark clearance before public release",
+    "Independent CI pending"
+  ],
+  "rollback": "Revert source change as a unit and reinstall compatible cached version. Preserve repository and preferences.",
+  "metrics": {
+    "p95_ms": {
+      "connected": 221.045,
+      "offline": 199.91,
+      "paint": 34.95,
+      "frames": 16.67,
+      "ack": 103.425,
+      "terminate": 0.095,
+      "recreate": 164.935
+    },
+    "wasm": {
+      "raw": 10795912,
+      "gzip": 1838465,
+      "brotli": 1111845
+    },
+    "install": {
+      "raw": 10934793,
+      "gzip": 1883219,
+      "brotli": 1152798
+    },
+    "ui_br": 841041
+  }
+}

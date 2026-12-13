@@ -1,0 +1,14 @@
+- banner:
+  - heading "ChessRust" [level=1]
+  - navigation "Điều hướng chính":
+    - link "Chơi":
+      - /url: "#opponents"
+    - link "Thư viện":
+      - /url: "#library"
+    - link "Luyện":
+      - /url: "#train"
+    - link "Học":
+      - /url: "#study"
+    - button "Thêm"
+  - link "Cài đặt":
+    - /url: "#settings"

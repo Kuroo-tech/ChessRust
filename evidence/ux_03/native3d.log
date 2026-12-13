@@ -1,0 +1,61 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.13s
+     Running unittests src\lib.rs (target\debug\build\chess-store/c2970bc394076be5\out\chess_store-c2970bc394076be5.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\process_kill.rs (target\debug\build\chess-store/06c7ef130401cec2\out\process_kill-06c7ef130401cec2.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\task11_profiles.rs (target\debug\build\chess-store/ee2bea7d2591eeb4\out\task11_profiles-ee2bea7d2591eeb4.exe)
+
+running 1 test
+test redb_profile_updates_reopen_and_reject_corruption_without_replacing_it ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests\task17_study.rs (target\debug\build\chess-store/4d06608665baafaf\out\task17_study-4d06608665baafaf.exe)
+
+running 1 test
+test study_node_save_is_atomic_revisioned_and_reopenable_through_native_ipc ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\task18_gameplay.rs (target\debug\build\chess-store/c0c526235bbb7dd8\out\task18_gameplay-c0c526235bbb7dd8.exe)
+
+running 1 test
+test recovered_practice_finalization_is_atomic_and_idempotent_in_redb ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests\task21_opening.rs (target\debug\build\chess-store/495bf6f56cb5b885\out\task21_opening-495bf6f56cb5b885.exe)
+
+running 2 tests
+test variants_sources_duplicates_and_rebuild_after_invalid_replay ... ok
+test exact_counts_over_one_thousand_games_and_transpositions ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests\task21_study.rs (target\debug\build\chess-store/85a84642c0b6c394\out\task21_study-85a84642c0b6c394.exe)
+
+running 1 test
+test named_study_is_atomic_portable_and_never_a_library_game ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests\ux_display.rs (target\debug\build\chess-store/2b69bdcab7690d3f\out\ux_display-2b69bdcab7690d3f.exe)
+
+running 1 test
+test display_settings_survive_ipc_reopen_and_portable_restore ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+   Doc-tests chess_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

@@ -1,0 +1,17 @@
+from pathlib import Path
+import sys
+sys.path.insert(0,'scripts')
+from importlib import import_module
+from playwright.sync_api import sync_playwright,expect
+f=import_module('task16-browser')
+with sync_playwright() as runner,f.serve('target/ux/ux3d-dist') as url:
+ b=runner.chromium.launch()
+ p=b.new_page(locale='vi-VN',color_scheme='dark',viewport={'width':320,'height':640})
+ p.goto(url)
+ expect(p.locator('#worker')).to_have_text('compat')
+ print(p.locator('header').aria_snapshot())
+ for w in [320,360,390,768,1024,1440]:
+  p.set_viewport_size({'width':w,'height':800})
+  assert p.evaluate('document.documentElement.scrollWidth===innerWidth && [...document.querySelectorAll("header a,header button")].every(x=>x.scrollWidth<=x.clientWidth+1)')
+  p.screenshot(path=f'target/ux/ux3d/shots/vi-{w}.png')
+ b.close()
