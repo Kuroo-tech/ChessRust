@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "spec_id": "chessrust",
+  "benchmark_host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "browser": "Chromium 160.0.8195.19",
+    "rustc": "1.100.1",
+    "trunk": "0.22.2",
+    "node": "v26.15.0"
+  },
+  "budgets": {
+    "ui_wasm_brotli_max_bytes": 870400,
+    "worker_wasm_brotli_max_bytes": 768000,
+    "combined_wasm_brotli_max_bytes": 2097152,
+    "cancel_ack_p95_max_ms": 150.0,
+    "cancel_recreate_p95_max_ms": 500.0
+  },
+  "historical_task_27_reference": {
+    "source": "evidence/task_27/result.json",
+    "git_commit": "85dcb4478be0376b314e518b3192650660a16eb837c0329db836bd8a368dee82",
+    "note": "Captured earlier in repository history under a different Chromium/environment state; retained read-only as reported baseline.",
+    "bundles_bytes": {
+      "ui_wasm_raw": 4302334,
+      "ui_wasm_brotli": 835686,
+      "ui_wasm_brotli_kib": 816.1,
+      "worker_wasm_raw": 6475676,
+      "worker_wasm_brotli": 270820,
+      "combined_wasm_raw": 10778010,
+      "combined_wasm_gzip": 1829775,
+      "combined_wasm_brotli": 1106506,
+      "combined_wasm_brotli_mib": 1.055,
+      "packaged_site_raw": 10887471,
+      "packaged_site_gzip": 1853323,
+      "packaged_site_brotli": 1126725
+    },
+    "latency_30_samples_ms": {
+      "connected": { "p50": 368.9, "p95": 425.59 },
+      "offline": { "p50": 355.1, "p95": 399.0 },
+      "paint": { "p50": 33.06, "p95": 41.25 },
+      "frames": { "p50": 16.66, "p95": 16.67 },
+      "ack": { "p50": 19.59, "p95": 66.52 },
+      "terminate": { "p50": 0.1, "p95": 0.14 },
+      "recreate": { "p50": 118.83, "p95": 199.8 }
+    }
+  },
+  "reported_ux10_98d0d9a": {
+    "source": "evidence/ux_10/result.json",
+    "git_commit_prefix": "98d0d9a",
+    "bundles_bytes": {
+      "ui_wasm_raw": 4371133,
+      "ui_wasm_gzip": 1228233,
+      "ui_wasm_brotli": 851739,
+      "ui_wasm_brotli_kib": 831.78,
+      "worker_wasm_raw": 6475676,
+      "worker_wasm_brotli": 270804,
+      "combined_wasm_raw": 10846809,
+      "combined_wasm_gzip": 1853758,
+      "combined_wasm_brotli": 1122543,
+      "combined_wasm_brotli_mib": 1.071,
+      "packaged_site_raw": 10989206,
+      "packaged_site_gzip": 1899198,
+      "packaged_site_brotli": 1164073
+    },
+    "latency_p95_ms": {
+      "connected": 206.685,
+      "offline": 211.005,
+      "paint": 34.115,
+      "frames": 16.67,
+      "ack": 91.61,
+      "terminate": 0.125,
+      "recreate": 177.07
+    }
+  },
+  "same_host_comparison_idle": {
+    "baseline_74f1d9f": {
+      "git_commit": "74f1d9f",
+      "dist_bundles_bytes": {
+        "ui_wasm_raw": 4302307,
+        "ui_wasm_gzip": 1204496,
+        "ui_wasm_brotli": 835569,
+        "ui_wasm_brotli_kib": 815.99,
+        "worker_wasm_raw": 6475676,
+        "worker_wasm_gzip": 625525,
+        "worker_wasm_brotli": 270804,
+        "combined_wasm_raw": 10777983,
+        "combined_wasm_gzip": 1830021,
+        "combined_wasm_brotli": 1106373,
+        "combined_wasm_brotli_mib": 1.055,
+        "dist_install_brotli": 1123494
+      },
+      "ui_wasm_sections_raw": {
+        "type": 1017,
+        "import": 14739,
+        "function": 7424,
+        "table": 11,
+        "memory": 3,
+        "global": 33,
+        "export": 1046,
+        "element": 5543,
+        "code": 3079660,
+        "data": 1182443,
+        "custom:name": 10210
+      },
+      "task27_browser_30_samples_ms": {
+        "note": "All 30 idle startup, paint, frame, and cancel metrics completed; script exited 1 later in offline_suite (line 387) because 74f1d9f dist rook-*.png predated current package-pwa.py expectations.",
+        "connected": { "p50": 166.90, "p95": 186.18 },
+        "offline": { "p50": 169.43, "p95": 187.90 },
+        "paint": { "p50": 33.49, "p95": 34.83 },
+        "frames": { "p50": 16.66, "p95": 16.67 },
+        "ack": { "p50": 24.39, "p95": 92.38 },
+        "terminate": { "p50": 0.07, "p95": 0.09 },
+        "recreate": { "p50": 65.11, "p95": 133.55 }
+      },
+      "ux_cancel_90_samples_ms": {
+        "ack": { "p50": 31.70, "p95": 102.50 },
+        "recreate": { "p50": 67.40, "p95": 147.20 }
+      }
+    },
+    "post_audit_head": {
+      "target_branch": "feature/ux-10-qualification",
+      "site_bundles_bytes": {
+        "ui_wasm_raw": 4400096,
+        "ui_wasm_gzip": 1243456,
+        "ui_wasm_brotli": 863078,
+        "ui_wasm_brotli_kib": 842.85,
+        "ui_wasm_brotli_headroom_bytes": 7322,
+        "worker_wasm_raw": 6475676,
+        "worker_wasm_gzip": 625525,
+        "worker_wasm_brotli": 270804,
+        "combined_wasm_raw": 10875772,
+        "combined_wasm_gzip": 1868981,
+        "combined_wasm_brotli": 1133882,
+        "combined_wasm_brotli_mib": 1.081,
+        "combined_wasm_brotli_headroom_bytes": 963270,
+        "css_raw": 28217,
+        "css_brotli": 6264,
+        "packaged_site_raw": 11018666,
+        "packaged_site_gzip": 1914473,
+        "packaged_site_brotli": 1175471
+      },
+      "ui_wasm_sections_raw": {
+        "type": 1024,
+        "import": 15363,
+        "function": 7643,
+        "table": 11,
+        "memory": 3,
+        "global": 33,
+        "export": 1046,
+        "element": 5773,
+        "code": 3160205,
+        "data": 1198283,
+        "custom:name": 10534
+      },
+      "task27_browser_30_samples_ms": {
+        "connected": { "p50": 171.62, "p95": 182.48 },
+        "offline": { "p50": 169.80, "p95": 181.17 },
+        "paint": { "p50": 33.32, "p95": 34.78 },
+        "frames": { "p50": 16.66, "p95": 16.67 },
+        "ack": { "p50": 42.80, "p95": 87.57 },
+        "terminate": { "p50": 0.07, "p95": 0.085 },
+        "recreate": { "p50": 82.37, "p95": 165.52 }
+      },
+      "ux_cancel_90_samples_ms": {
+        "ack": { "p50": 27.80, "p95": 105.60 },
+        "recreate": { "p50": 66.50, "p95": 148.90 }
+      }
+    }
+  },
+  "controlled_mixed_workload_post_audit": {
+    "half_core_cpu_contention_30_samples_ms": {
+      "ack": { "p50": 29.80, "p95": 156.20 },
+      "terminate": { "p50": 0.00, "p95": 0.10 },
+      "recreate": { "p50": 65.10, "p95": 204.00 }
+    },
+    "full_core_cpu_saturation_behavior": "Starved Chromium worker thread initialization until the 4000 ms task9-browser cancel_samples deadline expired, demonstrating sensitivity of worker recreate/ack p95 to host scheduling contention."
+  },
+  "attribution_summary": {
+    "ui_wasm_brotli_growth_74f1d9f_to_98d0d9a_bytes": 16170,
+    "ui_wasm_brotli_growth_98d0d9a_to_audit_bytes": 11339,
+    "ui_wasm_brotli_growth_total_bytes": 27509,
+    "wasm_section_deltas_74f1d9f_to_audit_raw_bytes": {
+      "total_raw": 97789,
+      "code": 80545,
+      "data": 15840,
+      "import": 624,
+      "custom:name": 324,
+      "element": 230,
+      "function": 219,
+      "type": 7
+    },
+    "drivers": [
+      "Embedded pure-vector SVG brand lockups/marks, header chrome, responsive Zen/focus controls, Study branching/bookmarks, Review filters/summaries, and expanded Settings views (74f1d9f..98d0d9a).",
+      "Complete English/Vietnamese UI, option, status, error, and ARIA localization plus dynamic <html lang> synchronization (post-audit fixes)."
+    ],
+    "cancel_latency_finding": "Not an application regression: under controlled idle measurements on identical host and Chromium 160.0.8195.19, 30-sample cancel ack p95 is 87.57 ms (vs 92.38 ms on baseline 74f1d9f) and 90-sample idle cancel ack p95 is 105.60 ms (vs 102.50 ms on baseline 74f1d9f; p50 improved from 31.70 ms to 27.80 ms). The historical 66.5 ms Task 27 value came from a different prior system/Chromium state, while background CPU contention drives p95 upward (156.20 ms under 50% CPU load)."
+  }
+}

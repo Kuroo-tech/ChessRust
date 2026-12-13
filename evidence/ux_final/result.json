@@ -1,0 +1,698 @@
+{
+  "schema_version": 1,
+  "spec_id": "chessrust",
+  "audit_id": "UX-FINAL",
+  "status": "offline-web-and-local-server-verified",
+  "branch": "feature/ux-10-qualification",
+  "baseline_branch": "work",
+  "baseline_commit": "74f1d9fa548bb5b8aee41002a57181b3b20e7e8bb0632c4124e14cbb5247e968",
+  "pre_audit_ux_head": "98d0d9a403496b59d8c482aec58acc7bcbab67f0208790505947d310289b58e0",
+  "recovery_checkpoint": "target/recovery/ux-audit-2026-12-14/chessrust-ux-all-refs.bundle",
+  "reports": [
+    "evidence/ux_final/report.md",
+    "evidence/ux_final/performance-comparison.json",
+    "evidence/ux_final/accessibility-report.md",
+    "evidence/ux_final/brand-assets-report.md",
+    "evidence/ux_final/test-stability-report.md",
+    "evidence/ux_final/integration-readiness.md"
+  ],
+  "metrics": {
+    "schema_version": 1,
+    "spec_id": "chessrust",
+    "benchmark_host": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "browser": "Chromium 160.0.8195.19",
+      "rustc": "1.100.1",
+      "trunk": "0.22.2",
+      "node": "v26.15.0"
+    },
+    "budgets": {
+      "ui_wasm_brotli_max_bytes": 870400,
+      "worker_wasm_brotli_max_bytes": 768000,
+      "combined_wasm_brotli_max_bytes": 2097152,
+      "cancel_ack_p95_max_ms": 150.0,
+      "cancel_recreate_p95_max_ms": 500.0
+    },
+    "historical_task_27_reference": {
+      "source": "evidence/task_27/result.json",
+      "git_commit": "85dcb4478be0376b314e518b3192650660a16eb837c0329db836bd8a368dee82",
+      "note": "Captured earlier in repository history under a different Chromium/environment state; retained read-only as reported baseline.",
+      "bundles_bytes": {
+        "ui_wasm_raw": 4302334,
+        "ui_wasm_brotli": 835686,
+        "ui_wasm_brotli_kib": 816.1,
+        "worker_wasm_raw": 6475676,
+        "worker_wasm_brotli": 270820,
+        "combined_wasm_raw": 10778010,
+        "combined_wasm_gzip": 1829775,
+        "combined_wasm_brotli": 1106506,
+        "combined_wasm_brotli_mib": 1.055,
+        "packaged_site_raw": 10887471,
+        "packaged_site_gzip": 1853323,
+        "packaged_site_brotli": 1126725
+      },
+      "latency_30_samples_ms": {
+        "connected": {
+          "p50": 368.9,
+          "p95": 425.59
+        },
+        "offline": {
+          "p50": 355.1,
+          "p95": 399.0
+        },
+        "paint": {
+          "p50": 33.06,
+          "p95": 41.25
+        },
+        "frames": {
+          "p50": 16.66,
+          "p95": 16.67
+        },
+        "ack": {
+          "p50": 19.59,
+          "p95": 66.52
+        },
+        "terminate": {
+          "p50": 0.1,
+          "p95": 0.14
+        },
+        "recreate": {
+          "p50": 118.83,
+          "p95": 199.8
+        }
+      }
+    },
+    "reported_ux10_98d0d9a": {
+      "source": "evidence/ux_10/result.json",
+      "git_commit_prefix": "98d0d9a",
+      "bundles_bytes": {
+        "ui_wasm_raw": 4371133,
+        "ui_wasm_gzip": 1228233,
+        "ui_wasm_brotli": 851739,
+        "ui_wasm_brotli_kib": 831.78,
+        "worker_wasm_raw": 6475676,
+        "worker_wasm_brotli": 270804,
+        "combined_wasm_raw": 10846809,
+        "combined_wasm_gzip": 1853758,
+        "combined_wasm_brotli": 1122543,
+        "combined_wasm_brotli_mib": 1.071,
+        "packaged_site_raw": 10989206,
+        "packaged_site_gzip": 1899198,
+        "packaged_site_brotli": 1164073
+      },
+      "latency_p95_ms": {
+        "connected": 206.685,
+        "offline": 211.005,
+        "paint": 34.115,
+        "frames": 16.67,
+        "ack": 91.61,
+        "terminate": 0.125,
+        "recreate": 177.07
+      }
+    },
+    "same_host_comparison_idle": {
+      "baseline_74f1d9f": {
+        "git_commit": "74f1d9f",
+        "dist_bundles_bytes": {
+          "ui_wasm_raw": 4302307,
+          "ui_wasm_gzip": 1204496,
+          "ui_wasm_brotli": 835569,
+          "ui_wasm_brotli_kib": 815.99,
+          "worker_wasm_raw": 6475676,
+          "worker_wasm_gzip": 625525,
+          "worker_wasm_brotli": 270804,
+          "combined_wasm_raw": 10777983,
+          "combined_wasm_gzip": 1830021,
+          "combined_wasm_brotli": 1106373,
+          "combined_wasm_brotli_mib": 1.055,
+          "dist_install_brotli": 1123494
+        },
+        "ui_wasm_sections_raw": {
+          "type": 1017,
+          "import": 14739,
+          "function": 7424,
+          "table": 11,
+          "memory": 3,
+          "global": 33,
+          "export": 1046,
+          "element": 5543,
+          "code": 3079660,
+          "data": 1182443,
+          "custom:name": 10210
+        },
+        "task27_browser_30_samples_ms": {
+          "note": "All 30 idle startup, paint, frame, and cancel metrics completed; script exited 1 later in offline_suite (line 387) because 74f1d9f dist rook-*.png predated current package-pwa.py expectations.",
+          "connected": {
+            "p50": 166.9,
+            "p95": 186.18
+          },
+          "offline": {
+            "p50": 169.43,
+            "p95": 187.9
+          },
+          "paint": {
+            "p50": 33.49,
+            "p95": 34.83
+          },
+          "frames": {
+            "p50": 16.66,
+            "p95": 16.67
+          },
+          "ack": {
+            "p50": 24.39,
+            "p95": 92.38
+          },
+          "terminate": {
+            "p50": 0.07,
+            "p95": 0.09
+          },
+          "recreate": {
+            "p50": 65.11,
+            "p95": 133.55
+          }
+        },
+        "ux_cancel_90_samples_ms": {
+          "ack": {
+            "p50": 31.7,
+            "p95": 102.5
+          },
+          "recreate": {
+            "p50": 67.4,
+            "p95": 147.2
+          }
+        }
+      },
+      "post_audit_head": {
+        "target_branch": "feature/ux-10-qualification",
+        "site_bundles_bytes": {
+          "ui_wasm_raw": 4400096,
+          "ui_wasm_gzip": 1243456,
+          "ui_wasm_brotli": 863078,
+          "ui_wasm_brotli_kib": 842.85,
+          "ui_wasm_brotli_headroom_bytes": 7322,
+          "worker_wasm_raw": 6475676,
+          "worker_wasm_gzip": 625525,
+          "worker_wasm_brotli": 270804,
+          "combined_wasm_raw": 10875772,
+          "combined_wasm_gzip": 1868981,
+          "combined_wasm_brotli": 1133882,
+          "combined_wasm_brotli_mib": 1.081,
+          "combined_wasm_brotli_headroom_bytes": 963270,
+          "css_raw": 28217,
+          "css_brotli": 6264,
+          "packaged_site_raw": 11018666,
+          "packaged_site_gzip": 1914473,
+          "packaged_site_brotli": 1175471
+        },
+        "ui_wasm_sections_raw": {
+          "type": 1024,
+          "import": 15363,
+          "function": 7643,
+          "table": 11,
+          "memory": 3,
+          "global": 33,
+          "export": 1046,
+          "element": 5773,
+          "code": 3160205,
+          "data": 1198283,
+          "custom:name": 10534
+        },
+        "task27_browser_30_samples_ms": {
+          "connected": {
+            "p50": 171.62,
+            "p95": 182.48
+          },
+          "offline": {
+            "p50": 169.8,
+            "p95": 181.17
+          },
+          "paint": {
+            "p50": 33.32,
+            "p95": 34.78
+          },
+          "frames": {
+            "p50": 16.66,
+            "p95": 16.67
+          },
+          "ack": {
+            "p50": 42.8,
+            "p95": 87.57
+          },
+          "terminate": {
+            "p50": 0.07,
+            "p95": 0.085
+          },
+          "recreate": {
+            "p50": 82.37,
+            "p95": 165.52
+          }
+        },
+        "ux_cancel_90_samples_ms": {
+          "ack": {
+            "p50": 27.8,
+            "p95": 105.6
+          },
+          "recreate": {
+            "p50": 66.5,
+            "p95": 148.9
+          }
+        }
+      }
+    },
+    "controlled_mixed_workload_post_audit": {
+      "half_core_cpu_contention_30_samples_ms": {
+        "ack": {
+          "p50": 29.8,
+          "p95": 156.2
+        },
+        "terminate": {
+          "p50": 0.0,
+          "p95": 0.1
+        },
+        "recreate": {
+          "p50": 65.1,
+          "p95": 204.0
+        }
+      },
+      "full_core_cpu_saturation_behavior": "Starved Chromium worker thread initialization until the 4000 ms task9-browser cancel_samples deadline expired, demonstrating sensitivity of worker recreate/ack p95 to host scheduling contention."
+    },
+    "attribution_summary": {
+      "ui_wasm_brotli_growth_74f1d9f_to_98d0d9a_bytes": 16170,
+      "ui_wasm_brotli_growth_98d0d9a_to_audit_bytes": 11339,
+      "ui_wasm_brotli_growth_total_bytes": 27509,
+      "wasm_section_deltas_74f1d9f_to_audit_raw_bytes": {
+        "total_raw": 97789,
+        "code": 80545,
+        "data": 15840,
+        "import": 624,
+        "custom:name": 324,
+        "element": 230,
+        "function": 219,
+        "type": 7
+      },
+      "drivers": [
+        "Embedded pure-vector SVG brand lockups/marks, header chrome, responsive Zen/focus controls, Study branching/bookmarks, Review filters/summaries, and expanded Settings views (74f1d9f..98d0d9a).",
+        "Complete English/Vietnamese UI, option, status, error, and ARIA localization plus dynamic <html lang> synchronization (post-audit fixes)."
+      ],
+      "cancel_latency_finding": "Not an application regression: under controlled idle measurements on identical host and Chromium 160.0.8195.19, 30-sample cancel ack p95 is 87.57 ms (vs 92.38 ms on baseline 74f1d9f) and 90-sample idle cancel ack p95 is 105.60 ms (vs 102.50 ms on baseline 74f1d9f; p50 improved from 31.70 ms to 27.80 ms). The historical 66.5 ms Task 27 value came from a different prior system/Chromium state, while background CPU contention drives p95 upward (156.20 ms under 50% CPU load)."
+    }
+  },
+  "stability": {
+    "task22_before_idle": {
+      "passed": 1,
+      "total": 5,
+      "root_cause": "websockets 16.0 sync.client unsynchronized SSLSocket recv/sendall race with TLS 1.3 NewSessionTicket on Windows"
+    },
+    "task22_asyncio_tls13_probe": {
+      "passed": 5,
+      "total": 5
+    },
+    "task22_sync_tls12_probe": {
+      "passed": 5,
+      "total": 5
+    },
+    "task22_after_fix_isolated": {
+      "passed": 5,
+      "total": 5,
+      "seconds": [
+        30.62,
+        31.32,
+        30.83,
+        31.03,
+        30.66
+      ]
+    },
+    "task22_after_fix_concurrent_browser": {
+      "passed": 3,
+      "total": 3,
+      "seconds": [
+        29.51,
+        33.75,
+        31.4
+      ]
+    },
+    "task23_after_fix": {
+      "passed": 1,
+      "total": 1,
+      "seconds": 71.35,
+      "wss_ack_p95_ms": 4.62
+    }
+  },
+  "local_gates_summary": {
+    "check_spec": 0,
+    "git_diff_check": 0,
+    "fmt_workspace": 0,
+    "fmt_tauri": 0,
+    "cargo_check": 0,
+    "cargo_clippy": 0,
+    "cargo_test_ws": 0,
+    "cargo_test_native": 0,
+    "wasm_check": 0,
+    "wasm_clippy_ui": 0,
+    "wasm_clippy_worker": 0,
+    "wire_task9": 0,
+    "wire_task10": 0,
+    "purity": 0,
+    "graph": 0,
+    "reachability": 0,
+    "brand_check": 0,
+    "ux_icons": 0,
+    "tauri_check": 0,
+    "tauri_clippy": 0,
+    "tauri_test": 0,
+    "task21_browser": 0,
+    "milestone_arena": 0,
+    "milestone_board": 0,
+    "task19_browser": 0,
+    "task20_browser": 0,
+    "task27_browser_standard": 0,
+    "task27_browser_installed_enus": 0,
+    "ux_layout_enus": 0,
+    "ux_preferences": 0,
+    "ux_navigation": 0,
+    "ux_board": 0,
+    "ux_motion": 0,
+    "ux_review": 0,
+    "ux_study": 0,
+    "ux_recovery": 0,
+    "ux_availability": 0,
+    "ux_qualify": 0,
+    "task22_pg16_5x_iso_3x_conc": 0,
+    "task23_pg16": 0
+  },
+  "github_pr": null,
+  "github_ci_runs": [],
+  "artifacts": [
+    {
+      "path": "evidence/ux_final/accessibility-report.md",
+      "sha256": "8877cbd38d3a9b401e4f15b04e562c333e575d64eb0336daee37e6f6c03850b3",
+      "bytes": 6183
+    },
+    {
+      "path": "evidence/ux_final/brand-assets-report.md",
+      "sha256": "f70acc57fb93a08b9ba5e12b12274939585b6911fac664f6e66d3160b0cc8c93",
+      "bytes": 3744
+    },
+    {
+      "path": "evidence/ux_final/integration-readiness.md",
+      "sha256": "da4fe653d1bfeb690fd0e474a81476cfe4c5e80a0fdbf55c2ac1822d9c1c7ac6",
+      "bytes": 4025
+    },
+    {
+      "path": "evidence/ux_final/performance-comparison.json",
+      "sha256": "c65fc7d49f4b69cb02e4217e186b0905ee29a748244dc9a51b57c960b6267bc8",
+      "bytes": 7544
+    },
+    {
+      "path": "evidence/ux_final/recordings/desktop-workflow.webm",
+      "sha256": "eecf671b0f36bc771497151f9526ff6840505d4c049b49e5eb1f9ef6ddd86ea7",
+      "bytes": 3644899
+    },
+    {
+      "path": "evidence/ux_final/recordings/mobile-workflow.webm",
+      "sha256": "ae7c87f96186f7d12f64b7fe340d7ab09cce33c6834b16fb664cea5228ae7fe4",
+      "bytes": 2092528
+    },
+    {
+      "path": "evidence/ux_final/report.md",
+      "sha256": "19dcb1e5fde615207c8bd6d39ffecada8174841d793aecdaf984685e48bd1009",
+      "bytes": 13275
+    },
+    {
+      "path": "evidence/ux_final/screenshots/desktop/analysis-dark-1440.png",
+      "sha256": "2db8d3830fbf1869cccbd4241279eabfd6cf84ac161173de34ede1e132f613d6",
+      "bytes": 252693
+    },
+    {
+      "path": "evidence/ux_final/screenshots/desktop/analysis-light-1440.png",
+      "sha256": "c77239ef90f695308f154943182d9133c9e0fb197cad8f1895e330fb4f45f0a6",
+      "bytes": 251347
+    },
+    {
+      "path": "evidence/ux_final/screenshots/desktop/before-review-light-1440.png",
+      "sha256": "acd168fc3b038e797799080a7b9d761c64896f3f2819c185d5567c09f5af2e5a",
+      "bytes": 399030
+    },
+    {
+      "path": "evidence/ux_final/screenshots/desktop/before-study-light-1440.png",
+      "sha256": "b97bdcca430125d7b8c2699b77c7275311e990e5aeb688e73c23743380f80313",
+      "bytes": 283997
+    },
+    {
+      "path": "evidence/ux_final/screenshots/desktop/before-zen-dark-1440.png",
+      "sha256": "5818f1f50de315dc241c620786a5ab2e68d987bce3372db572eedd7c2270c9f6",
+      "bytes": 42509
+    },
+    {
+      "path": "evidence/ux_final/screenshots/desktop/explorer-1440.png",
+      "sha256": "eb8e23e7c13847785998452cc5221bf4a3461f33a780210fef429ac7badac10f",
+      "bytes": 78273
+    },
+    {
+      "path": "evidence/ux_final/screenshots/desktop/game-dark-1440.png",
+      "sha256": "614c711c9a7de731f1902f4276b63236e6a316ee153321c0a571d00fd2485541",
+      "bytes": 78478
+    },
+    {
+      "path": "evidence/ux_final/screenshots/desktop/game-light-1440.png",
+      "sha256": "f80ab5317a3147061bfdeafa290632c965d9070aef874bfc66a2ca8c6af50998",
+      "bytes": 77840
+    },
+    {
+      "path": "evidence/ux_final/screenshots/desktop/home-dark-1440.png",
+      "sha256": "c058ab30fc7237ce8d41cbab1e090c1beb1c576a33c4945ebc4ae5c931301e03",
+      "bytes": 162068
+    },
+    {
+      "path": "evidence/ux_final/screenshots/desktop/home-light-1440.png",
+      "sha256": "744bd8330312ddaa88ec399f35a2aa44e4a2b559a82dc5448457a288b95ad35c",
+      "bytes": 161205
+    },
+    {
+      "path": "evidence/ux_final/screenshots/desktop/library-dark-1440.png",
+      "sha256": "42676b24645a66495a59c01ff76c4a58e4be8886f30002f75172e873642f3b36",
+      "bytes": 281459
+    },
+    {
+      "path": "evidence/ux_final/screenshots/desktop/library-light-1440.png",
+      "sha256": "7c0010ce3764cf2d7378d1d086498c29ad503930608ab6ae02dc1d027e1a6f76",
+      "bytes": 279689
+    },
+    {
+      "path": "evidence/ux_final/screenshots/desktop/review-dark-1440.png",
+      "sha256": "1a65d9635b410a8c5c3e32bcbbc0aa8ac22be309a47c648a90c463adfd52c4bc",
+      "bytes": 390766
+    },
+    {
+      "path": "evidence/ux_final/screenshots/desktop/review-light-1440.png",
+      "sha256": "8b00ee80aa7207b3eaf6e47dc36092165d0ed115b98342fb2f5ed1c1dfc8c8e1",
+      "bytes": 387593
+    },
+    {
+      "path": "evidence/ux_final/screenshots/desktop/settings-dark-1440.png",
+      "sha256": "a1b7fb49e356e8bef5386ce4c778baf08245e561d7405e280f0a95513088ea38",
+      "bytes": 266649
+    },
+    {
+      "path": "evidence/ux_final/screenshots/desktop/settings-light-1440.png",
+      "sha256": "25380b476c1ace8f87b9636b996fe6a48ad23943697d01df782efac9f36268ec",
+      "bytes": 264897
+    },
+    {
+      "path": "evidence/ux_final/screenshots/desktop/study-dark-1440.png",
+      "sha256": "38f9b223ca4b9df2e98fa10d968ed9389c3c904264f93aa6f812e75b4f421df4",
+      "bytes": 284551
+    },
+    {
+      "path": "evidence/ux_final/screenshots/desktop/study-light-1440.png",
+      "sha256": "d5c92ba2c60041a164bc8d03b1d2420aed0c9ba073f4c18b6bdfe9f3320b526c",
+      "bytes": 282513
+    },
+    {
+      "path": "evidence/ux_final/screenshots/desktop/trainer-1440.png",
+      "sha256": "1fc6a08d57a041a9db68ef25102a62520ce7bdfeae17eab014ff1a292750e8fd",
+      "bytes": 65689
+    },
+    {
+      "path": "evidence/ux_final/screenshots/desktop/vi-home-1440.png",
+      "sha256": "831ce263e2ba3d4f43ef474d80bb9f8905994aab5e8ad3dc2976704deaa5aff5",
+      "bytes": 180549
+    },
+    {
+      "path": "evidence/ux_final/screenshots/desktop/zen-dark-1440.png",
+      "sha256": "085bf51406dc287f8dabd00a0382d0b6552d40199bd19fc03c9ee50116bd998e",
+      "bytes": 49179
+    },
+    {
+      "path": "evidence/ux_final/screenshots/desktop/zen-light-1440.png",
+      "sha256": "f529903c4da620be727f2db2e8b315ae4b24e0814c91293995c75e954b6f158e",
+      "bytes": 49187
+    },
+    {
+      "path": "evidence/ux_final/screenshots/desktop/zoom-200-controls.png",
+      "sha256": "a0dd96af01dfd5fbaa2723ae64a4d99f59118ddd6ed2a4445c686467eaed79b6",
+      "bytes": 56388
+    },
+    {
+      "path": "evidence/ux_final/screenshots/desktop/zoom-200-home.png",
+      "sha256": "0ce7de3849845b889d36c86fac097baa583621a34de4c1ca5a4acf117e91a66f",
+      "bytes": 22160
+    },
+    {
+      "path": "evidence/ux_final/screenshots/mobile/before-game-profile-dark-390.png",
+      "sha256": "2bb5df784d38c3e1b4c44266ca6a41d6a034b48bece8e13812ce6c4d387c249f",
+      "bytes": 47601
+    },
+    {
+      "path": "evidence/ux_final/screenshots/mobile/board-dark-360.png",
+      "sha256": "0673d583d4de27b1de9dc17645d85955943320b9b98f4660886c14031d84caf1",
+      "bytes": 45553
+    },
+    {
+      "path": "evidence/ux_final/screenshots/mobile/board-light-360.png",
+      "sha256": "20b7a43ccd90d225c7cbf8239eeaee44845c1f1e1e8be91e2270c0a779828bf9",
+      "bytes": 44470
+    },
+    {
+      "path": "evidence/ux_final/screenshots/mobile/explorer-light-320.png",
+      "sha256": "ad1776d2fa1ae1492fc1f06eb7c0605aa0ef2348057c7857e3e52c2fc342f1e9",
+      "bytes": 255940
+    },
+    {
+      "path": "evidence/ux_final/screenshots/mobile/game-dark-390.png",
+      "sha256": "8c3c179bc1518b406e22ed6e444dd3caf351ba4434152366e16d93a3b3f4e10e",
+      "bytes": 204491
+    },
+    {
+      "path": "evidence/ux_final/screenshots/mobile/game-light-390.png",
+      "sha256": "5139c85f02cbb29d5a75f3c2a650374aecb7c618e88c1a34ca60c54bb81d5355",
+      "bytes": 202296
+    },
+    {
+      "path": "evidence/ux_final/screenshots/mobile/game-profile-dark-390.png",
+      "sha256": "86ab86d12a038c58370d12a5ac6abc4fd7d0146158a2b55cd9fa5a6519ef774b",
+      "bytes": 47948
+    },
+    {
+      "path": "evidence/ux_final/screenshots/mobile/home-dark-320.png",
+      "sha256": "8a654d84f6f44ee5c434ac9e873b209e0755bce3ad4f33bb04ae93f23097e403",
+      "bytes": 138028
+    },
+    {
+      "path": "evidence/ux_final/screenshots/mobile/home-dark-390.png",
+      "sha256": "b96fe4d80895e11ad098b84167d3b449213232743658f228ade932049319dc0a",
+      "bytes": 138780
+    },
+    {
+      "path": "evidence/ux_final/screenshots/mobile/home-dark-landscape-844x390.png",
+      "sha256": "f1206fec571350bc51d3bcfae1b40cbb06eb583e17fe4d23e8b8118b314806fb",
+      "bytes": 126135
+    },
+    {
+      "path": "evidence/ux_final/screenshots/mobile/home-light-320.png",
+      "sha256": "a1e001de0afb15099887ee63314616c8ce57dd5be823a6bb272afb777c5e8a07",
+      "bytes": 135118
+    },
+    {
+      "path": "evidence/ux_final/screenshots/mobile/home-light-390.png",
+      "sha256": "ad036862807b1376f5a884c4ebd4eb7138e41f15e099b418c3d730a0d52a5e62",
+      "bytes": 136538
+    },
+    {
+      "path": "evidence/ux_final/screenshots/mobile/home-light-landscape-844x390.png",
+      "sha256": "7a8770e5d257b30c26703535d6d56146134388ef82dd0d82cc6b1b97a08cd059",
+      "bytes": 124674
+    },
+    {
+      "path": "evidence/ux_final/screenshots/mobile/library-light-320.png",
+      "sha256": "04ae483b45dee6432b6e33279551c372d324b2b60dccb7b3e15fb51b08290cf6",
+      "bytes": 219846
+    },
+    {
+      "path": "evidence/ux_final/screenshots/mobile/review-dark-320.png",
+      "sha256": "be55e5f911f9c65808ce40c44e372eee8322f4eca018eea064ccfed911dfe9f1",
+      "bytes": 311792
+    },
+    {
+      "path": "evidence/ux_final/screenshots/mobile/review-light-320.png",
+      "sha256": "523899814294ad83035acc7ab60fa37959ce62258ddceff67248806e80d2496b",
+      "bytes": 306071
+    },
+    {
+      "path": "evidence/ux_final/screenshots/mobile/settings-light-320.png",
+      "sha256": "15e442c246e4bae6cc63f0aa5aca99291ba066061c9ebdd4ac7eb8d989546a33",
+      "bytes": 211864
+    },
+    {
+      "path": "evidence/ux_final/screenshots/mobile/study-dark-320.png",
+      "sha256": "4aaaf4a28cad183958729f1435ff8c0769d7c6de41d88f4d4c62cbe97c6d24ba",
+      "bytes": 228115
+    },
+    {
+      "path": "evidence/ux_final/screenshots/mobile/study-light-320.png",
+      "sha256": "b7a890881f2ae9d50022deafb0fff9d5d226de1989a2a202adae927ae65cc3f5",
+      "bytes": 223722
+    },
+    {
+      "path": "evidence/ux_final/screenshots/mobile/train-light-320.png",
+      "sha256": "844b76cffea9c580ad270a483d31573bc2f5fd6f896e3b3dab27868a454145c1",
+      "bytes": 213882
+    },
+    {
+      "path": "evidence/ux_final/screenshots/tablet/board-dark-1024.png",
+      "sha256": "271966031ccbde5e4e4ba56b9fd78ae944ac4d595661ae88c5209ab469d44b23",
+      "bytes": 85115
+    },
+    {
+      "path": "evidence/ux_final/screenshots/tablet/board-dark-768.png",
+      "sha256": "301717a13118a04a77e03b169e12734d92c4c25e5b78284d94d35edf82695ce4",
+      "bytes": 67748
+    },
+    {
+      "path": "evidence/ux_final/screenshots/tablet/board-light-1024.png",
+      "sha256": "ae939ca1bfd340b852ab0854b57b3d214f7d46c60415a6269cf97fb995b08ccd",
+      "bytes": 84123
+    },
+    {
+      "path": "evidence/ux_final/screenshots/tablet/board-light-768.png",
+      "sha256": "3b9fde3e0884d58574ee8a2264d4bd5de9508c556ffb694a016ac6bb984a8d94",
+      "bytes": 66672
+    },
+    {
+      "path": "evidence/ux_final/screenshots/tablet/home-dark-1024.png",
+      "sha256": "70532827fda6c802fc7b135c477447a2e66a8d9ee0ad1fd64f1baa263548d8b8",
+      "bytes": 148413
+    },
+    {
+      "path": "evidence/ux_final/screenshots/tablet/home-dark-768.png",
+      "sha256": "7f1bea690073fb781865d55763b7d90d5ab26327fed5bfca9f31738144c9139d",
+      "bytes": 138014
+    },
+    {
+      "path": "evidence/ux_final/screenshots/tablet/home-light-1024.png",
+      "sha256": "ec63053ab3da085c3ca9ba055674f3bb9e4e0f6e3bc952534bdf175b844a393e",
+      "bytes": 147248
+    },
+    {
+      "path": "evidence/ux_final/screenshots/tablet/home-light-768.png",
+      "sha256": "2e1f8f5db368f6936639944e7ddbe32fd46018b46a6549814a8d72fe9ae6595d",
+      "bytes": 136686
+    },
+    {
+      "path": "evidence/ux_final/test-stability-report.md",
+      "sha256": "412ca772fdb8412398ae250ad103b518a0b6f18976cdb4e252c2d64cc8794c30",
+      "bytes": 10783
+    }
+  ],
+  "blockers": [
+    "GitHub Actions PR CI on work pending push/PR run",
+    "Task 29 genuine Windows, Linux (AppImage F-14), and Android native qualification",
+    "Tasks 24-C -> 25 -> 26 live bot calibration & UX-09 live online integration",
+    "Task 28 server staging, TLS deployment & operational recovery qualification",
+    "Public trademark clearance for ChessRust and independent WCAG 2.2 AA certification"
+  ],
+  "next_eligible_tasks": [
+    "Task 29 (native qualification)",
+    "Task 24-C (live bot calibration)"
+  ]
+}
