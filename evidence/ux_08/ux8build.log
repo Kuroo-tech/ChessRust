@@ -1,0 +1,5 @@
+   Compiling chess-ui v0.1.0 (.\crates\chess-ui)
+    Finished `size` profile [optimized] target(s) in 1m 13s
+warning: the `target_features` custom section is missing, likely due to `strip = true`, so wasm-bindgen cannot detect which Wasm features are enabled. Avoid `strip = true` and run `wasm-opt` on the wasm-bindgen output instead.
+    Blocking waiting for file lock on build directory
+    Finished `release` profile [optimized] target(s) in 32.08s

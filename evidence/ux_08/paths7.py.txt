@@ -1,0 +1,7 @@
+import subprocess,sys,time,pathlib
+for _ in range(400):
+ if pathlib.Path("target/ux/ux7view.json").exists(): break
+ time.sleep(1)
+else: sys.exit(2)
+for key,cmd in {"paths7":"python -B -u scripts/ux-study.py target/ux/ux7-dist target/ux/ux7/journey"}.items():
+ with open("target/ux/"+key+".log","wb") as log: subprocess.run([sys.executable,"target/ux/run.py",key,*cmd.split()],stdout=log,stderr=subprocess.STDOUT)

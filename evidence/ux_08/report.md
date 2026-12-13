@@ -1,0 +1,12 @@
+# UX-08 · Library, Trainer, settings and statistics
+
+Local Web over f3f9f52. [Receipt](result.json) · [previous trainer](../ux_07/review/trainer-mobile.png) · [grade previews](journey/grade.png) · [320 px Library](journey/library-320.png) · [desktop Library](journey/library-1440.png).
+
+- **A** The compact record list retains source, ID, export and study actions. Empty pages offer offline play and filter/import guidance. review8 covers invalid and cancelled imports, exact game routes, RAV, original PGN and a fresh-origin restore. Verification uses disposable synthetic games. The prior build’s fixture backup SHA-256 was fb4ad70dcc9d6f876da363f5f3a064fb53ac0b07a9407b466d2f59101121bd1b. Regenerate with review7. Generated IDs and time vary.
+- **B** retry8 exercises touch solutions, due previews, a second grade click in the same event turn, keyboard corrections and event counts. 20 pairs took the event log from 5 to 45. review8 adds hint, wrong move, equivalent mate, reload and all four grades. tests8 includes FSRS reference vectors.
+- **C** profile8 checks practice denominators, empty and populated statistics and simulated game separation. The UI describes the filter scope explicitly. No unverified Elo trend, streak or speculative weakness diagnosis. No change to event, filter, authority or storage semantics.
+- **D** retry8 aborts actual IDB transactions at writes 1 through 10. Each retained the original keys. A subsequent restore added three games with the existing game intact. repository8 applies a 3 MiB quota in Chromium, checks Capacity, migration abort, RAM fallback and reopening 1005 games. The fixture now selects Playwright Chromium on Windows. Native redb tests ran. Isolated tmpfs ENOSPC was not repeated on Windows. pref8 checks targeted reset and rollback in EN/VI. layout8 checks zoom and responsive controls.
+
+The initial fault run used a wrapper with the same name as the test. retry8 reran it directly to capture an unambiguous exit. The [UX-07 wrapper](paths7.py.txt) is included here to resolve its nested command without changing earlier evidence. No new network, dependency or rights exposure. Native runtime and CI pending. Revert the source in the receipt and rebuild cached assets. Preserve the grade log and repository. UX-09 design and offline UX-10 are eligible.
+
+Installed Brotli 1161719 → 1163831 B. Offline, paint and cancel p95 194.98 / 34.25 / 102.14 → 179.41 / 34.62 / 103.08 ms.

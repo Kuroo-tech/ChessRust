@@ -1,0 +1,18 @@
+   Compiling futures-core v0.3.34
+   Compiling thiserror-impl v2.0.21
+   Compiling syn v2.0.119
+   Compiling wasm-bindgen v0.2.130
+   Compiling futures-util v0.3.34
+   Compiling thiserror v2.0.21
+   Compiling thiserror-impl v1.0.69
+   Compiling thiserror v1.0.69
+   Compiling js-sys v0.3.107
+   Compiling getrandom v0.2.17
+   Compiling web-sys v0.3.107
+   Compiling wasm-bindgen-futures v0.4.80
+   Compiling chess-core v0.1.0 (.\crates\chess-core)
+   Compiling idb v0.6.5
+   Compiling rexie v0.6.2
+   Compiling chess-store v0.1.0 (.\crates\chess-store)
+   Compiling chess-bot v0.1.0 (.\crates\chess-bot)
+    Finished `release` profile [optimized] target(s) in 35.85s
