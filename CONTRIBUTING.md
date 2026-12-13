@@ -2,10 +2,11 @@
 
 Thank you for your interest in ChessRust! This repository follows a canonical specification-driven workflow (`AGENTS.md`, `docs.md`, `CONTRACTS/`, `SCHEMAS/`, `TASKS/tasks_manifest.json`).
 
-## Licensing & DCO Notice (Pending Owner Confirmation)
+## Licensing & DCO 1.1
 
-> [!IMPORTANT]
-> No `LICENSE` file or `Cargo.toml` SPDX `license` field is currently committed in the repository (`licenseInfo: null`). Formal project licensing (e.g., GPL-3.0-or-later) and Developer Certificate of Origin (DCO / `Signed-off-by`) requirements require explicit repository owner authorization before distribution or external contribution acceptance. Do not assume an implicit license grant until `LICENSE` is committed by the repository owner.
+ChessRust is licensed under the [GNU General Public License](LICENSE), version 3 or (at your option) any later version (`GPL-3.0-or-later`).
+
+ChessRust has adopted the [Developer Certificate of Origin 1.1](https://developercertificate.org/). Read it before contributing. If you can certify your contribution, sign off each new commit with `git commit -s`. Git adds a `Signed-off-by` trailer using your configured name and email address.
 
 ## Branch Model
 

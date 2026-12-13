@@ -113,4 +113,4 @@ All blocked tasks retain `blocked` status and remain excluded from `main`/`work`
 3. **Tasks 25, 26, 28, 30 (Blocked on Upstream Dependencies):**
    - Execute **Task 25** (correspondence & signed exchange) and **Task 26** (integrated online UI + `UpdateReadiness.online_match` wiring in `crates/chess-ui/src/update.rs`) only after Task 24 passes.
    - Execute **Task 28** (integrated security, fair-play, `Redb` `spawn_blocking` hardening, online-match PWA deferral, and 60-minute mobile/desktop soak) only after Tasks 1–27 and 29 pass.
-   - Execute **Task 30** (final release matrix) only after all Tasks 1–29 pass and owner confirms `LICENSE`, DCO policy, credentials, and deployment authorization (`B-06`).
+   - ChessRust has adopted [GPL-3.0-or-later](../../LICENSE) and the [DCO 1.1 sign-off policy](../../CONTRIBUTING.md). Execute **Task 30** (final release matrix) only after Tasks 1–29 pass and the owner confirms credentials and authorizes deployment (`B-06`).

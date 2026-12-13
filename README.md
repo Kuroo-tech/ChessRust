@@ -3,7 +3,7 @@
 ChessRust is a local-first chess application written in Rust (native and WebAssembly) with a single canonical rules engine for Standard and Chess960, local client storage (`IndexedDB` on Web, `redb` on native), and an authoritative Rust game/rating server (`chess-server`).
 
 > [!IMPORTANT]
-> **Project Status:** Development milestone only — **no public release, no production server deployment, and no committed `LICENSE` file yet** (owner licensing/DCO confirmation is pending; see [CONTRIBUTING.md](CONTRIBUTING.md)).
+> **Project Status:** Development milestone only — **no public release or production server deployment**.
 > **Supported Targets:** Web/PWA, Windows, Linux, and Android only (no Apple platform support).
 
 ## Implementation & Qualification Status
@@ -99,6 +99,7 @@ Because this repository uses Git's `sha256` object format, workflows require `ac
 - [TASKS/tasks_roadmap.md](TASKS/tasks_roadmap.md) & [TASKS/tasks_manifest.json](TASKS/tasks_manifest.json) — Canonical 30-task DAG
 - [docs/purity-exceptions.md](docs/purity-exceptions.md) — Rust purity inventory and external boundaries
 - [SECURITY.md](SECURITY.md) — Threat boundaries and vulnerability reporting
-- [CONTRIBUTING.md](CONTRIBUTING.md) — Contribution rules, branch model, and pending license notice
+- [LICENSE](LICENSE) — GNU General Public License version 3 or later (`GPL-3.0-or-later`)
+- [CONTRIBUTING.md](CONTRIBUTING.md) — DCO 1.1 sign-off requirements, contribution rules, and branch model
 - [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) — Locked Cargo dependency license inventory
 - [CHANGELOG.md](CHANGELOG.md) — Milestone and stabilization history
