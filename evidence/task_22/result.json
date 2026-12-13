@@ -1,0 +1,1006 @@
+{
+  "schema_version": 1,
+  "spec_id": "chessrust",
+  "task_id": 22,
+  "source_identity": {
+    "git_commit": "41569e087163e393a598e3a559450ccf7e5133361969486aec2893f25d044dc5",
+    "tree_sha256": "a75379df57fc7c277d3a93a6278578eb674b6087ccdde60ad8c43cb3547eb9a7",
+    "diff_sha256": "59a6acd1a894d851e42c6d013a57c04552c7da56ac773a91feb4a2563f4be09e",
+    "spec_sha256": "4bc504a4639d0a391940bd240197727458434c6a3ee7e9a179d63f981c17c9cf",
+    "scope_sha256": "0cd75668d4644a05636f36cf7c411902bdce113cb71501897aca37d2aa2c5b3a",
+    "scope_paths": [
+      ".github/workflows/task1.yml",
+      ".gitignore",
+      "AGENTS.md",
+      "CONTRACTS/01-product.md",
+      "CONTRACTS/02-architecture.md",
+      "CONTRACTS/03-chess-rules.md",
+      "CONTRACTS/04-unified-elo.md",
+      "CONTRACTS/05-engine.md",
+      "CONTRACTS/06-review-training.md",
+      "CONTRACTS/07-gameplay-ux.md",
+      "CONTRACTS/08-storage.md",
+      "CONTRACTS/09-universe-study.md",
+      "CONTRACTS/10-online-private.md",
+      "CONTRACTS/11-runtime-distribution.md",
+      "CONTRACTS/12-quality-release.md",
+      "Cargo.lock",
+      "Cargo.toml",
+      "SCHEMAS/README.md",
+      "SCHEMAS/export-bundle.v1.schema.json",
+      "SCHEMAS/match-receipt.v1.schema.json",
+      "SCHEMAS/online-protocol.v1.schema.json",
+      "SCHEMAS/signed-envelope.v1.schema.json",
+      "SCHEMAS/task-manifest.schema.json",
+      "SCHEMAS/task-result.v1.schema.json",
+      "SCHEMAS/worker-protocol.v1.schema.json",
+      "TASKS/tasks_1.md",
+      "TASKS/tasks_10.md",
+      "TASKS/tasks_11.md",
+      "TASKS/tasks_12.md",
+      "TASKS/tasks_13.md",
+      "TASKS/tasks_14.md",
+      "TASKS/tasks_15.md",
+      "TASKS/tasks_16.md",
+      "TASKS/tasks_17.md",
+      "TASKS/tasks_18.md",
+      "TASKS/tasks_19.md",
+      "TASKS/tasks_2.md",
+      "TASKS/tasks_20.md",
+      "TASKS/tasks_21.md",
+      "TASKS/tasks_22.md",
+      "TASKS/tasks_23.md",
+      "TASKS/tasks_24.md",
+      "TASKS/tasks_25.md",
+      "TASKS/tasks_26.md",
+      "TASKS/tasks_27.md",
+      "TASKS/tasks_28.md",
+      "TASKS/tasks_29.md",
+      "TASKS/tasks_3.md",
+      "TASKS/tasks_30.md",
+      "TASKS/tasks_4.md",
+      "TASKS/tasks_5.md",
+      "TASKS/tasks_6.md",
+      "TASKS/tasks_7.md",
+      "TASKS/tasks_8.md",
+      "TASKS/tasks_9.md",
+      "TASKS/tasks_manifest.json",
+      "TASKS/tasks_roadmap.md",
+      "Trunk.toml",
+      "assets/bot-avatars/README.md",
+      "assets/bot-avatars/basalt-heron.svg",
+      "assets/bot-avatars/cinder-kite.svg",
+      "assets/bot-avatars/copper-comet.svg",
+      "assets/bot-avatars/ember-pike.svg",
+      "assets/bot-avatars/flint-moth.svg",
+      "assets/bot-avatars/glacier-fern.svg",
+      "assets/bot-avatars/granite-quill.svg",
+      "assets/bot-avatars/indigo-ford.svg",
+      "assets/bot-avatars/ivory-tern.svg",
+      "assets/bot-avatars/juniper-loom.svg",
+      "assets/bot-avatars/marble-finch.svg",
+      "assets/bot-avatars/moss-lantern.svg",
+      "assets/bot-avatars/ochre-latch.svg",
+      "assets/bot-avatars/opal-thimble.svg",
+      "assets/bot-avatars/orbit-wren.svg",
+      "assets/bot-avatars/porcelain-reef.svg",
+      "assets/bot-avatars/prism-nettle.svg",
+      "assets/bot-avatars/quartz-jackal.svg",
+      "assets/bot-avatars/saffron-cairn.svg",
+      "assets/bot-avatars/silver-vesper.svg",
+      "assets/bot-avatars/slate-shell.svg",
+      "assets/bot-avatars/teal-kestrel.svg",
+      "assets/bot-avatars/umber-dune.svg",
+      "assets/bot-avatars/velvet-rook.svg",
+      "assets/bot-corpus/README.md",
+      "assets/bot-corpus/v1/games.jsonl",
+      "assets/bot-corpus/v1/manifest.json",
+      "assets/bot-corpus/v1/manifest.sha256",
+      "assets/opponents.css",
+      "crates/chess-bot/Cargo.toml",
+      "crates/chess-bot/examples/task10_policy.rs",
+      "crates/chess-bot/examples/task12_corpus.rs",
+      "crates/chess-bot/examples/task13_review.rs",
+      "crates/chess-bot/examples/task2_parity.rs",
+      "crates/chess-bot/examples/task3_parity.rs",
+      "crates/chess-bot/examples/task4_parity.rs",
+      "crates/chess-bot/examples/task5_parity.rs",
+      "crates/chess-bot/examples/task6_scalar.rs",
+      "crates/chess-bot/examples/task8_eval.rs",
+      "crates/chess-bot/examples/task9_wire.rs",
+      "crates/chess-bot/src/bin/compat-worker.rs",
+      "crates/chess-bot/src/bin/task1-worker.rs",
+      "crates/chess-bot/src/eval.rs",
+      "crates/chess-bot/src/lib.rs",
+      "crates/chess-bot/src/matchmaking.rs",
+      "crates/chess-bot/src/policy.rs",
+      "crates/chess-bot/src/review/mod.rs",
+      "crates/chess-bot/src/review/model.rs",
+      "crates/chess-bot/src/review/puzzle.rs",
+      "crates/chess-bot/src/search/mod.rs",
+      "crates/chess-bot/src/search/tt.rs",
+      "crates/chess-bot/src/universe.rs",
+      "crates/chess-bot/src/worker.rs",
+      "crates/chess-bot/tests/task11_universe.rs",
+      "crates/chess-bot/tests/task13_review.rs",
+      "crates/chess-bot/tests/task14_training.rs",
+      "crates/chess-bot/tests/task5_matchmaking.rs",
+      "crates/chess-bot/tests/task6_search.rs",
+      "crates/chess-bot/tests/task8_evaluation.rs",
+      "crates/chess-connect/Cargo.toml",
+      "crates/chess-connect/src/lib.rs",
+      "crates/chess-core/Cargo.toml",
+      "crates/chess-core/examples/task14_trainer.rs",
+      "crates/chess-core/src/adjudication.rs",
+      "crates/chess-core/src/clock.rs",
+      "crates/chess-core/src/corpus.rs",
+      "crates/chess-core/src/game.rs",
+      "crates/chess-core/src/lib.rs",
+      "crates/chess-core/src/pgn/lexer.rs",
+      "crates/chess-core/src/pgn/mod.rs",
+      "crates/chess-core/src/pgn/write.rs",
+      "crates/chess-core/src/position.rs",
+      "crates/chess-core/src/queue.rs",
+      "crates/chess-core/src/rating.rs",
+      "crates/chess-core/src/record.rs",
+      "crates/chess-core/src/review_data.rs",
+      "crates/chess-core/src/search_position.rs",
+      "crates/chess-core/src/trainer/attempt.rs",
+      "crates/chess-core/src/trainer/log.rs",
+      "crates/chess-core/src/trainer/mod.rs",
+      "crates/chess-core/src/trainer/queue.rs",
+      "crates/chess-core/src/trainer/scheduler.rs",
+      "crates/chess-core/src/tree.rs",
+      "crates/chess-core/src/universe.rs",
+      "crates/chess-core/src/variant.rs",
+      "crates/chess-core/src/worker.rs",
+      "crates/chess-core/tests/chess960.rs",
+      "crates/chess-core/tests/records.rs",
+      "crates/chess-core/tests/standard.rs",
+      "crates/chess-core/tests/support/task14.rs",
+      "crates/chess-core/tests/task12_corpus.rs",
+      "crates/chess-core/tests/task14_trainer.rs",
+      "crates/chess-core/tests/task5_policy.rs",
+      "crates/chess-server/Cargo.toml",
+      "crates/chess-server/migrations/0001_foundation.down.sql",
+      "crates/chess-server/migrations/0001_foundation.up.sql",
+      "crates/chess-server/migrations/runtime-grants.psql",
+      "crates/chess-server/src/auth.rs",
+      "crates/chess-server/src/db.rs",
+      "crates/chess-server/src/main.rs",
+      "crates/chess-server/src/protocol.rs",
+      "crates/chess-server/tests/bot_policy.rs",
+      "crates/chess-server/tests/postgres.rs",
+      "crates/chess-store/Cargo.toml",
+      "crates/chess-store/examples/task15_repository.rs",
+      "crates/chess-store/src/backup.rs",
+      "crates/chess-store/src/backup/copy.rs",
+      "crates/chess-store/src/ipc.rs",
+      "crates/chess-store/src/lib.rs",
+      "crates/chess-store/src/native.rs",
+      "crates/chess-store/src/native/tests.rs",
+      "crates/chess-store/src/opening.rs",
+      "crates/chess-store/src/personal.rs",
+      "crates/chess-store/src/receipt.rs",
+      "crates/chess-store/src/receipt/transcript.rs",
+      "crates/chess-store/src/records.rs",
+      "crates/chess-store/src/repository.rs",
+      "crates/chess-store/src/web.rs",
+      "crates/chess-store/tests/process_kill.rs",
+      "crates/chess-store/tests/task11_profiles.rs",
+      "crates/chess-store/tests/task17_study.rs",
+      "crates/chess-store/tests/task18_gameplay.rs",
+      "crates/chess-store/tests/task21_opening.rs",
+      "crates/chess-store/tests/task21_study.rs",
+      "crates/chess-ui/Cargo.toml",
+      "crates/chess-ui/examples/task16_transitions.rs",
+      "crates/chess-ui/examples/task17_trace.rs",
+      "crates/chess-ui/src/audio.rs",
+      "crates/chess-ui/src/board.rs",
+      "crates/chess-ui/src/board_model.rs",
+      "crates/chess-ui/src/explorer.rs",
+      "crates/chess-ui/src/game_lease.rs",
+      "crates/chess-ui/src/history.rs",
+      "crates/chess-ui/src/interaction.rs",
+      "crates/chess-ui/src/lib.rs",
+      "crates/chess-ui/src/library.rs",
+      "crates/chess-ui/src/local_game.rs",
+      "crates/chess-ui/src/local_review.rs",
+      "crates/chess-ui/src/main.rs",
+      "crates/chess-ui/src/opponents.rs",
+      "crates/chess-ui/src/personal_stats.rs",
+      "crates/chess-ui/src/settings.rs",
+      "crates/chess-ui/src/study.rs",
+      "crates/chess-ui/src/study_marks.rs",
+      "crates/chess-ui/src/study_workspace.rs",
+      "crates/chess-ui/src/trainer.rs",
+      "crates/chess-ui/src/web.rs",
+      "crates/chess-ui/src/worker_client.rs",
+      "crates/chess-ui/tests/support/interaction_trace.rs",
+      "crates/chess-ui/tests/task17.rs",
+      "docs.md",
+      "docs/offline-milestone.md",
+      "docs/purity-exceptions.md",
+      "docs/task-1-adr.md",
+      "docs/task-1-reproduction.md",
+      "docs/task-16-design.md",
+      "docs/task-22-server.md",
+      "index.html",
+      "rust-toolchain.toml",
+      "scripts/milestone-audit.py",
+      "scripts/milestone-browser.py",
+      "scripts/task1-ablation.sh",
+      "scripts/task1-browser.py",
+      "scripts/task1-bundles.mjs",
+      "scripts/task1-deps.py",
+      "scripts/task1-diff.py",
+      "scripts/task1-env.sh",
+      "scripts/task1-evidence.py",
+      "scripts/task1-gates.sh",
+      "scripts/task1-postgres.sh",
+      "scripts/task1-purity.py",
+      "scripts/task1-record.py",
+      "scripts/task1-server.py",
+      "scripts/task10-browser.py",
+      "scripts/task10-calibrate.py",
+      "scripts/task10-evidence.py",
+      "scripts/task10-gates.sh",
+      "scripts/task10-platform.py",
+      "scripts/task10-prerequisite.py",
+      "scripts/task10-record.py",
+      "scripts/task10-wire.py",
+      "scripts/task11-assets.mjs",
+      "scripts/task11-browser.py",
+      "scripts/task11-evidence.py",
+      "scripts/task11-gates.sh",
+      "scripts/task11-platform.py",
+      "scripts/task11-prerequisite.py",
+      "scripts/task12-assets.mjs",
+      "scripts/task12-browser.py",
+      "scripts/task12-evidence.py",
+      "scripts/task12-gates.sh",
+      "scripts/task12-generate.sh",
+      "scripts/task12-prerequisite.py",
+      "scripts/task13-browser.py",
+      "scripts/task13-evidence.py",
+      "scripts/task13-gates.sh",
+      "scripts/task13-prerequisite.py",
+      "scripts/task13-reference.py",
+      "scripts/task14-browser.py",
+      "scripts/task14-evidence.py",
+      "scripts/task14-gates.sh",
+      "scripts/task14-native-metrics.py",
+      "scripts/task14-reference.py",
+      "scripts/task15-browser.py",
+      "scripts/task15-disk-full.sh",
+      "scripts/task15-evidence.py",
+      "scripts/task15-gates.sh",
+      "scripts/task15-ipc.sh",
+      "scripts/task15-schema-parity.py",
+      "scripts/task16-browser.py",
+      "scripts/task16-evidence.py",
+      "scripts/task16-gates.sh",
+      "scripts/task17-browser.py",
+      "scripts/task17-evidence.py",
+      "scripts/task17-gates.sh",
+      "scripts/task18-browser.py",
+      "scripts/task18-evidence.py",
+      "scripts/task18-gates.sh",
+      "scripts/task18-prerequisite.py",
+      "scripts/task19-browser.py",
+      "scripts/task19-evidence.py",
+      "scripts/task19-gates.ps1",
+      "scripts/task2-evidence.py",
+      "scripts/task2-parity.py",
+      "scripts/task2-reference.py",
+      "scripts/task20-browser.py",
+      "scripts/task20-evidence.py",
+      "scripts/task20-gates.ps1",
+      "scripts/task21-browser.py",
+      "scripts/task21-evidence.py",
+      "scripts/task21-gates.ps1",
+      "scripts/task21-prerequisite.py",
+      "scripts/task22-evidence.py",
+      "scripts/task22-gates.ps1",
+      "scripts/task22-graph.py",
+      "scripts/task22-server.py",
+      "scripts/task3-evidence.py",
+      "scripts/task3-parity.py",
+      "scripts/task3-reference.py",
+      "scripts/task4-evidence.py",
+      "scripts/task4-parity.py",
+      "scripts/task4-reference.py",
+      "scripts/task5-evidence.py",
+      "scripts/task5-parity.py",
+      "scripts/task5-reference.py",
+      "scripts/task6-browser.py",
+      "scripts/task6-evidence.py",
+      "scripts/task6-prerequisite.py",
+      "scripts/task6-reference.py",
+      "scripts/task6-size.mjs",
+      "scripts/task7-replay.sh",
+      "scripts/task7-summary.py",
+      "scripts/task8-evidence.py",
+      "scripts/task8-gates.sh",
+      "scripts/task8-prerequisite.py",
+      "scripts/task8-reference.py",
+      "scripts/task9-browser.py",
+      "scripts/task9-evidence.py",
+      "scripts/task9-gates.sh",
+      "scripts/task9-prerequisite.py",
+      "scripts/task9-wire.py",
+      "src-tauri/Cargo.lock",
+      "src-tauri/Cargo.toml",
+      "src-tauri/build.rs",
+      "src-tauri/capabilities/task1-local.json",
+      "src-tauri/icons/icon.ico",
+      "src-tauri/icons/icon.png",
+      "src-tauri/src/lib.rs",
+      "src-tauri/src/main.rs",
+      "src-tauri/tauri.conf.json",
+      "tests/fixtures/fsrs6.json",
+      "tools/README.md",
+      "tools/check_spec.py"
+    ]
+  },
+  "prerequisite_evidence": [
+    {
+      "task_id": 1,
+      "path": "evidence/task_1/result.json",
+      "sha256": "d73a23e059f3c62e91f5d5ce4f801cbfdd1dfd1fd403e81ae89296abd802381c"
+    },
+    {
+      "task_id": 5,
+      "path": "evidence/task_5/result.json",
+      "sha256": "c4e4ac692bf8c967f9bcad09620ddc0419e9b94fc5ed5e73bba3d38276fbd4a4"
+    },
+    {
+      "task_id": 15,
+      "path": "evidence/task_15/result.json",
+      "sha256": "ffb6da1571186f66883bcd5c1ccd6e3d535cdd79c8bb1d7da393cddaab2dba7c"
+    }
+  ],
+  "status": "verified-local",
+  "commands": [
+    {
+      "duration_ms": 2235,
+      "exit_code": 0,
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B scripts/task22-graph.py --advisories",
+      "environment": "Windows-11-10.0.26300-SP0 | Rust 1.100.1 windows-msvc | Python 3.12",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/task_22/logs/advisories.log.gz"
+    },
+    {
+      "duration_ms": 99138,
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B -u scripts/milestone-browser.py arena target/task22-dist target/task22/arena",
+      "exit_code": 0,
+      "environment": "Windows-11-10.0.26300-SP0 | Rust 1.100.1 windows-msvc | Python 3.12",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/task_22/logs/arena.log.gz"
+    },
+    {
+      "duration_ms": 14999,
+      "exit_code": 0,
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B scripts/milestone-audit.py",
+      "environment": "Windows-11-10.0.26300-SP0 | Rust 1.100.1 windows-msvc | Python 3.12",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/task_22/logs/audit.log.gz"
+    },
+    {
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B -u scripts/milestone-browser.py board target/task22-dist target/task22/board",
+      "duration_ms": 20717,
+      "exit_code": 0,
+      "environment": "Windows-11-10.0.26300-SP0 | Rust 1.100.1 windows-msvc | Python 3.12",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/task_22/logs/board.log.gz"
+    },
+    {
+      "command": "node scripts/task1-bundles.mjs target/task22/bundle-26432",
+      "duration_ms": 29580,
+      "exit_code": 0,
+      "environment": "Windows-11-10.0.26300-SP0 | Rust 1.100.1 windows-msvc | Python 3.12",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/task_22/logs/bundle.log.gz"
+    },
+    {
+      "command": "cargo check --workspace --all-targets --locked",
+      "exit_code": 0,
+      "duration_ms": 2833,
+      "environment": "Windows-11-10.0.26300-SP0 | Rust 1.100.1 windows-msvc | Python 3.12",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/task_22/logs/check.log.gz"
+    },
+    {
+      "command": "cargo clippy --workspace --all-targets --locked -- -D warnings",
+      "exit_code": 0,
+      "duration_ms": 2447,
+      "environment": "Windows-11-10.0.26300-SP0 | Rust 1.100.1 windows-msvc | Python 3.12",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/task_22/logs/clippy.log.gz"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "duration_ms": 209,
+      "environment": "Windows-11-10.0.26300-SP0 | Rust 1.100.1 windows-msvc | Python 3.12",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/task_22/logs/diff.log.gz"
+    },
+    {
+      "command": "cargo fmt --all -- --check",
+      "exit_code": 0,
+      "duration_ms": 2716,
+      "environment": "Windows-11-10.0.26300-SP0 | Rust 1.100.1 windows-msvc | Python 3.12",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/task_22/logs/fmt.log.gz"
+    },
+    {
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B scripts/task22-graph.py",
+      "exit_code": 0,
+      "duration_ms": 1589,
+      "environment": "Windows-11-10.0.26300-SP0 | Rust 1.100.1 windows-msvc | Python 3.12",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/task_22/logs/graph.log.gz"
+    },
+    {
+      "duration_ms": 305,
+      "exit_code": 0,
+      "command": "git diff --stat 7ab380b 41569e0 -- Cargo.lock rust-toolchain.toml crates/chess-core crates/chess-store crates/chess-server",
+      "environment": "Windows-11-10.0.26300-SP0 | Rust 1.100.1 windows-msvc | Python 3.12",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/task_22/logs/impact.log.gz"
+    },
+    {
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B -u scripts/task22-server.py target/release/chess-server.exe \"C:/Program Files/PostgreSQL/16/bin\" \"C:/Program Files/Git/usr/bin/openssl.exe\"",
+      "exit_code": 0,
+      "duration_ms": 37201,
+      "environment": "Windows-11-10.0.26300-SP0 | Rust 1.100.1 windows-msvc | Python 3.12",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/task_22/logs/postgres.log.gz"
+    },
+    {
+      "duration_ms": 89402,
+      "exit_code": 0,
+      "command": "cargo test -p chess-core -p chess-store --features chess-store/native --locked",
+      "environment": "Windows-11-10.0.26300-SP0 | Rust 1.100.1 windows-msvc | Python 3.12",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/task_22/logs/prerequisite-smoke.log.gz"
+    },
+    {
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B scripts/task1-purity.py --dist target/task22-dist",
+      "duration_ms": 424,
+      "exit_code": 0,
+      "environment": "Windows-11-10.0.26300-SP0 | Rust 1.100.1 windows-msvc | Python 3.12",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/task_22/logs/purity.log.gz"
+    },
+    {
+      "command": "cargo build --release -p chess-server --locked",
+      "exit_code": 0,
+      "duration_ms": 23841,
+      "environment": "Windows-11-10.0.26300-SP0 | Rust 1.100.1 windows-msvc | Python 3.12",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/task_22/logs/server-build.log.gz"
+    },
+    {
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B tools/check_spec.py",
+      "exit_code": 0,
+      "duration_ms": 3893,
+      "environment": "Windows-11-10.0.26300-SP0 | Rust 1.100.1 windows-msvc | Python 3.12",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/task_22/logs/spec.log.gz"
+    },
+    {
+      "command": "C:/Projects/chessrust-venv/Scripts/python.exe -B -u scripts/task21-browser.py target/task22-dist target/task22/study",
+      "duration_ms": 10454,
+      "exit_code": 0,
+      "environment": "Windows-11-10.0.26300-SP0 | Rust 1.100.1 windows-msvc | Python 3.12",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/task_22/logs/study.log.gz"
+    },
+    {
+      "command": "cargo test --workspace --locked",
+      "exit_code": 0,
+      "duration_ms": 30091,
+      "environment": "Windows-11-10.0.26300-SP0 | Rust 1.100.1 windows-msvc | Python 3.12",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/task_22/logs/tests.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "command": "trunk build --release --locked --dist target/task22-dist",
+      "duration_ms": 25412,
+      "environment": "Windows-11-10.0.26300-SP0 | Rust 1.100.1 windows-msvc | Python 3.12",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/task_22/logs/trunk.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "command": "cargo check -p chess-core -p chess-bot -p chess-store -p chess-connect -p chess-ui --target wasm32-unknown-unknown --locked",
+      "duration_ms": 4012,
+      "environment": "Windows-11-10.0.26300-SP0 | Rust 1.100.1 windows-msvc | Python 3.12",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/task_22/logs/wasm.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "command": "cargo clippy -p chess-ui --features web --all-targets --target wasm32-unknown-unknown --locked -- -D warnings",
+      "duration_ms": 31870,
+      "environment": "Windows-11-10.0.26300-SP0 | Rust 1.100.1 windows-msvc | Python 3.12",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/task_22/logs/web.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "command": "cargo check --manifest-path src-tauri/Cargo.toml --all-targets --locked --target x86_64-pc-windows-msvc",
+      "duration_ms": 32766,
+      "environment": "Windows-11-10.0.26300-SP0 | Rust 1.100.1 windows-msvc | Python 3.12",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/task_22/logs/windows-shell.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "command": "cargo clippy -p chess-bot --bin compat-worker --no-default-features --features web-worker --target wasm32-unknown-unknown --locked -- -D warnings",
+      "duration_ms": 33317,
+      "environment": "Windows-11-10.0.26300-SP0 | Rust 1.100.1 windows-msvc | Python 3.12",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/task_22/logs/worker.log.gz"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "22-A",
+      "status": "pass",
+      "reason": "PostgreSQL migrated twice, runtime role readiness passed, and each new account had one 1200 rating with zero games and revision.",
+      "evidence_paths": [
+        "evidence/task_22/logs/postgres.log.gz"
+      ]
+    },
+    {
+      "id": "22-B",
+      "status": "pass",
+      "reason": "HTTPS exercised signup, login, case collision, credentials, one-use recovery under concurrency, logout, revoke, deletion, Origin, CSRF, rate limits, and participant-only reads.",
+      "evidence_paths": [
+        "evidence/task_22/logs/postgres.log.gz"
+      ]
+    },
+    {
+      "id": "22-C",
+      "status": "pass",
+      "reason": "Actual Chromium and native HTTPS/WSS sessions exercised cookie and bearer isolation, handshake, heartbeat, revocation, bounded frames and strict Rust command admission.",
+      "evidence_paths": [
+        "evidence/task_22/logs/postgres.log.gz",
+        "evidence/task_22/logs/graph.log.gz"
+      ]
+    },
+    {
+      "id": "22-D",
+      "status": "pass",
+      "reason": "PostgreSQL rollback, restart, backup and restore passed. Production offline Chromium workflows and Windows/WASM target checks preserved accountless play and the measured bundle budget.",
+      "evidence_paths": [
+        "evidence/task_22/logs/postgres.log.gz",
+        "evidence/task_22/logs/graph.log.gz",
+        "evidence/task_22/logs/purity.log.gz",
+        "evidence/task_22/logs/bundle.log.gz",
+        "evidence/task_22/logs/study.log.gz",
+        "evidence/task_22/logs/arena.log.gz",
+        "evidence/task_22/logs/board.log.gz",
+        "evidence/task_22/logs/windows-shell.log.gz"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "postgres-schema",
+      "tier": "Core",
+      "status": "verified",
+      "reason": "PostgreSQL migrated twice, runtime role readiness passed, and each new account had one 1200 rating with zero games and revision.",
+      "evidence_paths": [
+        "evidence/task_22/logs/postgres.log.gz"
+      ]
+    },
+    {
+      "id": "account-auth",
+      "tier": "Core",
+      "status": "verified",
+      "reason": "HTTPS exercised signup, login, case collision, credentials, one-use recovery under concurrency, logout, revoke, deletion, Origin, CSRF, rate limits, and participant-only reads.",
+      "evidence_paths": [
+        "evidence/task_22/logs/postgres.log.gz"
+      ]
+    },
+    {
+      "id": "secure-sessions-and-protocol",
+      "tier": "Core",
+      "status": "verified",
+      "reason": "Actual Chromium and native HTTPS/WSS sessions exercised cookie and bearer isolation, handshake, heartbeat, revocation, bounded frames and strict Rust command admission.",
+      "evidence_paths": [
+        "evidence/task_22/logs/postgres.log.gz",
+        "evidence/task_22/logs/graph.log.gz"
+      ]
+    },
+    {
+      "id": "restore-and-offline-isolation",
+      "tier": "Core",
+      "status": "verified",
+      "reason": "PostgreSQL rollback, restart, backup and restore passed. Production offline Chromium workflows and Windows/WASM target checks preserved accountless play and the measured bundle budget.",
+      "evidence_paths": [
+        "evidence/task_22/logs/postgres.log.gz",
+        "evidence/task_22/logs/graph.log.gz",
+        "evidence/task_22/logs/purity.log.gz",
+        "evidence/task_22/logs/bundle.log.gz",
+        "evidence/task_22/logs/study.log.gz",
+        "evidence/task_22/logs/arena.log.gz",
+        "evidence/task_22/logs/board.log.gz",
+        "evidence/task_22/logs/windows-shell.log.gz"
+      ]
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "offline-milestone",
+      "configuration": {
+        "files": [
+          {
+            "name": "chess-ui-28bc55b80d12ccd5.js",
+            "sha256": "1be0101e5c6ebf92192b9d7b1ca7f1aaf6035cb57e4182464318d06005d291a0",
+            "raw": 67823,
+            "gzip": 11170,
+            "brotli": 9510
+          },
+          {
+            "name": "chess-ui-a8a850bf42e91353_bg.wasm",
+            "sha256": "3bba5b1507ef5b86b7e44625d146b38e4949c52e799a12a8164c8b8d290a831a",
+            "raw": 4290200,
+            "gzip": 1200633,
+            "brotli": 832802,
+            "imports": [
+              "./chess-ui_bg.js"
+            ]
+          },
+          {
+            "name": "compat-worker.js",
+            "sha256": "67c56311c648b2e616eb932fc1885a962ed5c4c151a41afa4ca10c0104508f54",
+            "raw": 12132,
+            "gzip": 3257,
+            "brotli": 2892
+          },
+          {
+            "name": "compat-worker_bg.wasm",
+            "sha256": "cb75c4c96ab62f1f783c5f1c1f427505ac57da3749e7ac2f9447c6c40b115b7d",
+            "raw": 6475676,
+            "gzip": 625525,
+            "brotli": 270804,
+            "imports": [
+              "./compat-worker_bg.js"
+            ]
+          },
+          {
+            "name": "compat-worker_loader.js",
+            "sha256": "31d0214cf6a09da27241332eb3b70601a9a60b47fef5ecf8efae7e04668f22bc",
+            "raw": 51,
+            "gzip": 67,
+            "brotli": 55
+          },
+          {
+            "name": "index.html",
+            "sha256": "13dde54f16e866c80ae6d2a44c56fb133da49820cc93517b2140f518d36eea47",
+            "raw": 1075,
+            "gzip": 673,
+            "brotli": 522
+          },
+          {
+            "name": "opponents-56eebf561ea654e2.css",
+            "sha256": "179337f318ecede38f0a3ecabe2a7934c6e66c5817a1c7692f91ad00756f1606",
+            "raw": 17243,
+            "gzip": 4587,
+            "brotli": 3951
+          }
+        ],
+        "wasm": {
+          "raw": 10765876,
+          "gzip": 1826158,
+          "brotli": 1103606
+        },
+        "install": {
+          "raw": 10864200,
+          "gzip": 1845912,
+          "brotli": 1120536
+        }
+      },
+      "evidence_path": "evidence/milestone_1_21/bundle.log.gz",
+      "summary": "WASM total 10,765,876 raw, 1,826,158 gzip and 1,103,606 Brotli bytes."
+    },
+    {
+      "name": "task22-production",
+      "configuration": {
+        "files": [
+          {
+            "name": "chess-ui-28bc55b80d12ccd5.js",
+            "sha256": "1be0101e5c6ebf92192b9d7b1ca7f1aaf6035cb57e4182464318d06005d291a0",
+            "raw": 67823,
+            "gzip": 11170,
+            "brotli": 9510
+          },
+          {
+            "name": "chess-ui-a8a850bf42e91353_bg.wasm",
+            "sha256": "3bba5b1507ef5b86b7e44625d146b38e4949c52e799a12a8164c8b8d290a831a",
+            "raw": 4290200,
+            "gzip": 1200633,
+            "brotli": 832802,
+            "imports": [
+              "./chess-ui_bg.js"
+            ]
+          },
+          {
+            "name": "compat-worker.js",
+            "sha256": "67c56311c648b2e616eb932fc1885a962ed5c4c151a41afa4ca10c0104508f54",
+            "raw": 12132,
+            "gzip": 3257,
+            "brotli": 2892
+          },
+          {
+            "name": "compat-worker_bg.wasm",
+            "sha256": "cb75c4c96ab62f1f783c5f1c1f427505ac57da3749e7ac2f9447c6c40b115b7d",
+            "raw": 6475676,
+            "gzip": 625525,
+            "brotli": 270804,
+            "imports": [
+              "./compat-worker_bg.js"
+            ]
+          },
+          {
+            "name": "compat-worker_loader.js",
+            "sha256": "31d0214cf6a09da27241332eb3b70601a9a60b47fef5ecf8efae7e04668f22bc",
+            "raw": 51,
+            "gzip": 67,
+            "brotli": 55
+          },
+          {
+            "name": "index.html",
+            "sha256": "13dde54f16e866c80ae6d2a44c56fb133da49820cc93517b2140f518d36eea47",
+            "raw": 1075,
+            "gzip": 673,
+            "brotli": 522
+          },
+          {
+            "name": "opponents-56eebf561ea654e2.css",
+            "sha256": "179337f318ecede38f0a3ecabe2a7934c6e66c5817a1c7692f91ad00756f1606",
+            "raw": 17243,
+            "gzip": 4587,
+            "brotli": 3951
+          }
+        ],
+        "wasm": {
+          "raw": 10765876,
+          "gzip": 1826158,
+          "brotli": 1103606
+        },
+        "install": {
+          "raw": 10864200,
+          "gzip": 1845912,
+          "brotli": 1120536
+        }
+      },
+      "evidence_path": "evidence/task_22/logs/bundle.log.gz",
+      "summary": "WASM total 10,765,876 raw, 1,826,158 gzip and 1,103,606 Brotli bytes."
+    }
+  ],
+  "blockers": [],
+  "branch_blockers": [],
+  "rollback": "Stop the service and retain the database before reverting code. Restore a verified backup into an independent database and reconcile deletions and sessions. Revert the schema only in a disposable or explicitly authorized database.",
+  "artifacts": [
+    {
+      "path": "evidence/task_22/logs/advisories.log.gz",
+      "sha256": "65476ea73dbcddfa8805507490044fe1bca511917e0d9036109fe64316e49996",
+      "bytes": 2268
+    },
+    {
+      "path": "evidence/task_22/logs/arena-first-attempt.log.gz",
+      "sha256": "e33717b62a2a334dba95248cc83cefce7b5b4275d1bbd9197d6cd245c1553614",
+      "bytes": 2823
+    },
+    {
+      "path": "evidence/task_22/logs/arena.log.gz",
+      "sha256": "930873f2317891faa2bbd9726da704997596378e0c6a0c7c83c477c22ae3a301",
+      "bytes": 812
+    },
+    {
+      "path": "evidence/task_22/logs/audit.log.gz",
+      "sha256": "58e193c4c34945aa5cc8df3f4784feda332b680e42078fe8dd921fbd2856efa4",
+      "bytes": 1379
+    },
+    {
+      "path": "evidence/task_22/logs/board.log.gz",
+      "sha256": "f24bc5420be75542d462404267a3bb2e5c909f7fd9a0f213851c1c7e094b19d9",
+      "bytes": 437
+    },
+    {
+      "path": "evidence/task_22/logs/bundle.log.gz",
+      "sha256": "8db7e9565e5e4523ec0d0d6b2531d8a2bc0e723dd6eb1555bf3dff80cd1a6b68",
+      "bytes": 727
+    },
+    {
+      "path": "evidence/task_22/logs/check.log.gz",
+      "sha256": "6400f9378edb6b19af7fc86d2d302e88c2c4812a441c5e35cc8b0784be4b30d8",
+      "bytes": 146
+    },
+    {
+      "path": "evidence/task_22/logs/chess-bot-features.log.gz",
+      "sha256": "dff54bcf18244ece1da65e4c736add99fc53c3d6f386904f9a184364082c3861",
+      "bytes": 1635
+    },
+    {
+      "path": "evidence/task_22/logs/chess-server-features.log.gz",
+      "sha256": "f7d5f831d478aabd97c7fae6281c50a455a7c10d144475176ace9e9da11bf672",
+      "bytes": 7961
+    },
+    {
+      "path": "evidence/task_22/logs/chess-ui-features.log.gz",
+      "sha256": "3d619677f6bf11191114d979adb600f92ba431056bdbcca0ad5a775da694d861",
+      "bytes": 12186
+    },
+    {
+      "path": "evidence/task_22/logs/clippy.log.gz",
+      "sha256": "562cb0a2fb02987dd7f1df5dbe074e31c8f7ecaa4d9b5f5e287e28fd9d6066fb",
+      "bytes": 144
+    },
+    {
+      "path": "evidence/task_22/logs/diff.log.gz",
+      "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/task_22/logs/fmt.log.gz",
+      "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/task_22/logs/graph.log.gz",
+      "sha256": "0af8d5f60581cd4f811e612b490905eb7a4e98aa8eb311b69714fb6e2ea61aa5",
+      "bytes": 2036
+    },
+    {
+      "path": "evidence/task_22/logs/impact.log.gz",
+      "sha256": "2a17d5d3f59e56908bff512128c01624414367432de7b8fd358caff51877aca2",
+      "bytes": 339
+    },
+    {
+      "path": "evidence/task_22/logs/postgres.log.gz",
+      "sha256": "ad9101a547d7576a2040034b6bed84319244c5ff0802b2aa080139f7e023969d",
+      "bytes": 267
+    },
+    {
+      "path": "evidence/task_22/logs/prerequisite-smoke.log.gz",
+      "sha256": "edaaf103ed5c63cb91f257e93c6369be07e0c1eacaff0e0032fb4b89dde7d8e1",
+      "bytes": 2191
+    },
+    {
+      "path": "evidence/task_22/logs/purity.log.gz",
+      "sha256": "6a35c638bea155449790feb1c2eddfc411e302f7a6ab12800b4545548a28d49e",
+      "bytes": 209
+    },
+    {
+      "path": "evidence/task_22/logs/rustsec-workspace.log.gz",
+      "sha256": "1fe4389cc2328e446064b91d48ab3586fbf8e70803571253988f8661d022ae0f",
+      "bytes": 3870
+    },
+    {
+      "path": "evidence/task_22/logs/server-build.log.gz",
+      "sha256": "785815c4f319f141b54dde1b6510a0672c5e5aa1097de602dd51fbc162f5c1b7",
+      "bytes": 140
+    },
+    {
+      "path": "evidence/task_22/logs/spec.log.gz",
+      "sha256": "3dc26dea2ae4416d4855a6282896f230c89cbe9ec112504dc5024da3d9c614a9",
+      "bytes": 244
+    },
+    {
+      "path": "evidence/task_22/logs/study.log.gz",
+      "sha256": "9271d0089378951dea56f9708cfbb9edd4394a3868c9c2455bb64408a1aeb598",
+      "bytes": 219
+    },
+    {
+      "path": "evidence/task_22/logs/tests.log.gz",
+      "sha256": "1112c615b251afbcff72237f33b3668202ed30a1fad6fc874d2f7c5656df0144",
+      "bytes": 3492
+    },
+    {
+      "path": "evidence/task_22/logs/trunk.log.gz",
+      "sha256": "737d9cb39d55919067d1cfec216af2fda4a7f1be64bddc1b4cf802bc89499ca0",
+      "bytes": 96
+    },
+    {
+      "path": "evidence/task_22/logs/wasm.log.gz",
+      "sha256": "d3d86aa1c32cb40cb0819ab4ccbbcac312c2003121c14406dc0568c7db76696f",
+      "bytes": 338
+    },
+    {
+      "path": "evidence/task_22/logs/web.log.gz",
+      "sha256": "12abf179266d9015724c74c4c82ed0def228844722ca33a9c0258ec279d295fa",
+      "bytes": 204
+    },
+    {
+      "path": "evidence/task_22/logs/windows-shell.log.gz",
+      "sha256": "05949397ce09e79c9054ce604e15dbe52793ac4e734dc76d21b33135fa131d5d",
+      "bytes": 181
+    },
+    {
+      "path": "evidence/task_22/logs/worker.log.gz",
+      "sha256": "1649ead0314e94ff0a95c0f91fac1b554d2e84757e671288d5d157ec6bd287d8",
+      "bytes": 187
+    },
+    {
+      "path": "target/release/chess-server.exe",
+      "sha256": "1677ea6a506fa76e5982a798f7fcdfb138b7a6cadf448e555fae192cd8147700",
+      "bytes": 7691264
+    },
+    {
+      "path": "target/task22-dist/chess-ui-28bc55b80d12ccd5.js",
+      "sha256": "1be0101e5c6ebf92192b9d7b1ca7f1aaf6035cb57e4182464318d06005d291a0",
+      "bytes": 67823
+    },
+    {
+      "path": "target/task22-dist/chess-ui-a8a850bf42e91353_bg.wasm",
+      "sha256": "3bba5b1507ef5b86b7e44625d146b38e4949c52e799a12a8164c8b8d290a831a",
+      "bytes": 4290200
+    },
+    {
+      "path": "target/task22-dist/compat-worker.js",
+      "sha256": "67c56311c648b2e616eb932fc1885a962ed5c4c151a41afa4ca10c0104508f54",
+      "bytes": 12132
+    },
+    {
+      "path": "target/task22-dist/compat-worker_bg.wasm",
+      "sha256": "cb75c4c96ab62f1f783c5f1c1f427505ac57da3749e7ac2f9447c6c40b115b7d",
+      "bytes": 6475676
+    },
+    {
+      "path": "target/task22-dist/compat-worker_loader.js",
+      "sha256": "31d0214cf6a09da27241332eb3b70601a9a60b47fef5ecf8efae7e04668f22bc",
+      "bytes": 51
+    },
+    {
+      "path": "target/task22-dist/index.html",
+      "sha256": "13dde54f16e866c80ae6d2a44c56fb133da49820cc93517b2140f518d36eea47",
+      "bytes": 1075
+    },
+    {
+      "path": "target/task22-dist/opponents-56eebf561ea654e2.css",
+      "sha256": "179337f318ecede38f0a3ecabe2a7934c6e66c5817a1c7692f91ad00756f1606",
+      "bytes": 17243
+    }
+  ],
+  "purity": {
+    "status": "pass",
+    "evidence_path": "evidence/task_22/logs/graph.log.gz",
+    "reason": "Locked platform dependency, native boundary and shipped client audit."
+  },
+  "offline_egress": {
+    "status": "pass",
+    "evidence_path": "evidence/task_22/logs/arena.log.gz",
+    "reason": "Chromium offline Study, board and arena request observations."
+  }
+}

@@ -1,0 +1,548 @@
+{
+  "captured_at": "2026-12-13T17:05:00+07:00",
+  "repository": "Kuroo-tech/ChessRust",
+  "object_format": "sha256",
+  "head_branch": "work",
+  "head_commit": "704ba993660c473a13f2635dc62f8157716a1a7f216a167b6dad42853f696b8c",
+  "spec_sha256": "4bc504a4639d0a391940bd240197727458434c6a3ee7e9a179d63f981c17c9cf",
+  "refs": [
+    {
+      "ref": "refs/heads/main",
+      "sha": "f02d2897614da7ae7c5bdddcde8ff459ec298d993606b2455abf1d2a1baa72dd",
+      "committer_date": "2026-12-12 20:02:27 +0700",
+      "subject": "Merge branch 'work'"
+    },
+    {
+      "ref": "refs/heads/wip/task-24-local-complete",
+      "sha": "6a76a4b718577a55f661d4eae46e031bdc36205e331366a70930788f9f0de080",
+      "committer_date": "2026-12-13 15:34:07 +0700",
+      "subject": "wip(task-24): complete local matchmaking, friend rooms, bot pool and 30m soak (awaiting human pilot)"
+    },
+    {
+      "ref": "refs/heads/work",
+      "sha": "704ba993660c473a13f2635dc62f8157716a1a7f216a167b6dad42853f696b8c",
+      "committer_date": "2026-12-13 15:58:10 +0700",
+      "subject": "feat(task-27): implement Task 27 deliverables"
+    },
+    {
+      "ref": "refs/remotes/origin/HEAD",
+      "sha": "f02d2897614da7ae7c5bdddcde8ff459ec298d993606b2455abf1d2a1baa72dd",
+      "committer_date": "2026-12-12 20:02:27 +0700",
+      "subject": "Merge branch 'work'"
+    },
+    {
+      "ref": "refs/remotes/origin/main",
+      "sha": "f02d2897614da7ae7c5bdddcde8ff459ec298d993606b2455abf1d2a1baa72dd",
+      "committer_date": "2026-12-12 20:02:27 +0700",
+      "subject": "Merge branch 'work'"
+    },
+    {
+      "ref": "refs/remotes/origin/wip/task-19",
+      "sha": "db51d8019b613704951482f802694db1d68946a3c07b561371f09f5dada1428c",
+      "committer_date": "2026-12-12 09:06:49 +0700",
+      "subject": "wip(task-19): checkpoint before quota limit"
+    },
+    {
+      "ref": "refs/remotes/origin/wip/task-24-local-complete",
+      "sha": "6a76a4b718577a55f661d4eae46e031bdc36205e331366a70930788f9f0de080",
+      "committer_date": "2026-12-13 15:34:07 +0700",
+      "subject": "wip(task-24): complete local matchmaking, friend rooms, bot pool and 30m soak (awaiting human pilot)"
+    },
+    {
+      "ref": "refs/remotes/origin/work",
+      "sha": "704ba993660c473a13f2635dc62f8157716a1a7f216a167b6dad42853f696b8c",
+      "committer_date": "2026-12-13 15:58:10 +0700",
+      "subject": "feat(task-27): implement Task 27 deliverables"
+    }
+  ],
+  "worktrees": [
+    {
+      "path": "C:/Projects/ChessRust",
+      "head": "704ba993660c473a13f2635dc62f8157716a1a7f216a167b6dad42853f696b8c",
+      "branch": "refs/heads/work",
+      "clean": true
+    },
+    {
+      "path": "C:/Users/doann/.codex/worktrees/task29/ChessRust",
+      "head": "704ba993660c473a13f2635dc62f8157716a1a7f216a167b6dad42853f696b8c",
+      "branch": "detached",
+      "clean": false,
+      "modified_or_staged_tracked_files": 19,
+      "untracked_evidence_dir": "evidence/task_29/"
+    }
+  ],
+  "stashes": [],
+  "recovery_snapshot": {
+    "directory": "target/recovery/stabilization-2026-12-13",
+    "artifacts": [
+      {
+        "path": "target/recovery/stabilization-2026-12-13/chessrust-all-refs.bundle",
+        "bytes": 4380804,
+        "sha256": "f9a72ee11061e263dff39a75cef07a1e782ea81770d21b7e7adf4fe73de6c23e"
+      },
+      {
+        "path": "target/recovery/stabilization-2026-12-13/original-task29-blocked.zip",
+        "bytes": 16519043,
+        "sha256": "1f5d70017bd334b6f381c886f5d7342abfb2ec7f9732f914c0788d6962a66d39"
+      },
+      {
+        "path": "target/recovery/stabilization-2026-12-13/original-task29.patch",
+        "bytes": 37252,
+        "sha256": "1ad5e6967a7d7884ebd633f89396536dea40ee19fb340a9506f7d61f42367b9a"
+      },
+      {
+        "path": "target/recovery/stabilization-2026-12-13/RECOVERY.md",
+        "bytes": 2576,
+        "sha256": "d9275da21223fc011a7cbd4d5b39d419474776538e69d53fd3512f026eaf44c7"
+      },
+      {
+        "path": "target/recovery/stabilization-2026-12-13/SHA256SUMS.txt",
+        "bytes": 466,
+        "sha256": "7c629ea419cf990acd79b21d9f3aadb89786b304da013bac6aca341629d27c17"
+      },
+      {
+        "path": "target/recovery/stabilization-2026-12-13/task29-worktree-full.zip",
+        "bytes": 220970,
+        "sha256": "02e710d0a3cfc6f42af8a11b5c20eb19ca01ccef68800a79a44b0f9b117c2033"
+      },
+      {
+        "path": "target/recovery/stabilization-2026-12-13/task29-worktree-tracked.patch",
+        "bytes": 37252,
+        "sha256": "1ad5e6967a7d7884ebd633f89396536dea40ee19fb340a9506f7d61f42367b9a"
+      }
+    ],
+    "verified_bundle_clone": true,
+    "verified_patch_apply_check_on_704ba99": true
+  },
+  "host_environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "trunk": "trunk 0.22.2",
+    "postgres_psql": "psql (PostgreSQL) 16.16",
+    "wsl_installed": false,
+    "android_sdk_installed": false,
+    "adb_installed": false,
+    "docker_installed": false,
+    "is_admin": false
+  },
+  "evidence_on_work": [
+    {
+      "task_id": 1,
+      "status": "verified-local",
+      "git_commit": null,
+      "spec_sha256": "dc81e638a158adcbe3f5b42223bd6306f7b90a347c31c7ff7fea48e02bc0f8a9",
+      "scope_sha256": "62fc56f3616ffb40454c309f3cf583a94b0fbf586bd974d9a68e0332ac87e886",
+      "acceptance": {
+        "01-A": "pass",
+        "01-B": "pass",
+        "01-C": "pass",
+        "01-D": "pass"
+      },
+      "blockers": [],
+      "branch_blockers": [
+        {
+          "owner_task": 29,
+          "environment": "Linux x86_64 Tauri host",
+          "reason": "GTK3/GLib, WebKitGTK 4.1 and libsoup development SDK unavailable in the Cloud host.",
+          "required_verification": "Build and run the app, confirm its window-scoped bridge and private redb, then smoke-test the AppImage offline."
+        },
+        {
+          "owner_task": 29,
+          "environment": "Windows x86_64 MSVC and WebView2",
+          "reason": "The current executor is Linux and has no Windows runtime or MSVC SDK.",
+          "required_verification": "Build and run the Windows package with WebView2, then validate offline launch, IPC and storage."
+        },
+        {
+          "owner_task": 29,
+          "environment": "Android SDK/NDK, arm64 device and x86_64 emulator",
+          "reason": "No Android SDK/NDK, adb, emulator, KVM or attached qualifying device.",
+          "required_verification": "Build APKs, verify scoped IPC and app-private redb on emulator and physical arm64, and kill/relaunch the process to check durability."
+        }
+      ]
+    },
+    {
+      "task_id": 2,
+      "status": "verified-local",
+      "git_commit": null,
+      "spec_sha256": "dc81e638a158adcbe3f5b42223bd6306f7b90a347c31c7ff7fea48e02bc0f8a9",
+      "scope_sha256": "ce96dfb39032465320abed189f8ef1de4c5176f185752a7608f6226015a993d1",
+      "acceptance": {
+        "02-A": "pass",
+        "02-B": "pass",
+        "02-C": "pass",
+        "02-D": "pass"
+      },
+      "blockers": [],
+      "branch_blockers": []
+    },
+    {
+      "task_id": 3,
+      "status": "verified-local",
+      "git_commit": null,
+      "spec_sha256": "dc81e638a158adcbe3f5b42223bd6306f7b90a347c31c7ff7fea48e02bc0f8a9",
+      "scope_sha256": "799dc6c70e5a755b8b609c2d054b6a170beaf9a41d40826ff63292fcf29b80e3",
+      "acceptance": {
+        "03-A": "pass",
+        "03-B": "pass",
+        "03-C": "pass",
+        "03-D": "pass"
+      },
+      "blockers": [],
+      "branch_blockers": []
+    },
+    {
+      "task_id": 4,
+      "status": "verified-local",
+      "git_commit": null,
+      "spec_sha256": "dc81e638a158adcbe3f5b42223bd6306f7b90a347c31c7ff7fea48e02bc0f8a9",
+      "scope_sha256": "20dfba20757e50f47a831d5876e254af40535f90855dce64add2b38b4d06d167",
+      "acceptance": {
+        "04-A": "pass",
+        "04-B": "pass",
+        "04-C": "pass",
+        "04-D": "pass"
+      },
+      "blockers": [],
+      "branch_blockers": []
+    },
+    {
+      "task_id": 5,
+      "status": "verified-local",
+      "git_commit": null,
+      "spec_sha256": "dc81e638a158adcbe3f5b42223bd6306f7b90a347c31c7ff7fea48e02bc0f8a9",
+      "scope_sha256": "4c6cccce0fd695e817c47aaf1ade6615ad0200998fd1766a95299abf978387bc",
+      "acceptance": {
+        "05-A": "pass",
+        "05-B": "pass",
+        "05-C": "pass",
+        "05-D": "pass"
+      },
+      "blockers": [],
+      "branch_blockers": []
+    },
+    {
+      "task_id": 6,
+      "status": "verified-local",
+      "git_commit": "41e61a34a4307a101865c15bd9ac4046ceff00d93832fd87d0a3e523390feacf",
+      "spec_sha256": "dc81e638a158adcbe3f5b42223bd6306f7b90a347c31c7ff7fea48e02bc0f8a9",
+      "scope_sha256": "d687c9a134a34efecbc5f67c8b00d2acf967120f8bbd371217736b2971132d02",
+      "acceptance": {
+        "06-A": "pass",
+        "06-B": "pass",
+        "06-C": "pass",
+        "06-D": "pass"
+      },
+      "blockers": [],
+      "branch_blockers": []
+    },
+    {
+      "task_id": 7,
+      "status": "accepted-with-disabled-capabilities",
+      "git_commit": "34fc7e0a2dcf39505a67da2c5530276f94c0c9aa49e0bd12019f1d442b9a9d16",
+      "spec_sha256": "21032b0b0e3b774cb6a0b9528f02133031541504ab05f401359a02c3633c9ec7",
+      "scope_sha256": "519844cc49aad4c91cab18610bbd29d2288cb45c35c54f56316ea7565e98e991",
+      "acceptance": {
+        "07-A": "pass",
+        "07-B": "pass",
+        "07-C": "pass",
+        "07-D": "pass"
+      },
+      "blockers": [],
+      "branch_blockers": []
+    },
+    {
+      "task_id": 8,
+      "status": "accepted-with-disabled-capabilities",
+      "git_commit": "fad6c6c66d155fe51d365087043349de4d5303ff5e6b5b079ca609f124964489",
+      "spec_sha256": "21032b0b0e3b774cb6a0b9528f02133031541504ab05f401359a02c3633c9ec7",
+      "scope_sha256": "a57ad77ee21d6e538bbf76da4c08156a1308c7915f2bbb06d28c12a9f54d1b8f",
+      "acceptance": {
+        "08-A": "pass",
+        "08-B": "pass",
+        "08-C": "pass",
+        "08-D": "pass"
+      },
+      "blockers": [],
+      "branch_blockers": []
+    },
+    {
+      "task_id": 9,
+      "status": "accepted-with-disabled-capabilities",
+      "git_commit": "b33045cbabdd14005c32099175f217f8d012ada3da6e9eb8b50c01fc1bf496e7",
+      "spec_sha256": "21032b0b0e3b774cb6a0b9528f02133031541504ab05f401359a02c3633c9ec7",
+      "scope_sha256": "0583ddb2d64751ee0f9db2e58d2a64fb611416ca613651d9c32f0de5b0ebd10b",
+      "acceptance": {
+        "09-A": "pass",
+        "09-B": "pass",
+        "09-C": "pass",
+        "09-D": "pass"
+      },
+      "blockers": [],
+      "branch_blockers": []
+    },
+    {
+      "task_id": 10,
+      "status": "accepted-with-disabled-capabilities",
+      "git_commit": "54960312ddcc118ff2793912e68c0708fe9d3129935d440d4e7a174b4895d5bb",
+      "spec_sha256": "695e1c723fa9be35b49bbc6bbcd11b231e6bbb6c583e2887767bd712a62e2f9f",
+      "scope_sha256": "08e4faae228eff2ff2411dcb1aaf2afea0307a53633b355123c5eeda304a5647",
+      "acceptance": {
+        "10-A": "pass",
+        "10-B": "pass",
+        "10-C": "pass",
+        "10-D": "pass"
+      },
+      "blockers": [],
+      "branch_blockers": []
+    },
+    {
+      "task_id": 11,
+      "status": "verified-local",
+      "git_commit": "c9186482a45d1f82b691b22be9d36ce3dda491488c6fa8d221053fa7e508d6cb",
+      "spec_sha256": "56e3a8bc27ec2cc99af8b958bed5a87cdff9bb402ce0ef4949abfd0f5a0de9d4",
+      "scope_sha256": "6db02f7e37868f09b4530a89a67d762f1f97ebb64ca506bc6e19f12bccfcf069",
+      "acceptance": {
+        "11-A": "pass",
+        "11-B": "pass",
+        "11-C": "pass",
+        "11-D": "pass"
+      },
+      "blockers": [],
+      "branch_blockers": []
+    },
+    {
+      "task_id": 12,
+      "status": "accepted-with-disabled-capabilities",
+      "git_commit": "e389290ced844afec91662699b38c9458eaaddc9f292e4540acd7650f52d5b15",
+      "spec_sha256": "56e3a8bc27ec2cc99af8b958bed5a87cdff9bb402ce0ef4949abfd0f5a0de9d4",
+      "scope_sha256": "96ecc679b90d2ccb96704dbb51f0eb8fa1bf1a8d2a2439ed64beaaf560ca39ca",
+      "acceptance": {
+        "12-A": "pass",
+        "12-B": "pass",
+        "12-C": "pass",
+        "12-D": "pass"
+      },
+      "blockers": [],
+      "branch_blockers": []
+    },
+    {
+      "task_id": 13,
+      "status": "accepted-with-disabled-capabilities",
+      "git_commit": "e91deb02b1860d4291194ef871e35cfda98152ea1585d2d5cdc6a20d0d7e7923",
+      "spec_sha256": "56e3a8bc27ec2cc99af8b958bed5a87cdff9bb402ce0ef4949abfd0f5a0de9d4",
+      "scope_sha256": "ba4d3b3bbac8ad511731a2d9962c62b8fd27691ce55865c731f7f28b81f00281",
+      "acceptance": {
+        "13-A": "pass",
+        "13-B": "pass",
+        "13-C": "pass",
+        "13-D": "pass"
+      },
+      "blockers": [],
+      "branch_blockers": []
+    },
+    {
+      "task_id": 14,
+      "status": "verified-local",
+      "git_commit": "c22ce9fefe96712e68425d02c8aef335a5e342b10e86d3b618ff40c98240c219",
+      "spec_sha256": "56e3a8bc27ec2cc99af8b958bed5a87cdff9bb402ce0ef4949abfd0f5a0de9d4",
+      "scope_sha256": "fdb39a905879104154ee670218e798a55893b43570f9702327f5223b73dde4c8",
+      "acceptance": {
+        "14-A": "pass",
+        "14-B": "pass",
+        "14-C": "pass",
+        "14-D": "pass"
+      },
+      "blockers": [],
+      "branch_blockers": []
+    },
+    {
+      "task_id": 15,
+      "status": "accepted-with-disabled-capabilities",
+      "git_commit": "d5ee6588070968f11be26ade8c47e02f480acea519b2c909fb6a2710026f6c2a",
+      "spec_sha256": "992473d2d286339128b7a0f9ac6d5426fec78afd86d52377900c1a6a3aa9d060",
+      "scope_sha256": "52e128f6e80c05557c2ecd6c4b98931496afaedeabfec41c35f633e1c363ba7d",
+      "acceptance": {
+        "15-A": "pass",
+        "15-B": "pass",
+        "15-C": "pass",
+        "15-D": "pass"
+      },
+      "blockers": [],
+      "branch_blockers": []
+    },
+    {
+      "task_id": 16,
+      "status": "verified-local",
+      "git_commit": "7ab380b0a4c8d8e7af33fcd8bb18ce4e1cf0cc62a09731bd5f465b0deb4228b5",
+      "spec_sha256": "8c33e21805ca304bf203f8ba0e1a754f215a78c29898021c05b9a804a30ac5a7",
+      "scope_sha256": "98f72a2407e4e84ee5d2f5ad599d7bb2a391f56016af3f1b55af3dfcfb13a52b",
+      "acceptance": {
+        "16-A": "pass",
+        "16-B": "pass",
+        "16-C": "pass",
+        "16-D": "pass"
+      },
+      "blockers": [],
+      "branch_blockers": []
+    },
+    {
+      "task_id": 17,
+      "status": "verified-local",
+      "git_commit": "4253f43ede06fe2eb00a25d80a9b69882320129f",
+      "spec_sha256": "8c33e21805ca304bf203f8ba0e1a754f215a78c29898021c05b9a804a30ac5a7",
+      "scope_sha256": "5f56a8417413c854e7f765b6900a4bb8d7361a19b943975b4f8ad095b137e808",
+      "acceptance": {
+        "17-A": "pass",
+        "17-B": "pass",
+        "17-C": "pass",
+        "17-D": "pass"
+      },
+      "blockers": [],
+      "branch_blockers": []
+    },
+    {
+      "task_id": 18,
+      "status": "verified-local",
+      "git_commit": "479e733a16cdcb335c7b09c29fa9ec8e35e352fc9f2b50e54d7b17100f1d95aa",
+      "spec_sha256": "ba83121394d1fa2f5bb9fd2c9e4562d3e6a2968245783c733f0f00acb2cceca5",
+      "scope_sha256": "a8b866d5d910f9bc565768b7fc864e293c905674ff623efe4908ab5f2fae696d",
+      "acceptance": {
+        "18-A": "pass",
+        "18-B": "pass",
+        "18-C": "pass",
+        "18-D": "pass"
+      },
+      "blockers": [],
+      "branch_blockers": []
+    },
+    {
+      "task_id": 19,
+      "status": "verified-local",
+      "git_commit": "1c08223dc11945f11df75f57c15777995fbcd33ccd06535c58ea839c1d1a77a8",
+      "spec_sha256": "9adcd553dd8cee6ea0d9d92c2eb50296d5f97f7e5585a82c3de187d62e441933",
+      "scope_sha256": "844b5c86baacded491bde1154a994f8ad623937ee387d11f721683ebd691a656",
+      "acceptance": {
+        "19-A": "pass",
+        "19-B": "pass",
+        "19-C": "pass",
+        "19-D": "pass"
+      },
+      "blockers": [],
+      "branch_blockers": []
+    },
+    {
+      "task_id": 20,
+      "status": "accepted-with-disabled-capabilities",
+      "git_commit": "b7e377e77fe210c4a53feb96899616f214c37183687a92690771940e158eff4d",
+      "spec_sha256": "9adcd553dd8cee6ea0d9d92c2eb50296d5f97f7e5585a82c3de187d62e441933",
+      "scope_sha256": "573cbbe8a90cc7068d5f7b700cf5ac5085141cc59dabef185f8fd2faf0ead251",
+      "acceptance": {
+        "20-A": "pass",
+        "20-B": "pass",
+        "20-C": "pass",
+        "20-D": "pass"
+      },
+      "blockers": [],
+      "branch_blockers": []
+    },
+    {
+      "task_id": 21,
+      "status": "accepted-with-disabled-capabilities",
+      "git_commit": "31717b3d6b64efb314389c18351378350892d6a5126897aead0d8f26145bb413",
+      "spec_sha256": "4bc504a4639d0a391940bd240197727458434c6a3ee7e9a179d63f981c17c9cf",
+      "scope_sha256": "2ac7b3f0bc2032308e5c769d78701fe33b747dea1138faaa6d6ee30759ce29b0",
+      "acceptance": {
+        "21-A": "pass",
+        "21-B": "pass",
+        "21-C": "pass",
+        "21-D": "pass"
+      },
+      "blockers": [],
+      "branch_blockers": []
+    },
+    {
+      "task_id": 22,
+      "status": "verified-local",
+      "git_commit": "41569e087163e393a598e3a559450ccf7e5133361969486aec2893f25d044dc5",
+      "spec_sha256": "4bc504a4639d0a391940bd240197727458434c6a3ee7e9a179d63f981c17c9cf",
+      "scope_sha256": "0cd75668d4644a05636f36cf7c411902bdce113cb71501897aca37d2aa2c5b3a",
+      "acceptance": {
+        "22-A": "pass",
+        "22-B": "pass",
+        "22-C": "pass",
+        "22-D": "pass"
+      },
+      "blockers": [],
+      "branch_blockers": []
+    },
+    {
+      "task_id": 23,
+      "status": "verified-local",
+      "git_commit": "5459ae1ae7104e94492c6dad0afe30aa0ae3b5887afd268cbece6ec1a1b4aacc",
+      "spec_sha256": "4bc504a4639d0a391940bd240197727458434c6a3ee7e9a179d63f981c17c9cf",
+      "scope_sha256": "3fd7a5bfb81454b9193640f5d774a2b8fa2b7a2cf5d53f9a38944e952e5b2d1b",
+      "acceptance": {
+        "23-A": "pass",
+        "23-B": "pass",
+        "23-C": "pass",
+        "23-D": "pass"
+      },
+      "blockers": [],
+      "branch_blockers": []
+    },
+    {
+      "task_id": 27,
+      "status": "accepted-with-disabled-capabilities",
+      "git_commit": "85dcb4478be0376b314e518b3192650660a16eb837c0329db836bd8a368dee82",
+      "spec_sha256": "4bc504a4639d0a391940bd240197727458434c6a3ee7e9a179d63f981c17c9cf",
+      "scope_sha256": "bc2c7936dbdcd8d6de3ea6997f01802ce626937263ef37f6a5c72ab52f157c97",
+      "acceptance": {
+        "27-A": "pass",
+        "27-B": "pass",
+        "27-C": "pass",
+        "27-D": "pass"
+      },
+      "blockers": [],
+      "branch_blockers": []
+    }
+  ],
+  "unmerged_task_evidence": {
+    "task_24_on_wip_task_24_local_complete": {
+      "commit": "6a76a4b718577a55f661d4eae46e031bdc36205e331366a70930788f9f0de080",
+      "status": "blocked",
+      "acceptance": {
+        "24-A": "pass",
+        "24-B": "pass",
+        "24-C": "not-run",
+        "24-D": "pass"
+      },
+      "blockers": [
+        "No approved staging or consented human pilot. Zero qualified anchors. Section 4.6 requires a qualified set for Core ranked AI."
+      ]
+    },
+    "task_29_in_detached_worktree": {
+      "base_commit": "704ba993660c473a13f2635dc62f8157716a1a7f216a167b6dad42853f696b8c",
+      "status": "blocked",
+      "acceptance": {
+        "29-A": "not-run",
+        "29-B": "not-run",
+        "29-C": "not-run",
+        "29-D": "not-run"
+      },
+      "blockers": [
+        "Physical Android, Linux and isolated disk-full/upgrade matrix incomplete.",
+        "Cross-target workflows and portable restore incomplete.",
+        "Target-wide IPC, picker, permission and disconnected egress qualification incomplete.",
+        "No AppImage, arm64 APK or physical Android timing and thermal samples."
+      ]
+    }
+  },
+  "github_actions_pre_remediation": {
+    "total_runs": 42,
+    "failed_runs": 42,
+    "latest_run_id": 49089969031,
+    "latest_conclusion": "failure",
+    "root_cause": "actions/checkout@v4.2.2 ran git init (SHA-1) instead of --object-format=sha256, causing git fetch of 64-char SHA-256 OIDs to fail with exit 128."
+  }
+}

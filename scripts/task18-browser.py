@@ -2,6 +2,7 @@
 from contextlib import contextmanager
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import os
 from pathlib import Path
 from runpy import run_path
 import sys
@@ -399,6 +400,11 @@ def recovery(browser, url):
     expect(other.locator("#arena-status")).to_have_text("This game is open in another window")
     expect(other.locator(GAME)).to_have_count(0)
     first.close()
+    other.wait_for_function(
+        "id => navigator.locks.query().then(q => !q.held.some(l => l.name === `chessrust/active/${id}`))",
+        arg=match_id,
+        timeout=5_000,
+    )
     other.locator(f"[data-recover-id='{match_id}']").click()
     expect(other.locator("#resume-game")).to_be_visible()
     assert game_id(other) == match_id
@@ -478,8 +484,8 @@ def degrade(browser, missing):
 
 
 with sync_playwright() as playwright:
-    system_chromium = Path("/usr/bin/chromium")
-    browser = playwright.chromium.launch(executable_path=system_chromium if system_chromium.is_file() else None)
+    chromium = os.environ.get("CHESSRUST_CHROMIUM")
+    browser = playwright.chromium.launch(executable_path=chromium if chromium else None)
     print(f"Chromium {browser.version}")
     with release_server() as local:
         checks = sys.argv[3:] or ["hotseat", "practice", "recovery", "flag", "degrade"]

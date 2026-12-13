@@ -1,0 +1,9 @@
+\set ON_ERROR_STOP on
+REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+GRANT USAGE ON SCHEMA chess TO :"runtime";
+GRANT SELECT ON public._sqlx_migrations TO :"runtime";
+GRANT SELECT ON chess.accounts, chess.sessions, chess.active_ranked_locks,
+    chess.match_accounts, chess.snapshot_pages, chess.final_receipts TO :"runtime";
+GRANT INSERT (id, handle, password_hash, recovery_hash) ON chess.accounts TO :"runtime";
+GRANT UPDATE (handle, password_hash, recovery_hash, deleted_at) ON chess.accounts TO :"runtime";
+GRANT INSERT, DELETE ON chess.sessions TO :"runtime";

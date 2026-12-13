@@ -388,7 +388,7 @@ impl ServerHistory {
     }
 }
 
-fn termination(reason: chess_core::TerminationReason) -> &'static str {
+pub fn termination(reason: chess_core::TerminationReason) -> &'static str {
     use chess_core::{DrawClaim, TerminationReason::*};
     match reason {
         Checkmate => "checkmate",

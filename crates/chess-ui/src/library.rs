@@ -293,9 +293,11 @@ async fn read_files(mut files: Vec<File>, pgn: bool) -> Result<Input, StorageErr
 }
 
 fn transfer(library: Library) -> impl IntoView {
+    let pending = expect_context::<crate::update::browser::Pending>();
     let message = RwSignal::new(String::new());
     let busy = RwSignal::new(false);
     let preview = RwSignal::new(None::<ImportPreview>);
+    let preview_guard = StoredValue::new(None);
     let incoming = StoredValue::new(None::<Input>);
     let exports = RwSignal::new(Vec::<String>::new());
     let open = move |event: ev::Event, pgn: bool| {
@@ -311,9 +313,12 @@ fn transfer(library: Library) -> impl IntoView {
             .collect::<Vec<_>>();
         input.set_value("");
         busy.set(true);
+        let write = crate::update::browser::begin(pending);
         preview.set(None);
         incoming.set_value(None);
+        preview_guard.set_value(None);
         spawn_local(async move {
+            let _write = write;
             let result = async {
                 let input = read_files(files, pgn).await?;
                 let preview = import_local(input.clone().request(None))
@@ -328,6 +333,7 @@ fn transfer(library: Library) -> impl IntoView {
             busy.set(false);
             match result {
                 Ok((input, details)) => {
+                    preview_guard.set_value(Some(crate::update::browser::begin(pending)));
                     incoming.set_value(Some(input));
                     preview.set(Some(details));
                     message.set("Preview ready. Existing conflicts will be kept.".into());
@@ -345,8 +351,11 @@ fn transfer(library: Library) -> impl IntoView {
         };
         preview.set(None);
         incoming.set_value(None);
+        preview_guard.set_value(None);
         busy.set(true);
+        let write = crate::update::browser::begin(pending);
         spawn_local(async move {
+            let _write = write;
             let result = import_local(input.request(Some(details.generation))).await;
             if busy.is_disposed() {
                 return;
@@ -373,14 +382,16 @@ fn transfer(library: Library) -> impl IntoView {
             {move || preview.get().map(|details| view! {
                 <p>{format!("{} records · {} already present · {} conflicts", details.records, details.identical, details.conflicts)}</p>
                 <button on:click=commit>"Confirm import and keep existing conflicts"</button>
-                <button on:click=move |_| { preview.set(None); incoming.set_value(None); message.set("Import cancelled".into()); }>"Cancel import"</button>
+                <button on:click=move |_| { preview.set(None); incoming.set_value(None); preview_guard.set_value(None); message.set("Import cancelled".into()); }>"Cancel import"</button>
             })}
             <button disabled=busy on:click=move |_| {
                 let Ok(id) = ReviewEventId::generate() else { return };
                 let created_at = js_sys::Date::new_0().to_iso_string().as_string().unwrap_or_default();
                 busy.set(true);
+                let write = crate::update::browser::begin(pending);
                 exports.set(Vec::new());
                 spawn_local(async move {
+                    let _write = write;
                     let result = export_local(crate::trainer::hex(&id.bytes()), created_at).await;
                     if busy.is_disposed() { return }
                     busy.set(false);

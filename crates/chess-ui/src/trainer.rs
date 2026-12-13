@@ -177,6 +177,7 @@ impl Catalog {
 
 #[derive(Clone, Copy)]
 struct Trainer {
+    pending: crate::update::browser::Pending,
     catalog: RwSignal<Option<Catalog>>,
     card: RwSignal<Option<(PuzzleId, ReviewSource)>>,
     loading: RwSignal<bool>,
@@ -250,6 +251,7 @@ impl Trainer {
             return;
         };
         self.loading.set(true);
+        let write = crate::update::browser::begin(self.pending);
         let undo = matches!(action, Action::Undo(_));
         self.status.set(if undo {
             "Saving correction"
@@ -257,6 +259,7 @@ impl Trainer {
             "Saving grade"
         });
         spawn_local(async move {
+            let _write = write;
             let result = local_game(request).await;
             if self.loading.is_disposed() {
                 return;
@@ -278,6 +281,7 @@ enum Action {
 
 pub(crate) fn view(initial: Option<String>) -> impl IntoView {
     let trainer = Trainer {
+        pending: expect_context(),
         catalog: RwSignal::new(None),
         card: RwSignal::new(None),
         loading: RwSignal::new(false),

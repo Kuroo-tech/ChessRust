@@ -259,7 +259,11 @@ impl Client {
         }
         let options = WorkerOptions::new();
         options.set_type(WorkerType::Module);
-        let Ok(worker) = Worker::new_with_options("/compat-worker_loader.js", &options) else {
+        let loader = leptos::prelude::document()
+            .get_element_by_id("offline-preview")
+            .and_then(|meta| meta.get_attribute("content"))
+            .unwrap_or_else(|| "/compat-worker_loader.js".into());
+        let Ok(worker) = Worker::new_with_options(&loader, &options) else {
             client.fail_link("Worker unavailable");
             return;
         };

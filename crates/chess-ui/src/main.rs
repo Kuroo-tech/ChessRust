@@ -30,6 +30,8 @@ mod study_marks;
 mod study_workspace;
 #[cfg(all(target_arch = "wasm32", feature = "web"))]
 mod trainer;
+#[cfg(any(test, all(feature = "web", target_arch = "wasm32")))]
+mod update;
 #[cfg(all(target_arch = "wasm32", feature = "web"))]
 mod web;
 #[cfg(all(feature = "web", target_arch = "wasm32"))]

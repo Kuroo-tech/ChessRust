@@ -39,6 +39,7 @@ def study_workflow(page, output):
     study = page.locator("#study")
     study.get_by_label("Title", exact=True).fill("Archived opening")
     study.get_by_label("Single-game PGN").fill(ANNOTATED)
+    expect(study.get_by_role("button", name="Create study")).to_be_enabled()
     study.get_by_role("button", name="Create study").press("Enter")
     expect(study.locator("#study-status")).to_have_text("Study ready", timeout=15_000)
     saved_route = urlsplit(page.url).fragment
@@ -83,9 +84,11 @@ def study_workflow(page, output):
     navigate(page, "study", "#new-study-title")
     study.get_by_label("Title", exact=True).fill("Custom root")
     study.get_by_label("Custom FEN").fill("invalid")
+    expect(study.get_by_role("button", name="Create study")).to_be_enabled()
     study.get_by_role("button", name="Create study").press("Enter")
     expect(study.get_by_text("Could not read this game", exact=False)).to_be_visible()
     study.get_by_label("Custom FEN").fill("4k3/8/8/8/8/8/R7/4K3 w - - 0 1")
+    expect(study.get_by_role("button", name="Create study")).to_be_enabled()
     study.get_by_role("button", name="Create study").press("Enter")
     expect(study.locator("#study-status")).to_have_text("Study ready")
     move(study.locator("#study-tree"), "a2", "a3")
@@ -104,6 +107,7 @@ def explorer_workflow(page, output):
     study = page.locator("#study")
     expect(study.get_by_text("Create a study from this archived game.")).to_be_visible()
     study.get_by_label("Title", exact=True).fill("From Library")
+    expect(study.get_by_role("button", name="Create study")).to_be_enabled()
     study.get_by_role("button", name="Create study").press("Enter")
     expect(study.locator("#study-status")).to_have_text("Study ready")
 
