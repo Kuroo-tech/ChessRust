@@ -473,6 +473,7 @@ fn puzzle_view(trainer: Trainer, puzzle: Puzzle, source: ReviewSource) -> impl I
             <div class="panel">
                 <h4>"Find a verified best move"</h4>
                 <a href=format!("#review/{}", puzzle.game_id)>{format!("Source game · Ply {}", puzzle.ply + 1)}</a>
+                <p class="grade-help">{move || result.get().map(|_| "Choose one available grade. Due times are previews until saved.")}</p>
                 <p id="trainer-feedback" role="status">{message}</p>
                 <div class="actions">
                     <button disabled=move || result.get().is_some() on:click=move |_| {
@@ -508,7 +509,7 @@ fn puzzle_view(trainer: Trainer, puzzle: Puzzle, source: ReviewSource) -> impl I
                             <div class="grade">
                                 <button disabled=move || !allow || trainer.loading.get()
                                     on:click=move |_| trainer.commit(id, Action::Grade(result, grade))>{format!("{grade:?}")}</button>
-                                {preview.map(|due| format!("Due {due}"))}
+                                <span>{preview.map_or_else(|| "Unavailable for this attempt".into(), |due| format!("Due {due}"))}</span>
                             </div>
                         }
                     }).collect_view()

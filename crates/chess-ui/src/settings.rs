@@ -130,6 +130,8 @@ impl Settings {
                         {confirm}
                     </button>
                 </details>
+                <p>{display_language().label("ChessRust · Local games and training stay on this device. Keep backup files private.",
+                    "ChessRust · Ván cờ và bài tập ngoại tuyến được lưu trên thiết bị này. Hãy giữ kín tệp sao lưu.")}</p>
                 <p role="status">{move || if self.loading() { "Loading display preferences…" }
                     else if self.writing.get() { "Saving display preferences…" } else { self.error.get() }}</p>
                 {move || (!self.error.get().is_empty()).then(|| view! {

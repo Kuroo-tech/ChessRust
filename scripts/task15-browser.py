@@ -22,7 +22,8 @@ def main():
     directory = Path(sys.argv[1])
     (directory / "index.html").write_text(PAGE)
     with serve(directory) as origin, sync_playwright() as playwright, TemporaryDirectory() as profile:
-        context = playwright.chromium.launch_persistent_context(profile, executable_path="/usr/bin/chromium")
+        executable = None if sys.platform == "win32" else "/usr/bin/chromium"
+        context = playwright.chromium.launch_persistent_context(profile, executable_path=executable)
         hits = []
         context.on("request", lambda request: hits.append(request.url))
         page = context.pages[0]

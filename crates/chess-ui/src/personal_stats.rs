@@ -130,6 +130,7 @@ pub(super) fn view(
                                 </select>
                             </label>
                         </div>
+                        <p class="sample-source">"Completed AI practice games matching these filters. Simulated games and imports are excluded."</p>
                         <p id="practice-totals">{describe(total)}</p>
                         <ul class="practice-breakdown">{breakdown.into_iter().map(|((variant, time, color), stats)| view! {
                             <li>{format!("{variant} · {time} · {color} · {}", describe(stats))}</li>

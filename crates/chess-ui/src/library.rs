@@ -186,7 +186,12 @@ fn library() -> impl IntoView {
             {move || library.page.with(|page| page.as_ref().map(|page| {
                 let rows = page.records.iter().map(|record| row(record, library.status)).collect::<Vec<_>>();
                 view! {
-                    {rows.is_empty().then_some("No matching records on this page.")}
+                    {rows.is_empty().then(|| view! {
+                        <div class="empty-library">
+                            <p>"No matching records on this page. Check your filters or open Import and backup below."</p>
+                            <a href="#opponents">"Play offline"</a>
+                        </div>
+                    })}
                     <ul class="library-list">{rows}</ul>
                 }
             }))}
@@ -220,7 +225,7 @@ fn row(record: &Record, status: RwSignal<&'static str>) -> impl IntoView + use<>
             };
             view! {
                 <li>
-                    <a href=href>{format!("{:?} · {:?} · {} plies · {source}", game.variant, game.outcome.result, game.moves.len())}</a>
+                    <a href=href>{format!("{:?} · {:?} · {} plies · ", game.variant, game.outcome.result, game.moves.len())}<span class="record-source">{source}</span></a>
                     <button on:click=move |_| { let _ = window().location().set_hash(&study); }>"Study game"</button>
                     <button on:click=move |_| {
                         let key = Key::new(Kind::Game, &id);
@@ -312,6 +317,7 @@ fn transfer(library: Library) -> impl IntoView {
             .filter_map(|index| files.get(index))
             .collect::<Vec<_>>();
         input.set_value("");
+        message.set("Checking files on this device…".into());
         busy.set(true);
         let write = crate::update::browser::begin(pending);
         preview.set(None);
@@ -352,6 +358,7 @@ fn transfer(library: Library) -> impl IntoView {
         preview.set(None);
         incoming.set_value(None);
         preview_guard.set_value(None);
+        message.set("Saving records on this device…".into());
         busy.set(true);
         let write = crate::update::browser::begin(pending);
         spawn_local(async move {

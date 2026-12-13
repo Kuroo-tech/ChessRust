@@ -616,9 +616,24 @@ main:has(#practice-game.zen) > :not(#opponents),
   gap: .5rem;
   align-items: center;
 }
-.library-list li + li, .grade + .grade {
-  margin-block-start: .35rem;
+.library-list li, .empty-library, .trainer-queues section, #practice-totals {
+  padding: var(--s3);
+  background: var(--canvas);
+  border-radius: var(--radius);
 }
+.library-list li + li, .grade + .grade { margin-block-start: var(--s2); }
+.library-list a { flex: 1 1 18rem; min-width: 0; overflow-wrap: anywhere; }
+.record-source { font-size: var(--small); font-weight: 650; }
+.grade {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  padding-block: var(--s1);
+  border-block-start: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.sample-source, .grade-help, .grade span { color: var(--muted); font-size: var(--small); }
+#trainer-feedback, #practice-totals { margin-block: var(--s2); font-weight: 650; }
+#library-transfer { margin-block-start: var(--s3); border-block-start: 1px solid var(--line); }
 .trainer-queues {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
