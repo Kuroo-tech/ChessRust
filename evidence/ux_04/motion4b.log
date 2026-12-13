@@ -1,0 +1,90 @@
+standard castle [['f1', 1, '200%', '0%'], ['g1', 1, '-200%', '0%']] {'a8': 'Black King', 'f1': 'White Rook', 'g1': 'White King'}
+stationary king [['f1', 1, '200%', '0%']] {'a8': 'Black King', 'f1': 'White Rook', 'g1': 'White King'}
+stationary rook [['g1', 1, '-200%', '0%']] {'a8': 'Black King', 'f1': 'White Rook', 'g1': 'White King'}
+king/rook swap [['f1', 1, '100%', '0%'], ['g1', 1, '-100%', '0%']] {'a8': 'Black King', 'f1': 'White Rook', 'g1': 'White King'}
+en passant [['d6', 1, '100%', '100%']] {'a8': 'Black King', 'd6': 'White Pawn', 'h1': 'White King'}
+capture underpromotion [['b8', 1, '-100%', '100%']] {'b8': 'White Knight', 'h8': 'Black King', 'h1': 'White King'}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 56705)
+Traceback (most recent call last):
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 672, in __init__
+    super().__init__(*args, **kwargs)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File ".\scripts\task12-browser.py", line 16, in do_GET
+    super().do_GET()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 679, in do_GET
+    self.copyfile(f, self.wfile)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 878, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] An established connection was aborted by the software in your host machine
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 56708)
+Traceback (most recent call last):
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 672, in __init__
+    super().__init__(*args, **kwargs)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File ".\scripts\task12-browser.py", line 16, in do_GET
+    super().do_GET()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 679, in do_GET
+    self.copyfile(f, self.wfile)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 878, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 56709)
+Traceback (most recent call last):
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 672, in __init__
+    super().__init__(*args, **kwargs)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File ".\scripts\task12-browser.py", line 16, in do_GET
+    super().do_GET()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 679, in do_GET
+    self.copyfile(f, self.wfile)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 878, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+PERFORMANCE_RAW {"startup_ms": [128.5, 60.09999999962747, 59, 49.799999999813735, 55, 56.299999999813735, 54.09999999962747, 67.40000000037253, 49.700000000186265, 50.5, 46, 48.19999999925494, 48.10000000055879, 45.90000000037253, 58.200000000186265, 50, 50.10000000055879, 44.59999999962747, 57.799999999813735, 47.89999999944121, 58.5, 51.799999999813735, 47.700000000186265, 57.09999999962747, 48.200000000186265, 59.700000000186265, 47.5, 57.700000000186265, 46.90000000037253, 61.200000000186265], "keyboard_paint_ms": [19.200000000186265, 29.40000000037253, 24.299999999813735, 24.5, 24.09999999962747, 25.899999999441206, 24.299999999813735, 25.200000000186265, 24.399999999441206, 23.200000000186265, 25.700000000186265, 25.700000000186265, 22.799999999813735, 25.100000000558794, 24.200000000186265, 25.59999999962747, 23.700000000186265, 24.5, 25.899999999441206, 23, 26.40000000037253, 23, 24.799999999813735, 24.699999999254942, 24.100000000558794, 25.5, 25.90000000037253, 27.200000000186265, 23.09999999962747, 24.899999999441206], "keyboard_cpu_ms": [5.400999999999989, 4.118000000000011, 5.346000000000004, 6.181000000000006, 4.629000000000008, 4.7890000000000015, 6.262999999999991, 5.831000000000003, 6.345000000000003, 5.35999999999999, 4.826000000000011, 5.42200000000001, 4.850999999999994, 4.916000000000004, 4.863000000000007, 5.319999999999991, 5.600000000000022, 4.858000000000001, 5.359000000000003, 4.965999999999998, 5.613000000000007, 4.947000000000007, 6.029000000000007, 5.67200000000001, 5.788999999999989, 5.805000000000005, 4.18099999999999, 5.219000000000001, 6.444000000000005, 5.419000000000008], "heap_bytes": [2792188, 4763820, 6032856, 7465436, 9727152, 12055556, 12629220, 13326240, 7365100, 9647008, 11973516, 14254912, 16513548, 14487412, 16790332, 10411004, 12713772, 14968252, 17250116, 19535552, 17517976, 13047044, 15330200, 17662136, 19897296, 22192680, 24445636, 26722792, 29012352, 31308496], "frame_ms": [16.700000000000003, 16.700000000000003, 16.69999999999999, 16.600000000000023, 16.69999999999999, 16.599999999999994, 16.700000000000017, 16.69999999999999, 16.599999999999994, 16.700000000000017, 16.599999999999966, 16.80000000000001, 16.600000000000023, 16.69999999999999, 16.69999999999999, 16.600000000000023, 16.599999999999966, 16.700000000000045, 16.69999999999999, 16.69999999999999, 16.600000000000023, 16.69999999999999, 16.69999999999999, 16.600000000000023, 16.69999999999999, 16.69999999999999, 16.600000000000023, 16.699999999999932, 16.700000000000045, 16.700000000000045, 16.59999999999991, 16.700000000000045, 16.600000000000023, 16.699999999999932, 16.700000000000045, 16.600000000000023, 16.699999999999932, 16.600000000000023, 16.700000000000045, 16.699999999999932, 16.600000000000023, 16.700000000000045, 16.699999999999932, 16.700000000000045, 16.600000000000023, 16.699999999999932, 16.700000000000045, 16.600000000000023, 16.699999999999932, 16.600000000000023, 16.700000000000045, 16.699999999999932, 16.600000000000023, 16.700000000000045, 16.600000000000023, 16.799999999999955, 16.700000000000045, 16.5, 16.799999999999955], "long_tasks_ms": []}
+FRAME_BASELINE {"frames_over_25_ms": 0, "intervals": 59, "input_window_long_tasks": 0}
+PERFORMANCE {"board_ready_double_raf_ms": {"samples": 30, "p50": 51.15, "p95": 67.4}, "keyboard_renderer_task_cpu_ms": {"samples": 30, "p50": 5.36, "p95": 6.35}, "js_heap_bytes": {"samples": 30, "p50": 14371162.0, "p95": 29012352}, "keyboard_to_double_raf_ms": {"samples": 30, "p50": 24.6, "p95": 27.2}, "frame_interval_ms": {"samples": 59, "p50": 16.7, "p95": 16.8}}

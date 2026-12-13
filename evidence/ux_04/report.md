@@ -1,0 +1,10 @@
+# UX-04 · Board and motion
+
+Verified locally on Web at 532b689 over 4a46df0. [Receipt](result.json) records commands, dependencies, environment, scope and hashes. See [interaction rules](../../docs/design/interaction-design.md).
+
+- **A** Task 17 browser and trace4 exercise shared inputs, invalidation, EP, both colors, promotion, special castles and timing. [Before](before/promotion.png) and [after](motion/promotion.png) show the mobile chooser. The opt-in queen shortcut lasts for this board only. promotion4b tests cancellation, focus, Shift and touch. A development test tried to reload uncached Trunk while disconnected. Loopback was restored for that reload only. Installed offline cold starts are a separate gate.
+- **B** Task 17 trace checks the 65th mark against the 64 limit. Study saves and clears node annotations across reload. Pointer-transparent decoration stays separate from game state. Compare [selection before](before/selected.png) and [after](motion/selected.png).
+- **C** Task 16 transitions and layout, Task 18 timed play, audio cleanup, vibration opt-in and Zen clocks cover display-only transitions and feedback. Promotion uses native modal focus and 44 px choices. Low time also has a visible symbol. Physical stylus, vibration sensation and screen reader speech remain unqualified.
+- **D** Same host production keyboard double-frame p95 29.1 → 27.2 ms over 30 inputs per build. No intervals above 25 ms in 59 after samples. PWA paint p95 34.95 → 34.495 ms, offline 199.91 → 183.63 ms, cancel 103.425 → 98.195 ms. A single Task 18 end-to-end observed move took 104.4 ms, a different measure from paint p95. UI Brotli 841041 → 844184 B, installed set 1152798 → 1156167 B. No change to engine access or elapsed-time accounting.
+
+Development event binding compile errors were fixed before the recorded gates. No new dependency, network, data export or rights surface. Native shell compile only. Online and native runtime blockers remain as in UX-01. Revert 532b689 and refresh cached assets without changing stored records. UX-05 and UX-06 eligible.

@@ -1,0 +1,3 @@
+   Compiling chess-ui v0.1.0 (.\crates\chess-ui)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.32s
+     Running tests\task17.rs (target\debug\build\chess-ui/b729a70ad8509956\out\task17-b729a70ad8509956.exe)

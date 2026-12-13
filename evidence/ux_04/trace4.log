@@ -1,0 +1,20 @@
+
+running 1 test
+rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1
+bounded at 64, revision Revision(0)
+disconnect, recovery, game, variant, revision, flag, opponent flag, cancel, correspondence, authority, duplicate
+EP k7/8/3P4/8/8/8/8/7K b - - 0 2 ClockState { control: TimeControl { base_ms: 1000, increment_ms: 200 }, remaining: [1181, 1147], mark: Running(MonotonicMs(172)) }
+EP unavailable 1k6/3p4/8/4P3/8/8/8/7K w - - 1 2 ClockState { control: TimeControl { base_ms: 1000, increment_ms: 200 }, remaining: [1000, 1147], mark: Running(MonotonicMs(153)) }
+Standard castle 1k6/8/8/8/8/8/8/5RK1 b - - 2 2 ClockState { control: TimeControl { base_ms: 1000, increment_ms: 200 }, remaining: [1181, 1147], mark: Running(MonotonicMs(172)) }
+rook only 1k6/8/8/8/8/8/8/5RK1 b - - 2 2 ClockState { control: TimeControl { base_ms: 1000, increment_ms: 200 }, remaining: [1181, 1147], mark: Running(MonotonicMs(172)) }
+king only 1k6/8/8/8/8/8/8/5RK1 b - - 2 2 ClockState { control: TimeControl { base_ms: 1000, increment_ms: 200 }, remaining: [1181, 1147], mark: Running(MonotonicMs(172)) }
+swap 1k6/8/8/8/8/8/8/5RK1 b - - 2 2 ClockState { control: TimeControl { base_ms: 1000, increment_ms: 200 }, remaining: [1181, 1147], mark: Running(MonotonicMs(172)) }
+check invalidates k7/8/8/8/8/8/4r3/4K2R w K - 1 2 ClockState { control: TimeControl { base_ms: 1000, increment_ms: 200 }, remaining: [1000, 1147], mark: Running(MonotonicMs(153)) }
+path attacked k7/8/8/8/8/8/5r2/4K2R w K - 1 2 ClockState { control: TimeControl { base_ms: 1000, increment_ms: 200 }, remaining: [1000, 1147], mark: Running(MonotonicMs(153)) }
+source captured 4k3/8/8/8/8/8/8/1r5K w - - 0 2 ClockState { control: TimeControl { base_ms: 1000, increment_ms: 200 }, remaining: [1000, 1147], mark: Running(MonotonicMs(153)) }
+promotion N5k1/8/8/8/8/8/8/7K b - - 0 2 ClockState { control: TimeControl { base_ms: 1000, increment_ms: 200 }, remaining: [1181, 1147], mark: Stopped }
+unresolved promotion 6k1/P7/8/8/8/8/8/7K w - - 1 2 ClockState { control: TimeControl { base_ms: 1000, increment_ms: 200 }, remaining: [1000, 1147], mark: Running(MonotonicMs(153)) }
+Black promotion 7k/8/8/8/8/8/8/b5K1 w - - 0 2 ClockState { control: TimeControl { base_ms: 1000, increment_ms: 200 }, remaining: [1147, 1181], mark: Stopped }
+test board_interaction_contract ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
