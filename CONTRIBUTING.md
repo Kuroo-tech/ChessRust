@@ -2,18 +2,21 @@
 
 Thank you for your interest in ChessRust! This repository follows a canonical specification-driven workflow (`AGENTS.md`, `docs.md`, `CONTRACTS/`, `SCHEMAS/`, `TASKS/tasks_manifest.json`).
 
-## Licensing & DCO Notice (Pending Owner Confirmation)
+## Licensing & DCO 1.1
 
-> [!IMPORTANT]
-> No `LICENSE` file or `Cargo.toml` SPDX `license` field is currently committed in the repository (`licenseInfo: null`). Formal project licensing (e.g., GPL-3.0-or-later) and Developer Certificate of Origin (DCO / `Signed-off-by`) requirements require explicit repository owner authorization before distribution or external contribution acceptance. Do not assume an implicit license grant until `LICENSE` is committed by the repository owner.
+ChessRust is licensed under the [GNU General Public License](LICENSE), version 3 or (at your option) any later version (`GPL-3.0-or-later`).
+
+ChessRust has adopted the [Developer Certificate of Origin 1.1](https://developercertificate.org/). Read it before contributing. If you can certify your contribution, sign off each new commit with `git commit -s`. Git adds a `Signed-off-by` trailer using your configured name and email address.
 
 ## Branch Model
 
-- `main`: Verified integration baseline (protected against force-push and accidental deletion; reflects accepted, verified work only).
-- `work`: Active integration branch for verified tasks and infrastructure stabilization.
-- Temporary branches: `feature/*`, `fix/*`, `wip/*` (and `release/*` only when explicitly authorized).
+Maintain **exactly two permanent branches** on `origin`:
 
-Do not merge blocked or unverified task work (`wip/task-24-local-complete`, Task 29 native recovery, etc.) into `work` or `main`.
+- `main`: Protected, independently verified integration baseline containing only accepted, fully CI-verified work. Integrated exclusively via Pull Requests using history-preserving merge commits (`--merge`, never squashed) after all 6 mandatory status checks pass.
+- `work`: Protected active integration branch synchronized with `main` after each consolidated milestone.
+- Temporary branches: Short-lived `feature/*`, `fix/*`, or `task/*` branches created only for justified isolated work and deleted after merge or archival. Never keep persistent `wip/*` branches on `origin`.
+
+Blocked or incomplete work MUST NOT be merged into `work` or `main` (`archive/task-24-local-complete` and `archive/task-29-native-recovery` preserve blocked Tasks 24 and 29 via immutable `archive/*` tags). See [docs/workflow.md](docs/workflow.md) for the complete 11-step lifecycle and blocked-task archival/restoration procedure.
 
 ## Architecture & Invariants
 
@@ -43,5 +46,6 @@ For browser/PWA, server PostgreSQL, and Tauri verification commands, see [README
 ## Pull Requests
 
 - Keep changes narrowly scoped with focused regression tests.
+- Target Pull Requests at `main` (from `work`) or at `work` (from temporary `feature/*`, `fix/*`, or `task/*` branches) using merge commits so historical task evidence commit identities remain intact.
 - Reference the relevant canonical task or engineering issue in your PR description.
-- Ensure all applicable CI workflows (`CI`, `Web & PWA`, `Server & PostgreSQL`, `Native CI Checks`, `Security & Supply Chain`) pass on the exact commit.
+- Ensure all 6 mandatory checks across `CI`, `Web & PWA`, `Server & PostgreSQL`, `Native CI Checks`, and `Security & Supply Chain` pass on the exact commit.

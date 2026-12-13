@@ -2,7 +2,13 @@ name: Security & Supply Chain
 
 on:
   push:
+    branches:
+      - main
+      - work
   pull_request:
+    branches:
+      - main
+      - work
   workflow_dispatch:
   schedule:
     - cron: '17 4 * * 1'
@@ -35,6 +41,15 @@ jobs:
           if [ "${{ github.event_name }}" != "pull_request" ]; then
             test "$head_sha" = "${{ github.sha }}"
           fi
+
+      - name: Verify pinned Rust toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup show
+          rustc --version
+          cargo --version
+          rustup target list --installed
 
       - name: Cache Cargo and cargo-audit 0.23.0
         uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5

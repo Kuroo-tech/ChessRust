@@ -1,9 +1,14 @@
-name: Task 29 Linux & Android Probe (WIP Recovery)
+name: Native CI Checks
 
 on:
   push:
     branches:
-      - wip/task-29-native-recovery
+      - main
+      - work
+  pull_request:
+    branches:
+      - main
+      - work
   workflow_dispatch:
 
 permissions:
@@ -14,10 +19,18 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  linux-appimage-and-android-probe:
-    name: Linux x86_64 AppImage, Xvfb & Android SDK Probe
-    runs-on: ubuntu-24.04
-    timeout-minutes: 35
+  native-shell:
+    name: Tauri Shell Compile & Unit Checks (${{ matrix.os }}) — CI Only
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     steps:
       - name: Checkout exact source revision
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -31,9 +44,21 @@ jobs:
           test "$(git rev-parse --show-object-format)" = "sha256"
           head_sha=$(git rev-parse HEAD)
           echo "checked_out_head=$head_sha"
-          test "$head_sha" = "${{ github.sha }}"
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            test "$head_sha" = "${{ github.sha }}"
+          fi
 
-      - name: Install Linux Tauri v2 & Xvfb prerequisites
+      - name: Verify pinned Rust toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup show
+          rustc --version
+          cargo --version
+          rustup target list --installed
+
+      - name: Install Linux Tauri v2 system prerequisites
+        if: runner.os == 'Linux'
         shell: bash
         run: |
           set -euo pipefail
@@ -44,11 +69,7 @@ jobs:
             libayatana-appindicator3-dev \
             librsvg2-dev \
             patchelf \
-            libssl-dev \
-            xvfb \
-            file \
-            squashfs-tools \
-            xdg-utils
+            libssl-dev
 
       - name: Cache Cargo, Trunk, and src-tauri target
         uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
@@ -58,11 +79,10 @@ jobs:
             ~/.cargo/registry/cache
             ~/.cargo/git/db
             ~/.cargo/bin/trunk
-            target
+            ~/.cargo/bin/trunk.exe
             src-tauri/target
-          key: ${{ runner.os }}-t29-trunk0.22.2-${{ hashFiles('rust-toolchain.toml', 'src-tauri/Cargo.lock') }}
+          key: ${{ runner.os }}-native-trunk0.22.2-${{ hashFiles('rust-toolchain.toml', 'src-tauri/Cargo.lock') }}
           restore-keys: |
-            ${{ runner.os }}-t29-trunk0.22.2-
             ${{ runner.os }}-native-trunk0.22.2-
 
       - name: Install pinned Trunk 0.22.2 if not cached
@@ -74,70 +94,26 @@ jobs:
           fi
           trunk --version
 
-      - name: Run chess-store native redb & process-kill tests
+      - name: Build frontend dist for Tauri embed check
         shell: bash
         run: |
           set -euo pipefail
-          cargo test -p chess-store --features native --locked -- --nocapture
+          trunk build --release --locked --dist target/native-ci-dist
 
-      - name: Build production Task 29 frontend dist
+      - name: Run src-tauri format, check, clippy, and unit tests
         shell: bash
         run: |
           set -euo pipefail
-          trunk build --release --locked --dist target/task29-dist
-
-      - name: Run src-tauri checks and unit tests
-        shell: bash
-        run: |
-          set -euo pipefail
+          echo "Note: CI compilation and unit checks do NOT qualify interactive desktop or device runtime."
+          export TAURI_CONFIG='{"build":{"frontendDist":"../target/native-ci-dist"}}'
           cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
-          cargo check --manifest-path src-tauri/Cargo.toml --all-targets --locked --target x86_64-unknown-linux-gnu
-          cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets --locked --target x86_64-unknown-linux-gnu -- -D warnings
-          cargo test --manifest-path src-tauri/Cargo.toml --lib --locked --target x86_64-unknown-linux-gnu
+          cargo check --manifest-path src-tauri/Cargo.toml --all-targets --locked --target ${{ matrix.target }}
+          cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets --locked --target ${{ matrix.target }} -- -D warnings
+          cargo test --manifest-path src-tauri/Cargo.toml --lib --locked --target ${{ matrix.target }}
 
-      - name: Build Linux x86_64 AppImage (CI unsigned dev)
-        env:
-          APPIMAGE_EXTRACT_AND_RUN: "1"
+      - name: Run Windows chess-store native tests
+        if: runner.os == 'Windows'
         shell: bash
         run: |
           set -euo pipefail
-          npx --yes @tauri-apps/cli@2.13.1 build --ci --bundles appimage -- --locked
-          ls -lh src-tauri/target/release/bundle/appimage/
-          sha256sum src-tauri/target/release/chessrust-native src-tauri/target/release/bundle/appimage/*.AppImage
-
-      - name: Headless Xvfb launch and private redb creation probe
-        env:
-          APPIMAGE_EXTRACT_AND_RUN: "1"
-          WEBKIT_DISABLE_COMPOSITING_MODE: "1"
-          WEBKIT_DISABLE_DMABUF_RENDERER: "1"
-        shell: bash
-        run: |
-          set -euo pipefail
-          xdg_data=$(mktemp -d)
-          xdg_cfg=$(mktemp -d)
-          appimage=$(ls src-tauri/target/release/bundle/appimage/*.AppImage | head -n 1)
-          chmod +x "$appimage"
-          set +e
-          XDG_DATA_HOME="$xdg_data" XDG_CONFIG_HOME="$xdg_cfg" timeout 12s xvfb-run -a "$appimage" >"$RUNNER_TEMP/appimage-xvfb.log" 2>&1
-          rc=$?
-          set -e
-          echo "xvfb_launch_exit=$rc (124=expected timeout while running)"
-          cat "$RUNNER_TEMP/appimage-xvfb.log" || true
-          ls -laR "$xdg_data" || true
-          test -f "$xdg_data/dev.chessrust.offline/repository/chess_rust.redb"
-
-      - name: Probe Android SDK/NDK/JDK environment (read-only)
-        shell: bash
-        run: |
-          set -euo pipefail
-          echo "ANDROID_HOME=${ANDROID_HOME:-unset}"
-          echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-unset}"
-          echo "ANDROID_NDK_HOME=${ANDROID_NDK_HOME:-unset}"
-          echo "ANDROID_NDK_ROOT=${ANDROID_NDK_ROOT:-unset}"
-          echo "JAVA_HOME=${JAVA_HOME:-unset}"
-          java -version 2>&1 || true
-          command -v adb || true
-          command -v gradle || true
-          ls -d "$ANDROID_HOME/ndk/"* 2>/dev/null || true
-          test -d src-tauri/gen/android && echo "gen_android=present" || echo "gen_android=MISSING"
-          echo "Note: Linux CI AppImage + Xvfb probe does NOT qualify interactive Linux desktop or physical Android hardware."
+          cargo test -p chess-store --features native --locked

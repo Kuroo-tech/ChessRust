@@ -3,17 +3,17 @@
 ChessRust is a local-first chess application written in Rust (native and WebAssembly) with a single canonical rules engine for Standard and Chess960, local client storage (`IndexedDB` on Web, `redb` on native), and an authoritative Rust game/rating server (`chess-server`).
 
 > [!IMPORTANT]
-> **Project Status:** Development milestone only — **no public release, no production server deployment, and no committed `LICENSE` file yet** (owner licensing/DCO confirmation is pending; see [CONTRIBUTING.md](CONTRIBUTING.md)).
+> **Project Status:** Development milestone only — **no public release or production server deployment**.
 > **Supported Targets:** Web/PWA, Windows, Linux, and Android only (no Apple platform support).
 
 ## Implementation & Qualification Status
 
 | Milestone / Scope | Branch / Location | Status | Notes |
 | --- | --- | --- | --- |
-| Offline App & PWA (Tasks 1–21, 27) | `work` | **Accepted (Disabled Capabilities)** | Local play, Review, FSRS Trainer, Study, Opening Explorer, Library backup/restore, and PWA offline update safety verified on Windows Chromium. |
-| Authoritative Server & Match Actor (Tasks 22–23) | `work` | **Accepted (Loopback Qualified)** | Argon2id auth, `__Host-` cookies + CSRF, PostgreSQL 16 migrations/grants, WSS match actor, atomic two-player Elo, and Ed25519 receipts verified on disposable PostgreSQL 16. |
-| Matchmaking, Friend Rooms & Ranked AI (Task 24) | `wip/task-24-local-complete` | **Blocked** | Local matchmaking, friend rooms, bounded native bot pool, and 30m soak passed with `fixture-anchors`; blocked pending authorized staging and consented human calibration pilot (0 observations). |
-| Offline Native Packaging (Task 29) | `wip/task-29-native-recovery` / detached worktree | **Blocked** | Windows NSIS dev installers and local tests exist, and Linux CI/AppImage checks are in progress; blocked pending physical Android hardware qualification, Android arm64 APK, interactive Linux desktop qualification, and Windows disk-full/cold-offline checks. |
+| Offline App & PWA (Tasks 1–21, 27) | `main` & `work` | **Accepted (Disabled Capabilities)** | Local play, Review, FSRS Trainer, Study, Opening Explorer, Library backup/restore, and PWA offline update safety verified on Windows & Linux CI Chromium. |
+| Authoritative Server & Match Actor (Tasks 22–23) | `main` & `work` | **Accepted (Loopback Qualified)** | Argon2id auth, `__Host-` cookies + CSRF, PostgreSQL 16 migrations/grants, WSS match actor, atomic two-player Elo, and Ed25519 receipts verified on disposable PostgreSQL 16. |
+| Matchmaking, Friend Rooms & Ranked AI (Task 24) | `archive/task-24-local-complete` | **Blocked** | Local matchmaking, friend rooms, bounded native bot pool, and 30m soak passed with `fixture-anchors`; archived cleanly pending authorized staging and consented human calibration pilot (0 observations). |
+| Offline Native Packaging (Task 29) | `archive/task-29-native-recovery` | **Blocked** | Windows NSIS dev installers, local tests, and Linux compile/storage checks exist; archived cleanly pending AppImage icon fix, physical Android hardware qualification, interactive Linux desktop qualification, and Windows disk-full/cold-offline checks. |
 | Correspondence / Online UX / Security / Release (Tasks 25, 26, 28, 30) | — | **Not Started** | Blocked by upstream prerequisites (Tasks 24 and 29). |
 
 ### Disabled & Unqualified Capabilities
@@ -99,6 +99,7 @@ Because this repository uses Git's `sha256` object format, workflows require `ac
 - [TASKS/tasks_roadmap.md](TASKS/tasks_roadmap.md) & [TASKS/tasks_manifest.json](TASKS/tasks_manifest.json) — Canonical 30-task DAG
 - [docs/purity-exceptions.md](docs/purity-exceptions.md) — Rust purity inventory and external boundaries
 - [SECURITY.md](SECURITY.md) — Threat boundaries and vulnerability reporting
-- [CONTRIBUTING.md](CONTRIBUTING.md) — Contribution rules, branch model, and pending license notice
+- [LICENSE](LICENSE) — GNU General Public License version 3 or later (`GPL-3.0-or-later`)
+- [CONTRIBUTING.md](CONTRIBUTING.md) — DCO 1.1 sign-off requirements, contribution rules, and branch model
 - [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) — Locked Cargo dependency license inventory
 - [CHANGELOG.md](CHANGELOG.md) — Milestone and stabilization history

@@ -3,6 +3,8 @@
 const prefix = "chessrust-core-";
 const current = prefix + RELEASE.id;
 const entries = new Map(RELEASE.files.map(file => [file.path, file]));
+const checked = new Set();
+let opened;
 
 async function verified(response, file) {
     if (!response || response.status !== 200 || response.type !== "basic" ||
@@ -69,6 +71,14 @@ self.addEventListener("fetch", event => {
         path = "/index.html";
     const file = entries.get(path);
     if (!file) return;
-    event.respondWith(caches.open(current).then(cache => cache.match(path))
-        .then(response => verified(response, file)).catch(() => Response.error()));
+    event.respondWith((async () => {
+        const cache = await (opened ||= caches.open(current));
+        const response = await cache.match(path);
+        if (!response) return Response.error();
+        if (!checked.has(path)) {
+            await verified(response, file);
+            checked.add(path);
+        }
+        return response;
+    })().catch(() => Response.error()));
 });
