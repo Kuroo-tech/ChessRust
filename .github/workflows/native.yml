@@ -42,6 +42,15 @@ jobs:
             test "$head_sha" = "${{ github.sha }}"
           fi
 
+      - name: Verify pinned Rust toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup show
+          rustc --version
+          cargo --version
+          rustup target list --installed
+
       - name: Install Linux Tauri v2 system prerequisites
         if: runner.os == 'Linux'
         shell: bash
