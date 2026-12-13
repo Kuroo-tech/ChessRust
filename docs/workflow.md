@@ -1,5 +1,7 @@
 # ChessRust Permanent Engineering & Release Governance Workflow
 
+See the [ChessRust design guide](design/README.md) for the visual specification and supplementary UX tasks.
+
 This document defines the long-term GitHub workflow, branch lifecycle, archival policy, and task-continuation rules for `Kuroo-tech/ChessRust`. Canonical specifications (`AGENTS.md`, `docs.md`, `CONTRACTS/`, `SCHEMAS/`, `TASKS/`) remain frozen and hash-verified via `tools/check_spec.py` and `scripts/milestone-audit.py`.
 
 ---

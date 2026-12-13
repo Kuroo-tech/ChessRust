@@ -1,5 +1,7 @@
 # Contributing to ChessRust
 
+See the [ChessRust design guide](docs/design/README.md) for the visual specification and supplementary UX tasks.
+
 Thank you for your interest in ChessRust! This repository follows a canonical specification-driven workflow (`AGENTS.md`, `docs.md`, `CONTRACTS/`, `SCHEMAS/`, `TASKS/tasks_manifest.json`).
 
 ## Licensing & DCO 1.1

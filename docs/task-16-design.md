@@ -1,5 +1,7 @@
 # ChessRust board visual baseline
 
+See the [ChessRust design guide](design/README.md) for the visual specification and supplementary UX tasks.
+
 The shared Rust board accepts canonical positions, typed move transitions and a view orientation. Practice, position analysis and corpus replay each call the same renderer. Focus and selection are stored as canonical squares. Practice defaults to the human's color at the bottom. Position analysis and replay default to White. A persisted flip rotates the board and the two player strips without replaying a move or touching the clock.
 
 | Token family | Definition |

@@ -1,5 +1,7 @@
 # ChessRust
 
+See the [ChessRust design guide](docs/design/README.md) for the visual specification and supplementary UX tasks.
+
 ChessRust is a local-first chess application written in Rust (native and WebAssembly) with a single canonical rules engine for Standard and Chess960, local client storage (`IndexedDB` on Web, `redb` on native), and an authoritative Rust game/rating server (`chess-server`).
 
 > [!IMPORTANT]
