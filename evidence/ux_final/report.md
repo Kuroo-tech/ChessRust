@@ -79,7 +79,7 @@ See [performance-comparison.json](performance-comparison.json):
 
 Per [AGENTS.md](../../AGENTS.md) and [CONTRACTS/12-quality-release.md](../../CONTRACTS/12-quality-release.md) (no Apple platform support, no fabricated evidence):
 
-1. **Protected Integration (`feature/ux-10-qualification` → `work` → owner merge to `main`)**: Complete PR & green 6-check GitHub Actions verification on `work`; stop for owner review and protected merge ([integration-readiness.md](integration-readiness.md)).
+1. **Protected Integration (`feature/ux-10-qualification` → `work` → owner merge to `main`)**: [PR #12](https://github.com/Kuroo-tech/ChessRust/pull/12) (`feature/ux-10-qualification` → `work`) passed all 6 required GitHub Actions checks on verified evidence commit `d12d730`; awaiting final CI confirmation on the metadata update commit, owner review, and protected merge ([integration-readiness.md](integration-readiness.md)).
 2. **Next Eligible Canonical Tasks**:
    - **Offline/Native Path:** **Task 29** (genuine Windows MSI/NSIS, Linux AppImage/DEB verification for `F-14`, and physical/emulator Android APK/AAB runtime qualification on `task/29-native-qualification`), which also unblocks **UX-10 full native matrix**.
    - **Online Authority Path:** **Task 24 (`24-C` live calibration)** → **Task 25** → **Task 26**, unblocking **UX-09 live integration**, followed by **Task 28** (staging service ops & DR).

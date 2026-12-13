@@ -21,20 +21,23 @@
 
 Repository rulesets (`29410164` Protect `main`, `29410165` Protect `work`) require PR-based integration, no force-push or branch deletion, and 6 passing status checks across 5 workflows on `ubuntu-24.04` and `windows-latest`:
 
-| Workflow File | Required Status Check | Target PR Run Status |
-|---|---|---|
-| `.github/workflows/ci.yml` | `Spec, Rust, Native Storage, WASM & Wire` | Pending push & PR creation |
-| `.github/workflows/web.yml` | `Production Trunk, Bundles, Browser & PWA` | Pending push & PR creation |
-| `.github/workflows/server.yml` | `Disposable PostgreSQL 16 & Authoritative Server` | Pending push & PR creation |
-| `.github/workflows/native.yml` | `Tauri Shell Compile & Unit Checks (ubuntu-24.04) — CI Only` | Pending push & PR creation |
-| `.github/workflows/native.yml` | `Tauri Shell Compile & Unit Checks (windows-latest) — CI Only` | Pending push & PR creation |
-| `.github/workflows/security.yml` | `RustSec Audit, Reachability, Licenses & Hygiene` | Pending push & PR creation |
+- **Pull Request**: [PR #12](https://github.com/Kuroo-tech/ChessRust/pull/12) (`feature/ux-10-qualification` -> `work`)
+- **Verified CI Head Commit (`d12d730`)**: `d12d730d2022477f3d5854f24dabe686c467e2ac7e603dd1053f97eefed3a994` (code/stability commit: `3250ca4c82cd0bebd14b16a8456c526524affd6b4348dc15800de52075a1623b`)
 
-*(This section will be updated with exact PR URL/number, head commit SHA, and all 5 GitHub Actions run IDs once executed in Phase G.)*
+| Workflow File | Required Status Check | Run ID & Conclusion on `d12d730` | Duration |
+|---|---|---|---:|
+| `.github/workflows/ci.yml` | `Spec, Rust, Native Storage, WASM & Wire` | [Run 49150363444](https://github.com/Kuroo-tech/ChessRust/actions/runs/49150363444) — **pass** | 1m59s |
+| `.github/workflows/web.yml` | `Production Trunk, Bundles, Browser & PWA` | [Run 49150363371](https://github.com/Kuroo-tech/ChessRust/actions/runs/49150363371) — **pass** | 5m23s |
+| `.github/workflows/server.yml` | `Disposable PostgreSQL 16 & Authoritative Server` | [Run 49150363428](https://github.com/Kuroo-tech/ChessRust/actions/runs/49150363428) — **pass** | 3m8s |
+| `.github/workflows/native.yml` | `Tauri Shell Compile & Unit Checks (ubuntu-24.04) — CI Only` | [Run 49150363487](https://github.com/Kuroo-tech/ChessRust/actions/runs/49150363487) — **pass** | 3m39s |
+| `.github/workflows/native.yml` | `Tauri Shell Compile & Unit Checks (windows-latest) — CI Only` | [Run 49150363487](https://github.com/Kuroo-tech/ChessRust/actions/runs/49150363487) — **pass** | 4m39s |
+| `.github/workflows/security.yml` | `RustSec Audit, Reachability, Licenses & Hygiene` | [Run 49150363363](https://github.com/Kuroo-tech/ChessRust/actions/runs/49150363363) — **pass** | 27s |
+
+*(On initial run `49150363487`, `ubuntu-24.04` hit a transient `packages.microsoft.com` HTTP 403 error during `sudo apt-get update -qq`; rerun of the failed job passed cleanly in 3m39s with no workflow changes.)*
 
 ## 4. Merge Readiness & Remaining Blockers
 
-- **Offline Web/PWA & UX Branch Readiness (`feature/ux-10-qualification` -> `work`)**: **Ready pending green GitHub Actions CI and owner review**. All local visual, usability, brand-asset, accessibility/EN+VI localization, bundle/latency, and Task 22/23 stability gates pass.
+- **Offline Web/PWA & UX Branch Readiness (`feature/ux-10-qualification` -> `work`)**: **Ready for owner review and protected-branch merge**. All local gates and all 6 required GitHub Actions status checks passed on `d12d730`. Do not merge into `main` without owner review/authorization.
 - **Canonical Production / Public Release Readiness (`Task 30`)**: **BLOCKED** (by design, until resolved in their owning canonical tasks):
   1. Genuine native Windows, Linux (AppImage `F-14` interactive run + packaging), and Android hardware runtime qualification (**Task 29**, `task/29-native-qualification`).
   2. Live authoritative bot anchor calibration (`24-C` -> `25` -> `26`) and live online UI integration (`UX-09` live).

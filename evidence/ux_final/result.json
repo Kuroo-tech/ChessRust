@@ -380,8 +380,54 @@
     "task22_pg16_5x_iso_3x_conc": 0,
     "task23_pg16": 0
   },
-  "github_pr": null,
-  "github_ci_runs": [],
+  "github_pr": {
+    "number": 12,
+    "url": "https://github.com/Kuroo-tech/ChessRust/pull/12",
+    "base": "work",
+    "head": "feature/ux-10-qualification"
+  },
+  "github_ci_runs": [
+    {
+      "workflow": "CI",
+      "check": "Spec, Rust, Native Storage, WASM & Wire",
+      "run_id": 49150363444,
+      "head_sha": "d12d730d2022477f3d5854f24dabe686c467e2ac7e603dd1053f97eefed3a994",
+      "conclusion": "success",
+      "url": "https://github.com/Kuroo-tech/ChessRust/actions/runs/49150363444"
+    },
+    {
+      "workflow": "Web & PWA",
+      "check": "Production Trunk, Bundles, Browser & PWA",
+      "run_id": 49150363371,
+      "head_sha": "d12d730d2022477f3d5854f24dabe686c467e2ac7e603dd1053f97eefed3a994",
+      "conclusion": "success",
+      "url": "https://github.com/Kuroo-tech/ChessRust/actions/runs/49150363371"
+    },
+    {
+      "workflow": "Server & PostgreSQL",
+      "check": "Disposable PostgreSQL 16 & Authoritative Server",
+      "run_id": 49150363428,
+      "head_sha": "d12d730d2022477f3d5854f24dabe686c467e2ac7e603dd1053f97eefed3a994",
+      "conclusion": "success",
+      "url": "https://github.com/Kuroo-tech/ChessRust/actions/runs/49150363428"
+    },
+    {
+      "workflow": "Native CI Checks",
+      "check": "Tauri Shell Compile & Unit Checks (ubuntu-24.04 & windows-latest) \u2014 CI Only",
+      "run_id": 49150363487,
+      "head_sha": "d12d730d2022477f3d5854f24dabe686c467e2ac7e603dd1053f97eefed3a994",
+      "conclusion": "success",
+      "url": "https://github.com/Kuroo-tech/ChessRust/actions/runs/49150363487"
+    },
+    {
+      "workflow": "Security & Supply Chain",
+      "check": "RustSec Audit, Reachability, Licenses & Hygiene",
+      "run_id": 49150363363,
+      "head_sha": "d12d730d2022477f3d5854f24dabe686c467e2ac7e603dd1053f97eefed3a994",
+      "conclusion": "success",
+      "url": "https://github.com/Kuroo-tech/ChessRust/actions/runs/49150363363"
+    }
+  ],
   "artifacts": [
     {
       "path": "evidence/ux_final/accessibility-report.md",
@@ -395,8 +441,8 @@
     },
     {
       "path": "evidence/ux_final/integration-readiness.md",
-      "sha256": "da4fe653d1bfeb690fd0e474a81476cfe4c5e80a0fdbf55c2ac1822d9c1c7ac6",
-      "bytes": 4025
+      "sha256": "7e71f25019ee863d5858fd46b08b7493395f8a5930b00bcbf1e6088b2f4e259e",
+      "bytes": 4931
     },
     {
       "path": "evidence/ux_final/performance-comparison.json",
@@ -415,8 +461,8 @@
     },
     {
       "path": "evidence/ux_final/report.md",
-      "sha256": "19dcb1e5fde615207c8bd6d39ffecada8174841d793aecdaf984685e48bd1009",
-      "bytes": 13275
+      "sha256": "812e62ddcacf074d520075a5fe5c104a2b3173c1bcbfdc306f77b44d3d36ddbf",
+      "bytes": 13446
     },
     {
       "path": "evidence/ux_final/screenshots/desktop/analysis-dark-1440.png",
@@ -685,7 +731,6 @@
     }
   ],
   "blockers": [
-    "GitHub Actions PR CI on work pending push/PR run",
     "Task 29 genuine Windows, Linux (AppImage F-14), and Android native qualification",
     "Tasks 24-C -> 25 -> 26 live bot calibration & UX-09 live online integration",
     "Task 28 server staging, TLS deployment & operational recovery qualification",
@@ -694,5 +739,7 @@
   "next_eligible_tasks": [
     "Task 29 (native qualification)",
     "Task 24-C (live bot calibration)"
-  ]
+  ],
+  "code_fix_commit": "3250ca4c82cd0bebd14b16a8456c526524affd6b4348dc15800de52075a1623b",
+  "evidence_package_commit": "d12d730d2022477f3d5854f24dabe686c467e2ac7e603dd1053f97eefed3a994"
 }
