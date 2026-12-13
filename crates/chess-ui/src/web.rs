@@ -221,23 +221,7 @@ pub fn mount() {
         let facing = board::facing(chess_core::Color::White, settings);
         view! {
             <div class="app" data-theme=move || settings.theme() data-palette=move || settings.palette()>
-            <header class="app-header">
-                <div class="header-inner">
-                    <h1>"Chess"<span>"Rust"</span></h1>
-                    <nav aria-label="Main">
-                        <a href="#opponents">"Practice"</a>
-                        <a href="#library">"Library"</a>
-                        <a href="#train">"Train"</a>
-                        <a href="#study">"Study"</a>
-                        <a href="#analysis">"Position"</a>
-                        <a href="#settings" on:click=move |_| {
-                            if let Some(settings) = document().get_element_by_id("settings") {
-                                let _ = settings.set_attribute("open", "");
-                            }
-                        }>"Settings"</a>
-                    </nav>
-                </div>
-            </header>
+            {navigation()}
             <main>
                 {crate::opponents::view(arena_worker, arena_active, opponent_decision, worker_failure)}
                 {crate::library::routes(arena_active, Signal::derive(move || (variant.get(), fen.get())))}
@@ -299,5 +283,156 @@ fn label(priority: Priority) -> &'static str {
     match priority {
         Priority::Play => "Play",
         Priority::Review => "Review",
+    }
+}
+
+fn destination() -> &'static str {
+    let hash = window().location().hash().unwrap_or_default();
+    match hash.split('/').next() {
+        Some("#library" | "#review") => "library",
+        Some("#study" | "#explorer") => "study",
+        Some("#train") => "train",
+        Some("#analysis") => "analysis",
+        Some("#settings") => "settings",
+        _ => "opponents",
+    }
+}
+
+const TOOLS_ENTRY: &str = "chessrust-tools";
+
+fn tools_open() -> bool {
+    document()
+        .get_element_by_id("more-tools")
+        .is_some_and(|el| el.matches(":popover-open").unwrap_or(false))
+}
+
+fn tools_entry(history: &web_sys::History) -> bool {
+    history.state().ok().and_then(|s| s.as_string()).as_deref() == Some(TOOLS_ENTRY)
+}
+
+fn toggle_tools() {
+    if let Some(button) = document()
+        .get_element_by_id("tools-toggle")
+        .and_then(|node| wasm_bindgen::JsCast::dyn_into::<web_sys::HtmlElement>(node).ok())
+    {
+        button.click();
+    }
+}
+
+// Keep Back scoped to the menu without changing the hash or remounting the workspace.
+fn tools_changed(_: ev::Event) {
+    if let Ok(history) = window().history() {
+        match (tools_open(), tools_entry(&history)) {
+            (true, false) => {
+                let _ = history.push_state(&TOOLS_ENTRY.into(), "");
+            }
+            (false, true) => {
+                let _ = history.back();
+            }
+            _ => {}
+        }
+    }
+}
+
+fn navigation() -> impl IntoView {
+    let language = crate::settings::display_language();
+    let label = move |en, vi| language.label(en, vi);
+    let history = window_event_listener(ev::popstate, move |_| {
+        if let Ok(history) = window().history()
+            && tools_open() != tools_entry(&history)
+        {
+            toggle_tools();
+        }
+    });
+    on_cleanup(move || history.remove());
+    let current = RwSignal::new(destination());
+    let listener = window_event_listener(ev::hashchange, move |_| {
+        current.set(destination());
+        let route = window().location().hash().unwrap_or_default();
+        leptos::leptos_dom::helpers::request_animation_frame(move || {
+            // A child view may already have accepted input while the route was mounting.
+            if route != window().location().hash().unwrap_or_default()
+                || route.starts_with("#study/")
+            {
+                return;
+            }
+            let target = match destination() {
+                "train" => "trainer",
+                "study" if document().get_element_by_id("explorer").is_some() => "explorer",
+                "library" if document().get_element_by_id("local-review").is_some() => {
+                    "local-review"
+                }
+                id => id,
+            };
+            if let Some(section) = document().get_element_by_id(target) {
+                if section.matches(":focus-within").unwrap_or(false) {
+                    return;
+                }
+                if target == "settings" {
+                    let _ = section.set_attribute("open", "");
+                }
+                let _ = section.set_attribute("tabindex", "-1");
+                if let Some(element) =
+                    wasm_bindgen::JsCast::dyn_ref::<web_sys::HtmlElement>(&section)
+                {
+                    let _ = element.focus();
+                }
+                section.scroll_into_view();
+            }
+        });
+    });
+    on_cleanup(move || listener.remove());
+    let icon = |path: &'static str| {
+        view! {
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none"
+                stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+                <path d=path/>
+            </svg>
+        }
+    };
+    let link = move |id: &'static str, label: &'static str, path| {
+        view! {
+            <a href=format!("#{id}") aria-current=move || (current.get()==id).then_some("page")>
+                {icon(path)}{label}
+            </a>
+        }
+    };
+    view! {
+        <header class="app-header" lang=language.code()>
+            <div class="header-inner">
+                <h1>"Chess"<span>"Rust"</span></h1>
+                <nav aria-label=label("Main","Điều hướng chính")>
+                    {link("opponents",label("Play","Chơi"),"M6 3L20 12L6 21Z")}
+                    {link("library",label("Library","Thư viện"),"M4 4V20M9 4V20M14 4L20 20")}
+                    {link("train",label("Train","Luyện"),"M12 2V6M12 18V22M2 12H6M18 12H22M20 12A8 8 0 1 1 4 12A8 8 0 1 1 20 12M11 12H13")}
+                    {link("study",label("Study","Học"),"M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20")}
+                    <button type="button" id="tools-toggle" popovertarget="more-tools">
+                        {icon("M4 12H5M11 12H12M18 12H19")}{label("More","Thêm")}
+                    </button>
+                </nav>
+                <div id="more-tools" popover="auto" on:toggle=tools_changed>
+                    {[("#analysis",label("Position analysis","Phân tích thế cờ")), ("#explorer",label("Opening Explorer","Khai cuộc")), ("#opponents",label("Opponents","Đối thủ"))].into_iter().map(|(href, text)| view!{
+                        <a href=href on:click=move |event| {
+                            if window().history().is_ok_and(|h| tools_entry(&h)) {
+                                event.prevent_default();
+                                if window().location().hash().ok().as_deref()!=Some(href) {
+                                    let _ = window().location().replace(href);
+                                }
+                            }
+                            if tools_open() { toggle_tools(); }
+                        }>{text}</a>
+                    }).collect_view()}
+                </div>
+                <a class="settings-link" href="#settings" aria-current=move || (current.get()=="settings").then_some("page")
+                    on:click=move |_| {
+                        if let Some(settings) = document().get_element_by_id("settings") {
+                            let _ = settings.set_attribute("open", "");
+                        }
+                    }>
+                    {icon("M3 7H8M12 7H21M3 17H13M17 17H21M12 7A2 2 0 1 1 8 7A2 2 0 1 1 12 7M17 17A2 2 0 1 1 13 17A2 2 0 1 1 17 17")}
+                    {label("Settings","Cài đặt")}
+                </a>
+            </div>
+        </header>
     }
 }

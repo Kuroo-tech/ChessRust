@@ -55,7 +55,9 @@ with sync_playwright() as pw, ui.serve(sys.argv[1]) as url:
         game = page.locator(ui.GAME)
         initial = ui.snapshot(page)
         identity = game.get_attribute("data-game-id")
-        ui.settings(page)
+        settings_label = "Cài đặt" if locale == "vi-VN" else "Settings"
+        page.get_by_role("link", name=settings_label, exact=True).click()
+        expect(page.locator("#settings")).to_have_attribute("open","")
         page.evaluate("""() => {
           const put = IDBObjectStore.prototype.put;
           IDBObjectStore.prototype.put = function(...args) {
@@ -78,7 +80,8 @@ with sync_playwright() as pw, ui.serve(sys.argv[1]) as url:
         expect(page.locator("#settings [role=status]")).to_have_text("")
         page.reload()
         expect(page.locator(".app")).to_have_attribute("data-palette","clay")
-        ui.settings(page)
+        page.get_by_role("link", name=settings_label, exact=True).click()
+        expect(page.locator("#settings")).to_have_attribute("open","")
         page.get_by_text(reset,exact=True).click()
         page.locator("#settings details button").click()
         expect(page.locator(".app")).to_have_attribute("data-palette","sage")

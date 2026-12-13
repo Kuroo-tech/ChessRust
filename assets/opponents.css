@@ -595,3 +595,106 @@ main:has(#practice-game.zen) > :not(#opponents),
   align-items: center;
   min-height: 44px;
 }
+
+/* Keep the navigation in document order while changing its edge at compact widths. */
+.header-inner { gap: var(--s2); }
+.header-inner :is(a, button) {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: var(--touch);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  padding: var(--s2) var(--s3);
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+}
+.header-inner :is(a, button):hover { background: var(--clock); }
+.header-inner [aria-current="page"] {
+  background: var(--clock);
+  color: var(--accent);
+  font-weight: 750;
+}
+.header-inner [aria-current="page"] svg { stroke-width: 2.5; }
+#more-tools {
+  padding: var(--s2);
+  margin: auto;
+  min-width: min(17rem, 90vw);
+  max-block-size: 80dvh;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation);
+}
+#more-tools::backdrop { background: rgb(0 0 0 / 25%); }
+#more-tools:popover-open { display: grid; gap: var(--s1); }
+main > :is(#library, #study, #trainer, #explorer, #analysis:target) { order: -1; }
+main > :is(#library, #study, #trainer, #explorer, #analysis:target),
+#opponents > #local-review { min-block-size: calc(100svh - 4rem); align-self: start; width: 100%; }
+main > [role="status"]:not(:empty) { order: -1; color: var(--warning); }
+#opponents:has(#practice-game) > .practice-setup { margin-block-end: var(--s4); }
+main [tabindex="-1"]:is(section, details) { scroll-margin-block: var(--s3); }
+#opponents:has(#practice-game, #local-review) { display: flex; flex-direction: column; align-items: stretch; }
+#opponents:has(#practice-game, #local-review) > * { min-width: 0; }
+#opponents:has(#practice-game, #local-review) > button { align-self: start; }
+#opponents > #practice-game { order: -3; margin-block: 0 var(--s4); }
+#opponents > #local-review { order: -4; }
+#opponents > :is(#arena-status, #local-save-status, #retry-save) { order: -2; }
+#opponents > #local-save-status { color: var(--muted); font-size: var(--small); margin-block-end: var(--s3); }
+#local-save-status:empty { display: none; }
+#cancel-opponent:disabled { display: none; }
+#bot-roster { gap: var(--s3); }
+#bot-roster button { padding: var(--s3); border-color: var(--line); border-radius: var(--radius-lg); }
+#bot-roster button:hover { border-color: var(--border); }
+.practice-setup { padding: clamp(.75rem, 2vw, 1.5rem); }
+.practice-setup > p { color: var(--muted); font-size: var(--small); }
+.practice-setup select { font-weight: 600; }
+@media (min-width: 1024px) and (min-height: 481px) {
+  .app:not(:has(.zen)) { display: grid; grid-template-columns: 13rem minmax(0, 1fr); }
+  .app-header { border: 0; border-inline-end: 1px solid var(--line); }
+  .header-inner {
+    position: sticky;
+    top: 0;
+    padding: var(--s5) var(--s4);
+    display: grid;
+    gap: var(--s5);
+  }
+  .header-inner h1 { font-size: 1.5rem; }
+  .header-inner nav { display: grid; }
+  .header-inner a, .header-inner button { gap: var(--s3); }
+  .settings-link { border-block-start: 1px solid var(--line); }
+  main { --gutter: clamp(1.5rem, 3vw, 2rem); padding-block-start: var(--s5); align-content: start; }
+  .practice-setup { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .practice-setup label:not(:first-child) { margin: 0; grid-row: 2; }
+  .practice-setup select { grid-row: 3; }
+  .practice-setup button { grid-column: auto; margin-block-start: var(--s2); }
+  #match-intro { grid-column: 1 / -1; }
+  .workspace { grid-template-columns: minmax(0, var(--board-max)) clamp(17.5rem, 32%, 26.25rem); }
+}
+@media (max-width: 1023px), (max-height: 480px) {
+  .header-inner nav { gap: var(--s1); }
+  .header-inner nav :is(a, button) { flex-direction: column; justify-content: center; gap: var(--s1); font-size: .875rem; padding: var(--s1); }
+  .header-inner .settings-link { padding-inline: var(--s1); }
+}
+@media (max-width: 799px) and (min-height: 481px) {
+  .header-inner nav {
+    position: fixed;
+    z-index: 12;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+    padding: var(--s2) max(var(--s2), env(safe-area-inset-right)) max(var(--s2), env(safe-area-inset-bottom)) max(var(--s2), env(safe-area-inset-left));
+    background: var(--surface);
+  }
+  .header-inner nav :is(a, button) { font-size: .8125rem; min-width: 0; padding-inline: 0; }
+  .app:not(:has(.zen)) main { padding-block-end: calc(6rem + env(safe-area-inset-bottom)); }
+  html:not(:has(.zen)) { scroll-padding-block-end: calc(5rem + env(safe-area-inset-bottom)); }
+}
+@media (max-height: 480px) {
+  .header-inner nav { order: 3; flex-basis: 100%; justify-content: space-between; }
+  .header-inner nav svg { display: none; }
+}

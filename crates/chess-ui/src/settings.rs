@@ -104,20 +104,12 @@ impl Settings {
     }
 
     pub fn controls(self) -> impl IntoView {
-        let vi = window().navigator().language().is_some_and(|tag| {
-            tag.split('-')
-                .next()
-                .is_some_and(|lang| lang.eq_ignore_ascii_case("vi"))
-        });
-        let (language, reset, confirm) = if vi {
-            (
-                "vi",
-                "Đặt lại hiển thị",
-                "Khôi phục mặc định và giữ lại các ván cờ",
-            )
-        } else {
-            ("en", "Reset display", "Restore defaults and keep all games")
-        };
+        let language = display_language();
+        let reset = language.label("Reset display", "Đặt lại hiển thị");
+        let confirm = language.label(
+            "Restore defaults and keep all games",
+            "Khôi phục mặc định và giữ lại các ván cờ",
+        );
         view! {
             <details class="panel settings" id="settings">
                 <summary>"Board settings"</summary>
@@ -131,7 +123,7 @@ impl Settings {
                     {self.toggle("Legal targets", |p| &mut p.legal_targets)}
                     {self.toggle("Move animation", |p| &mut p.animation)}
                 </fieldset>
-                <details lang=language>
+                <details lang=language.code()>
                     <summary>{reset}</summary>
                     <button type="button" disabled=move || self.loading() || self.writing.get()
                         on:click=move |_| self.preferences.set(DisplayPreferences::default())>
@@ -181,6 +173,37 @@ impl Settings {
                     on:change=move |event| self.preferences.update(|p| *field(p) = event_target_checked(&event))/>
                 {label}
             </label>
+        }
+    }
+}
+
+#[derive(Clone, Copy)]
+pub(crate) enum DisplayLanguage {
+    English,
+    Vietnamese,
+}
+
+pub(crate) fn display_language() -> DisplayLanguage {
+    match window()
+        .navigator()
+        .language()
+        .as_deref()
+        .and_then(|tag| tag.split('-').next())
+    {
+        Some(lang) if lang.eq_ignore_ascii_case("vi") => DisplayLanguage::Vietnamese,
+        _ => DisplayLanguage::English,
+    }
+}
+
+impl DisplayLanguage {
+    pub(crate) fn code(self) -> &'static str {
+        self.label("en", "vi")
+    }
+
+    pub(crate) fn label(self, english: &'static str, vietnamese: &'static str) -> &'static str {
+        match self {
+            Self::English => english,
+            Self::Vietnamese => vietnamese,
         }
     }
 }
