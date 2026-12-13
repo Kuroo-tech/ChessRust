@@ -942,6 +942,12 @@ pub fn view(
                 </select>
                 <button id="find-opponent" disabled=move || !arena.ready_for_game() on:click=move |_| arena.request(StartChoice::Find)>"Find practice AI"</button>
                 <button id="start-hotseat" disabled=move || !arena.ready_for_game() on:click=move |_| arena.request(StartChoice::Hotseat)>"Local two players"</button>
+                <div class="online-availability">
+                    <button disabled aria-describedby="online-reason">{crate::settings::display_language().label("Online play", "Chơi trực tuyến")}</button>
+                    <span id="online-reason">{crate::settings::display_language().label(
+                        "Offline preview. Online matches and official Elo are unavailable.",
+                        "Bản xem trước ngoại tuyến chưa hỗ trợ đấu trực tuyến và Elo chính thức.")}</span>
+                </div>
                 <button id="cancel-opponent" disabled=move || arena.pending.with(Option::is_none) on:click=move |_| {
                     if arena.pending.try_update(Option::take).flatten().is_some() {
                         arena.active.set(false);
