@@ -594,6 +594,18 @@ main:has(#practice-game.zen) > :not(#opponents),
   fill: transparent;
   stroke-width: 2;
 }
+.tree-mode { font-size: var(--small); color: var(--muted); }
+.study-path button, .study-children button { font-variant-numeric: tabular-nums; }
+#study-node {
+  padding: var(--s2) var(--s3);
+  background: var(--clock);
+  border-inline-start: 4px solid var(--accent);
+  font-weight: 700;
+}
+.continuations .study-children {
+  padding-inline-start: var(--s3);
+  border-inline-start: 2px solid var(--line);
+}
 .study-children, .trainer-queues ul, .library-list {
   list-style: none;
   padding: 0;

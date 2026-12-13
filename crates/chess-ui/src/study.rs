@@ -346,11 +346,18 @@ fn editor(
             })
         })
     });
+    let tree_heading = NodeRef::<leptos::html::H4>::new();
     let select = move |node| {
         playing.set(false);
         reviewing.set(false);
         preview_step.set(0);
         study.node.set(node);
+    };
+    let jump = move |node| {
+        select(node);
+        if let Some(target) = tree_heading.get_untracked() {
+            let _ = target.focus();
+        }
     };
     let review_ply = move |index| {
         reviewing.set(index != 0);
@@ -424,27 +431,49 @@ fn editor(
                     </div>
                 }
             })}
-            <h4>"Variation tree"</h4>
+            <h4 node_ref=tree_heading tabindex="-1">"Variation tree"</h4>
+            <p class="tree-mode">{move || if reviewing.get() {
+                "Review position · Explore to edit a copy"
+            } else { "Analysis copy · Original game unchanged" }}</p>
             <p role="status" id="study-status">{study.status}</p>
             {move || study.tree.with(|tree| {
                 let tree = tree.as_ref()?;
-                let id = study.node.get();
+                let id = current.get();
                 let node = tree.node(id).ok()?;
                 let parent = node.dto().parent;
+                // Keep navigation bounded even for very deep imported games.
+                let mut path = Vec::new();
+                let mut ancestor = parent;
+                while let Some(key) = ancestor {
+                    let previous = tree.node(key).ok()?.dto();
+                    if path.len() == 6 || previous.san.is_none() { break; }
+                    let san = previous.san.clone()?;
+                    path.push(view! { <button on:click=move |_| jump(key)>{san}</button> });
+                    ancestor = previous.parent;
+                }
+                path.reverse();
+                let count = node.dto().children.len();
                 let children = node.dto().children.iter().copied().filter_map(|id| {
                     let san = tree.node(id).ok()?.dto().san.clone()?;
-                    Some(view! { <li><button on:click=move |_| select(id)>{san}</button></li> })
+                    Some(view! { <li><button on:click=move |_| jump(id)>{san}</button></li> })
                 }).collect_view();
                 let variation = !line.with(|line| line.contains(&id));
                 Some(view! {
-                    <p id="study-node">{node.dto().san.clone().unwrap_or("Root position".into())}</p>
-                    <button disabled=parent.is_none() on:click=move |_| { if let Some(parent) = parent { select(parent); } }>
+                    <div class="study-path actions" role="group" aria-label="Recent positions">
+                        <button disabled=parent.is_none() on:click=move |_| jump(NodeId(0))>"Root"</button>
+                        {path}
+                    </div>
+                    <p id="study-node" aria-live="polite">{node.dto().san.clone().unwrap_or("Root position".into())}</p>
+                    <button disabled=parent.is_none() on:click=move |_| { if let Some(parent) = parent { jump(parent); } }>
                         "Parent position"
                     </button>
-                    <ul class="study-children">{children}</ul>
+                    <details open class="continuations">
+                        <summary>{format!("Continuations ({count})")}</summary>
+                        <ul class="study-children">{children}</ul>
+                    </details>
                     <div class="actions">
-                        <button disabled=!variation on:click=move |_| study.edit(|tree| tree.promote_branch(id))>"Promote branch"</button>
-                        <button disabled=!variation on:click=move |_| delete.set(true)>"Delete branch"</button>
+                        <button disabled=move || !variation || reviewing.get() || study.pending.get() on:click=move |_| study.edit(|tree| tree.promote_branch(id))>"Promote branch"</button>
+                        <button disabled=move || !variation || reviewing.get() || study.pending.get() on:click=move |_| delete.set(true)>"Delete branch"</button>
                         {move || delete.get().then(|| view! {
                             <button on:click=move |_| study.edit(|tree| tree.delete_branch(id, true))>"Confirm delete branch"</button>
                             <button on:click=move |_| delete.set(false)>"Keep branch"</button>

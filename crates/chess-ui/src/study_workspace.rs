@@ -221,6 +221,7 @@ fn catalogue(initial: Option<(Variant, String)>, game: Option<String>) -> impl I
                         on:change=move |e| variant.set(if event_target_value(&e) == "960" { Variant::Chess960 } else { Variant::Standard })>
                         <option value="standard">"Standard"</option><option value="960">"Chess960"</option>
                     </select>
+                    <p class="tree-mode">"Custom positions are unrated. Only legal moves can extend the study."</p>
                     <label for="new-study-fen">"Custom FEN"</label>
                     <input id="new-study-fen" maxlength="256" prop:value=fen on:input=move |e| fen.set(event_target_value(&e))/>
                     <label for="new-study-pgn">"Single-game PGN"</label>

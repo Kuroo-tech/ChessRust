@@ -82,3 +82,12 @@ Read the mover’s score and White’s graph separately. Blue marks the best lin
 | Unknown | Chưa phân loại | Evidence is insufficient. Show the reason and omit loss. |
 
 The [v1 model](../../crates/chess-bot/src/review/model.rs) owns the thresholds. Loss is a dimensionless model difference at the same root. Never read it as calibrated odds. Play advances one legal move every 900 ms on explicit request. Pause preserves the position. Stop returns to the comparison root. Selecting another report or loading another checkpoint invalidates playback. A saved variation requires a separate action. Reduced motion suppresses transitions and manual stepping stays available.
+
+## Study position and history
+
+| Mode | Board and navigation | Writes |
+| --- | --- | --- |
+| Reviewing | Show the position before the selected archived move. Path and children describe that root. | Inspect only until Explore. |
+| Playing a line | Step through legal moves from the comparison root. Keep graph and archived cursor at the report. | No automatic save. |
+| Editing | Root, six recent ancestors, current SAN and collapsible continuations. Keyboard jumps return focus to the stable heading. | Legal moves edit the analysis copy. Save notes and marks explicitly. Confirm deletion and retain undo. |
+| Local Explorer | Show source, position, variant and outcome counts. Keep partial and empty states distinct. | Index only local data. Cancel and rebuild derived data. No remote World source. |
