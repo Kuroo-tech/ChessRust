@@ -1,0 +1,225 @@
+standard castle [['f1', 1, '200%', '0%'], ['g1', 1, '-200%', '0%']] {'a8': 'Black King', 'f1': 'White Rook', 'g1': 'White King'}
+stationary king [['f1', 1, '200%', '0%']] {'a8': 'Black King', 'f1': 'White Rook', 'g1': 'White King'}
+stationary rook [['g1', 1, '-200%', '0%']] {'a8': 'Black King', 'f1': 'White Rook', 'g1': 'White King'}
+king/rook swap [['f1', 1, '100%', '0%'], ['g1', 1, '-100%', '0%']] {'a8': 'Black King', 'f1': 'White Rook', 'g1': 'White King'}
+en passant [['d6', 1, '100%', '100%']] {'a8': 'Black King', 'd6': 'White Pawn', 'h1': 'White King'}
+capture underpromotion [['b8', 1, '-100%', '100%']] {'b8': 'White Knight', 'h8': 'Black King', 'h1': 'White King'}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 62783)
+Traceback (most recent call last):
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 672, in __init__
+    super().__init__(*args, **kwargs)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File ".\scripts\task12-browser.py", line 16, in do_GET
+    super().do_GET()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 679, in do_GET
+    self.copyfile(f, self.wfile)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 878, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 62784)
+Traceback (most recent call last):
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 672, in __init__
+    super().__init__(*args, **kwargs)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File ".\scripts\task12-browser.py", line 16, in do_GET
+    super().do_GET()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 679, in do_GET
+    self.copyfile(f, self.wfile)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 878, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 62785)
+Traceback (most recent call last):
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 672, in __init__
+    super().__init__(*args, **kwargs)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File ".\scripts\task12-browser.py", line 16, in do_GET
+    super().do_GET()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 679, in do_GET
+    self.copyfile(f, self.wfile)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 878, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 62787)
+Traceback (most recent call last):
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 672, in __init__
+    super().__init__(*args, **kwargs)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File ".\scripts\task12-browser.py", line 16, in do_GET
+    super().do_GET()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 679, in do_GET
+    self.copyfile(f, self.wfile)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 878, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 62788)
+Traceback (most recent call last):
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 672, in __init__
+    super().__init__(*args, **kwargs)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File ".\scripts\task12-browser.py", line 16, in do_GET
+    super().do_GET()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 679, in do_GET
+    self.copyfile(f, self.wfile)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 878, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 62789)
+Traceback (most recent call last):
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 672, in __init__
+    super().__init__(*args, **kwargs)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File ".\scripts\task12-browser.py", line 16, in do_GET
+    super().do_GET()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 679, in do_GET
+    self.copyfile(f, self.wfile)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 878, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 62791)
+Traceback (most recent call last):
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 672, in __init__
+    super().__init__(*args, **kwargs)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File ".\scripts\task12-browser.py", line 16, in do_GET
+    super().do_GET()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 679, in do_GET
+    self.copyfile(f, self.wfile)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 878, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 62792)
+Traceback (most recent call last):
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 672, in __init__
+    super().__init__(*args, **kwargs)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File ".\scripts\task12-browser.py", line 16, in do_GET
+    super().do_GET()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 679, in do_GET
+    self.copyfile(f, self.wfile)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 878, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "~\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+PERFORMANCE_RAW {"startup_ms": [121.40000000037253, 52.70000000111759, 49.80000000074506, 51.5, 48, 46.90000000037253, 50.100000001490116, 52.899999998509884, 44.90000000037253, 47.90000000037253, 47.5, 44.90000000037253, 44.90000000037253, 57.40000000037253, 42, 47.19999999925494, 45.80000000074506, 44.5, 46.90000000037253, 45.40000000037253, 46.90000000037253, 55.09999999962747, 50.19999999925494, 44.80000000074506, 46.79999999888241, 44.70000000111759, 47.19999999925494, 44.40000000037253, 44.40000000037253, 47.90000000037253], "keyboard_paint_ms": [21.5, 29.199999999254942, 26.100000001490116, 23, 24, 24, 26.09999999962747, 25.90000000037253, 26, 24.5, 25.40000000037253, 24.40000000037253, 25.800000000745058, 26.199999999254942, 24.90000000037253, 25.59999999962747, 26.90000000037253, 25.299999998882413, 25.399999998509884, 27.700000001117587, 25.300000000745058, 25, 25.199999999254942, 25.699999999254942, 27, 29.40000000037253, 30.5, 29.800000000745058, 28.300000000745058, 27.699999999254942], "keyboard_cpu_ms": [5.653000000000005, 3.8969999999999976, 6.006999999999999, 6.577, 6.0749999999999975, 5.150000000000002, 4.879000000000008, 4.903000000000005, 4.006999999999997, 4.725000000000007, 5.323999999999995, 4.697999999999994, 5.032000000000009, 4.993999999999998, 4.237000000000019, 5.186999999999998, 4.4919999999999956, 4.701999999999984, 4.824999999999996, 3.6539999999999906, 4.736999999999991, 4.499000000000003, 4.924000000000012, 4.06200000000001, 3.324999999999995, 3.036999999999984, 2.9949999999999974, 3.071999999999991, 3.717999999999999, 3.0699999999999896], "heap_bytes": [2796604, 4877680, 6075440, 7462260, 9717444, 12036020, 12570048, 13354196, 15709748, 8386068, 10648268, 12934824, 15216220, 17554900, 15697856, 17963424, 20250328, 22519772, 22255528, 24521044, 26876712, 29151948, 13487516, 15768256, 18085540, 20346300, 22614608, 24877408, 27157544, 29467332], "frame_ms": [16.634, 16.700000000000003, 16.599999999999994, 16.599999999999994, 16.700000000000017, 16.69999999999999, 16.599999999999994, 16.80000000000001, 16.599999999999994, 16.69999999999999, 16.600000000000023, 16.69999999999999, 16.600000000000023, 16.69999999999999, 16.69999999999999, 16.69999999999999, 16.600000000000023, 16.69999999999999, 16.69999999999999, 16.69999999999999, 16.600000000000023, 16.600000000000023, 16.69999999999999, 16.69999999999999, 16.69999999999999, 16.600000000000023, 16.69999999999999, 16.700000000000045, 16.59999999999991, 16.700000000000045, 16.700000000000045, 16.59999999999991, 16.700000000000045, 16.600000000000023, 16.799999999999955, 16.600000000000023, 16.600000000000023, 16.799999999999955, 16.600000000000023, 16.600000000000023, 16.699999999999932, 16.700000000000045, 16.700000000000045, 16.59999999999991, 16.700000000000045, 16.600000000000023, 16.699999999999932, 16.700000000000045, 16.600000000000023, 16.699999999999932, 16.600000000000023, 16.700000000000045, 16.799999999999955, 16.600000000000023, 16.600000000000023, 16.699999999999932, 16.700000000000045, 16.59999999999991, 16.700000000000045], "long_tasks_ms": []}
+FRAME_BASELINE {"frames_over_25_ms": 0, "intervals": 59, "input_window_long_tasks": 0}
+PERFORMANCE {"board_ready_double_raf_ms": {"samples": 30, "p50": 47.05, "p95": 57.4}, "keyboard_renderer_task_cpu_ms": {"samples": 30, "p50": 4.71, "p95": 6.07}, "js_heap_bytes": {"samples": 30, "p50": 15739002.0, "p95": 29151948}, "keyboard_to_double_raf_ms": {"samples": 30, "p50": 25.75, "p95": 29.8}, "frame_interval_ms": {"samples": 59, "p50": 16.7, "p95": 16.8}}

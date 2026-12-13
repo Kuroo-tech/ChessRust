@@ -1,0 +1,20 @@
+PostgreSQL 16.16, compiled by Visual C++ build 1944, 64-bit
+Traceback (most recent call last):
+  File ".\scripts\task22-server.py", line 388, in <module>
+    main()
+  File ".\scripts\task22-server.py", line 365, in main
+    outsider = exercise(client, sql)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File ".\scripts\task22-server.py", line 297, in exercise
+    socket_closed(client, user, {1007}, json.dumps(dict(template, expected_revision=2**53)))
+  File ".\scripts\task22-server.py", line 196, in socket_closed
+    with client.ws(credential) as ws:
+         ^^^^^^^^^^^^^^^^^^^^^
+  File ".\scripts\task22-server.py", line 121, in ws
+    return connect("wss://" + self.listen + "/v1/ws" + suffix,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\AppData\Local\Temp\chessrust-ux-libs-74f1d9f\websockets\sync\client.py", line 381, in connect
+    connection.handshake(
+  File "~\AppData\Local\Temp\chessrust-ux-libs-74f1d9f\websockets\sync\client.py", line 95, in handshake
+    raise TimeoutError("timed out while waiting for handshake response")
+TimeoutError: timed out while waiting for handshake response

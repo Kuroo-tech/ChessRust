@@ -1,0 +1,3 @@
+   Compiling chess-store v0.1.0 (.\crates\chess-store)
+   Compiling chess-server v0.1.0 (.\crates\chess-server)
+    Finished `release` profile [optimized] target(s) in 32.58s

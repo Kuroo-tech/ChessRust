@@ -1,0 +1,7 @@
+Packaged files checked 14
+UI Brotli bytes 835569 -> 851739 limit 870400
+Total WASM Brotli bytes 1106373 -> 1122543 limit 2097152
+offline 30 samples, p95 ms 180.875 -> 211.005 limit 1000
+paint 30 samples, p95 ms 34.59 -> 34.115 limit 100
+ack 30 samples, p95 ms 106.785 -> 91.61 limit 150
+Local security workflow hygiene checks passed. No native or staging claim.

@@ -1,0 +1,294 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.30s
+     Running unittests src\lib.rs (target\debug\build\chess-bot/fae5c17971f1d12e\out\chess_bot-fae5c17971f1d12e.exe)
+
+running 11 tests
+test review::model::tests::thresholds_proxy_bounds_and_accuracy ... ok
+test tests::rejects_unsupported_command ... ok
+test search::tt::tests::full_key_collision_replacement_and_mate_normalization ... ok
+test search::tests::quiescence_searches_a_quiet_check_evasion_before_vetting_stand_pat ... ok
+test search::tests::tt_distinguishes_rule_context_and_resets_after_irreversible_moves ... ok
+test search::tests::search_stores_and_reuses_proven_tt_bounds ... ok
+test policy::tests::both_variants_use_search_fallback_and_reject_deadline_or_cancellation ... ok
+test policy::tests::tier_seed_boundaries_and_scramble_budget_are_exact ... ok
+test policy::tests::resign_and_draw_require_fresh_exact_evidence_and_respect_timeout ... ok
+test policy::tests::selection_respects_exactness_legality_drop_and_typed_mates ... ok
+test policy::tests::roster_styles_shift_only_eligible_probabilities ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.44s
+
+     Running tests\task11_universe.rs (target\debug\build\chess-bot/9b47a5f14c89e574\out\task11_universe-9b47a5f14c89e574.exe)
+
+running 2 tests
+test direct_challenge_cancel_rematch_and_personal_records ... ok
+test roster_selection_preserves_branch_color_and_anchor_admission ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.13s
+
+     Running tests\task13_review.rs (target\debug\build\chess-bot/5eb4b7db86334238\out\task13_review-5eb4b7db86334238.exe)
+
+running 7 tests
+test canonical_puzzle_context_keeps_only_legal_en_passant_and_castling ... ok
+test missed_mate_is_typed_and_stalemate_yields_equivalent_mates ... ok
+test typed_castling_and_content_hash_invalidation ... ok
+test deadline_unknown_and_stable_puzzle_merge ... ok
+test cancellation_resume_rejects_incompatible_paths_profiles_and_content ... ok
+test both_sides_and_same_root_for_quiet_tactical_and_black_mate ... ok
+test bounded_mate_verification_and_badge_fallback_across_variants ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+
+     Running tests\task14_training.rs (target\debug\build\chess-bot/113e25296e3c57c3\out\task14_training-113e25296e3c57c3.exe)
+
+running 1 test
+test training_keeps_progress_when_review_adds_equivalent_solution_provenance ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\task5_matchmaking.rs (target\debug\build\chess-bot/ff4cc60a5432468c\out\task5_matchmaking-ff4cc60a5432468c.exe)
+
+running 2 tests
+test fallback_rematch_challenge_and_qualified_anchor_filters ... ok
+test seeded_10000_selection_distribution_disjoint_bands_and_roster_order ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running tests\task6_search.rs (target\debug\build\chess-bot/a84d0bca7d20632c\out\task6_search-a84d0bca7d20632c.exe)
+
+running 8 tests
+test scalar_scores_invert_with_side_and_color ... ok
+test board_terminals_precede_scores_claims_and_cancellation ... ok
+test repetition_history_is_ordered_and_automatic_draw_is_distinct_from_claim ... ok
+test delta_special_moves_overlapping_castles_and_king_context ... ok
+test tactics_mate_distance_and_legal_unique_multipv ... ok
+test authoritative_snapshot_and_review_replay_share_results ... ok
+test seeded_bitboard_recompute_and_full_rollback_in_both_variants ... ok
+test exact_node_depth_memory_and_cancellation_caps_with_stable_fallback ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests\task8_evaluation.rs (target\debug\build\chess-bot/9544bc0405cfd4a9\out\task8_evaluation-9544bc0405cfd4a9.exe)
+
+running 3 tests
+test review_cache_keys_reject_a_different_evaluator_or_model ... ok
+test ranked_pins_reject_old_evaluators_and_unavailable_models_in_both_variants ... ok
+test unavailable_local_models_fall_back_before_a_job_and_do_not_warm_its_tt ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.92s
+
+     Running unittests src\lib.rs (target\debug\build\chess-connect/5160d056724b5139\out\chess_connect-5160d056724b5139.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\build\chess-core/a9369a7a40ad1106\out\chess_core-a9369a7a40ad1106.exe)
+
+running 3 tests
+test rating::tests::half_point_deltas_round_away_from_zero ... ok
+test tests::variants_and_castling ... ok
+test universe::tests::published_identities_and_artwork_are_unique ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\chess960.rs (target\debug\build\chess-core/85173daae2b3f045\out\chess960-85173daae2b3f045.exe)
+
+running 8 tests
+test chess960_ep_underpromotion_and_long_counters ... ok
+test uci_san_and_xfen_boundaries_resolve_intent ... ok
+test unbiased_injected_random_selection_and_record_provenance ... ok
+test castles_with_blockers_check_and_rook_pins_and_lost_rights ... ok
+test atomic_castles_cover_both_wings_and_both_colors ... ok
+test published_chess960_perft ... ok
+test all_starts_bijective_legal_and_index_roundtrip ... ok
+test variant_keys_history_and_random_legal_replay ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running tests\records.rs (target\debug\build\chess-core/8c642e87da21dbd6\out\records-8c642e87da21dbd6.exe)
+
+running 8 tests
+test invalid_tree_payloads_and_notes_leave_existing_tree_untouched ... ok
+test dto_negative_metadata_unknown_keys_and_tampered_raw ... ok
+test official_provenance_is_preserved_without_rating_authority ... ok
+test path_identity_dedup_delete_and_promote ... ok
+test indexed_chess960_and_en_passant_round_trip ... ok
+test malformed_pgn_has_game_ply_and_byte_context ... ok
+test raw_multigame_utf8_escapes_nested_rav_and_canonical_exports ... ok
+test bounded_input_depth_count_and_seeded_mutation_fuzz ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests\standard.rs (target\debug\build\chess-core/acc050be2be46390\out\standard-acc050be2be46390.exe)
+
+running 12 tests
+test malformed_and_oversize_inputs_and_checked_counters ... ok
+test terminal_and_dead_positions ... ok
+test promotion_ep_and_san_boundaries ... ok
+test offer_accept_resign_abort_and_ranked_guards ... ok
+test fifty_and_seventy_five_move_and_mate_precedence ... ok
+test repetition_uses_legal_ep_and_castling_rights ... ok
+test standard_castling_both_sides_and_invalid_rights ... ok
+test current_proposed_and_automatic_repetition ... ok
+test clock_command_failures_undo_and_recovery ... ok
+test flag_no_mate_possible_mate_and_uncertainty_both_colors ... ok
+test published_golden_perft ... ok
+test seeded_legal_replay_notation_hash_history_and_counters ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+     Running tests\task12_corpus.rs (target\debug\build\chess-core/895a73dd05383c22\out\task12_corpus-895a73dd05383c22.exe)
+
+running 2 tests
+test bad_assets_fall_back_without_mutating_personal_state_or_a_pinned_study ... ok
+test coverage_and_every_completed_game_replay ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+
+     Running tests\task14_trainer.rs (target\debug\build\chess-core/f5ba142252679d15\out\task14_trainer-f5ba142252679d15.exe)
+
+running 6 tests
+test ids_use_system_entropy ... ok
+test wrong_moves_hints_equivalents_explicit_grades_and_concurrent_attempts ... ok
+test replay_permutation_clock_rollback_future_and_correction_migration ... ok
+test fsrs6_again_hard_good_easy_reference_vectors ... ok
+test finite_cache_intervals_and_rebuild_hold_across_seeded_histories ... ok
+test bounded_queues_preserve_overdue_counts_at_utc_boundaries ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
+
+     Running tests\task5_policy.rs (target\debug\build\chess-core/306e931361faced5\out\task5_policy-306e931361faced5.exe)
+
+running 8 tests
+test human_queue_exact_expansion_and_closest_oldest_selection ... ok
+test ranked_locks_all_or_nothing_admission_and_source_rejection ... ok
+test increment_once_projection_recovery_and_draw_race ... ok
+test all_presets_custom_wire_bounds_and_correspondence_deadline ... ok
+test exact_flag_priority_mate_and_duplicate_receipts ... ok
+test rating_overflow_and_seat_provenance_leave_proposals_atomic ... ok
+test rating_wire_shape_and_seeded_properties ... ok
+test independent_elo_vectors_same_delta_in_every_format ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\debug\build\chess-server/dd1d20935ffc849c\out\chess_server-dd1d20935ffc849c.exe)
+
+running 1 test
+test match_game::tests::deadline_tie_flags_without_move_or_increment ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\bot_policy.rs (target\debug\build\chess-server/3cc4711b046a63bb\out\bot_policy-3cc4711b046a63bb.exe)
+
+running 1 test
+test native_executor_uses_live_reducer_and_rejects_late_stale_and_ranked_practice ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.09s
+
+     Running tests\postgres.rs (target\debug\build\chess-server/145f6346bc007c38\out\postgres-145f6346bc007c38.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\build\chess-store/01b043829d67713e\out\chess_store-01b043829d67713e.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\process_kill.rs (target\debug\build\chess-store/89e7a9b7a24a35f8\out\process_kill-89e7a9b7a24a35f8.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\task11_profiles.rs (target\debug\build\chess-store/9a3fdea7c5e6eb41\out\task11_profiles-9a3fdea7c5e6eb41.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\task17_study.rs (target\debug\build\chess-store/cb9807bdd692249d\out\task17_study-cb9807bdd692249d.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\task18_gameplay.rs (target\debug\build\chess-store/53d30b80f4b21d22\out\task18_gameplay-53d30b80f4b21d22.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\task21_opening.rs (target\debug\build\chess-store/89bc72c21ce044a8\out\task21_opening-89bc72c21ce044a8.exe)
+
+running 2 tests
+test variants_sources_duplicates_and_rebuild_after_invalid_replay ... ok
+test exact_counts_over_one_thousand_games_and_transpositions ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests\task21_study.rs (target\debug\build\chess-store/a84e097e343f4471\out\task21_study-a84e097e343f4471.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\ux_display.rs (target\debug\build\chess-store/34cf69322581e46b\out\ux_display-34cf69322581e46b.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\build\chess-ui/a0b23ea98914da60\out\chess_ui-a0b23ea98914da60.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\debug\build\chess-ui/48613ae3f2b8d4c1\out\chess_ui-48613ae3f2b8d4c1.exe)
+
+running 4 tests
+test board_model::tests::orientation_round_trips_every_square ... ok
+test update::tests::any_blocker_defers ... ok
+test board_model::tests::captures_and_promotion_follow_the_canonical_position ... ok
+test board_model::tests::chess960_stationary_pieces_and_swap ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\task17.rs (target\debug\build\chess-ui/e230ad3aa6d3ac0c\out\task17-e230ad3aa6d3ac0c.exe)
+
+running 1 test
+test board_interaction_contract ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests chess_bot
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests chess_connect
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests chess_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests chess_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests chess_ui
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
