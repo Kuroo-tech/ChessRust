@@ -152,6 +152,8 @@ pub(crate) fn interactive_board(
     let focus = RwSignal::new(at(56, facing.get_untracked()));
     let state = controls.interaction;
     let selected = Memo::new(move |_| state.with(BoardInteraction::selected));
+    let auto_queen = RwSignal::new(false);
+    let language = crate::settings::display_language();
     let promotion = Memo::new(move |_| state.with(BoardInteraction::promotion_target));
     let stopped = RwSignal::new(None::<Position>);
     let grid = NodeRef::<html::Div>::new();
@@ -182,6 +184,21 @@ pub(crate) fn interactive_board(
                 controls.play.run(request);
             }
         };
+    // Resolve only a newly opened intent, through the same revision and legality checks.
+    let finish_move = move |input: &mut BoardInteraction,
+                            ctx: BoardContext<'_>,
+                            request: Option<MoveRequest>,
+                            override_choice: bool| {
+        if request.is_none()
+            && !override_choice
+            && auto_queen.get_untracked()
+            && input.promotion_target().is_some()
+        {
+            input.promote(ctx, Promotion::Queen)
+        } else {
+            request
+        }
+    };
     let end_gesture = move || {
         let id = state.with_untracked(BoardInteraction::captured_pointer);
         state.update(BoardInteraction::cancel_gesture);
@@ -317,7 +334,10 @@ pub(crate) fn interactive_board(
                 if state.with_untracked(BoardInteraction::captured_pointer) != Some(event.pointer_id()) { return; }
                 if let Some(point) = point(&event) {
                     if let Some(square) = point.square { focus.set(square); }
-                    submit(&|input, ctx| input.up(ctx, point));
+                    submit(&|input, ctx| {
+                        let request = input.up(ctx, point);
+                        finish_move(input, ctx, request, event.shift_key())
+                    });
                     state.update(|input| input.cancel_pointer(point.id));
                     if let Some(grid) = grid.get_untracked() {
                         let _ = grid.release_pointer_capture(point.id);
@@ -332,7 +352,8 @@ pub(crate) fn interactive_board(
                 if controls.access.get_untracked().is_some() { event.prevent_default(); }
             }
             on:keydown=move |event| {
-                if event.alt_key() || event.ctrl_key() || event.meta_key() || event.shift_key() { return; }
+                if event.is_composing() || event.alt_key() || event.ctrl_key() || event.meta_key() ||
+                   (event.shift_key() && !matches!(event.key().as_str(), " " | "Enter")) { return; }
                 let side = facing.get_untracked();
                 let slot = index(focus.get_untracked(), side);
                 let next = match event.key().as_str() {
@@ -351,7 +372,10 @@ pub(crate) fn interactive_board(
                     }
                     " " | "Enter" => {
                         event.prevent_default();
-                        if !event.repeat() { submit(&|input, ctx| input.activate(ctx, focus.get_untracked())); }
+                        if !event.repeat() { submit(&|input, ctx| {
+                            let request = input.activate(ctx, focus.get_untracked());
+                            finish_move(input, ctx, request, event.shift_key())
+                        }); }
                         return;
                     }
                     "f" | "F" if !event.repeat() => {
@@ -398,7 +422,10 @@ pub(crate) fn interactive_board(
                                     on:click=move |event| {
                                         // Pointer actions finish at pointerup, including when the browser synthesizes click.
                                         if event.detail() == 0 && event.is_trusted() {
-                                            submit(&|input, ctx| input.activate(ctx, at(slot, facing.get_untracked())));
+                                            submit(&|input, ctx| {
+                                                let request = input.activate(ctx, at(slot, facing.get_untracked()));
+                                                finish_move(input, ctx, request, event.shift_key())
+                                            });
                                         }
                                     }>
                                     <span class="coordinate rank" aria-hidden="true">
@@ -455,23 +482,33 @@ pub(crate) fn interactive_board(
             })}
         </div>
         {move || promotion.get().map(|target| {
+            let dialog = NodeRef::<html::Dialog>::new();
+            Effect::new(move |_| {
+                if let Some(modal) = dialog.get() && modal.show_modal().is_err() {
+                    end_gesture();
+                    restore_focus();
+                }
+            });
+            let dismiss = move || {
+                if let Some(modal) = dialog.get_untracked() { modal.close(); }
+                end_gesture();
+                restore_focus();
+            };
             let pick = move |piece| {
+                if let Some(modal) = dialog.get_untracked() { modal.close(); }
                 submit(&|input, ctx| input.promote(ctx, piece));
                 restore_focus();
             };
             view! {
-                <div class="promotion-choices" role="group" aria-label=format!("Promote on {target}")
-                    on:keydown=move |event| {
-                        if event.key() == "Escape" { event.prevent_default(); end_gesture(); restore_focus(); }
-                    }>
-                    <button node_ref={let first = NodeRef::<html::Button>::new();
-                        Effect::new(move |_| { if let Some(first) = first.get() { let _ = first.focus(); } });
-                        first} on:click=move |_| pick(Promotion::Queen)>"Queen"</button>
+                <dialog node_ref=dialog class="promotion-choices" aria-label=format!("Promote on {target}")
+                    on:keydown=move |event| { if event.key() == "Escape" { event.prevent_default(); event.stop_propagation(); dismiss(); } } on:cancel=move |event: web_sys::Event| { event.prevent_default(); dismiss(); }>
+                    <strong>{format!("{} {target}", language.label("Promote on", "Phong cấp tại"))}</strong>
+                    <button autofocus on:click=move |_| pick(Promotion::Queen)>"Queen"</button>
                     <button on:click=move |_| pick(Promotion::Rook)>"Rook"</button>
                     <button on:click=move |_| pick(Promotion::Bishop)>"Bishop"</button>
                     <button on:click=move |_| pick(Promotion::Knight)>"Knight"</button>
-                    <button on:click=move |_| { end_gesture(); restore_focus(); }>"Cancel promotion"</button>
-                </div>
+                    <button on:click=move |_| dismiss()>"Cancel promotion"</button>
+                </dialog>
             }
         })}
         <div class="board-tools">
@@ -514,6 +551,17 @@ pub(crate) fn interactive_board(
                 }/>"Enable premove"</label>
                 <button type="button" disabled=move || state.with(|input| input.queued_squares().is_none())
                     on:click=move |_| state.update(BoardInteraction::cancel_premove)>"Cancel premove"</button>
+            })}
+            {move || controls.access.get().is_some_and(|a| a.mode != Mode::Inspect).then(|| view! {
+                <label lang=language.code()><input type="checkbox" prop:checked=auto_queen
+                    on:change=move |event| auto_queen.set(event_target_checked(&event))/>
+                    {language.label("Auto-queen on this board", "Tự phong hậu trên bàn này")}
+                </label>
+                {move || auto_queen.get().then(|| view! {
+                    <span class="muted" lang=language.code()>{language.label(
+                        "Hold Shift or turn off auto-queen to choose a piece.",
+                        "Giữ Shift hoặc tắt tự phong hậu để chọn quân.")}</span>
+                })}
             })}
             <details><summary>"Drawing controls"</summary>
                 <p>"Right-click marks a square. Right-drag or Alt-drag draws an arrow."
@@ -758,7 +806,7 @@ pub(crate) fn strip(
                 </div>
             </div>
             <div class="clock-block">
-                <span class="clock-state">
+                <span class="clock-state" class:urgent=move || clock_state().is_some_and(|(ms, _)| ms < 10_000)>
                     {move || match clock_state() {
                         Some((0, _)) => "Time expired",
                         Some((ms, true)) if ms < 10_000 => "Low time · Active",

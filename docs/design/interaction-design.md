@@ -54,3 +54,16 @@ Một người chơi cần hiểu điều vừa xảy ra trước khi nhìn th�
 Nút “Thử biến” mở analysis copy tại node đang chọn; drag/tap nước hợp lệ bất kỳ để rẽ nhánh, undo branch, rename/comment, mark, compare MultiPV, save annotated PGN hoặc return mainline. Variation Tree theo ply/indent và branch disclosure, không sửa archived GameRecord, graph/accuracy mainline hoặc Elo. Custom FEN chỉ qua flow import/validation hiện hữu; không cho đặt quân bất hợp lệ bằng drag trong board bình thường. Study notes/tag và save revision; stale analysis không ghi lên node khác.
 
 Nguồn: CONTRACTS/06, /09; evidence Tasks 13, 20, 21. Great/Brilliant bị vô hiệu hóa vì fixture chưa đủ tổng quát, không phải vì UI thiếu icon.
+
+## Shared board implementation
+
+| Event | Visual response | Invariant |
+| --- | --- | --- |
+| Select or focus | Rounded selection, square two-tone keyboard frame | Keep the same canonical square across flip. |
+| Destination | Quiet dot with contrasting halo, capture ring, check dashes, paired last-move bars | Keep target and overlay layers transparent to input. |
+| Draw or preview | Solid manual arrow, broken preview line, dashed source and double premove target | Keep the 64-mark limit and one revalidated intent. |
+| Promote | Native modal, four choices and cancel. Escape returns focus to the destination. | Clock continues. No move on cancellation. Shift at release or Shift+Enter requests a choice. Touch users can turn off auto-queen before moving. |
+| Low time | Bold warning label alongside existing text and tenths | Clock authority and cue timing stay in the existing implementation. |
+| Motion | 180 ms travel and typed special-move transitions | Stop interpolation on resize or flip. Reduced motion is immediate. |
+
+Auto-queen is opt-in for the mounted board, including its premove chooser. Remounting starts with explicit choice. The default portable preference record has no auto-queen field. Do not overload another preference. The same reducer admits the chosen piece and checks the current context before it reaches the game.
