@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - task/29-native-qualification
-    paths-ignore: ["evidence/**"]
+    paths-ignore: ["evidence/**", "scripts/task29-*.py", "scripts/task29-*.ps1", "scripts/milestone-audit.py"]
 
 permissions:
   contents: read
@@ -62,7 +62,7 @@ jobs:
             ~/.cargo/registry/cache
             ~/.cargo/git/db
             ~/.cargo/bin/trunk
-            target
+            ~/.cargo/bin/trunk.exe
             src-tauri/target
           key: ${{ runner.os }}-t29-${{ matrix.package }}-trunk0.22.2-${{ hashFiles('rust-toolchain.toml', 'src-tauri/Cargo.lock') }}
           restore-keys: |
