@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.sha }}
   cancel-in-progress: true
 
 jobs:
@@ -85,8 +85,12 @@ jobs:
           cargo test -p chess-store --features native --locked -- --nocapture
           if [ "${{ matrix.package }}" = appimage ]; then
             binary=$(cargo test -p chess-store --features native --locked --lib --no-run --message-format=json | jq -r 'select(.executable != null) | .executable')
-            # A private tmpfs mount. Never fill the runner filesystem.
-            sudo env "PATH=$PATH" bash scripts/task15-disk-full.sh "$binary"
+            # Only mount with privilege. Execute the fixture as the checkout owner.
+            export TASK15_LIMITED_FILESYSTEM=$(mktemp -d)
+            sudo mount -t tmpfs -o size=6M,uid="$(id -u)",mode=0700 tmpfs "$TASK15_LIMITED_FILESYSTEM"
+            trap 'sudo umount "$TASK15_LIMITED_FILESYSTEM" && rmdir "$TASK15_LIMITED_FILESYSTEM"' EXIT
+            test "$(findmnt -n -o FSTYPE --mountpoint "$TASK15_LIMITED_FILESYSTEM")" = tmpfs
+            "$binary" --exact native::tests::disk_full_preserves_generation_and_retry --ignored --nocapture
           fi
 
       - name: Build production Task 29 frontend dist
