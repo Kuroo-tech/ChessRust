@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>ChessRust</title>
+  <metadata>ChessRust contributors, 2026. Original vectors from owner concept in docs/design/references. GPL-3.0-or-later. No trademark grant.</metadata>
+  <path fill="#FF7600" d="M5 2H18V9H25V2H39V9H46V2H59V15L53 20L62 62Q32 56 2 62Q16 52 49 52C51 39 48 23 38 18Q37 14 33 13L32 18Q25 20 23 25L15 33Q14 39 21 40L26 36Q32 36 35 33C34 39 26 41 24 48Q13 50 3 55L11 20L5 15Z"/>
+</svg>

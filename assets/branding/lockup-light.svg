@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 64">
+  <title>ChessRust</title>
+  <metadata>ChessRust contributors, 2026. Original vectors from owner concept in docs/design/references. GPL-3.0-or-later. No trademark grant.</metadata>
+  <path fill="#A63D00" d="M5 2H18V9H25V2H39V9H46V2H59V15L53 20L62 62Q32 56 2 62Q16 52 49 52C51 39 48 23 38 18Q37 14 33 13L32 18Q25 20 23 25L15 33Q14 39 21 40L26 36Q32 36 35 33C34 39 26 41 24 48Q13 50 3 55L11 20L5 15Z"/>
+  <g transform="translate(78 12)"><g fill="#111214" fill-rule="evenodd">
+    <path d="M30 10L24 15A9 9 0 1 0 24 25L30 30A17 17 0 1 1 30 10Z"/>
+    <path d="M33 2H41V14C46 8 57 10 57 21V36H49V22C49 16 41 16 41 23V36H33Z"/>
+    <path d="M85 26H68Q70 33 79 28L84 33C75 41 60 37 60 24C60 6 87 6 85 26ZM68 21H77C77 15 69 15 68 21Z"/>
+    <path id="s" d="M107 14L104 19C94 14 91 20 99 21C114 24 109 42 87 35L90 29C101 35 105 28 97 27C80 24 86 5 107 14Z"/>
+    <use href="#s" x="23"/>
+  </g>
+  <g fill="#A63D00" fill-rule="evenodd">
+    <path d="M134 4H148C163 4 164 20 155 24L163 36H153L146 26H142V36H134ZM142 11V19H148C154 19 154 11 148 11Z"/>
+    <path d="M164 12H172V26C172 32 180 32 180 25V12H188V36H180V34C175 40 164 38 164 27Z"/>
+    <use href="#s" x="104"/>
+    <path d="M217 6L225 4V12H231V19H225V27Q225 31 231 29V36Q217 40 217 28V19H213V12H217Z"/>
+  </g></g>
+</svg>

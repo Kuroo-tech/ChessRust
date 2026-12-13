@@ -1,4 +1,4 @@
-# ChessRust
+# <picture><source media="(prefers-color-scheme: dark)" srcset="assets/branding/lockup-dark.svg"><img alt="ChessRust" width="248" src="assets/branding/lockup-light.svg"></picture>
 
 See the [ChessRust design guide](docs/design/README.md) for the visual specification and supplementary UX tasks.
 

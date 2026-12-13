@@ -223,7 +223,7 @@ pub fn mount() {
             <div class="app" data-theme=move || settings.theme() data-palette=move || settings.palette()>
             <header class="app-header">
                 <div class="header-inner">
-                    <h1><span aria-hidden="true">"♞"</span>" ChessRust"</h1>
+                    <h1>"Chess"<span>"Rust"</span></h1>
                     <nav aria-label="Main">
                         <a href="#opponents">"Practice"</a>
                         <a href="#library">"Library"</a>
