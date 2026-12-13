@@ -50,6 +50,8 @@ jobs:
             patchelf \
             libssl-dev \
             xvfb \
+            dbus-x11 \
+            x11-utils \
             file \
             squashfs-tools \
             xdg-utils
@@ -129,19 +131,34 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          xdg_data=$(mktemp -d)
-          xdg_cfg=$(mktemp -d)
-          appimage=$(ls src-tauri/target/release/bundle/appimage/*.AppImage | head -n 1)
-          chmod +x "$appimage"
-          set +e
-          XDG_DATA_HOME="$xdg_data" XDG_CONFIG_HOME="$xdg_cfg" timeout 12s xvfb-run -a "$appimage" >"$RUNNER_TEMP/appimage-xvfb.log" 2>&1
-          rc=$?
-          set -e
-          echo "xvfb_launch_exit=$rc (124=expected timeout while running)"
-          cat "$RUNNER_TEMP/appimage-xvfb.log" || true
-          ls -laR "$xdg_data" || true
-          test "$rc" = 124
-          test -s "$xdg_data/dev.chessrust.offline/repository/chess_rust.redb"
+          export HOME=$(mktemp -d)
+          export XDG_DATA_HOME="$HOME/.local/share" XDG_CONFIG_HOME="$HOME/.config"
+          mkdir -p "$XDG_DATA_HOME" "$XDG_CONFIG_HOME"
+          appimages=(src-tauri/target/release/bundle/appimage/*.AppImage)
+          test "${#appimages[@]}" = 1
+          export package=$(realpath "${appimages[0]}")
+          export db="$XDG_DATA_HOME/dev.chessrust.offline/repository/chess_rust.redb"
+          for phase in cold reopen; do
+            echo "AppImage phase=$phase"
+            timeout 90s xvfb-run -a dbus-run-session -- bash -euc '
+              "$package" &
+              pid=$!
+              for i in {1..75}; do
+                sleep 1
+                kill -0 "$pid"
+                if test -s "$db" && xwininfo -root -tree | grep -F "ChessRust Offline Dev"; then
+                  stat -c "%a %s %n" "$db"
+                  test "$(stat -c %a "$(dirname "$db")")" = 700
+                  kill -TERM "$pid"
+                  wait "$pid" || test "$?" = 143
+                  exit 0
+                fi
+              done
+              xwininfo -root -tree
+              find "$HOME" -name chess_rust.redb
+              exit 1
+            '
+          done
 
       - name: Build arm64 development APK without release credentials
         if: matrix.package == 'android'
