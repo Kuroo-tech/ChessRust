@@ -12,3 +12,9 @@ GRANT INSERT ON chess.matches, chess.match_accounts, chess.active_ranked_locks,
 GRANT UPDATE (revision, closed_at) ON chess.matches TO :"writer";
 GRANT UPDATE (projection, last_seq, due_ms) ON chess.live_matches TO :"writer";
 GRANT DELETE ON chess.active_ranked_locks TO :"writer";
+GRANT SELECT, INSERT, UPDATE, DELETE ON chess.queue_tickets, chess.friend_invites TO :"writer";
+GRANT SELECT, INSERT ON chess.match_guests TO :"writer";
+GRANT SELECT (account_id, guest_id, expires_at) ON chess.sessions TO :"writer";
+GRANT UPDATE (ready_until) ON chess.live_matches TO :"writer";
+GRANT SELECT ON chess.match_admission_policy, chess.play_restrictions TO :"writer";
+GRANT SELECT, INSERT ON chess.match_fairness_flags TO :"writer";

@@ -1,6 +1,6 @@
 param(
-    [ValidateSet('preflight', 'host', 'web', 'browser', 'arena', 'server', 'advisories', 'match', 'purity')][string] $Group,
-    [ValidateSet('22', '23')][string] $Task = '22'
+    [ValidateSet('preflight', 'host', 'web', 'browser', 'arena', 'server', 'advisories', 'match', 'purity', 'admission')][string] $Group,
+    [ValidateSet('22', '23', '24')][string] $Task = '22'
 )
 $ErrorActionPreference = 'Stop'
 $env:PATH = "$env:USERPROFILE/.cargo/bin;C:/Program Files/Git/cmd;C:/Program Files/nodejs;$env:PATH"
@@ -34,8 +34,8 @@ function Gate($Name, $Executable, [string[]] $Arguments) {
 $failed = $false
 switch ($Group) {
     'preflight' {
-        if ($Task -eq '23') {
-            Gate audit $python @('-B', 'scripts/task23-prerequisite.py')
+        if ($Task -in @('23', '24')) {
+            Gate audit $python @('-B', "scripts/task$Task-prerequisite.py")
             Gate postgres-listener 'C:/Program Files/PostgreSQL/16/bin/pg_isready.exe' @('-h', '127.0.0.1', '-p', '5432')
             Gate prerequisite-smoke cargo @('test', '-p', 'chess-core', '-p', 'chess-bot', '-p', 'chess-store', '--features', 'chess-store/native', '--locked')
         } else {
@@ -80,6 +80,9 @@ switch ($Group) {
     }
     'match' {
         Gate match-postgres $python @('-B', '-u', 'scripts/task23-server.py', 'target/release/chess-server.exe', 'C:/Program Files/PostgreSQL/16/bin', 'C:/Program Files/Git/usr/bin/openssl.exe')
+    }
+    'admission' {
+        Gate admission-postgres $python @('-B', '-u', 'scripts/task24-server.py', 'target/release/chess-server.exe', 'C:/Program Files/PostgreSQL/16/bin', 'C:/Program Files/Git/usr/bin/openssl.exe')
     }
     'purity' {
         Gate purity $python @('-B', 'scripts/task1-purity.py', '--dist', $dist)

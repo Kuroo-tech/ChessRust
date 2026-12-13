@@ -74,6 +74,18 @@ fn migrator() -> Migrator {
                 MigrationType::ReversibleDown,
                 include_str!("../migrations/0002_live_authority.down.sql"),
             ),
+            migration(
+                3,
+                "match admission",
+                MigrationType::ReversibleUp,
+                include_str!("../migrations/0003_match_admission.up.sql"),
+            ),
+            migration(
+                3,
+                "match admission",
+                MigrationType::ReversibleDown,
+                include_str!("../migrations/0003_match_admission.down.sql"),
+            ),
         ]),
         ..Migrator::DEFAULT
     }
@@ -94,7 +106,7 @@ pub async fn ready(pool: &PgPool) -> Api<()> {
         sqlx::query_scalar("SELECT max(version) FROM public._sqlx_migrations WHERE success")
             .fetch_one(pool)
             .await?;
-    if version != Some(2) {
+    if version != Some(3) {
         return Err(Error::Unavailable);
     }
     let restricted: bool = sqlx::query_scalar(

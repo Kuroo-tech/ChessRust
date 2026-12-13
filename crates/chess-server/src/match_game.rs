@@ -3,9 +3,10 @@ use std::num::NonZeroU32;
 use chess_core::{
     AccountEligibility, AccountRating, Action, Admission, AnchorQualification, BotAnchor, BotId,
     BotPolicyVersions, BotRuntime, Chess960Start, ChessGame, Color, DrawClaim, GameCommand,
-    GameEvent, GameId, GameResult, GameStatus, MonotonicMs, MoveProvenance, OpponentLimits,
-    RankedFormat, RankedHuman, RankedLocks, RankedSnapshot, RankedStart, RankedTerms, RankedTime,
-    Rating, RatingEvidence, RealtimePreset, ScharnaglIndex, TerminationReason, Variant,
+    GameEvent, GameId, GameResult, GameStatus, LiveTimeControl, MonotonicMs, MoveProvenance,
+    OpponentLimits, RankedFormat, RankedHuman, RankedLocks, RankedSnapshot, RankedStart,
+    RankedTerms, RankedTime, Rating, RatingEvidence, RealtimePreset, ScharnaglIndex, StartGame,
+    StartPosition, TerminationReason, Variant,
 };
 use chess_store::receipt::{
     Anchor, Clock, ClockKind, ClockStatus, CommittedMove, Finished, Match, Mode, Outcome,
@@ -68,7 +69,38 @@ struct NativePolicy {
 }
 
 impl AnchorPin {
-    fn domain(self) -> BotAnchor {
+    pub fn pin(anchor: BotAnchor, variant: Variant, preset: RealtimePreset) -> Api<Self> {
+        let AnchorQualification::Qualified(v) = anchor.qualification() else {
+            return Err(Error::Denied);
+        };
+        if !anchor.qualifies_for(variant, preset)
+            || v.runtime != BotRuntime::Native
+            || v.strength.get() != 1
+            || v.time.get() != 1
+            || v.evaluator.get() != 1
+            || v.book.is_some()
+            || v.model.is_some()
+        {
+            return Err(Error::Denied);
+        }
+        Ok(Self {
+            id: anchor.id(),
+            rating: anchor.rating(),
+            variant,
+            preset,
+            qualification: AnchorPolicy::Qualified(NativePolicy {
+                anchor: v.anchor,
+                strength: v.strength,
+                evaluator: v.evaluator,
+                model: v.model,
+                book: v.book,
+                runtime: Runtime::Native,
+                time: v.time,
+            }),
+        })
+    }
+
+    pub fn domain(self) -> BotAnchor {
         let qualification = match self.qualification {
             AnchorPolicy::PracticeOnly => AnchorQualification::PracticeOnly,
             AnchorPolicy::Qualified(policy) => AnchorQualification::Qualified(BotPolicyVersions {
@@ -113,7 +145,17 @@ pub fn terms(
         Mode::AiRanked => RankedFormat::Ai,
         _ => return Err(Error::Invalid),
     };
-    let start = match (index, random) {
+    RankedTerms::new(
+        GameId(id.as_u128()),
+        format,
+        RankedTime::Realtime(preset),
+        start_position(index, random)?,
+    )
+    .map_err(|_| Error::Invalid)
+}
+
+fn start_position(index: Option<u16>, random: Option<&RandomStart>) -> Api<RankedStart> {
+    Ok(match (index, random) {
         (None, None) => RankedStart::Standard,
         (Some(index), None) => RankedStart::Chess960(Chess960Start::indexed(
             ScharnaglIndex::new(index).map_err(|_| Error::Invalid)?,
@@ -127,14 +169,27 @@ pub fn terms(
             RankedStart::Chess960(start)
         }
         _ => return Err(Error::Invalid),
+    })
+}
+
+pub fn casual_game(
+    id: Uuid,
+    preset: RealtimePreset,
+    index: Option<u16>,
+    random: Option<&RandomStart>,
+    now: u64,
+) -> Api<ChessGame> {
+    let position = match start_position(index, random)? {
+        RankedStart::Standard => StartPosition::Standard,
+        RankedStart::Chess960(start) => StartPosition::Chess960(start),
     };
-    RankedTerms::new(
+    ChessGame::start(StartGame::casual(
         GameId(id.as_u128()),
-        format,
-        RankedTime::Realtime(preset),
-        start,
-    )
-    .map_err(|_| Error::Invalid)
+        position,
+        Some(LiveTimeControl::Preset(preset)),
+        MonotonicMs(now),
+    ))
+    .map_err(|_| Error::Unavailable)
 }
 
 pub fn admit(
@@ -142,6 +197,7 @@ pub fn admit(
     accounts: [Option<AccountRating>; 2],
     anchor: Option<BotAnchor>,
     previous: u16,
+    limits: OpponentLimits,
 ) -> Api<RankedSnapshot> {
     let eligible = AccountEligibility {
         authenticated: true,
@@ -153,7 +209,6 @@ pub fn admit(
         assisted: false,
         prior_against_opponent: previous,
     };
-    let limits = OpponentLimits::default();
     let human = |account| RankedHuman::new(account, eligible).map_err(|_| Error::Denied);
     match (accounts, anchor) {
         ([Some(white), Some(black)], None) => {
@@ -287,8 +342,8 @@ pub struct Active {
     pub reservation: Reservation,
     pub projection: Projection,
     locks: RankedLocks,
-    game: ChessGame,
-    bot: Option<Color>,
+    pub game: ChessGame,
+    pub bot: Option<Color>,
 }
 
 impl Active {
@@ -299,28 +354,40 @@ impl Active {
         inputs: Vec<Input>,
     ) -> Api<Self> {
         let settings = &reservation.settings;
-        let terms = terms(
-            id,
-            settings.mode,
-            reservation.preset,
-            settings.chess960_index,
-            reservation.random_start.as_ref(),
-        )?;
         let mut locks = RankedLocks::default();
-        locks
-            .reserve(admit(
-                terms,
-                reservation.accounts,
-                reservation.anchor.map(AnchorPin::domain),
-                0,
-            )?)
-            .map_err(|_| Error::Unavailable)?;
-        let mut game = locks
-            .start_game(
-                terms.game_id(),
-                MonotonicMs(projection.started_ms.unwrap_or(0)),
-            )
-            .map_err(|_| Error::Unavailable)?;
+        let now = projection.started_ms.unwrap_or(0);
+        let mut game = if settings.mode == Mode::Casual {
+            if reservation.anchor.is_some() || reservation.accounts != [None, None] {
+                return Err(Error::Unavailable);
+            }
+            casual_game(
+                id,
+                reservation.preset,
+                settings.chess960_index,
+                reservation.random_start.as_ref(),
+                now,
+            )?
+        } else {
+            let terms = terms(
+                id,
+                settings.mode,
+                reservation.preset,
+                settings.chess960_index,
+                reservation.random_start.as_ref(),
+            )?;
+            locks
+                .reserve(admit(
+                    terms,
+                    reservation.accounts,
+                    reservation.anchor.map(AnchorPin::domain),
+                    0,
+                    OpponentLimits::default(),
+                )?)
+                .map_err(|_| Error::Unavailable)?;
+            locks
+                .start_game(terms.game_id(), MonotonicMs(now))
+                .map_err(|_| Error::Unavailable)?
+        };
         if settings.start_fen != game.position().to_string() || settings.variant != game.variant() {
             return Err(Error::Unavailable);
         }
@@ -329,6 +396,14 @@ impl Active {
             (Color::White, &settings.white),
             (Color::Black, &settings.black),
         ] {
+            if settings.mode == Mode::Casual
+                && matches!(
+                    participant.kind,
+                    ParticipantKind::Human | ParticipantKind::Guest
+                )
+            {
+                continue;
+            }
             let account = reservation.accounts[side as usize];
             let expected = match account {
                 Some(account) if participant.kind == ParticipantKind::Human => account.id().0,
@@ -358,6 +433,17 @@ impl Active {
     }
 
     pub fn member(&self, account: Uuid) -> Api<Color> {
+        if self.reservation.settings.mode == Mode::Casual {
+            let id = account.to_string();
+            let settings = &self.reservation.settings;
+            return if settings.white.id == id {
+                Ok(Color::White)
+            } else if settings.black.id == id {
+                Ok(Color::Black)
+            } else {
+                Err(Error::Missing)
+            };
+        }
         self.reservation
             .accounts
             .iter()
@@ -451,10 +537,19 @@ impl Active {
             ready: true,
         })];
         if self.projection.ready == [true, true] {
-            self.game = self
-                .locks
-                .start_game(self.game.id(), MonotonicMs(now))
-                .map_err(|_| Error::Unavailable)?;
+            self.game = if self.reservation.settings.mode == Mode::Casual {
+                casual_game(
+                    self.id,
+                    self.reservation.preset,
+                    self.reservation.settings.chess960_index,
+                    self.reservation.random_start.as_ref(),
+                    now,
+                )?
+            } else {
+                self.locks
+                    .start_game(self.game.id(), MonotonicMs(now))
+                    .map_err(|_| Error::Unavailable)?
+            };
             self.projection.started_ms = Some(now);
             events.push(Payload::Started(self.started()));
         }
@@ -570,12 +665,14 @@ impl Active {
             let terminal = Finished {
                 result,
                 termination: termination(outcome.reason).into(),
-                rating_status: if matches!(result, Outcome::Unresolved | Outcome::Aborted) {
+                rating_status: if !self.game.is_ranked()
+                    || matches!(result, Outcome::Unresolved | Outcome::Aborted)
+                {
                     RatingStatus::Unrated
                 } else {
                     RatingStatus::Rated
                 },
-                receipt_available: true,
+                receipt_available: self.game.is_ranked(),
                 clock: self.clock(),
             };
             self.projection.terminal = Some(terminal.clone());
@@ -630,6 +727,18 @@ impl Active {
     }
 
     pub const PAGE: i64 = PAGE as i64;
+
+    pub fn early_resigning_account(&self, input: &Input) -> Option<Uuid> {
+        let start = self.projection.started_ms?;
+        if !matches!(input.action, Applied::Resign)
+            || self.game.moves().len() > 2
+            || input.at.checked_sub(start)? > 10_000
+        {
+            return None;
+        }
+        let account = self.reservation.accounts[input.side() as usize]?;
+        Some(Uuid::from_bytes(account.id().0))
+    }
 
     fn validate_moves(&self, from: u32, moves: &[CommittedMove]) -> Api<()> {
         let records = self.game.moves().skip(from as usize);

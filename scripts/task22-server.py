@@ -375,7 +375,7 @@ def main():
             assert sql("SELECT count(*) FROM public._sqlx_migrations", "restored") == "0"
             sql("DROP SCHEMA chess", "restored")
             run(binary, "migrate", env=database("restored"))
-            assert sql("SELECT version FROM public._sqlx_migrations ORDER BY version", "restored") == "1\n2"
+            assert sql("SELECT version FROM public._sqlx_migrations ORDER BY version", "restored") == "1\n2\n3"
             print("Real pg_dump/pg_restore, process restarts, failed migration rollback, revert and reapply")
 
 

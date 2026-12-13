@@ -1,0 +1,36 @@
+# Task 24 local matchmaking
+
+This is a loopback development service. Apply migration 3 with the database owner, then reapply the restricted writer grants from [the match grant script](../crates/chess-server/migrations/match-grants.psql). Start the account service as described in [the Task 22 runbook](task-22-server.md) and configure the match writer with `CHESSRUST_MATCH_DATABASE_URL` and `CHESSRUST_RECEIPT_SEED`.
+
+## Control socket
+
+Connect to `wss://<service>/v1/control` using the existing `chessrust.v1` subprotocol, exact Origin and authenticated session. Queue and invite messages use the separate [control schema](../crates/chess-server/tests/control-wire.v1.schema.json). Game activity uses the existing `/v1/ws` socket and snapshots use the authenticated HTTPS game route.
+
+- Send `queue_join` to agree to a variant, preset and ranked or casual game. Poll `queue_status` about once per second while waiting. A status without a generation recovers the current ticket or reservation after reconnect. Send `queue_cancel` with the waiting generation. If a reservation won the race, inspect that game and use its Ready or Abort command.
+- The lobby considers the oldest waiting ticket and uses the canonical closest compatible Elo policy. Wider gaps require consent and the configured wait bands still apply. A match waits for both players for up to 30 seconds. On expiry the server requeues the ready player with a fresh generation if that player's original ticket is still valid. An unreserved ticket lasts up to two minutes.
+- `friend_create` returns a one-use invite that expires after five minutes. Share it deliberately. `friend_preview` returns only the terms. `friend_join` must confirm those terms, including any explicit Chess960 index. The host can use `friend_revoke` before the invite is redeemed. The host can recover a reservation using `queue_status`. Each invite is stored only as a digest. The service has no public room listing.
+- Match participants connect to the same authoritative game actor after reservation. Guests can play casual matches for the lifetime of their authenticated guest session. Casual matches use no ranked lock, Elo mutation or signed rating receipt.
+- `ai_ranked` uses the canonical roster selection and returns `practice_only` when there is no qualified anchor. Start a separate local practice game for that fallback. The server can execute a pinned native policy only after a qualified roster match. The default roster currently has zero qualified anchors.
+
+## Operator scope and rollback
+
+The database owner sets the shared ranked pair limit in `chess.match_admission_policy`. It defaults to five over a rolling 24-hour window across public and private play. Waiting reservations count until they close. Closed reservations without a receipt release the place. The writer can read account play restrictions. The database owner can add or remove a time-bound restriction in `chess.play_restrictions` through a reviewed operational process.
+
+The service records early ranked resignations as a review signal tied to the official match. One signal cannot establish cheating and has no automatic scoring effect. Adopt a retention and review policy before collecting any real pilot data. Keep invite tokens, session material, and database URLs out of logs and test reports.
+
+The lobby bounds pending ticket and invite records to 128 each. Integration tests use a disposable loopback cluster. Quiesce the service and back up the database before rollback. Keep existing official receipts and rating events. Preserve the v3 schema and use a version-compatible server or restore a reviewed pre-upgrade backup with an explicit plan for any intervening official records.
+
+
+## Bot pool and local qualification
+
+The authenticated lobby chooses a roster entry using the shared branch-first policy, or the requested challenge. The server looks up the last bot for rematch avoidance. Before creation it locks the account, checks the rolling same-anchor and policy count, and reserves a global slot. The policy row defaults to ten rated games per rolling day across variants and time controls. A user cannot choose the search budget, model, time policy, seed or move. The rating, identity, preset, variant and native policy versions are immutable reservation data. The production seed derives from the server-generated game ID.
+
+Each active AI game reserves capacity for a single-threaded search. The cap is the smaller of four and half the available logical CPUs, rounded down. The pool uses nonblocking admission and a separate semaphore on blocking work. Search uses the native tier's node limit, existing bounded search memory and the earlier of the policy deadline and the actor clock. A five-second worker watchdog cancels failed computation. An infrastructure failure aborts at the last trusted checkpoint. Successful decisions wait for the policy delay and reenter the same actor mailbox with the original revision. The actor checks terminal state and the current deadline again before writing the canonical move and clock.
+
+The explicit Cargo feature `fixture-anchors` is for local tests only. The fixture authority checks the loopback PostgreSQL address, database `task22` and restricted writer `task24_writer`. Its synthetic anchors and timing instrumentation are absent from the default server build. Build with `cargo build --release -p chess-server --features fixture-anchors --locked`, copy that executable to `target/task24/fixture.exe`, then rebuild the default server. Run the bot and pool drivers with that fixture binary. The capacity and admission drivers use the default binary. Exact invocations appear in the evidence. The load driver temporarily raises both repeat limits in its disposable cluster to keep the workload running. The separate bot-cap driver uses the migration defaults.
+
+## Deferred human calibration plan
+
+The pilot requires approved staging, a privacy-reviewed recruitment and withdrawal process, affirmative consent, a retention deadline and qualified independent reference matches. Keep the Task 10 minimum of 100 resolved reference pairs per configuration and paired 95% interval width at most 0.20. Freeze candidate version, runtime, format, opening and color schedule before enrollment. Use a fixed sample of 400 independent consenting participants per candidate configuration, with two color-swapped games per participant. Stop at the registered sample. Report insufficient enrollment and unresolved pairs explicitly.
+
+Compare each participant's observed score with the expected score from the immutable shared account rating and candidate anchor. Aggregate paired residuals by version, variant, preset, opponent type, provisional status and 200-point pregame rating band. Use 10,000 participant-level bootstrap resamples for 95% intervals and publish sample sizes, mean expected and observed scores, signed error and color bias. Suppress cells below 20 people and withhold qualification for underpowered configurations. Require the overall error interval to fit inside ±0.05 and the color bias interval inside ±0.10. Investigate band or version drift above 0.10 before re-enabling the affected configuration. Recheck on fresh nonoverlapping consented cohorts. Keep all diagnostics separate from the account ledger. The pilot has zero observations so far.

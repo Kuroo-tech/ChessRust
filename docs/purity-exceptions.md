@@ -104,3 +104,23 @@ and the psql scripts assign separate account and match writer roles. Test-only
 SQL injects a rollback fault and an isolated anchor fixture. OpenSSL verifies
 the receipt signatures in the test harness. These tools and the private receipt
 seed are outside the client artifacts.
+
+### Task 24 matchmaking control
+
+Rust owns control frame validation, human queue selection, invite hashing,
+reservation, access checks and the shared opponent limits. The server uses
+the same native chess-bot roster selector as the existing client. Migration
+3 adds PostgreSQL data definitions and the writer grant script provisions
+column-level session checks without access to session or CSRF digests.
+The control schema fixture and Python WebSocket driver are development
+inputs. They are outside Trunk and the native shell bundle. All integrated
+traffic is limited to the existing loopback TLS origin and disposable
+PostgreSQL. The verified client artifacts have no new network paths.
+
+
+The Task 24 executor runs the workspace Rust engine on a bounded blocking
+pool. The local fixture-only build adds synthetic anchors, timing output
+and worker failure injection. The regular server excludes this feature.
+The Python load, capacity and failure drivers are development tools and
+use disposable loopback services. No new engine, provider or client-side
+network permission is introduced.

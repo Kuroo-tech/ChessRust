@@ -232,10 +232,8 @@ pub async fn receipt(
 }
 
 async fn resource(app: App, game: &str, headers: &HeaderMap, page: Option<i64>) -> Api<Response> {
-    let id = auth::authenticate(&app, headers)
-        .await?
-        .account
-        .ok_or(Error::Denied)?;
+    let session = auth::authenticate(&app, headers).await?;
+    let id = session.principal;
     app.limiter.take(format!("read:{id}"), 180)?;
     let game = game_id(game).ok_or(Error::Missing)?;
     let data = match (page, &app.games) {
@@ -244,7 +242,8 @@ async fn resource(app: App, game: &str, headers: &HeaderMap, page: Option<i64>) 
                 .snapshot(id, game, u32::try_from(page).map_err(|_| Error::Missing)?)
                 .await?
         }
-        _ => db::game_resource(&app.db, id, game, page).await?,
+        _ if session.account.is_some() => db::game_resource(&app.db, id, game, page).await?,
+        _ => return Err(Error::Denied),
     };
     Ok(([(header::CONTENT_TYPE, "application/json")], data).into_response())
 }
@@ -282,6 +281,7 @@ pub async fn upgrade(
         return Err(Error::Invalid);
     }
     let session = auth::authenticate(&app, &headers).await?;
+    let control = uri.path() == "/v1/control";
     app.limiter
         .take(format!("open:{}", session.principal), 12)?;
     let slot = app
@@ -298,7 +298,7 @@ pub async fn upgrade(
         .max_message_size(FRAME)
         .on_upgrade(move |socket| async move {
             let _slot = slot;
-            connection(socket, app, session).await;
+            connection(socket, app, session, control).await;
         }))
 }
 
@@ -319,7 +319,7 @@ async fn close(socket: &mut WebSocket, code: u16, reason: &'static str) {
     .await;
 }
 
-async fn connection(mut socket: WebSocket, app: App, session: auth::Session) {
+async fn connection(mut socket: WebSocket, app: App, session: auth::Session, control: bool) {
     let mut heartbeat =
         tokio::time::interval_at(tokio::time::Instant::now() + HEARTBEAT, HEARTBEAT);
     let mut pending = None;
@@ -379,6 +379,20 @@ async fn connection(mut socket: WebSocket, app: App, session: auth::Session) {
                             close(&mut socket, close_code::POLICY, "session expired").await;
                             break;
                         }
+                        if control {
+                            match crate::admission::reply(&app, &session, text.as_str()).await {
+                                Ok(reply) => {
+                                    if !send(&mut socket, Message::Text(reply.into())).await {
+                                        break;
+                                    }
+                                }
+                                Err(_) => {
+                                    close(&mut socket, close_code::INVALID, "invalid control command").await;
+                                    break;
+                                }
+                            }
+                            continue;
+                        }
                         let command = match command(text.as_str()) {
                             Ok(command) => command,
                             Err(WireError::Invalid) => {
@@ -390,13 +404,13 @@ async fn connection(mut socket: WebSocket, app: App, session: auth::Session) {
                                 break;
                             }
                         };
-                        let (Some(service), Some(account)) = (&app.games, session.account) else {
+                        let Some(service) = &app.games else {
                             close(&mut socket, close_code::POLICY, "game commands unavailable").await;
                             break;
                         };
                         let game = command.game;
                         let id = command.id.clone();
-                        match service.dispatch(account, command).await {
+                        match service.dispatch(session.principal, command).await {
                             Ok(outgoing) => {
                                 let connected = subscribed.as_ref().is_some_and(|(game, _)| *game == outgoing.game);
                                 let frames = if outgoing.binding.is_none() && connected {

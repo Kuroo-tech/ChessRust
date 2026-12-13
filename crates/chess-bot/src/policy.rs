@@ -202,6 +202,55 @@ impl BotPolicy {
         game: &ChessGame,
         previous: Option<&BotGameDecision>,
         max_nodes: u64,
+        sample: impl FnMut() -> SearchSignal,
+    ) -> Result<BotGameDecision, BotError> {
+        if game.is_ranked() {
+            return Err(BotError::InvalidTurn);
+        }
+        self.decide_game(game, previous, max_nodes, sample)
+    }
+
+    /// Reuse the native policy only for the pinned, supported ranked configuration.
+    #[cfg(not(target_arch = "wasm32"))]
+    pub fn ranked_turn(
+        game: &ChessGame,
+        anchor: chess_core::BotAnchor,
+        preset: chess_core::RealtimePreset,
+        seed: u64,
+        previous: Option<&BotGameDecision>,
+        sample: impl FnMut() -> SearchSignal,
+    ) -> Result<BotGameDecision, BotError> {
+        let chess_core::AnchorQualification::Qualified(v) = anchor.qualification() else {
+            return Err(BotError::InvalidTurn);
+        };
+        if !game.is_ranked()
+            || !anchor.qualifies_for(game.variant(), preset)
+            || v.runtime != chess_core::BotRuntime::Native
+            || v.strength.get() != u32::from(BOT_POLICY_VERSION)
+            || v.time.get() != 1
+            || v.evaluator.get() != 1
+            || v.model.is_some()
+            || v.book.is_some()
+            || game.clock().map(|c| c.time_control()) != Some(preset.time_control())
+        {
+            return Err(BotError::InvalidTurn);
+        }
+        let style = chess_core::universe::BotProfile::by_id(anchor.id())
+            .ok_or(BotError::InvalidTurn)?
+            .style;
+        Self {
+            target: anchor.rating(),
+            style,
+            seed,
+        }
+        .decide_game(game, previous, u64::MAX, sample)
+    }
+
+    fn decide_game(
+        self,
+        game: &ChessGame,
+        previous: Option<&BotGameDecision>,
+        max_nodes: u64,
         mut sample: impl FnMut() -> SearchSignal,
     ) -> Result<BotGameDecision, BotError> {
         let observed = sample();
@@ -211,7 +260,7 @@ impl BotPolicy {
         let now = observed.now;
         let side = game.position().side_to_move();
         let ply = game.moves().len();
-        if game.status() != GameStatus::Ongoing || game.is_ranked() {
+        if game.status() != GameStatus::Ongoing {
             return Err(BotError::InvalidTurn);
         }
         let clock = game.clock_view(now).map_err(|_| BotError::InvalidTurn)?;

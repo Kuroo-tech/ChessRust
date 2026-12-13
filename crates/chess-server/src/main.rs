@@ -1,4 +1,6 @@
+mod admission;
 mod auth;
+mod bot_pool;
 mod db;
 mod game_wire;
 mod match_game;
@@ -110,6 +112,7 @@ fn router(app: App) -> Router {
         .route("/v1/games/{game}/receipt", get(protocol::receipt))
         .route("/v1/receipt-key", get(protocol::receipt_key))
         .route("/v1/ws", get(protocol::upgrade))
+        .route("/v1/control", get(protocol::upgrade))
         .layer(DefaultBodyLimit::max(4096))
         .layer(middleware::from_fn(
             |request: Request, next: Next| async move {

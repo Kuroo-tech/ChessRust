@@ -11,7 +11,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from jsonschema import Draft202012Validator, FormatChecker
 from websockets.exceptions import ConnectionClosed
@@ -268,13 +268,14 @@ def chess960(client, white, black, binary, env):
 def anchor_transaction(client, sql, white, black, binary, env):
     # The shipped catalog is practice-only. Seed an isolated authority fixture
     # to test the transaction branch without exposing a bot admission endpoint.
-    game, bot = uuid4(), uuid4()
+    # Task 24 validates the pinned style against the native roster during search.
+    game, bot = uuid4(), UUID(bytes=b"ChessRust-bot-\x00\x01")
     profile = client.request("GET", "/v1/account", 200, credential=white[0])[0]
     pin = dict(settings=dict(variant="standard", start_fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
                              chess960_index=None, mode="ai_ranked", time_control_id="blitz_3_2",
                              policy_version="rating-v1",
                              white=dict(id=white[1], kind="human", handle=profile["handle"]),
-                             black=dict(id=str(bot), kind="bot", handle="transaction_fixture")),
+                             black=dict(id=str(bot), kind="bot", handle="Cinder Kite")),
                preset="Blitz3_2", random_start=None,
                accounts=[dict(id=list(bytes.fromhex(white[1].replace("-", ""))), rating=profile["rating"],
                               rated_games=profile["rated_games"], revision=profile["rating_revision"]), None],

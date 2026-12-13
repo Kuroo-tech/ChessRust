@@ -17,12 +17,15 @@ def main():
         "crates/chess-server/migrations/runtime-grants.psql",
         "crates/chess-server/migrations/0002_live_authority.up.sql",
         "crates/chess-server/migrations/0002_live_authority.down.sql",
+        "crates/chess-server/migrations/0003_match_admission.up.sql",
+        "crates/chess-server/migrations/0003_match_admission.down.sql",
         "crates/chess-server/migrations/match-grants.psql",
     }
+    test_fixtures = {"crates/chess-server/tests/control-wire.v1.schema.json"}
     for root in (Path("crates"), Path("src-tauri/src")):
         unexpected = [path for path in root.rglob("*") if path.is_file()
                       and path.suffix not in {".rs", ".toml"}
-                      and path.as_posix() not in postgres_ddl]
+                      and path.as_posix() not in postgres_ddl | test_fixtures]
         assert not unexpected, unexpected
     for source in rust_sources:
         assert not re.search(r"\bunsafe\s*\{|\bextern\s+\"C\"", source.read_text()), source
