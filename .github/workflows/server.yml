@@ -1,0 +1,76 @@
+name: Server & PostgreSQL
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  postgres-integration:
+    name: Disposable PostgreSQL 16 & Authoritative Server
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout exact source revision
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Verify SHA-256 object format and checked-out commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse --show-object-format)" = "sha256"
+          head_sha=$(git rev-parse HEAD)
+          echo "checked_out_head=$head_sha"
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            test "$head_sha" = "${{ github.sha }}"
+          fi
+
+      - name: Cache Cargo and Playwright browsers
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+            ~/.cache/ms-playwright
+          key: ${{ runner.os }}-server-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-server-
+
+      - name: Install PostgreSQL 16 binaries and Python test tooling
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql openssl
+          python3 -m venv "$RUNNER_TEMP/chessrust-server"
+          "$RUNNER_TEMP/chessrust-server/bin/python" -m pip install --quiet jsonschema==4.26.0 websockets playwright
+          "$RUNNER_TEMP/chessrust-server/bin/python" -m playwright install chromium --with-deps
+
+      - name: Build release chess-server
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo build --release --locked -p chess-server
+
+      - name: Run Task 22 & Task 23 disposable PostgreSQL integration suites
+        shell: bash
+        run: |
+          set -euo pipefail
+          PY="$RUNNER_TEMP/chessrust-server/bin/python"
+          PG_BIN=$(dirname "$(find /usr/lib/postgresql -name initdb | sort -V | tail -n 1)")
+          OPENSSL=$(command -v openssl)
+          echo "pg_bin=$PG_BIN"
+          "$PG_BIN/initdb" --version
+          "$PY" -B -u scripts/task22-server.py target/release/chess-server "$PG_BIN" "$OPENSSL"
+          "$PY" -B -u scripts/task23-server.py target/release/chess-server "$PG_BIN" "$OPENSSL"

@@ -56,9 +56,9 @@ jobs:
             ~/.cargo/registry/cache
             ~/.cargo/git/db
             target
-          key: ${{ runner.os }}-cargo-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+          key: ${{ runner.os }}-ci-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
           restore-keys: |
-            ${{ runner.os }}-cargo-
+            ${{ runner.os }}-ci-
 
       - name: Validate canonical specification
         shell: bash
@@ -84,6 +84,22 @@ jobs:
           cargo clippy --workspace --all-targets --locked -- -D warnings
           cargo test --workspace --locked
           cargo test -p chess-store --features native --locked
+
+      - name: Run isolated tmpfs ENOSPC disk-full redb recovery test
+        shell: bash
+        run: |
+          set -euo pipefail
+          bin=$(cargo test -p chess-store --features native --locked --no-run --message-format=json \
+            | python3 -c 'import json,sys; ex=[json.loads(l)["executable"] for l in sys.stdin if l.startswith("{") and json.loads(l).get("reason")=="compiler-artifact" and json.loads(l).get("target",{}).get("name")=="chess_store" and json.loads(l).get("executable")]; print(ex[-1])')
+          echo "chess_store_test_bin=$bin"
+          if ! bash scripts/task15-disk-full.sh "$bin"; then
+            echo "unshare blocked (expected under Ubuntu 24.04 AppArmor); using isolated sudo tmpfs mount"
+            mnt=$(mktemp -d)
+            trap 'sudo umount "$mnt" || true; rmdir "$mnt" || true' EXIT
+            sudo mount -t tmpfs -o size=6M tmpfs "$mnt"
+            sudo chown "$(id -u):$(id -g)" "$mnt"
+            TASK15_LIMITED_FILESYSTEM="$mnt" "$bin" --exact native::tests::disk_full_preserves_generation_and_retry --ignored --nocapture
+          fi
 
       - name: Check and clippy client WASM targets
         shell: bash

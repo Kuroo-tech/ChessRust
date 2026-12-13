@@ -1,0 +1,98 @@
+name: Web & PWA
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web-and-pwa:
+    name: Production Trunk, Bundles, Browser & PWA
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout exact source revision
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Verify SHA-256 object format and checked-out commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse --show-object-format)" = "sha256"
+          head_sha=$(git rev-parse HEAD)
+          echo "checked_out_head=$head_sha"
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            test "$head_sha" = "${{ github.sha }}"
+          fi
+
+      - name: Cache Cargo, Trunk, and Playwright browsers
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            ~/.cargo/bin/trunk
+            target
+            ~/.cache/ms-playwright
+          key: ${{ runner.os }}-web-trunk0.22.2-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-web-trunk0.22.2-
+
+      - name: Install pinned Trunk 0.22.2 if not cached
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -x "$HOME/.cargo/bin/trunk" ] || ! trunk --version | grep -q "0.22.2"; then
+            cargo install trunk --locked --version 0.22.2
+          fi
+          trunk --version
+          node --version
+
+      - name: Install Python test dependencies and Chromium
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/chessrust-web"
+          "$RUNNER_TEMP/chessrust-web/bin/python" -m pip install --quiet jsonschema==4.26.0 playwright
+          "$RUNNER_TEMP/chessrust-web/bin/python" -m playwright install chromium --with-deps
+
+      - name: Build production Trunk bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf target/web-ci-dist target/web-ci-measure target/web-ci
+          trunk build --release --locked --dist target/web-ci-dist
+          mkdir -p target/web-ci-measure
+          find target/web-ci-dist -maxdepth 1 -type f ! -name '.trunk-lock' -exec cp {} target/web-ci-measure/ \;
+          node scripts/task1-bundles.mjs target/web-ci-measure
+
+      - name: Verify static purity and offline browser suites
+        shell: bash
+        run: |
+          set -euo pipefail
+          PY="$RUNNER_TEMP/chessrust-web/bin/python"
+          "$PY" -B scripts/task1-purity.py --dist target/web-ci-dist
+          "$PY" -B -u scripts/task21-browser.py target/web-ci-dist target/web-ci-study
+          "$PY" -B -u scripts/milestone-browser.py arena target/web-ci-dist target/web-ci-arena
+          "$PY" -B -u scripts/milestone-browser.py board target/web-ci-dist target/web-ci-board
+
+      - name: Package PWA and verify offline update safety & isolation
+        shell: bash
+        run: |
+          set -euo pipefail
+          PY="$RUNNER_TEMP/chessrust-web/bin/python"
+          mkdir -p target/web-ci/site
+          "$PY" -B scripts/package-pwa.py target/web-ci-dist target/web-ci/site
+          node scripts/task1-bundles.mjs target/web-ci/site
+          "$PY" -B -u scripts/task27-browser.py target/web-ci/site
+          "$PY" -B -u scripts/task27-browser.py target/web-ci/site installed
