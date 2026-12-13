@@ -1,0 +1,492 @@
+{
+  "id": "UX-09",
+  "spec_id": "chessrust",
+  "baseline": "1b47487dc969c814f1c6a4b8f416e29ceb367d225cc5568bf7a16fb4d0316ecb",
+  "commit": "b20bd47dfbe1c7ccd6368bcd2aa277ea415eb3fd850971d4b667f1d85e300569",
+  "tree": "66d7617f65d7eabd8f01936be02c8b20d0203dd5afde34411f7a1c9396c318e6",
+  "paths": [
+    "assets/opponents.css",
+    "crates/chess-ui/src/opponents.rs",
+    "docs/design/states.md",
+    "scripts/ux-availability.py"
+  ],
+  "environment": [
+    "Windows-11-10.0.26300-SP0",
+    "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "3.12.10",
+    "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "Chromium 160.0.8195.19",
+    "Trunk 0.22.2",
+    "Playwright 1.66.0"
+  ],
+  "prerequisites": {
+    "evidence/task_1/result.json": "d73a23e059f3c62e91f5d5ce4f801cbfdd1dfd1fd403e81ae89296abd802381c",
+    "evidence/task_2/result.json": "35b9c6888805749bb26dc2f1494af3cbb29c9ac12e508fe20fdddc21d3ac370b",
+    "evidence/task_3/result.json": "8e1dd2240f75d8f42a6c59d6ebb3edbeffdeba5f4604ad53d90f5d29a2ddeb6d",
+    "evidence/task_4/result.json": "6038b5c2714c8b85b7cdfef43841f495e7e5d15fa2c2a4614772a0f50dafc1ab",
+    "evidence/task_5/result.json": "c4e4ac692bf8c967f9bcad09620ddc0419e9b94fc5ed5e73bba3d38276fbd4a4",
+    "evidence/task_6/result.json": "7c79c0e50e958c13b488aed45ea61340fe242a6bff4b33be56d734b3e07883a0",
+    "evidence/task_7/result.json": "63147ade49bfbfeae80387f619e4baa417e885366ed406c4f1ebfdad76a1aa9c",
+    "evidence/task_8/result.json": "bc753607d142bdfa3d79c4eae800fffbf06013fa26ecde2672a665b80063fe45",
+    "evidence/task_9/result.json": "835deacb5dbb43aa7ed5911ff03f38abdea9d94dc5de540fb4765780f72b15e2",
+    "evidence/task_10/result.json": "16afad96f94d7cc7230d62fb2d2130993ca2fe1d3bad747e7d295974b6faf5a4",
+    "evidence/task_11/result.json": "6cc0de77654e627ad9e621ac88e3304f1b80c5d6862a3e20a91e9b7a7e0ccdbd",
+    "evidence/task_12/result.json": "59546a6fa36b74871d77946fca695e68675169912fd68c23635124671a5fe534",
+    "evidence/task_13/result.json": "049060effdab526eaeca56ad658ee736d23a711e92618244f7c190b82a899f92",
+    "evidence/task_14/result.json": "cc9ec8a718bb833555fa2e9d046acabf4daadbf3117a54edb747d0a65ff62ad2",
+    "evidence/task_15/result.json": "ffb6da1571186f66883bcd5c1ccd6e3d535cdd79c8bb1d7da393cddaab2dba7c",
+    "evidence/task_16/result.json": "ae0b9a154bc6e95ecd2bd196e4b277e33d19f5b260e2ce34a18de66b3c6b82a5",
+    "evidence/task_17/result.json": "ef11104bed495013b46a474e6bfa770a12d289c6c9019678f098ec72d78b946d",
+    "evidence/task_18/result.json": "76950bf33ea3e1abb82f98c6d4ae5b341dcf2e257f359f89116341ba13d458e6",
+    "evidence/task_19/result.json": "53fcdc69f39e9ec6f1d42ef10f1fc340e83af7dae86124cee79ed95f85383fd4",
+    "evidence/task_20/result.json": "b7101be1d32bf88370c5216764b17fabae1c5bd0b3d8c246221ac50adb93e8ec",
+    "evidence/task_21/result.json": "25df43d18a7abbf155b4816ddb996e999b7251bfda81d0f332371ce8894f71af",
+    "evidence/task_22/result.json": "8efb10e55d0b81eb02ec873e516203918ef8da3fb86c5cbdf84531f683e3809f",
+    "evidence/task_23/result.json": "6258d53d52636e8c7cce7716beb931b952b0ca6d403cfc768030e43f8df40fe6",
+    "evidence/task_27/result.json": "aca056f640ce19a2c7c24fb71723ea7d1260ab109d5705e811b4a9f801b43fbf",
+    "evidence/ux_08/result.json": "ab2fb973626739bba2b32f72baea67dea6e71b7d5279d1ad11b02db8caf4f492"
+  },
+  "commands": [
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 0.03,
+      "id": "diff9"
+    },
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 0.66,
+      "id": "fmt9"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "tools/check_spec.py"
+      ],
+      "exit": 0,
+      "seconds": 1.75,
+      "id": "spec9"
+    },
+    {
+      "command": [
+        "cargo",
+        "check",
+        "--workspace",
+        "--all-targets",
+        "--locked"
+      ],
+      "exit": 0,
+      "seconds": 0.34,
+      "id": "check9"
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit": 0,
+      "seconds": 0.42,
+      "id": "clippy9"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked"
+      ],
+      "exit": 0,
+      "seconds": 8.81,
+      "id": "tests9"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "chess-store",
+        "--features",
+        "native",
+        "--locked"
+      ],
+      "exit": 0,
+      "seconds": 1.03,
+      "id": "native9"
+    },
+    {
+      "command": [
+        "cargo",
+        "check",
+        "-p",
+        "chess-core",
+        "-p",
+        "chess-bot",
+        "-p",
+        "chess-store",
+        "-p",
+        "chess-connect",
+        "-p",
+        "chess-ui",
+        "--target",
+        "wasm32-unknown-unknown",
+        "--locked"
+      ],
+      "exit": 0,
+      "seconds": 0.2,
+      "id": "wasm9"
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "-p",
+        "chess-ui",
+        "--features",
+        "web",
+        "--all-targets",
+        "--target",
+        "wasm32-unknown-unknown",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit": 0,
+      "seconds": 1.56,
+      "id": "web9"
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "-p",
+        "chess-bot",
+        "--bin",
+        "compat-worker",
+        "--no-default-features",
+        "--features",
+        "web-worker",
+        "--target",
+        "wasm32-unknown-unknown",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit": 0,
+      "seconds": 0.24,
+      "id": "worker9"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "scripts/task22-graph.py"
+      ],
+      "exit": 0,
+      "seconds": 1.38,
+      "id": "graph9"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/milestone-browser.py",
+        "arena",
+        "target/ux/ux9-dist",
+        "target/ux/ux9/arena"
+      ],
+      "exit": 0,
+      "seconds": 93.97,
+      "id": "arena9"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/task21-browser.py",
+        "target/ux/ux9-dist",
+        "target/ux/ux9/study"
+      ],
+      "exit": 0,
+      "seconds": 4.77,
+      "id": "study9"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/ux-availability.py",
+        "target/ux/ux9-dist",
+        "target/ux/ux9/journey"
+      ],
+      "exit": 0,
+      "seconds": 2.64,
+      "id": "journey9"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/milestone-browser.py",
+        "board",
+        "target/ux/ux9-dist",
+        "target/ux/ux9/board"
+      ],
+      "exit": 0,
+      "seconds": 10.5,
+      "id": "board9"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/ux-layout.py",
+        "target/ux/ux9-dist",
+        "target/ux/ux9/layout"
+      ],
+      "exit": 0,
+      "seconds": 7.31,
+      "id": "layout9"
+    },
+    {
+      "command": [
+        "cargo",
+        "check",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "--all-targets",
+        "--locked",
+        "--target",
+        "x86_64-pc-windows-msvc"
+      ],
+      "exit": 0,
+      "seconds": 1.28,
+      "id": "shell9"
+    },
+    {
+      "command": [
+        "trunk",
+        "build",
+        "--release",
+        "--locked",
+        "--dist",
+        "target/ux/ux9-dist"
+      ],
+      "exit": 0,
+      "seconds": 74.17,
+      "id": "ux9build"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/package-pwa.py",
+        "target/ux/ux9-dist",
+        "target/ux/ux9/site"
+      ],
+      "exit": 0,
+      "seconds": 0.09,
+      "id": "ux9package"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/task1-purity.py",
+        "--dist",
+        "target/ux/ux9-dist"
+      ],
+      "exit": 0,
+      "seconds": 0.14,
+      "id": "ux9purity"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/ux-screens.py",
+        "target/ux/ux9-dist",
+        "target/ux/ux9/shots"
+      ],
+      "exit": 0,
+      "seconds": 5.02,
+      "id": "ux9view"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/task27-browser.py",
+        "target/ux/ux9/site",
+        "installed"
+      ],
+      "exit": 0,
+      "seconds": 5.75,
+      "id": "ux9installed"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-u",
+        "scripts/task27-browser.py",
+        "target/ux/ux9/site"
+      ],
+      "exit": 0,
+      "seconds": 62.64,
+      "id": "ux9pwa"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/task1-bundles.mjs",
+        "target/ux/ux9/site"
+      ],
+      "exit": 0,
+      "seconds": 9.97,
+      "id": "ux9bytes"
+    }
+  ],
+  "artifacts": {
+    "after/dark-1024.png": "0971009a7aea7e3e548927f02470ce526f69f749121180e7b93a745de3661e02",
+    "after/dark-1440.png": "4d30a1351c8fc1f770ec2361ecc9cea2e58978a831ffaae9adb0aa389069843f",
+    "after/dark-320.png": "b027289f8e5d34bb26c3a4c75991242d92f5ea7ec12318f9587274f45e6ed68c",
+    "after/dark-360.png": "9a07dca3d5eeaec7f9b3d3415eafa958ecec7b36b47e3a61516e25cd86f98348",
+    "after/dark-390.png": "270a0673acc7e83d3b36f1f68a8c4fcd56ecc59c9ae9c3de40329cf433a7e40a",
+    "after/dark-768.png": "2bd393eea630dbce177a958f0522c1146a91108cac7553050cb92bfcbc9aee8e",
+    "after/dark-844.png": "b4485d2a13bf90c8e379f5665c31c6e8a1ab593679f40b80a15740192c9535ab",
+    "after/light-1024.png": "c4bfea57fa6c07fd199c3adc9646247374e5088bfff3c239fcedb2334c2b9496",
+    "after/light-1440.png": "4b0203cd1cb0020d0fe4a1cddbba1eaebaabe455203b4d302ea2daa3573fafce",
+    "after/light-320.png": "dd3fb30cc2a64c9808235fdf9377f96efe5c04bc989c3c9176fd76f939338e1b",
+    "after/light-360.png": "bab57150b79199de5ab3201822ec610ad365053273e83e20d590b26239251691",
+    "after/light-390.png": "300c9e8a2193383daeaa114e31cd907ec5d7c81be0c7b7b0fbfbffd7d459daa4",
+    "after/light-768.png": "5e623ce0727b7d81267b6210e03e9c0048cc572a9b0892aa6aaa9bcea027d939",
+    "after/light-844.png": "374ec2faafe145b3a0dffb3c9621b288d2b9a349456a9b63b1f35b0c26fa7119",
+    "arena9.log": "95ca095e7233b03243070fe072f2cee50e239492ca05bd9b47c5fe85c0f5fbe3",
+    "board9.log": "8940ef4a13d620b4b9a9e1e42b66c0e8e9e7ca05a29f1aa8a0c58daa525c583f",
+    "check9.log": "f591e097f22f91dd5c31fbbf7e587d80c0a4e0ed594f9c9012a544f38c52d926",
+    "clippy9.log": "0b53209db424367e80c52cd8cde8b75e37af110438a0efde777104a1463956de",
+    "graph9.log": "f70fa3322ba942a613e98bca466584799063bc174ec3054681a5fd7b2fd135b4",
+    "journey/availability-en-US-1440.png": "f88bc5872f1fe067a4faa09cca7050df6740cab11d767b69b39af90e17b7be74",
+    "journey/availability-en-US-320.png": "fc3950141fa1ecceb229a4cb94ec4cdc42d67238ec6cd4b94e024be5c120dd5c",
+    "journey/availability-vi-VN-1440.png": "03dce58f5ffe4313feb91bf57f7f340900982b8c9f421bf5902d5b1c62842771",
+    "journey/availability-vi-VN-320.png": "b5f93f4126bcadb97ea88417d1531bf595391c539480f1f3d22e58547d483c52",
+    "journey9.log": "af858cc477c4dd3fa2b8572581e66488cb35676f820e1e733bac81df865ba313",
+    "layout/1024-dark.png": "663629f3746abe0551ba0e4b229574c75fa2ddd637613c7d1b4530d1a7459c8b",
+    "layout/1024-light.png": "0f70b26684c6e339f942410ff90b779854be3cf0a110c23b8243b8f20a3d2d15",
+    "layout/1440-dark.png": "fae94279b931e24bba374eb31717ac086326520d6b9fe31ffddfeccb13c8f72c",
+    "layout/1440-light.png": "82f563195ff182f1a897588458684056e0fa6ffa327e964c5012b396ad167889",
+    "layout/320-dark.png": "de89a9633ac0368da38b47270612260ac6bc47a406885ff48a31b45e974c767b",
+    "layout/320-light.png": "9ab0e5f5f60face0159684ed1dd70c44e7151ec15519811e1592069889ee16d6",
+    "layout/360-dark.png": "0bd458237ad3cd2f6be3b645eef365f5450d015a7efe837ab9183e24835041ce",
+    "layout/360-light.png": "e30cd822280d3b88982c632ec9e1048aae2f7acb9cf75469803d1983c87316cf",
+    "layout/390-dark.png": "286164658d6dba6b117ccf37b1a5f4bb57c0325aeaaca1e698b02b0b4221f25d",
+    "layout/390-light.png": "5db2578a754c620208e6897882da928437f68035942b8fb6812b93bd91301983",
+    "layout/768-dark.png": "e824e4f438977526ad1271960dfd6e7268651d98aa1aa23958815d2b78ab58f7",
+    "layout/768-light.png": "eb482b6ccfe84eaa3127ce314720f50bdc96860be7204a8600a99ddf4f160220",
+    "layout/keyboard.png": "09fc08e890ebd08384fd0ff5096e3a7c72e5af5c7e1b3c4fe2206c0e91cc10ce",
+    "layout/landscape-dark.png": "c639163dde34155c9b0053b564711d3a35809cf38eb8154b9a1a2fa5078bdc6f",
+    "layout/landscape-light.png": "3947e149c88dc64c699888147588ea1de8d77ae255962cbac0123e37a1430b44",
+    "layout/shell-desktop.png": "d58b8c671785ccb818db92fa8641593f4334b315cef9be53cef97ba1beabcc73",
+    "layout/touch-pen-reduced-motion.png": "d96a37934702205d0ace688b93f8ac720c6be3d7edfb8bebb8d4f13dc0af2d43",
+    "layout/zoom-200-controls.png": "9687ea63235145a9bafdcb32ed9387006b71c0b06b93da20eccabc260d9dedae",
+    "layout/zoom-200.png": "bfdbda68b6c63c3f96c7630f70551cac13fcc548355bb682dcf1dcf2a6571ce2",
+    "layout9.log": "538e5d3791c0f12c5ed41465f5e60211224c8e8025b0a8b5670e6482e62397ae",
+    "native9.log": "107c503fb71a7af728675bec833c9526a54f7f924ad279df8c858cde3c673c05",
+    "shell9.log": "97cbbb72eee8423e6af0b452d4a0695a9344059b6ca79772a3b9112e8ee71b1b",
+    "source.json": "1ca8ffc4cb71a12b83c4a448accf33d880e9ba2df769613235b7da7ffc95cd1d",
+    "spec9.log": "e60ff9f7480d3ac49039487cb87c8a947bf78ec9b1ca1a79b12343b2ceadd2ff",
+    "study9.log": "f5a0c78e04097f40956e9baec2d98f48fdbe582a9037ba7c5536d9b330582db9",
+    "tests9.log": "95f0aec7f5477482b0efcbe00ea65daaa05be7706c24544f11cfc6fbfdec719b",
+    "ux9build.log": "cebd04a2dc953f29f2c2b22fe13f465652b42236c0d9bd8fca10499f05a6a40e",
+    "ux9bytes.log": "133a33a4f3132ac2a420bff9ba25ef80fedeb5e54c050752267eb3330a42877e",
+    "ux9installed.log": "1433f25245c0934ce21253df7ede08eb27c2fd03a3b3d70ac8941e5689543cc3",
+    "ux9package.log": "8ddc39db4b5401b58d5f6de205fdcbb38268f15ba476b6d5643b2e89e8acab4e",
+    "ux9purity.log": "43730c85222a070f48429df6d5784e989b84934ad9ae5144b9a70e0cfe3e7e2f",
+    "ux9pwa.log": "bcf5558287973b702b23ab77267eac0a760ceb9659a5b73e11570651b8c0861b",
+    "ux9view.log": "377fa1f6fea8679f5654ea9bee2f1d1e85b59341d0640cb22fc374e241226cb3",
+    "wasm9.log": "3c823a995f4c082ab486eb01111e22f473e3e76cb49327e239d0275645934fd6",
+    "web9.log": "87c715bbea3319ca7031febe505a193603d44a12f4e93a2c4993eea0d4d99bec",
+    "worker9.log": "4cf86278c1e6d659943a46a3d7e3da429ac15be90f0f17742e24ef85228e7d3e"
+  },
+  "status": "blocked",
+  "scope": "offline availability and online design only",
+  "tier": "Core",
+  "acceptance": [
+    {
+      "id": "UX-09-A",
+      "status": "pass",
+      "evidence": "report.md"
+    },
+    {
+      "id": "UX-09-B",
+      "status": "not-run",
+      "evidence": "report.md",
+      "reason": "Live service gated by 24-C. Offline privacy checked separately."
+    },
+    {
+      "id": "UX-09-C",
+      "status": "not-run",
+      "evidence": "report.md",
+      "reason": "Live service gated by 24-C. Offline privacy checked separately."
+    },
+    {
+      "id": "UX-09-D",
+      "status": "not-run",
+      "evidence": "report.md",
+      "reason": "Live service gated by 24-C. Offline privacy checked separately."
+    }
+  ],
+  "blockers": [
+    "24-C has no qualified anchors or consented pilot",
+    "25 and 26 gated",
+    "No authorized staging"
+  ],
+  "rollback": "Revert source change as a unit and reinstall compatible cached version. Preserve repository and preferences.",
+  "metrics": {
+    "p95_ms": {
+      "connected": 189.08,
+      "offline": 191.715,
+      "paint": 34.81,
+      "frames": 16.67,
+      "ack": 102.005,
+      "terminate": 0.1,
+      "recreate": 144.86
+    },
+    "wasm": {
+      "raw": 10846809,
+      "gzip": 1853758,
+      "brotli": 1122543
+    },
+    "install": {
+      "raw": 10989206,
+      "gzip": 1899198,
+      "brotli": 1164073
+    },
+    "ui_br": 851739
+  }
+}

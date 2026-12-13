@@ -1,0 +1,58 @@
+en-US - paragraph:
+  - strong: Unrated
+  - text: Offline games never change Elo. AI practice target 1200.
+- text: Practice variant
+- combobox "Practice variant":
+  - option "Standard" [selected]
+  - option "Chess960"
+- text: Time
+- combobox "Time":
+  - option "Untimed" [selected]
+  - option "1+0"
+  - option "3+0"
+  - option "3+2"
+  - option "5+0"
+  - option "5+3"
+  - option "10+0"
+  - option "10+5"
+  - option "15+10"
+  - option "30+0"
+- text: Play as
+- combobox "Play as":
+  - option "White" [selected]
+  - option "Black"
+  - option "Random"
+- button "Find practice AI"
+- button "Local two players"
+- button "Online play" [disabled]
+- text: Offline preview. Online matches and official Elo are unavailable.
+en-US No online action. Accountless local game started. Zero offline requests.
+vi-VN - paragraph:
+  - strong: Unrated
+  - text: Offline games never change Elo. AI practice target 1200.
+- text: Practice variant
+- combobox "Practice variant":
+  - option "Standard" [selected]
+  - option "Chess960"
+- text: Time
+- combobox "Time":
+  - option "Untimed" [selected]
+  - option "1+0"
+  - option "3+0"
+  - option "3+2"
+  - option "5+0"
+  - option "5+3"
+  - option "10+0"
+  - option "10+5"
+  - option "15+10"
+  - option "30+0"
+- text: Play as
+- combobox "Play as":
+  - option "White" [selected]
+  - option "Black"
+  - option "Random"
+- button "Find practice AI"
+- button "Local two players"
+- button "Chơi trực tuyến" [disabled]
+- text: Bản xem trước ngoại tuyến chưa hỗ trợ đấu trực tuyến và Elo chính thức.
+vi-VN No online action. Accountless local game started. Zero offline requests.
