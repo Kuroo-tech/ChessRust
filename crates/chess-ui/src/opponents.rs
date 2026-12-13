@@ -829,11 +829,18 @@ pub fn view(
             .update(|input| input.position_changed(false));
         arena.route.set(opponent_path());
     });
-    let hidden = window_event_listener(ev::pagehide, move |_| {
+    let hidden = window_event_listener(ev::pagehide, move |event| {
         arena.checkpoint_now();
         arena
             .interaction
             .update(|input| input.position_changed(false));
+        if js_sys::Reflect::get(event.as_ref(), &"persisted".into())
+            .ok()
+            .and_then(|value| value.as_bool())
+            != Some(true)
+        {
+            arena.lease.set_value(None);
+        }
     });
     let visibility = window_event_listener(ev::visibilitychange, move |_| arena.checkpoint_now());
     let leave = window_event_listener(ev::beforeunload, move |event| {

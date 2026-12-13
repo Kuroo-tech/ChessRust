@@ -400,6 +400,11 @@ def recovery(browser, url):
     expect(other.locator("#arena-status")).to_have_text("This game is open in another window")
     expect(other.locator(GAME)).to_have_count(0)
     first.close()
+    other.wait_for_function(
+        "id => navigator.locks.query().then(q => !q.held.some(l => l.name === `chessrust/active/${id}`))",
+        arg=match_id,
+        timeout=5_000,
+    )
     other.locator(f"[data-recover-id='{match_id}']").click()
     expect(other.locator("#resume-game")).to_be_visible()
     assert game_id(other) == match_id
