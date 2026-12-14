@@ -8,19 +8,19 @@ Concise status after repository consolidation, branch cleanup, `main`-only workf
 | --- | --- | --- |
 | Local branches | 14 (`main`, `work`, `feature/principal-implementation`, `feature/ux-01-brand`..`feature/ux-10-qualification`, `task/29-native-qualification`) | 1 (`main` only) |
 | Active branch & working tree | `feature/principal-implementation` (`9cdfe74`) with unstaged V01–V10 diff + 314 untracked files | `main`, clean working tree |
-| Remote branches (`origin`) | `origin/main` (`74f1d9f`), `origin/work` (`74f1d9f`), `origin/feature/ux-10-qualification` (`9cdfe74`), `origin/task/29-native-qualification` (`4155461`) | Same 4 remote branches (`origin/main` push blocked by Ruleset `29410164`; remote secondary branches preserved until `origin/main` syncs and Ruleset `29410165` on `work` is retired) |
-| Tags (`archive/*`) | `archive/task-24-local-complete`, `archive/task-29-native-recovery`, `archive/wip-task-19` | Preserved untouched |
-| Open GitHub PRs | PR #12 (`feature/ux-10-qualification` -> `work`) | Remains open pending owner merge/closure |
+| Remote branches (`origin`) | `origin/main` (`74f1d9f`), `origin/work` (`74f1d9f`), `origin/feature/ux-10-qualification` (`9cdfe74`), `origin/task/29-native-qualification` (`4155461`) | `origin/main` only (`origin/main == local main`; Ruleset `29410164` retains `deletion` + `non_fast_forward` only) |
+| Tags (`archive/*`) | `archive/task-24-local-complete`, `archive/task-29-native-recovery`, `archive/wip-task-19` | Preserved untouched (Ruleset `29410167` active) |
+| Open GitHub PRs | PR #12 (`feature/ux-10-qualification` -> `work`) | Closed (`#12` state: `CLOSED`; all commits integrated onto `main`) |
 
 ## 2. Merged & Deleted Branches
 
 - **Integrated into `main`**:
   - Fast-forwarded `main` (`74f1d9f`) -> `feature/ux-10-qualification` (`9cdfe74`), bringing in `feature/ux-01-brand` through `feature/ux-10-qualification`.
   - Merged `task/29-native-qualification` (`4155461`) via merge commit `bd16427` (Windows NSIS/WebView2 hardening, `local_repository` / `local_document` origin checks, cross-platform `redb` tests, CI workflows).
-  - Integrated V01–V10 principal review working-tree fixes and 308 real untracked files (excluding generated `src-tauri/{gen,permissions}/`) via commit `6505711`.
-  - Switched workflow docs, `AGENTS.md`, `CONTRIBUTING.md`, `README.md`, `.github/dependabot.yml`, `.github/PULL_REQUEST_TEMPLATE.md`, and all 6 `.github/workflows/*.yml` files to `main`-only development in commit `0540b07`.
+  - Integrated V01–V10 principal review working-tree fixes and 308 real untracked files (excluding the 6 auto-generated `src-tauri/{gen,permissions}/` files, still preserved in the recovery zip) via commit `6505711`.
+  - Switched workflow docs, `AGENTS.md`, `CONTRIBUTING.md`, `docs/workflow.md`, `README.md`, `.github/dependabot.yml`, `.github/PULL_REQUEST_TEMPLATE.md`, and all 6 `.github/workflows/*.yml` files to permanent `main`-only personal open-source workflow (`0540b07`, `5fbc1d3`).
 - **Deleted local branches (13)**: `work`, `task/29-native-qualification`, `feature/principal-implementation`, `feature/ux-01-brand`, `feature/ux-02-theme`, `feature/ux-03-shell`, `feature/ux-04-board`, `feature/ux-05-arena`, `feature/ux-06-review`, `feature/ux-07-study`, `feature/ux-08-library`, `feature/ux-09-availability`, `feature/ux-10-qualification`.
-- **Preserved remote refs**: `origin/work`, `origin/feature/ux-10-qualification`, `origin/task/29-native-qualification` (left intact on `origin` because `origin/main` could not yet be fast-forwarded past Ruleset `29410164`, and `origin/work` is additionally protected by Ruleset `29410165`), plus all 3 `archive/*` tags.
+- **Deleted remote secondary branches (3)**: Removed `work`, `feature/ux-10-qualification`, and `task/29-native-qualification` on `origin` after verifying every tip was an ancestor of `main` and deleting obsolete Ruleset `29410165`. Only `origin/main` (`main` default branch) and the 3 `archive/*` tags remain.
 
 ## 3. Preserved Product Capabilities & Fixes
 
@@ -88,19 +88,16 @@ Baseline measured on `0540b07` (`main`-only baseline before code simplification)
 | `scripts/test_production_graph.py` & `scripts/production_graph.py` | PASS | 3/3 unit tests; union 484 packages |
 | Offline `cargo-audit` (`Cargo.lock`, `src-tauri/Cargo.lock`) | Existing upstream findings only (exit 1) | Root: `RUSTSEC-2026-0620` (`curve25519-dalek` 4.1.3), `RUSTSEC-2026-0459` (`libsqlite3-sys` 0.30.1, inactive feature), `RUSTSEC-2023-0071` (`rsa` 0.9.10, inactive feature), unmaintained `paste`; Tauri: `RUSTSEC-2026-0620`, unmaintained `chrono`; zero new advisories |
 | `scripts/brand.py --check` / `scripts/ux-icons.py` | Skipped locally | Optional `resvg_py` and `Pillow` packages are absent from the local Python venv |
+| GitHub Actions CI (`5fbc1d3`) | PASS (all 5 workflows) | `CI` (`49222803985`, incl. Linux `tmpfs` ENOSPC `redb` test), `Web & PWA` (`49222804116`), `Server & PostgreSQL` (`49222804019`), `Native CI Checks` (`49222804059`, Windows & Ubuntu), `Security & Supply Chain` (`49222804070`) |
 
 ## 7. Remaining Blockers & Deferred Items
 
-1. **GitHub Rulesets (`29410164`, `29410165`)**:
-   - Ruleset `29410164` ("Protect main") blocks direct pushes (`GH013: Changes must be made through a pull request` with 6 required checks, `current_user_can_bypass: "never"`).
-   - Ruleset `29410165` ("Protect work") prevents deleting `origin/work`.
-   - Owner action needed: temporarily allow direct push (or accept a fast-forward/consolidation PR) for `main`, push/sync `origin/main`, retire `origin/work`, `origin/feature/ux-10-qualification`, `origin/task/29-native-qualification`, close PR #12, and keep `main` as the single branch.
-2. **Non-Windows Runtime Qualification**: Linux desktop interactive WebKitGTK/AppImage runtime (`disk_full_preserves_generation_and_retry` `tmpfs` ENOSPC) and physical Android `aarch64` APK/hardware runtime cannot be executed from a Windows host and remain deferred to CI / physical device qualification.
-3. **Unstarted / Blocked Online Tasks (24, 25, 26, 28, 30)**: Staging deployment, consented human calibration pilot (0 observations), correspondence/online UI, full release qualification, and upstream dependency upgrades (`curve25519-dalek`, SQLx/Tauri downstream graph) remain in the next phase.
+1. **Non-Windows Runtime Qualification**: Interactive Linux desktop WebKitGTK/AppImage UI qualification and physical Android `aarch64` APK/device runtime qualification cannot run on a Windows host (Linux `tmpfs` `redb` and Linux/Windows `src-tauri` CI compilation checks passed in GitHub Actions).
+2. **Unstarted / Blocked Online Tasks (24, 25, 26, 28, 30)**: Staging deployment, consented human calibration pilot (0 observations), correspondence/online UI, upstream dependency upgrades (`curve25519-dalek` / SQLx / Tauri downstream graph), and full Task 30 release qualification remain in the next phase.
 
 ## 8. External Recovery Snapshot & Restore Procedure
 
-- **Location**: `C:\Projects\chessrust-recovery-2026-12-14\` (verified in an isolated temporary clone before any modification)
+- **Location**: `C:\Projects\chessrust-recovery-2026-12-14\` (verified in an isolated temporary clone before any modification; includes `github-rulesets-backup-2026-12-14.json` SHA-256 `bcf1b72a58fa2b2a84c673459c5e756c5125fd6f2b7a40e9343952b3168af232`)
 - **Checksums (`SHA256SUMS.txt`)**:
   - `chessrust-all-refs.bundle` (`36,144,969` B): `9b5aaba115c740f2fd52428cf7ce7801cb4f7609a1bb7f1473d75900db17d7a7`
   - `working-tree-unstaged.patch` (`66,244` B): `a5800d80f09822419f9891df0a3f67662127a05f4cdbfb2a734d709bd6f4e152`
@@ -118,7 +115,6 @@ C:\Projects\chessrust-venv\Scripts\python.exe -c "import zipfile; zipfile.ZipFil
 
 ## 9. Handoff for Next Phase
 
-The workspace is consolidated on local `main`, simplified across all six workspace crates, CSS, manifests, and CI workflows, and regression-tested across Rust host, `wasm32`, headless Chromium/PWA, PostgreSQL 16, and Windows Tauri targets. The next phase should:
+The repository is consolidated onto a single `main` branch (`local main == origin/main`), simplified across all six workspace crates, CSS, manifests, and CI workflows, and verified both locally and on GitHub Actions (`MAIN-ONLY CONSOLIDATION COMPLETE — READY FOR ENGINEERING COMPLETION`). The next phase should focus directly on engineering completion on `main`:
 
-1. Sync `origin/main` with local `main` and remove the three legacy remote secondary branches under owner authorization.
-2. Complete V01–V10 follow-ups, staging calibration/Task 24, Linux/Android runtime qualification, upstream `curve25519-dalek` / dependency remediation, and Task 30 release qualification.
+1. Complete V01–V10 follow-ups, staging calibration/Task 24, Linux/Android runtime qualification, upstream `curve25519-dalek` / dependency remediation, and Task 30 release qualification.
