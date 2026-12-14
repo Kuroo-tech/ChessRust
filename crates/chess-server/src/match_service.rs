@@ -391,13 +391,27 @@ impl Service {
     pub async fn watch(self: Arc<Self>) {
         let mut timer = tokio::time::interval(Duration::from_millis(100));
         timer.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
+        // Sweep a fixed horizon so neither persistent failures nor new arrivals
+        // can monopolize the first page. The actor rechecks each deadline.
+        let mut cursor = None;
         loop {
             timer.tick().await;
-            let due: Result<Vec<Uuid>, _> = sqlx::query_scalar(
-                "SELECT game_id FROM chess.live_matches WHERE due_ms <= $1 ORDER BY due_ms LIMIT 32",
-            ).bind(self.now() as i64).fetch_all(&self.pool).await;
+            let (until, after, last) =
+                cursor.unwrap_or_else(|| (self.now() as i64, -1, Uuid::nil()));
+            let due: Result<Vec<(i64, Uuid)>, _> = sqlx::query_as(
+                "SELECT l.due_ms, l.game_id FROM chess.live_matches l
+                 JOIN chess.matches m ON m.id = l.game_id
+                 WHERE l.due_ms <= $1 AND (l.due_ms, l.game_id) > ($2, $3)
+                 ORDER BY l.due_ms, l.game_id LIMIT 32 FOR UPDATE OF m SKIP LOCKED",
+            )
+            .bind(until)
+            .bind(after)
+            .bind(last)
+            .fetch_all(&self.pool)
+            .await;
             if let Ok(due) = due {
-                for id in due {
+                cursor = due.get(31).map(|&(at, id)| (until, at, id));
+                for (_, id) in due {
                     let _ = self.expire(id, false).await;
                 }
             }
@@ -421,6 +435,8 @@ impl Service {
         } else {
             state.flag(now)?
         };
+        #[cfg(test)]
+        let adjudicated = self.now();
         let frames = state
             .save(&mut tx, game, Some(&input), events, &self.signer)
             .await?;
@@ -431,7 +447,7 @@ impl Service {
             let _ = events_tx.send(frame);
         }
         #[cfg(test)]
-        deadlines::observe(game, due, committed, self.now());
+        deadlines::observe(game, due, now, adjudicated, committed, self.now());
         Ok(())
     }
 

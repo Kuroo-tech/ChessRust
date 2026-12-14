@@ -368,14 +368,20 @@ def main():
                 pagers = [signup(client, name) for name in ("page_white", "page_black")]
                 pagination(client, *pagers, binary, env)
                 flagged = reserve(binary, env, pair(users[2], users[3], preset="Bullet1_0"))
+                before_ready = time.monotonic()
                 start(client, users[2][0], users[3][0], flagged)
+                after_ready = time.monotonic()
                 until = time.monotonic() + 70
                 while True:
                     finish = snapshot(client, users[2][0], flagged)["payload"]["terminal"]
                     if finish:
                         break
                     assert time.monotonic() < until, "monotonic timer did not adjudicate the disconnected game"
-                    time.sleep(1)
+                    time.sleep(0.1 if time.monotonic() >= after_ready + 59 else 1)
+                visible = time.monotonic()
+                print("Timeout visible via snapshot, ms after deadline bounded by ready handshake",
+                      round((visible - after_ready - 60) * 1000, 2),
+                      round((visible - before_ready - 60) * 1000, 2))
                 assert finish["termination"] == "timeout" and finish["result"] == "black_win"
                 assert finish["clock"]["white_ms"] == 0
                 print("Disconnected bullet flag adjudicated by the actor timer")

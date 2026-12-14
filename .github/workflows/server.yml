@@ -87,3 +87,4 @@ jobs:
           "$PG_BIN/initdb" --version
           "$PY" -B -u scripts/task22-server.py target/release/chess-server "$PG_BIN" "$OPENSSL"
           "$PY" -B -u scripts/task23-server.py target/release/chess-server "$PG_BIN" "$OPENSSL"
+          "$PY" -B -u scripts/deadline-load.py target/release/chess-server "$PG_BIN" 1

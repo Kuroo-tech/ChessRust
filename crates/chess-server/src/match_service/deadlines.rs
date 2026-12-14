@@ -2,15 +2,31 @@
 use super::*;
 use std::sync::LazyLock;
 
-static TIMES: LazyLock<Mutex<HashMap<Uuid, (u64, u64)>>> = LazyLock::new(Default::default);
+// Milliseconds from due: commit and broadcast (original columns), admission and adjudication.
+static TIMES: LazyLock<Mutex<HashMap<Uuid, [u64; 4]>>> = LazyLock::new(Default::default);
 
-pub(super) fn observe(id: Uuid, due: u64, commit: u64, event: u64) {
+pub(super) fn observe(
+    id: Uuid,
+    due: u64,
+    admitted: u64,
+    adjudicated: u64,
+    commit: u64,
+    event: u64,
+) {
     if commit >= due {
         assert!(
             TIMES
                 .lock()
                 .unwrap()
-                .insert(id, (commit - due, event - due))
+                .insert(
+                    id,
+                    [
+                        commit - due,
+                        event - due,
+                        admitted.saturating_sub(due),
+                        adjudicated.saturating_sub(due)
+                    ]
+                )
                 .is_none()
         );
     }
@@ -112,6 +128,7 @@ async fn simultaneous_deadlines() {
     let signer = ReceiptSigner::new(&std::env::var("CHESSRUST_RECEIPT_SEED").unwrap()).unwrap();
     let mut service = Service::open(pool.clone(), signer).await.unwrap();
     let rounds: usize = std::env::var("CHESSRUST_ROUNDS").unwrap().parse().unwrap();
+    failed_batch(&mut service, &pool, &moves[..8]).await;
     for ply in [8, 132] {
         for count in [1, 32, 64] {
             for round in 0..rounds {
@@ -144,9 +161,105 @@ async fn simultaneous_deadlines() {
                 assert_eq!(receipts as usize, count);
                 assert!(
                     ids.iter()
-                        .all(|id| samples.get(id).is_some_and(|(_, event)| *event <= 10_000))
+                        .all(|id| samples.get(id).is_some_and(|times| times[1] <= 10_000))
                 );
             }
         }
+    }
+    exhausted_pool(&mut service, &pool, &moves[..8]).await;
+}
+
+async fn exhausted_pool(service: &mut Arc<Service>, pool: &PgPool, moves: &[&str]) {
+    let start = service.now();
+    let id = seed(pool, moves, start).await;
+    // One connection is permanently held by the service epoch guard.
+    let mut held = Vec::new();
+    for _ in 1..pool.options().get_max_connections() {
+        held.push(pool.acquire().await.unwrap());
+    }
+    assert!(pool.try_acquire().is_none());
+    Arc::get_mut(service).unwrap().origin = Instant::now() - Duration::from_millis(start + 60_000);
+    let watch = tokio::spawn(service.clone().watch());
+    tokio::time::sleep(Duration::from_millis(350)).await;
+    assert!(TIMES.lock().unwrap().is_empty());
+    drop(held);
+    wait_for(1).await;
+    watch.abort();
+    let _ = watch.await;
+    assert!(TIMES.lock().unwrap().contains_key(&id));
+}
+
+// Force real transaction rollbacks on the oldest page, then remove the fault.
+async fn failed_batch(service: &mut Arc<Service>, pool: &PgPool, moves: &[&str]) {
+    let start = service.now();
+    let mut ids = Vec::new();
+    for _ in 0..32 {
+        ids.push(seed(pool, moves, start).await);
+    }
+    let locked = seed(pool, moves, start).await;
+    let mut blocker = pool.begin().await.unwrap();
+    sqlx::query("SELECT id FROM chess.matches WHERE id=$1 FOR UPDATE")
+        .bind(locked)
+        .execute(&mut *blocker)
+        .await
+        .unwrap();
+    ids.push(locked);
+    let healthy = seed(pool, moves, start + 1).await;
+    sqlx::query(
+        "CREATE FUNCTION reject_old() RETURNS trigger LANGUAGE plpgsql AS $$
+        BEGIN IF NEW.game_id <> (SELECT id FROM healthy_fixture) THEN
+        RAISE EXCEPTION 'fixture rollback'; END IF; RETURN NEW; END $$",
+    )
+    .execute(pool)
+    .await
+    .unwrap();
+    sqlx::query("CREATE TABLE healthy_fixture AS SELECT $1::uuid AS id")
+        .bind(healthy)
+        .execute(pool)
+        .await
+        .unwrap();
+    sqlx::query(
+        "CREATE TRIGGER reject_old BEFORE INSERT ON chess.final_receipts
+        FOR EACH ROW EXECUTE FUNCTION reject_old()",
+    )
+    .execute(pool)
+    .await
+    .unwrap();
+    Arc::get_mut(service).unwrap().origin = Instant::now() - Duration::from_millis(start + 60_001);
+    let watch = tokio::spawn(service.clone().watch());
+    wait_for(1).await;
+    assert!(TIMES.lock().unwrap().contains_key(&healthy));
+    let leaked: i64 =
+        sqlx::query_scalar("SELECT count(*) FROM chess.rating_events WHERE game_id=ANY($1)")
+            .bind(&ids)
+            .fetch_one(pool)
+            .await
+            .unwrap();
+    assert_eq!(leaked, 0);
+    sqlx::query("DROP TRIGGER reject_old ON chess.final_receipts")
+        .execute(pool)
+        .await
+        .unwrap();
+    blocker.rollback().await.unwrap();
+    wait_for(34).await;
+    watch.abort();
+    let _ = watch.await;
+    let samples = std::mem::take(&mut *TIMES.lock().unwrap());
+    println!(
+        "rollback recovery: {} receipts, healthy delay {:?}",
+        samples.len(),
+        samples[&healthy]
+    );
+    assert!(ids.iter().all(|id| samples.contains_key(id)));
+}
+
+async fn wait_for(count: usize) {
+    let until = Instant::now() + Duration::from_secs(10);
+    while TIMES.lock().unwrap().len() < count {
+        assert!(
+            Instant::now() < until,
+            "deadline queue stalled waiting for {count}"
+        );
+        tokio::time::sleep(Duration::from_millis(10)).await;
     }
 }
