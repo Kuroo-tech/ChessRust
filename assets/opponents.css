@@ -133,7 +133,7 @@ main > *, .workspace > *, .side-panel > * { min-inline-size: 0; }
 .header-inner {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--s5);
+  gap: var(--s2);
   justify-content: space-between;
   align-items: center;
   min-block-size: 3.5rem;
@@ -196,15 +196,12 @@ dialog, [role="dialog"], [role="menu"], [role="tooltip"] {
 @media (prefers-reduced-motion: no-preference) {
   button:not(.square > button), summary { transition: background-color var(--hover-duration) ease-out; }
 }
-textarea:focus-visible, [tabindex]:not(button):focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-}
-button:enabled:hover, summary:hover { background: var(--clock); }
+textarea:focus-visible, [tabindex]:not(button):focus-visible,
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
+button:enabled:hover, summary:hover { background: var(--clock); }
 a { color: var(--accent); text-underline-offset: .18em; }
 main a {
   display: inline-flex;
@@ -248,15 +245,25 @@ summary { align-content: center; font-weight: 650; }
   border-radius: var(--radius);
 }
 #arena-status:not(:empty) { margin-block: var(--s2); }
-#opponents > section, #opponents > ul, #bot-profile, #practice-game { margin-block: var(--s4); }
+#opponents > section, #opponents > ul, #bot-profile { margin-block: var(--s4); }
 #bot-roster {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
-  gap: var(--s2);
+  gap: var(--s3);
   padding: 0;
 }
-#bot-roster button { text-align: start; width: 100%; }
+#bot-roster button {
+  text-align: start;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s3);
+  border-color: var(--line);
+  border-radius: var(--radius-lg);
+}
+#bot-roster button:hover { border-color: var(--border); }
 #bot-profile { display: grid; gap: var(--s2); justify-items: start; }
 #simulated-games { padding-inline-start: 1.25rem; }
 #simulated-replay { margin-block-start: var(--s3); }
@@ -362,7 +369,10 @@ summary { align-content: center; font-weight: 650; }
   min-inline-size: 4.5rem;
 }
 .clock.active-clock { background: var(--text); color: var(--canvas); }
+/* The pointer surface reserves one-finger board gestures and keeps browser pinch zoom. */
 .board {
+  position: relative;
+  touch-action: pinch-zoom;
   width: 100%;
   aspect-ratio: 1;
   display: grid;
@@ -440,11 +450,10 @@ summary { align-content: center; font-weight: 650; }
   overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
 }
 @media (min-width: 600px) {
-  .practice-setup { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .practice-setup { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .practice-setup label:not(:first-child) { margin: 0; grid-row: 2; }
   .practice-setup select { grid-row: 3; }
   .practice-setup button { grid-column: auto; margin-block-start: var(--s2); }
-  #match-intro { grid-column: 1 / -1; }
   .panel { padding: var(--s4); }
 }
 @media (min-width: 720px) {
@@ -468,8 +477,6 @@ summary { align-content: center; font-weight: 650; }
   .board-column { gap: var(--s1); }
 }
 
-/* The pointer surface reserves one-finger board gestures and keeps browser pinch zoom. */
-.board { position: relative; touch-action: pinch-zoom; }
 .board.draw-active { cursor: crosshair; }
 .board.draw-active .square > button { cursor: crosshair; }
 .board-column > .player-strip:first-child { grid-row: 1; }
@@ -512,7 +519,7 @@ summary { align-content: center; font-weight: 650; }
 .board-tools details { width: 100%; }
 
 #match-intro { display: flex; flex-basis: 100%; flex-wrap: wrap; gap: var(--s2); align-items: center; grid-column: 1 / -1; }
-#match-intro img { border-radius: 50%; }
+#match-intro img, .local-quick-sheet img, #bot-roster img { border-radius: 50%; }
 #match-intro, .profile-clock {
   padding: var(--s2);
   border-inline-start: 4px solid var(--accent);
@@ -532,9 +539,8 @@ summary { align-content: center; font-weight: 650; }
   gap: var(--s2);
   box-shadow: var(--elevation);
 }
-.local-quick-sheet img { border-radius: 50%; }
 .local-moves { max-block-size: 14rem; overflow: auto; }
-.local-moves .moves { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); }
+.local-moves .moves { gap: var(--s1) var(--s3); }
 .local-moves button[aria-pressed="true"] { outline: 2px solid currentColor; }
 #practice-game .board-column { position: relative; }
 #practice-game .zen-exit { display: none; }
@@ -542,9 +548,7 @@ summary { align-content: center; font-weight: 650; }
 #practice-game.zen { padding-block-start: 3.25rem; }
 #practice-game.zen .workspace {
   --board-max: min(41rem, max(16rem, calc(100svh - 20rem)));
-  display: grid;
   grid-template-columns: minmax(0, var(--board-max));
-  justify-content: center;
 }
 #practice-game.zen .zen-exit { display: block; position: absolute; inset-block-start: -3rem; inset-inline-end: 0; }
 #opponents:has(#practice-game.zen) > :not(#practice-game),
@@ -559,29 +563,28 @@ main:has(#practice-game.zen) > :not(#opponents),
   gap: var(--s2);
   align-items: center;
 }
-#bot-roster button { display: inline-flex; align-items: center; gap: var(--s2); }
-#bot-roster img { flex: none; border-radius: 50%; }
+#bot-roster img { flex: none; }
 #personal-games li, #simulated-games li { margin-block: var(--s2); }
 #personal-games button, #simulated-games button { margin-inline-end: var(--s1); }
 
-.task20-workspace > *, #local-review, #library, #trainer {
+.task20-workspace > *, #local-review, #library, #trainer,
+#study, #explorer, #study .workspace > *, #explorer .workspace > * {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-#local-review .actions, #library .actions, #trainer .actions {
+#local-review .actions, #library .actions, #trainer .actions,
+#study .actions, #explorer .actions {
   display: flex;
   flex-wrap: wrap;
   gap: .5rem;
   align-items: center;
   margin-block: .5rem;
 }
-#local-review textarea, #local-review select, #library input, #library select {
-  max-width: 100%;
+#local-review textarea, #study textarea {
+  width: 100%;
 }
 #local-review textarea {
   display: block;
-  width: 100%;
-  box-sizing: border-box;
 }
 #local-review progress, #review-evidence meter {
   width: 100%;
@@ -626,7 +629,7 @@ main:has(#practice-game.zen) > :not(#opponents),
   list-style: none;
   padding: 0;
 }
-.study-children, .library-list li, .grade {
+.study-children, .library-list li {
   display: flex;
   flex-wrap: wrap;
   gap: .5rem;
@@ -643,6 +646,8 @@ main:has(#practice-game.zen) > :not(#opponents),
 .grade {
   display: grid;
   grid-template-columns: 5rem minmax(0, 1fr);
+  gap: .5rem;
+  align-items: center;
   padding-block: var(--s1);
   border-block-start: 1px solid var(--line);
   font-variant-numeric: tabular-nums;
@@ -660,17 +665,6 @@ main:has(#practice-game.zen) > :not(#opponents),
   margin-block: .5rem;
 }
 
-#study, #explorer, #study .workspace > *, #explorer .workspace > * {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-#study .actions, #explorer .actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem;
-  align-items: center;
-  margin-block: .5rem;
-}
 .study-form {
   display: grid;
   gap: .45rem;
@@ -678,15 +672,8 @@ main:has(#practice-game.zen) > :not(#opponents),
 }
 .study-form > * { min-width: 0; max-width: 100%; }
 .study-form > button { justify-self: start; }
-#study textarea { width: 100%; box-sizing: border-box; }
-#study .actions a, #explorer .actions a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
 
 /* Keep the navigation in document order while changing its edge at compact widths. */
-.header-inner { gap: var(--s2); }
 .header-inner :is(a, button) {
   display: flex;
   align-items: center;
@@ -745,9 +732,6 @@ main [tabindex="-1"]:is(section, details) { scroll-margin-block: var(--s3); }
 }
 .online-availability span { flex: 1 1 12rem; }
 #cancel-opponent:disabled { display: none; }
-#bot-roster { gap: var(--s3); }
-#bot-roster button { padding: var(--s3); border-color: var(--line); border-radius: var(--radius-lg); }
-#bot-roster button:hover { border-color: var(--border); }
 .practice-setup { padding: clamp(.75rem, 2vw, 1.5rem); }
 .practice-setup > p { color: var(--muted); font-size: var(--small); }
 .practice-setup select { font-weight: 600; }
