@@ -14,22 +14,22 @@ native = ["dep:redb"]
 
 [dependencies]
 chess-core.workspace = true
-serde = { version = "1", features = ["derive"] }
-serde_json = { version = "1", features = ["float_roundtrip"] }
-sha2 = "0.10"
-base64 = "0.22"
+serde.workspace = true
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+sha2.workspace = true
+base64.workspace = true
 thiserror = "2"
 ryu-js = "1"
-ed25519-dalek = { version = "=2.1.1", default-features = false, features = ["std"] }
-time = { version = "0.3", features = ["parsing"] }
+ed25519-dalek.workspace = true
+time = { workspace = true, features = ["parsing"] }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 rexie = { version = "=0.6.2", optional = true }
 wasm-bindgen = { workspace = true, optional = true }
 wasm-bindgen-futures = { version = "0.4", optional = true }
-js-sys = { version = "0.3", optional = true }
+js-sys = { workspace = true, optional = true }
 web-sys = { workspace = true, optional = true, features = [
-    "DomException", "Event", "EventTarget", "IdbDatabase", "IdbFactory", "IdbObjectStore",
+    "DomException", "Event", "IdbDatabase", "IdbFactory", "IdbObjectStore",
     "IdbOpenDbRequest", "IdbRequest", "IdbTransaction", "IdbTransactionMode", "IdbKeyRange",
     "Navigator", "StorageManager", "Window",
 ] }
@@ -38,7 +38,7 @@ web-sys = { workspace = true, optional = true, features = [
 redb = { version = "=5.0.1", optional = true }
 
 [dev-dependencies]
-chess-bot = { path = "../chess-bot" }
+chess-bot.workspace = true
 
 [target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
 tempfile = "3"

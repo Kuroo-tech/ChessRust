@@ -9,15 +9,15 @@ publish.workspace = true
 workspace = true
 
 [features]
-web = ["dep:leptos", "dep:wasm-bindgen", "dep:web-sys", "dep:js-sys", "dep:chess-store", "chess-store/web"]
+web = ["dep:leptos", "dep:wasm-bindgen", "dep:web-sys", "dep:js-sys", "dep:chess-bot", "dep:chess-store", "chess-store/web"]
 
 [dependencies]
 chess-core.workspace = true
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
-chess-bot = { path = "../chess-bot" }
+chess-bot = { workspace = true, optional = true }
 chess-store = { workspace = true, optional = true }
-js-sys = { version = "0.3", optional = true }
+js-sys = { workspace = true, optional = true }
 leptos = { version = "=0.8.23", default-features = false, features = ["csr"], optional = true }
 wasm-bindgen = { workspace = true, optional = true }
-web-sys = { workspace = true, optional = true, features = ["ServiceWorker", "ServiceWorkerContainer", "ServiceWorkerRegistration", "Blob", "BlobPropertyBag", "File", "FileList", "HtmlAnchorElement", "Url", "AudioContext", "AudioDestinationNode", "AudioParam", "GainNode", "OscillatorNode", "OscillatorType", "BeforeUnloadEvent", "Navigator", "Crypto", "History", "HtmlDivElement", "Location", "Event", "MessageEvent", "Performance", "PointerEvent", "DomRect", "Window", "Worker", "WorkerOptions", "WorkerType"] }
+web-sys = { workspace = true, optional = true, features = ["ServiceWorker", "ServiceWorkerContainer", "ServiceWorkerRegistration", "Blob", "File", "FileList", "HtmlAnchorElement", "Url", "AudioContext", "AudioDestinationNode", "AudioParam", "GainNode", "OscillatorNode", "OscillatorType", "BeforeUnloadEvent", "Navigator", "Crypto", "History", "HtmlDivElement", "Location", "Event", "MessageEvent", "Performance", "PointerEvent", "DomRect", "Window", "Worker", "WorkerOptions", "WorkerType"] }
