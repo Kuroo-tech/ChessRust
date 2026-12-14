@@ -1,15 +1,38 @@
 {
-  "productName": "ChessRust Feasibility",
+  "productName": "ChessRust Offline Dev",
   "version": "0.1.0",
-  "identifier": "dev.chessrust.feasibility",
-  "build": { "frontendDist": "../dist" },
+  "identifier": "dev.chessrust.offline",
+  "build": {
+    "frontendDist": "../target/task29-dist"
+  },
   "app": {
     "withGlobalTauri": false,
-    "windows": [{ "label": "main", "title": "ChessRust Feasibility" }],
+    "windows": [
+      {
+        "label": "main",
+        "title": "ChessRust Offline Dev",
+        "create": false,
+        "devtools": false
+      }
+    ],
     "security": {
-      "capabilities": ["task1-local"],
-      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost"
+      "capabilities": [
+        "offline"
+      ],
+      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; style-src-attr 'unsafe-inline'"
     }
   },
-  "bundle": { "active": false }
+  "bundle": {
+    "active": true,
+    "icon": ["icons/128x128.png", "icons/icon.ico"],
+    "targets": [
+      "nsis",
+      "appimage"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "skip"
+      }
+    }
+  }
 }

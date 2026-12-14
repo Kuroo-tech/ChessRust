@@ -1,8 +1,7 @@
-#![cfg(all(feature = "native", unix))]
+#![cfg(all(feature = "native", any(unix, windows)))]
 
 use std::{
     io::{BufRead, BufReader},
-    os::unix::process::ExitStatusExt,
     path::Path,
     process::{Command, Stdio},
     sync::mpsc,
@@ -63,9 +62,15 @@ fn killed_before_and_after_commit() {
         let status = child.wait().unwrap();
         reader.join().unwrap();
         assert_eq!(marker.unwrap(), format!("ready:{boundary}"));
-        assert_eq!(status.signal(), Some(9));
+        #[cfg(unix)]
+        assert_eq!(
+            std::os::unix::process::ExitStatusExt::signal(&status),
+            Some(9)
+        );
+        #[cfg(windows)]
+        assert!(!status.success());
         let reopened = read_probe(&database).unwrap();
         assert_eq!(reopened.as_deref(), Some(expected));
-        println!("{boundary}: signal 9; reopened {}", reopened.unwrap());
+        println!("{boundary}: {status}; reopened {}", reopened.unwrap());
     }
 }

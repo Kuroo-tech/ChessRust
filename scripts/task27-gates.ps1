@@ -1,5 +1,4 @@
-param([string] $Group)
-$Task = '27'
+param([string] $Group, [ValidateSet('27','29')] [string] $Task = '27')
 $ErrorActionPreference = 'Stop'
 $env:PATH = "$env:USERPROFILE/.cargo/bin;C:/Program Files/Git/cmd;C:/Program Files/nodejs;$env:PATH"
 $env:PYTHONUTF8 = '1'
@@ -49,7 +48,7 @@ switch ($Group) {
         Gate web cargo @('clippy', '-p', 'chess-ui', '--features', 'web', '--all-targets', '--target', 'wasm32-unknown-unknown', '--locked', '--', '-D', 'warnings')
         Gate worker cargo @('clippy', '-p', 'chess-bot', '--bin', 'compat-worker', '--no-default-features', '--features', 'web-worker', '--target', 'wasm32-unknown-unknown', '--locked', '--', '-D', 'warnings')
         Gate trunk trunk @('build', '--release', '--locked', '--dist', $dist)
-        $env:TAURI_CONFIG = @{ build = @{ frontendDist = (Resolve-Path -LiteralPath $dist).Path } } | ConvertTo-Json -Depth 3 -Compress
+        $env:TAURI_CONFIG = @{ build = @{ frontendDist = "../$dist" } } | ConvertTo-Json -Depth 3 -Compress
         Gate windows-shell cargo @('check', '--manifest-path', 'src-tauri/Cargo.toml', '--all-targets', '--locked', '--target', 'x86_64-pc-windows-msvc')
     }
     'browser' {

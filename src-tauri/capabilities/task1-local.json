@@ -1,7 +1,0 @@
-{
-  "identifier": "task1-local",
-  "description": "Read the feasibility marker and use the bounded local repository from the app-owned window",
-  "local": true,
-  "windows": ["main"],
-  "permissions": ["allow-read-task1-probe", "allow-local-repository"]
-}

@@ -27,12 +27,12 @@ def main():
     for source in rust_sources:
         assert not re.search(r"\bunsafe\s*\{|\bextern\s+\"C\"", source.read_text()), source
 
-    capability = json.loads(Path("src-tauri/capabilities/task1-local.json").read_text())
+    capability = json.loads(Path("src-tauri/capabilities/offline.json").read_text())
     assert capability["local"] is True and "remote" not in capability
     assert capability["windows"] == ["main"]
-    assert capability["permissions"] == ["allow-read-task1-probe", "allow-local-repository"]
+    assert capability["permissions"] == ["allow-local-repository"]
     config = json.loads(Path("src-tauri/tauri.conf.json").read_text())
-    assert config["app"]["security"]["capabilities"] == ["task1-local"]
+    assert config["app"]["security"]["capabilities"] == ["offline"]
     assert config["app"]["withGlobalTauri"] is False
 
     index = Path("index.html").read_text()

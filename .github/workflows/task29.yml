@@ -1,0 +1,180 @@
+name: Task 29 Development Packages
+
+on:
+  push:
+    branches:
+      - task/29-native-qualification
+    paths-ignore: ["evidence/**", "scripts/task29-*.py", "scripts/task29-*.ps1", "scripts/milestone-audit.py"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  packages:
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [appimage, android]
+    name: Development ${{ matrix.package }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Checkout exact source revision
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Verify SHA-256 object format and checked-out commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse --show-object-format)" = "sha256"
+          head_sha=$(git rev-parse HEAD)
+          echo "checked_out_head=$head_sha"
+          test "$head_sha" = "${{ github.sha }}"
+
+      - name: Install Linux Tauri v2 & Xvfb prerequisites
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq \
+            libwebkit2gtk-4.1-dev \
+            libgtk-3-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            patchelf \
+            libssl-dev \
+            xvfb \
+            dbus-x11 \
+            x11-utils \
+            file \
+            squashfs-tools \
+            xdg-utils
+
+      - name: Cache Cargo, Trunk, and src-tauri target
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            ~/.cargo/bin/trunk
+            ~/.cargo/bin/trunk.exe
+            src-tauri/target
+          key: ${{ runner.os }}-t29-${{ matrix.package }}-trunk0.22.2-${{ hashFiles('rust-toolchain.toml', 'src-tauri/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-t29-${{ matrix.package }}-trunk0.22.2-
+            ${{ runner.os }}-native-trunk0.22.2-
+
+      - name: Install pinned Trunk 0.22.2 if not cached
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v trunk >/dev/null 2>&1 || ! trunk --version | grep -q "0.22.2"; then
+            cargo install trunk --locked --version 0.22.2
+          fi
+          trunk --version
+
+      - name: Run chess-store native redb & process-kill tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo test -p chess-store --features native --locked -- --nocapture
+          if [ "${{ matrix.package }}" = appimage ]; then
+            binary=$(cargo test -p chess-store --features native --locked --lib --no-run --message-format=json | jq -r 'select(.executable != null) | .executable')
+            # Only mount with privilege. Execute the fixture as the checkout owner.
+            export TASK15_LIMITED_FILESYSTEM=$(mktemp -d)
+            sudo mount -t tmpfs -o size=6M,uid="$(id -u)",mode=0700 tmpfs "$TASK15_LIMITED_FILESYSTEM"
+            trap 'sudo umount "$TASK15_LIMITED_FILESYSTEM" && rmdir "$TASK15_LIMITED_FILESYSTEM"' EXIT
+            test "$(findmnt -n -o FSTYPE --mountpoint "$TASK15_LIMITED_FILESYSTEM")" = tmpfs
+            "$binary" --exact native::tests::disk_full_preserves_generation_and_retry --ignored --nocapture
+          fi
+
+      - name: Build production Task 29 frontend dist
+        shell: bash
+        run: |
+          set -euo pipefail
+          trunk build --release --locked --dist target/task29-dist
+
+      - name: Run src-tauri checks and unit tests
+        if: matrix.package == 'appimage'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+          cargo check --manifest-path src-tauri/Cargo.toml --all-targets --locked --target x86_64-unknown-linux-gnu
+          cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets --locked --target x86_64-unknown-linux-gnu -- -D warnings
+          cargo test --manifest-path src-tauri/Cargo.toml --lib --locked --target x86_64-unknown-linux-gnu
+
+      - name: Build Linux x86_64 AppImage (CI unsigned dev)
+        if: matrix.package == 'appimage'
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: "1"
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx --yes @tauri-apps/cli@2.13.1 build --ci --bundles appimage -- --locked
+          ls -lh src-tauri/target/release/bundle/appimage/
+          sha256sum src-tauri/target/release/chessrust-native src-tauri/target/release/bundle/appimage/*.AppImage
+
+      - name: Headless Xvfb launch and private redb creation probe
+        if: matrix.package == 'appimage'
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: "1"
+          WEBKIT_DISABLE_COMPOSITING_MODE: "1"
+          WEBKIT_DISABLE_DMABUF_RENDERER: "1"
+        shell: bash
+        run: |
+          set -euo pipefail
+          export HOME=$(mktemp -d)
+          export XDG_DATA_HOME="$HOME/.local/share" XDG_CONFIG_HOME="$HOME/.config"
+          mkdir -p "$XDG_DATA_HOME" "$XDG_CONFIG_HOME"
+          appimages=(src-tauri/target/release/bundle/appimage/*.AppImage)
+          test "${#appimages[@]}" = 1
+          export package=$(realpath "${appimages[0]}")
+          export db="$XDG_DATA_HOME/dev.chessrust.offline/repository/chess_rust.redb"
+          for phase in cold reopen; do
+            echo "AppImage phase=$phase"
+            timeout 90s xvfb-run -a dbus-run-session -- bash -euc '
+              "$package" &
+              pid=$!
+              for i in {1..75}; do
+                sleep 1
+                kill -0 "$pid"
+                if test -s "$db" && xwininfo -root -tree | grep -F "ChessRust Offline Dev"; then
+                  stat -c "%a %s %n" "$db"
+                  test "$(stat -c %a "$(dirname "$db")")" = 700
+                  kill -TERM "$pid"
+                  wait "$pid" || test "$?" = 143
+                  exit 0
+                fi
+              done
+              xwininfo -root -tree
+              find "$HOME" -name chess_rust.redb
+              exit 1
+            '
+          done
+
+      - name: Build arm64 development APK without release credentials
+        if: matrix.package == 'android'
+        shell: bash
+        run: |
+          set -euo pipefail
+          export NDK_HOME="$ANDROID_NDK_HOME"
+          java -version
+          cat "$NDK_HOME/source.properties"
+          rustup target add aarch64-linux-android
+          npm install --prefix "$RUNNER_TEMP/cli" --no-audit --no-fund @tauri-apps/cli@2.13.1
+          export PATH="$RUNNER_TEMP/cli/node_modules/.bin:$PATH"
+          tauri android init --ci --skip-targets-install
+          tauri android build --ci --apk --target aarch64 -- --locked
+          git diff --exit-code -- Cargo.lock src-tauri/Cargo.lock
+          apk=$(find src-tauri/gen/android/app/build/outputs/apk -name '*.apk' -print -quit)
+          sha256sum "$apk"
+          unzip -Z1 "$apk" | grep '^lib/arm64-v8a/.*[.]so$'
+          grep -E 'minSdk|targetSdk|compileSdk' src-tauri/gen/android/app/build.gradle.kts

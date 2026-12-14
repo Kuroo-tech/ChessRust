@@ -23,7 +23,8 @@ snapshots = shared["snapshots"] | {
 def historical_mode(task, path):
     # Use the original executor's recorded file modes.
     if task >= 19:
-        return f"{S_IMODE(Path(path).stat().st_mode):04o}"
+        # Historical Windows checkouts had writable regular files, including retired paths.
+        return "0666" if not Path(path).exists() else f"{S_IMODE(Path(path).stat().st_mode):04o}"
     if task >= 7:
         return "0664"
     return "0644" if is_spec(path) or path.startswith("tools/") else "0600"
@@ -62,11 +63,12 @@ def verify_fingerprints(task, source, commit, batch):
     assert fingerprint(entries) == source["scope_sha256"], task
 
 
-def audit(batch):
-    available = inventory("HEAD")
+def audit(batch, revision="HEAD", extra_snapshots=None):
+    available = inventory(revision)
     git("diff", "--exit-code", "f8ebf58", "--", "AGENTS.md", "docs.md", "CONTRACTS", "SCHEMAS", "TASKS")
-    for task in range(1, 22):
-        commit = snapshots.get(task, "41e61a3")
+    historical = snapshots | (extra_snapshots or {})
+    for task in [*range(1, 22), *(extra_snapshots or {})]:
+        commit = historical.get(task, "41e61a3")
         root = Path(f"evidence/task_{task}")
         for name in ("result.json", "report.md"):
             path = root / name
