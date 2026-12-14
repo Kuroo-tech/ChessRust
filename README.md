@@ -12,10 +12,10 @@ ChessRust is a local-first chess application written in Rust (native and WebAsse
 
 | Milestone / Scope | Branch / Location | Status | Notes |
 | --- | --- | --- | --- |
-| Offline App & PWA (Tasks 1–21, 27) | `main` & `work` | **Accepted (Disabled Capabilities)** | Local play, Review, FSRS Trainer, Study, Opening Explorer, Library backup/restore, and PWA offline update safety verified on Windows & Linux CI Chromium. |
-| Authoritative Server & Match Actor (Tasks 22–23) | `main` & `work` | **Accepted (Loopback Qualified)** | Argon2id auth, `__Host-` cookies + CSRF, PostgreSQL 16 migrations/grants, WSS match actor, atomic two-player Elo, and Ed25519 receipts verified on disposable PostgreSQL 16. |
+| Offline App & PWA (Tasks 1–21, 27, UX-01..UX-10, V01–V10) | `main` | **Accepted (Disabled Capabilities)** | Local play, Review, FSRS Trainer, Study, Opening Explorer, Library backup/restore, brand/UX polish, V01–V10 correctness/recovery fixes, and PWA offline update safety verified locally. |
+| Authoritative Server & Match Actor (Tasks 22–23) | `main` | **Accepted (Loopback Qualified)** | Argon2id auth, `__Host-` cookies + CSRF, PostgreSQL 16 migrations/grants, WSS match actor, atomic two-player Elo, and Ed25519 receipts verified on disposable PostgreSQL 16. |
+| Offline Native Shell & Hardening (Task 29) | `main` | **Partially Verified (Blocked on Full Device Matrix)** | Single `local_repository` IPC, `local_document` origin/navigation hardening, cross-platform `redb` tests, and Windows NSIS/WebView2 CI checks integrated on `main`; interactive Linux desktop and physical Android device runtime qualification remain pending. |
 | Matchmaking, Friend Rooms & Ranked AI (Task 24) | `archive/task-24-local-complete` | **Blocked** | Local matchmaking, friend rooms, bounded native bot pool, and 30m soak passed with `fixture-anchors`; archived cleanly pending authorized staging and consented human calibration pilot (0 observations). |
-| Offline Native Packaging (Task 29) | `archive/task-29-native-recovery` | **Blocked** | Windows NSIS dev installers, local tests, and Linux compile/storage checks exist; archived cleanly pending AppImage icon fix, physical Android hardware qualification, interactive Linux desktop qualification, and Windows disk-full/cold-offline checks. |
 | Correspondence / Online UX / Security / Release (Tasks 25, 26, 28, 30) | — | **Not Started** | Blocked by upstream prerequisites (Tasks 24 and 29). |
 
 ### Disabled & Unqualified Capabilities

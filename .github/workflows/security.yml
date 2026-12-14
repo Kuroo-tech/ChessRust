@@ -4,11 +4,9 @@ on:
   push:
     branches:
       - main
-      - work
   pull_request:
     branches:
       - main
-      - work
   workflow_dispatch:
   schedule:
     - cron: '17 4 * * 1'

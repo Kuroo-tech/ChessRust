@@ -1,11 +1,11 @@
 ## Summary
 
-Describe the changes and which canonical task or stabilization scope they address.
+Optional contributor PR targeting `main`. Describe the changes and which canonical task or engineering area they address.
 
 ## Classification
 
-- [ ] Repository stabilization / CI / infrastructure
-- [ ] Accepted task regression fix
+- [ ] Engineering simplification / CI / infrastructure
+- [ ] Regression fix
 - [ ] Canonical task implementation (specify Task ID):
 - [ ] Documentation / governance only
 

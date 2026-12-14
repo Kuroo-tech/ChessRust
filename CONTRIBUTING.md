@@ -12,13 +12,11 @@ ChessRust has adopted the [Developer Certificate of Origin 1.1](https://develope
 
 ## Branch Model
 
-Maintain **exactly two permanent branches** on `origin`:
+ChessRust uses a **single-branch (`main`-only) workflow**:
 
-- `main`: Protected, independently verified integration baseline containing only accepted, fully CI-verified work. Integrated exclusively via Pull Requests using history-preserving merge commits (`--merge`, never squashed) after all 6 mandatory status checks pass.
-- `work`: Protected active integration branch synchronized with `main` after each consolidated milestone.
-- Temporary branches: Short-lived `feature/*`, `fix/*`, or `task/*` branches created only for justified isolated work and deleted after merge or archival. Never keep persistent `wip/*` branches on `origin`.
-
-Blocked or incomplete work MUST NOT be merged into `work` or `main` (`archive/task-24-local-complete` and `archive/task-29-native-recovery` preserve blocked Tasks 24 and 29 via immutable `archive/*` tags). See [docs/workflow.md](docs/workflow.md) for the complete 11-step lifecycle and blocked-task archival/restoration procedure.
+- `main`: The single permanent development and integration branch. Owner and authorized agent work happens directly on `main` (`main -> Understand -> Implement -> Test -> Commit -> Push origin/main -> Product owner testing`), without mandatory feature branches or PR bureaucracy for direct owner/agent commits.
+- External contributors: Optional Pull Requests target `main` directly and must satisfy the 6 automated CI/security checks when repository rulesets enforce PR checks.
+- Immutable `archive/*` tags (`archive/task-24-local-complete`, `archive/task-29-native-recovery`, `archive/wip-task-19`) preserve historical snapshots without maintaining extra branches. See [docs/workflow.md](docs/workflow.md).
 
 ## Architecture & Invariants
 
@@ -45,9 +43,9 @@ cargo check -p chess-core -p chess-bot -p chess-store -p chess-connect -p chess-
 
 For browser/PWA, server PostgreSQL, and Tauri verification commands, see [README.md](README.md) and `.github/workflows/`.
 
-## Pull Requests
+## Pull Requests (External Contributors)
 
 - Keep changes narrowly scoped with focused regression tests.
-- Target Pull Requests at `main` (from `work`) or at `work` (from temporary `feature/*`, `fix/*`, or `task/*` branches) using merge commits so historical task evidence commit identities remain intact.
+- Target Pull Requests directly at `main`.
 - Reference the relevant canonical task or engineering issue in your PR description.
-- Ensure all 6 mandatory checks across `CI`, `Web & PWA`, `Server & PostgreSQL`, `Native CI Checks`, and `Security & Supply Chain` pass on the exact commit.
+- Ensure all 6 automated checks across `CI`, `Web & PWA`, `Server & PostgreSQL`, `Native CI Checks`, and `Security & Supply Chain` pass on the exact commit.

@@ -1,10 +1,7 @@
 name: Task 29 Development Packages
 
 on:
-  push:
-    branches:
-      - task/29-native-qualification
-    paths-ignore: ["evidence/**", "scripts/task29-*.py", "scripts/task29-*.ps1", "scripts/milestone-audit.py"]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -106,6 +103,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          export TAURI_CONFIG='{"build":{"frontendDist":"../target/task29-dist"}}'
           cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
           cargo check --manifest-path src-tauri/Cargo.toml --all-targets --locked --target x86_64-unknown-linux-gnu
           cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets --locked --target x86_64-unknown-linux-gnu -- -D warnings
@@ -118,6 +116,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          export TAURI_CONFIG='{"build":{"frontendDist":"../target/task29-dist"}}'
           npx --yes @tauri-apps/cli@2.13.1 build --ci --bundles appimage -- --locked
           ls -lh src-tauri/target/release/bundle/appimage/
           sha256sum src-tauri/target/release/chessrust-native src-tauri/target/release/bundle/appimage/*.AppImage
@@ -165,6 +164,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          export TAURI_CONFIG='{"build":{"frontendDist":"../target/task29-dist"}}'
           export NDK_HOME="$ANDROID_NDK_HOME"
           java -version
           cat "$NDK_HOME/source.properties"
