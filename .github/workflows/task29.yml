@@ -178,3 +178,11 @@ jobs:
           sha256sum "$apk"
           unzip -Z1 "$apk" | grep '^lib/arm64-v8a/.*[.]so$'
           grep -E 'minSdk|targetSdk|compileSdk' src-tauri/gen/android/app/build.gradle.kts
+
+      - name: Retain development package for owner testing
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: chessrust-${{ matrix.package }}-${{ github.sha }}
+          path: ${{ matrix.package == 'appimage' && 'src-tauri/target/release/bundle/appimage/*.AppImage' || 'src-tauri/gen/android/app/build/outputs/apk/**/*.apk' }}
+          if-no-files-found: error
+          retention-days: 7

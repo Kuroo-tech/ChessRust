@@ -81,6 +81,8 @@ fn repository_process_death() {
             }
         });
         let marker = receive.recv_timeout(Duration::from_secs(15));
+        // The writer still owns the file on both sides of the commit.
+        let competing = Redb::open(&path);
         child.kill().unwrap();
         let status = child.wait().unwrap();
         #[cfg(unix)]
@@ -92,6 +94,7 @@ fn repository_process_death() {
         assert!(!status.success());
         reader.join().unwrap();
         marker.unwrap();
+        assert!(matches!(competing, Err(StorageError::Unavailable)));
         let recovered = Repository::new(Redb::open(&path).unwrap(), ReceiptTrust::default());
         assert_eq!(
             block_on(recovered.get(&Key::new(Kind::Profile, "me")))

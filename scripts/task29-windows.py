@@ -24,7 +24,7 @@ def launch(runner, executable, samples=None):
         netlog = Path(profile) / "net.json"
         env = dict(os.environ, WEBVIEW2_USER_DATA_FOLDER=profile,
                    WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=(
-                       "--remote-debugging-port=0 --disable-background-networking --disable-quic "
+                       "--remote-debugging-port=0 --lang=en-US --disable-background-networking --disable-quic "
                        f'--proxy-server=http://{proxy} --proxy-bypass-list=<-loopback> '
                        f'--host-resolver-rules="MAP * ~NOTFOUND" --log-net-log="{netlog}"'))
         start = time.monotonic()
@@ -136,7 +136,7 @@ def portable(executable):
                     break
                 page.wait_for_timeout(100)
             print("Native backup bytes", backup.stat().st_size)
-        with web["serve"](Path("target/task29-dist")) as origin:
+        with web["serve"](Path(os.environ.get("CHESSRUST_TEST_DIST", "target/task29-dist"))) as origin:
             browser = runner.chromium.launch()
             context = browser.new_context()
             page = context.new_page()
