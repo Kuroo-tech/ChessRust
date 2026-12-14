@@ -108,6 +108,8 @@ jobs:
                   if (adv, pkg) in reviewed_inactive:
                       assert not in_prod, f"{pkg} unexpectedly became reachable in production profiles!"
                   elif (adv, pkg) in reviewed_nightly_only:
+                      if ver != "4.1.3":
+                          raise SystemExit(f"Recheck AVX-512 backend selection for {pkg} {ver}")
                       rust_ver = subprocess.check_output(["rustc", "--version"], text=True)
                       assert "nightly" not in rust_ver
                   else:
