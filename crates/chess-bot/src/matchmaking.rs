@@ -136,31 +136,32 @@ pub(crate) fn select_ai_with_favorites(
         AiPlay::Practice { last_confirmed } => last_confirmed.unwrap_or(Rating::INITIAL),
         AiPlay::Ranked { confirmed, .. } => confirmed,
     };
-    let requested_band = match request.choice {
-        AiChoice::Matchmake => Some(if uniform(&mut rng, 100)? < 90 {
-            AiBand::Within100
-        } else {
-            AiBand::Over100Through200
-        }),
-        AiChoice::Challenge(_) => None,
-    };
     let eligible = eligible_bots(request, roster, target)?;
-    let fallback = match request.play {
-        AiPlay::Ranked { .. } => AiSelection::OfferPractice,
-        _ => AiSelection::Unavailable,
-    };
-    let result = if let Some(band) = requested_band {
-        find_in_bands(request, &eligible, band, favorites, &mut rng)?
-    } else if let AiChoice::Challenge(id) = request.choice {
-        eligible
-            .into_iter()
-            .find(|candidate| candidate.id == id)
-            .map(|bot| (bot, AiRoute::Challenge))
-    } else {
-        None
+    let (requested_band, result) = match request.choice {
+        AiChoice::Matchmake => {
+            let band = if uniform(&mut rng, 100)? < 90 {
+                AiBand::Within100
+            } else {
+                AiBand::Over100Through200
+            };
+            (
+                Some(band),
+                find_in_bands(request, &eligible, band, favorites, &mut rng)?,
+            )
+        }
+        AiChoice::Challenge(id) => (
+            None,
+            eligible
+                .into_iter()
+                .find(|candidate| candidate.id == id)
+                .map(|bot| (bot, AiRoute::Challenge)),
+        ),
     };
     let Some((bot, route)) = result else {
-        return Ok(fallback);
+        return Ok(match request.play {
+            AiPlay::Ranked { .. } => AiSelection::OfferPractice,
+            AiPlay::Practice { .. } => AiSelection::Unavailable,
+        });
     };
     let human_color = match request.color {
         ColorChoice::White => Color::White,

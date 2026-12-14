@@ -1,8 +1,8 @@
 use std::collections::BTreeMap;
 
-use chess_core::{Move, RecordHash, Variant};
+use chess_core::{Move, RecordHash};
 
-use super::{MoveClass, PlyReport, Puzzle, PuzzleGoal, PuzzleSource, ReviewJobKey};
+use super::{PlyReport, Puzzle, PuzzleGoal, PuzzleSource, ReviewJobKey};
 
 pub use chess_core::review_data::PUZZLE_POLICY_VERSION;
 
@@ -36,33 +36,25 @@ impl PuzzleCollection {
 pub(super) fn extract(
     key: &ReviewJobKey,
     report: &PlyReport,
-    variant: Variant,
-    root_fen: String,
+    best: &chess_core::review_data::LineEvidence,
+    position: &chess_core::Position,
     context: RecordHash,
     goal: PuzzleGoal,
     solutions: Vec<Move>,
-) -> Option<Puzzle> {
-    if !matches!(
-        report.class(),
-        Some(MoveClass::Mistake | MoveClass::Blunder)
-    ) || solutions.is_empty()
-    {
-        return None;
-    }
-    let best = report.best.as_ref()?.clone();
-    Some(Puzzle {
+) -> Puzzle {
+    Puzzle {
         id: chess_core::review_data::puzzle_identity(goal, context),
         goal,
-        variant,
+        variant: position.variant(),
         mover: report.mover,
         provenance: vec![PuzzleSource {
             job: key.clone(),
             game: key.game_id,
             ply: report.ply,
             played: report.played_move,
-            best,
-            root_fen,
+            best: best.clone(),
+            root_fen: position.to_string(),
             solutions,
         }],
-    })
+    }
 }

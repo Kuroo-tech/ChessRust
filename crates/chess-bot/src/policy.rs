@@ -299,12 +299,12 @@ impl BotPolicy {
             max_nodes: tier.nodes.min(limits.max_nodes),
             max_depth: tier
                 .depth
-                .min(if scramble { 2 } else { limits.max_depth })
-                .min(limits.max_depth),
+                .min(limits.max_depth)
+                .min(if scramble { 2 } else { u8::MAX }),
             multi_pv: tier
                 .multi_pv
                 .min(limits.multi_pv)
-                .min(legal_count.clamp(1, 5) as u8),
+                .min(legal_count.clamp(1, crate::MAX_MULTI_PV as usize) as u8),
             deadline_ms: Some(MonotonicMs(search_deadline)),
             max_memory_bytes: limits.max_memory_bytes.min(BOT_MEMORY_BYTES),
             thread_cap: 1,

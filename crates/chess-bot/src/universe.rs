@@ -27,16 +27,16 @@ pub fn select_roster(
         AiPlay::Ranked { preset, .. } => Some(preset),
         AiPlay::Practice { .. } => time,
     };
-    let eligible: Vec<_> = ROSTER
+    let mut eligible = Vec::with_capacity(ROSTER.len());
+    for profile in ROSTER
         .iter()
         .filter(|profile| profile.supports(request.variant, time))
-        .map(|profile| {
-            (
-                profile,
-                time.and_then(|preset| profile.qualified_anchor(request.variant, preset)),
-            )
-        })
-        .collect();
+    {
+        eligible.push((
+            profile,
+            time.and_then(|preset| profile.qualified_anchor(request.variant, preset)),
+        ));
+    }
     let roster: Vec<_> = eligible
         .iter()
         .map(|(profile, anchor)| AiCandidate {
@@ -102,13 +102,15 @@ impl PendingPractice {
         let profile = BotProfile::by_id(selected.bot).ok_or(PracticeError::Unavailable)?;
         let mut rng = ChaCha8Rng::from_seed(seed);
         let start_seed = rng.next_u64();
-        let mut start_rng = ChaCha8Rng::seed_from_u64(start_seed);
         let position = match request.variant {
             Variant::Standard => StartPosition::Standard,
-            Variant::Chess960 => StartPosition::Chess960(
-                Chess960Start::random(start_seed, || start_rng.next_u32())
-                    .map_err(|_| PracticeError::Unavailable)?,
-            ),
+            Variant::Chess960 => {
+                let mut start_rng = ChaCha8Rng::seed_from_u64(start_seed);
+                StartPosition::Chess960(
+                    Chess960Start::random(start_seed, || start_rng.next_u32())
+                        .map_err(|_| PracticeError::Unavailable)?,
+                )
+            }
         };
         let seed = rng.next_u64() & chess_core::worker::SAFE_INTEGER;
         let ready_at = now

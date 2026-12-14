@@ -72,87 +72,75 @@ struct Charge {
 }
 
 #[derive(Clone, Debug)]
-pub struct Checkpoint {
-    key: ReviewJobKey,
-    total: usize,
-    start_side: Color,
-    reports: Vec<PlyReport>,
-    puzzles: Vec<Puzzle>,
-    interrupted: Charge,
-}
+pub struct Checkpoint(review_data::Checkpoint);
 
 impl Checkpoint {
     pub fn to_portable(&self) -> review_data::Checkpoint {
-        review_data::Checkpoint {
-            key: self.key.clone(),
-            total: self.total,
-            start_side: self.start_side,
-            reports: self.reports.clone(),
-            puzzles: self.puzzles.clone(),
-            interrupted_nodes: self.interrupted.nodes,
-            interrupted_ms: self.interrupted.wall_ms,
-        }
+        self.0.clone()
+    }
+
+    pub fn into_portable(self) -> review_data::Checkpoint {
+        self.0
     }
 
     pub fn from_portable(data: review_data::Checkpoint) -> Result<Self, ReviewError> {
         if data.reports.len() > data.total || data.total > chess_core::MAX_GAME_NODES {
             return Err(ReviewError::CheckpointMismatch);
         }
-        Ok(Self {
-            key: data.key,
-            total: data.total,
-            start_side: data.start_side,
-            reports: data.reports,
-            puzzles: data.puzzles,
-            interrupted: Charge {
-                nodes: data.interrupted_nodes,
-                wall_ms: data.interrupted_ms,
-            },
-        })
+        Ok(Self(data))
     }
 
     pub fn key(&self) -> &ReviewJobKey {
-        &self.key
+        &self.0.key
     }
 
     pub fn reports(&self) -> &[PlyReport] {
-        &self.reports
+        &self.0.reports
     }
 
     pub fn puzzles(&self) -> &[Puzzle] {
-        &self.puzzles
+        &self.0.puzzles
     }
 
     pub fn progress(&self) -> (usize, usize) {
-        (self.reports.len(), self.total)
+        (self.0.reports.len(), self.0.total)
     }
 
     pub fn coverage(&self, side: Color) -> Coverage {
-        let mut loss_sum = 0.0;
-        let mut classified = 0;
-        let mut eligible = 0;
-        for report in self.reports.iter().filter(|report| report.mover == side) {
-            eligible += 1;
-            if let Assessment::Confident { loss, .. } = report.assessment {
-                classified += 1;
-                loss_sum += loss;
-            }
-        }
-        let remaining = self.total - self.reports.len();
-        let next_mover = if self.reports.len().is_multiple_of(2) {
-            self.first_mover()
-        } else {
-            !self.first_mover()
-        };
-        eligible += remaining / 2 + usize::from(side == next_mover && !remaining.is_multiple_of(2));
-        accuracy(loss_sum, classified, eligible)
+        portable_coverage(&self.0, side)
     }
 
-    fn first_mover(&self) -> Color {
-        self.reports
-            .first()
-            .map_or(self.start_side, |report| report.mover)
+    fn interrupted(&self) -> Charge {
+        Charge {
+            nodes: self.0.interrupted_nodes,
+            wall_ms: self.0.interrupted_ms,
+        }
     }
+}
+
+pub fn portable_coverage(data: &review_data::Checkpoint, side: Color) -> Coverage {
+    let mut loss_sum = 0.0;
+    let mut classified = 0;
+    let mut eligible = 0;
+    for report in data.reports.iter().filter(|report| report.mover == side) {
+        eligible += 1;
+        if let Assessment::Confident { loss, .. } = report.assessment {
+            classified += 1;
+            loss_sum += loss;
+        }
+    }
+    let remaining = data.total - data.reports.len();
+    let first_mover = data
+        .reports
+        .first()
+        .map_or(data.start_side, |report| report.mover);
+    let next_mover = if data.reports.len().is_multiple_of(2) {
+        first_mover
+    } else {
+        !first_mover
+    };
+    eligible += remaining / 2 + usize::from(side == next_mover && !remaining.is_multiple_of(2));
+    accuracy(loss_sum, classified, eligible)
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -245,10 +233,10 @@ impl ReviewJob {
         input: impl IntoIterator<Item = (&'a str, Option<NodeId>)>,
         checkpoint: Option<Checkpoint>,
     ) -> Result<Self, ReviewError> {
-        let mut position = record.initial_position().clone();
-        let initial = position.clone();
-        let mut moves = Vec::new();
+        let initial = record.initial_position();
+        let mut position = initial.clone();
         let path = input.into_iter().collect::<Vec<_>>();
+        let mut moves = Vec::with_capacity(path.len());
         let mut replay = SearchHistory::new(&position);
         for &(uci, node) in &path {
             if replay.is_terminal() {
@@ -273,27 +261,26 @@ impl ReviewJob {
             accuracy_version: ACCURACY_VERSION,
         };
         let checkpoint = match checkpoint {
-            Some(saved) if saved.key == key && saved.to_portable().validates(record, &path) => {
-                saved
-            }
+            Some(saved) if saved.0.key == key && saved.0.validates(record, &path) => saved,
             Some(_) => return Err(ReviewError::CheckpointMismatch),
-            None => Checkpoint {
+            None => Checkpoint(review_data::Checkpoint {
                 key,
                 total: moves.len(),
                 start_side: initial.side_to_move(),
                 reports: Vec::new(),
                 puzzles: Vec::new(),
-                interrupted: Charge::default(),
-            },
+                interrupted_nodes: 0,
+                interrupted_ms: 0,
+            }),
         };
         let mut job = Self {
             checkpoint,
             moves,
-            history: SearchHistory::new(&initial),
-            position: initial,
+            history: SearchHistory::new(initial),
+            position: initial.clone(),
             reversible: VecDeque::new(),
         };
-        for index in 0..job.checkpoint.reports.len() {
+        for index in 0..job.checkpoint.0.reports.len() {
             job.advance(job.moves[index].mv)?;
         }
         Ok(job)
@@ -308,7 +295,7 @@ impl ReviewJob {
     }
 
     pub fn step(&mut self, mut sample: impl FnMut() -> SearchSignal) -> Result<Step, ReviewError> {
-        let index = self.checkpoint.reports.len();
+        let index = self.checkpoint.0.reports.len();
         let Some(entry) = self.moves.get(index) else {
             return Ok(Step::Complete);
         };
@@ -317,8 +304,8 @@ impl ReviewJob {
             return Ok(Step::Cancelled);
         }
         let mut budget = PositionBudget::new(
-            self.checkpoint.key.limits,
-            self.checkpoint.interrupted,
+            self.checkpoint.0.key.limits,
+            self.checkpoint.interrupted(),
             initial.now,
             &mut sample,
         );
@@ -326,7 +313,9 @@ impl ReviewJob {
         let puzzle = self.puzzle(&report, candidates, &mut budget);
         budget.poll();
         if budget.cancelled {
-            self.checkpoint.interrupted = budget.charge();
+            let charge = budget.charge();
+            self.checkpoint.0.interrupted_nodes = charge.nodes;
+            self.checkpoint.0.interrupted_ms = charge.wall_ms;
             return Ok(Step::Cancelled);
         }
         let charge = budget.charge();
@@ -339,9 +328,10 @@ impl ReviewJob {
             puzzle
         };
         self.advance(report.played_move)?;
-        self.checkpoint.reports.push(report);
-        self.checkpoint.puzzles.extend(puzzle);
-        self.checkpoint.interrupted = Charge::default();
+        self.checkpoint.0.reports.push(report);
+        self.checkpoint.0.puzzles.extend(puzzle);
+        self.checkpoint.0.interrupted_nodes = 0;
+        self.checkpoint.0.interrupted_ms = 0;
         Ok(Step::Advanced)
     }
 
@@ -358,10 +348,10 @@ impl ReviewJob {
         entry: &PathMove,
         budget: &mut PositionBudget<'_, impl FnMut() -> SearchSignal>,
     ) -> Result<(PlyReport, Vec<(Move, Eval)>), ReviewError> {
-        let depth = comparison_depth(self.checkpoint.key.profile);
+        let depth = comparison_depth(self.checkpoint.0.key.profile);
         let discovery_limit = budget.limits.nodes * 3 / 5;
         let mut report = PlyReport {
-            ply: self.checkpoint.reports.len() + 1,
+            ply: self.checkpoint.0.reports.len() + 1,
             node: entry.node,
             mover: self.position.side_to_move(),
             played_move: entry.mv,
@@ -525,7 +515,7 @@ impl ReviewJob {
             },
             _ => PuzzleGoal::ImproveExpectedScore,
         };
-        let solutions = candidates
+        let solutions: Vec<_> = candidates
             .into_iter()
             .filter_map(|(mv, eval)| {
                 let mate = match goal {
@@ -545,16 +535,19 @@ impl ReviewJob {
                 (best_w - w <= EQUIVALENCE && w <= best_w).then_some(mv)
             })
             .collect();
+        if solutions.is_empty() {
+            return None;
+        }
         let context = review_data::puzzle_context(&self.position, &self.reversible);
-        puzzle::extract(
-            &self.checkpoint.key,
+        Some(puzzle::extract(
+            &self.checkpoint.0.key,
             report,
-            self.position.variant(),
-            self.position.to_string(),
+            best,
+            &self.position,
             context,
             goal,
             solutions,
-        )
+        ))
     }
 }
 

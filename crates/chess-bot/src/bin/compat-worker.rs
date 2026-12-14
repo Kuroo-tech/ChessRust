@@ -56,7 +56,7 @@ fn main() {
                         cancelled: false,
                     })
                     .ok()?;
-                    Some(job.into_checkpoint().to_portable())
+                    Some(job.into_checkpoint().into_portable())
                 })();
                 let frame = browser_job::encode(&browser_job::Reply {
                     sequence,
@@ -84,25 +84,14 @@ fn main() {
         };
         match Message::decode(&text) {
             Ok(Message { identity, body, .. }) => {
+                let now = || (clock.time_origin() + clock.now()) as u64;
+                let progress =
+                    |progress| send(Message::new(identity.clone(), Body::Progress(progress)));
                 let response = match body {
-                    Body::Search(job) => match execute(
-                        &identity,
-                        job,
-                        || (clock.time_origin() + clock.now()) as u64,
-                        |progress| send(Message::new(identity.clone(), Body::Progress(progress))),
-                    ) {
-                        Ok(result) => Body::Result(result),
-                        Err(error) => Body::Error(error),
-                    },
-                    Body::BotTurn(job) => match execute_bot(
-                        &identity,
-                        job,
-                        || (clock.time_origin() + clock.now()) as u64,
-                        |progress| send(Message::new(identity.clone(), Body::Progress(progress))),
-                    ) {
-                        Ok(result) => Body::BotDecision(result),
-                        Err(error) => Body::Error(error),
-                    },
+                    Body::Search(job) => execute(&identity, job, now, progress)
+                        .map_or_else(Body::Error, Body::Result),
+                    Body::BotTurn(job) => execute_bot(&identity, job, now, progress)
+                        .map_or_else(Body::Error, Body::BotDecision),
                     Body::Cancel(_) => Body::Result(cancelled()),
                     _ => Body::Error(chess_core::worker::Fault::Payload.reply()),
                 };
