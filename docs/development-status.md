@@ -1,6 +1,6 @@
 # ChessRust Development Status
 
-Concise status after repository consolidation, branch cleanup, `main`-only workflow setup, codebase/dependency simplification, and full local regression verification on `2026-12-14`.
+**Offline preview · 2026-12-14.** See [current verification and owner testing](#9-current-verification-and-owner-testing). Sections 1–8 retain the earlier consolidation record through `9ae234e`.
 
 ## 1. Repository State Before & After
 
@@ -113,8 +113,70 @@ git apply C:\Projects\chessrust-recovery-2026-12-14\working-tree-unstaged.patch
 C:\Projects\chessrust-venv\Scripts\python.exe -c "import zipfile; zipfile.ZipFile(r'C:\Projects\chessrust-recovery-2026-12-14\untracked-files.zip').extractall('.')"
 ```
 
-## 9. Handoff for Next Phase
+## 9. Current verification and owner testing
 
-The repository is consolidated onto a single `main` branch (`local main == origin/main`), simplified across all six workspace crates, CSS, manifests, and CI workflows, and verified both locally and on GitHub Actions (`MAIN-ONLY CONSOLIDATION COMPLETE — READY FOR ENGINEERING COMPLETION`). The next phase should focus directly on engineering completion on `main`:
+**Source** [4512292](https://github.com/Kuroo-tech/ChessRust/commit/451229227c88652d45f6d96a9d0d780cad6d1a0c74edd1d8719985c28cf63541) was pushed to `origin/main`. Only `main` remains. New commits carry owner-authorized DCO sign-offs. No historical attestations, releases, signing keys or deployments were added.
 
-1. Complete V01–V10 follow-ups, staging calibration/Task 24, Linux/Android runtime qualification, upstream `curve25519-dalek` / dependency remediation, and Task 30 release qualification.
+All five push workflows passed for this source. [CI](https://github.com/Kuroo-tech/ChessRust/actions/runs/49227547212) ran the Linux disk-full test, [Server](https://github.com/Kuroo-tech/ChessRust/actions/runs/49227547208) ran the new rollback regression, and [Native](https://github.com/Kuroo-tech/ChessRust/actions/runs/49227547245), [Web & PWA](https://github.com/Kuroo-tech/ChessRust/actions/runs/49227547300) and [Security](https://github.com/Kuroo-tech/ChessRust/actions/runs/49227547199) passed their respective gates. See [main history](https://github.com/Kuroo-tech/ChessRust/commits/main/) for the subsequent status-only commit.
+
+### Try the preview
+
+Local files are under `target/finish/` on the Windows build machine and are excluded from Git. Open **ChessRust.exe** directly or install **preview-setup.exe** with WebView2 present. Both use a separate preview profile. For Web, run `python -m http.server 4173 --bind 127.0.0.1 --directory target/finish/preview` from the repository, then open [the local preview](http://127.0.0.1:4173/). Set the browser's preferred language to English or Vietnamese and reload.
+
+Play Standard, Chess960 and a bot game. Check the save message and reopen offline. In Library open a finished game, review classifications, analyze a position, branch in Study and try Trainer. Repeat at phone width and with the keyboard. Online play and official Elo are unavailable in this preview.
+
+### Dependency decisions
+
+The four version PRs were closed and their branches removed. Cargo and Actions version limits are zero. GitHub's automated security fixes were already off. Dependabot alerts were disabled at discovery and were enabled. The dependency graph returned 613 SBOM packages. Check alerts on each maintenance pass.
+
+| PR | Kept | Reason across shared Rust targets |
+| --- | --- | --- |
+| #13 | base64 0.22.1 | 0.23.1 changes error data and enables unsafe SIMD by default on supported x64/ARM CPUs. No demonstrated benefit for these payloads or WASM. |
+| #14 | sha2 0.10.9 | 0.11.3 changes digest APIs. Big-endian ARM and RV32 fixes do not target the supported builds. |
+| #15 | ed25519-dalek 2.1.1 | 2.2.0 still uses curve25519-dalek 4.x. It does not resolve the AVX-512 advisory. |
+| #16 | rand_chacha 0.3.1 | 0.9 changes rand_core compatibility. Requalify deterministic bot fixtures before migration. |
+
+Both refreshed Cargo audits exited 1. RustSec database `9af89d8`, 484 production/build packages across Windows, Linux, Android, WASM and server. Graph, source, license metadata, icon and IPC checks passed. No new exceptions.
+
+- [0620](https://rustsec.org/advisories/RUSTSEC-2026-0620.html) affects reachable curve25519-dalek 4.1.3 via Ed25519. Its affected x86-64 AVX-512 backend requires nightly. CI now requires re-review on any affected version change. Recheck when compatible bindings support 5.1+.
+- [0459](https://rustsec.org/advisories/RUSTSEC-2026-0459.html) concerns crafted SQLite/WAL files with bundled libsqlite3-sys 0.30.1. [0071](https://rustsec.org/advisories/RUSTSEC-2023-0071.html) concerns RSA private-key timing in rsa 0.9.10, also GitHub alert #1. SQLx SQLite and MySQL paths are absent from production. Recheck on driver changes or compatible upgrades to 0.39+ and 0.10+ respectively. Unmaintained paste 1.0.15 and chrono 0.4.46 remain under upstream review.
+
+### Focused regression results
+
+Windows x64, Rust 1.100.1, PostgreSQL 16.16, Chromium 160. Local command logs under `target/finish/` include `done`, `stage`, `fresh`, `native`, `restore`, `load` and `evidence.log`. Host fmt, check, Clippy, 91 workspace tests, 12 native store tests, WASM checks including web features, wire suites, production Trunk, purity, spec and UX budgets passed. Ubuntu CI ran the ignored tmpfs ENOSPC test. No historical task was promoted.
+
+| Scope | Verified | Still open |
+| --- | --- | --- |
+| V01, V04 | Both variants at 7/8/16 plies, intended claim and flag boundary, 50/75 rules, mate precedence, all Chess960 starts, perft, FEN/PGN and impossible claim isolation with original backup | Rare terminal UI states and exhaustive linked legacy records |
+| V02, V03, V10 | Held ACK with queued writes, late ACK after competing resume without Web Locks, stale finalization, conflict export/import, abort, quota, permission, newer schema, temporary AI/hotseat. Concurrent redb open refused before and after commit, process killed and correct revision reopened | Arbitrary duplicate callbacks within a replaced UI session, physical power loss, native permission matrix and oversize export |
+| V05, V08, V09 | EN/VI standalone offline restart, cache digest failure and rollback, empty Trainer to Library, repeated grades and corrections, 20 Review interruptions, keyboard focus, touch, motion, contrast, 320–1440 px and 200% zoom | Physical screen reader, all localized bound/mate combinations and device ergonomics |
+| V06 | Production graphs, branding and icon checks with isolated Pillow and resvg_py, package hashes and local IPC rejection | Final signed distribution and complete rights qualification |
+| V07 | Real rollback and lock contention, pool saturation and recovery, server restart, WSS idempotency, signed two-account Elo and pg_dump/restore | External networks and production latency |
+
+**V07 reproduction.** The old watcher failed to reach game 33 within 10 seconds behind 32 persistent receipt rollbacks. A fixed cutoff and ordered deadline/ID cursor now advance past failed pages and skip locked match rows. The actor still validates time and commits before broadcast. The regression also holds a row lock, checks no leaked rating events and observes all 34 completions after recovery. A separate run exhausted the pool for 350 ms. No schema migration is needed. Reverting the watcher restores the starvation risk.
+
+Seed 23, two Tokio workers, optimized chess-core in test profile, 30 bursts per row. All 5,820 receipts matched the terminal projections, including unresolved outcomes. Values are cumulative milliseconds from due, p50/p95/p99. Publication and commit percentiles coincided at millisecond resolution. The 10-second observation window is a test bound.
+
+| Plies / queue | Admission | Adjudication | Commit / publish |
+| --- | --- | --- | --- |
+| 8 / 1 | 80/92/103 | 115/127/130 | 134/147/150 |
+| 8 / 32 | 825/1634/2072 | 851/1665/2115 | 871/1686/2150 |
+| 8 / 64 | 1374/2555/2957 | 1399/2579/2984 | 1413/2596/3002 |
+| 132 / 1 | 93/103/104 | 106/125/131 | 127/151/152 |
+| 132 / 32 | 584/1032/1118 | 598/1046/1142 | 618/1065/1166 |
+| 132 / 64 | 1052/1927/2025 | 1064/1938/2037 | 1082/1956/2056 |
+
+Separately, a disconnected bullet result was visible via loopback snapshot 94–109 ms after deadline including polling uncertainty. WSS command-to-ACK over 132 moves measured 4.82/6.52/7.06 ms.
+
+**Web.** The experimental s build failed the 870,400-byte UI cap at 874,925 Brotli bytes. Retained z at 797,284, worker 268,551 and full PWA 1,107,422. Four ABBA runs, 120 moves per profile, measured change-to-Saved median/p95 of 6.55/10 ms for s and 7.05/13.8 ms for z. PWA p95 cached offline startup 180.2 ms, input to paint 34.2 ms, cancel ACK 133.2 ms and worker recreation 160.9 ms. One search took 9 ms for 4,000 nodes, insufficient for a throughput trend. CDP sampled 3,610,016 JS heap bytes. The corrected PWA run used matching Trunk inputs and a separate transition fixture.
+
+**Windows.** Unsigned NSIS release install, WebView2 158, offline bot and Chess960, board/premove, termination and restart, native ↔ browser backup, Review, Study, grading and uninstall passed. Uninstall preserved the synthetic database hash. The English harness now pins its locale. SHA-256 for the executable is `5acca57f001022f38a113b14380333ecb75897b83f932db3bfd8477971b2e2b0`, installer `7357edc51574e39744259a9f409b91d0b6511717d00ebb8b73cec4f801951fc0`.
+
+The standalone executable reached the board in 1,156 ms including the test harness. One working-set sample was 47,992 KiB for the host process alone, excluding WebView2 children.
+
+**Linux and Android.** The first packaging run failed because the CLI looked for `dist` while Trunk wrote elsewhere. The [corrected run](https://github.com/Kuroo-tech/ChessRust/actions/runs/49227546132) built both packages and retained them for seven days. Local copies in `target/finish/` match CI SHA-256.
+
+- `ChessRust-x86_64.AppImage` · `70d81ff47ed2ebee3556772b47789100b59d20e356955a8fedf3d88c645a7515`. On x86-64 Linux allow execution, then open it. Ubuntu Xvfb cold launch and reopen found the WebKitGTK window and redb file in a mode-0700 directory. Interactive Wayland/X11 play and restart with saved moves remain untested.
+- `ChessRust-arm64-unsigned.apk` · `724cb42961e5c69bbc33b127f611063e291c76056c866616f4268817fad314e6`. ZIP integrity and arm64-v8a library checked, min SDK 24, target 37. Requires authorized signing before installation. On a device, verify touch, background/foreground, rotation, offline restart and saved moves. No device run or signing was performed.
+
+**Release remains blocked.** 25 retained results validated against schema, 100 IDs and prerequisite hashes. All historical scope fingerprints differ. Results 24–26, 28 and 30 are absent on main. Task 24 queue, rooms and saturated bot work remain in the blocked archive. No qualified human anchor pilot exists. No staging service, consented sample, cross-network qualification or release approval was available. Task 30 A–D remain incomplete.
