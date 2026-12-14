@@ -5,7 +5,7 @@ use chess_core::{AccountId, AccountRating, AccountRatingDto, RatedScore, Rating,
 use chess_store::receipt::{Event, Receipt, ReceiptTrust};
 use ed25519_dalek::{Signer, SigningKey};
 use serde::Deserialize;
-use sqlx::{PgConnection, Row};
+use sqlx::PgConnection;
 use time::{OffsetDateTime, format_description::well_known::Rfc3339};
 use uuid::Uuid;
 
@@ -52,7 +52,7 @@ pub async fn lock_accounts(
     tx: &mut PgConnection,
     ids: &[Uuid],
 ) -> Api<BTreeMap<Uuid, (String, AccountRating)>> {
-    let rows = sqlx::query(
+    let rows: Vec<(Uuid, String, i32, i64, i64)> = sqlx::query_as(
         "SELECT id, handle, rating, rated_games, rating_revision FROM chess.accounts
          WHERE id=ANY($1) AND deleted_at IS NULL ORDER BY id FOR UPDATE",
     )
@@ -63,20 +63,16 @@ pub async fn lock_accounts(
         return Err(Error::Denied);
     }
     rows.into_iter()
-        .map(|row| {
-            let id: Uuid = row.try_get("id")?;
-            let rating =
-                u16::try_from(row.try_get::<i32, _>("rating")?).map_err(|_| Error::Unavailable)?;
+        .map(|(id, handle, rating, rated_games, rating_revision)| {
+            let rating = u16::try_from(rating).map_err(|_| Error::Unavailable)?;
             let account = AccountRating::try_from(AccountRatingDto {
                 id: AccountId(*id.as_bytes()),
                 rating: Rating::new(rating).map_err(|_| Error::Unavailable)?,
-                rated_games: u32::try_from(row.try_get::<i64, _>("rated_games")?)
-                    .map_err(|_| Error::Unavailable)?,
-                revision: u64::try_from(row.try_get::<i64, _>("rating_revision")?)
-                    .map_err(|_| Error::Unavailable)?,
+                rated_games: u32::try_from(rated_games).map_err(|_| Error::Unavailable)?,
+                revision: u64::try_from(rating_revision).map_err(|_| Error::Unavailable)?,
             })
             .map_err(|_| Error::Unavailable)?;
-            Ok((id, (row.try_get("handle")?, account)))
+            Ok((id, (handle, account)))
         })
         .collect()
 }

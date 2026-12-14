@@ -17,7 +17,9 @@ use crate::{
     game_wire::{Ack, Disposition, Event, Fault, Payload},
     match_game::{self, Active, Applied, Input, Projection, RandomStart, Reservation},
     match_rating::{self, ReceiptSigner},
+    new_id,
     protocol::{Action, GameCommand},
+    random,
 };
 
 const MAX_ACTORS: usize = 256;
@@ -99,16 +101,6 @@ fn decode<T: DeserializeOwned>(value: &str) -> Api<T> {
     serde_json::from_str(value).map_err(|_| Error::Unavailable)
 }
 
-fn random<const N: usize>() -> Api<[u8; N]> {
-    let mut bytes = [0; N];
-    getrandom::fill(&mut bytes).map_err(|_| Error::Unavailable)?;
-    Ok(bytes)
-}
-
-fn new_id() -> Api<Uuid> {
-    Ok(uuid::Builder::from_random_bytes(random()?).into_uuid())
-}
-
 fn control_id(value: RealtimePreset) -> &'static str {
     match value {
         RealtimePreset::Bullet1_0 => "bullet_1_0",
@@ -124,7 +116,12 @@ fn control_id(value: RealtimePreset) -> &'static str {
 }
 
 pub async fn reserve(pool: &PgPool, pair: Pair) -> Api<Uuid> {
-    if pair.white == pair.black || !matches!(pair.mode, Mode::PublicRanked | Mode::FriendRanked) {
+    let mode = match pair.mode {
+        Mode::PublicRanked => "public_ranked",
+        Mode::FriendRanked => "friend_ranked",
+        _ => return Err(Error::Invalid),
+    };
+    if pair.white == pair.black {
         return Err(Error::Invalid);
     }
     let game = new_id()?;
@@ -180,11 +177,6 @@ pub async fn reserve(pool: &PgPool, pair: Pair) -> Api<Uuid> {
     let initial = locks
         .start_game(terms.game_id(), chess_core::MonotonicMs(0))
         .map_err(|_| Error::Unavailable)?;
-    let mode = match pair.mode {
-        Mode::PublicRanked => "public_ranked",
-        Mode::FriendRanked => "friend_ranked",
-        _ => return Err(Error::Invalid),
-    };
     let reservation = Reservation {
         settings: Match {
             variant: pair.variant,
@@ -277,7 +269,7 @@ impl Service {
         self.fenced(&mut transaction).await
     }
 
-    pub fn now(&self) -> u64 {
+    fn now(&self) -> u64 {
         u64::try_from(self.origin.elapsed().as_millis()).unwrap_or(u64::MAX)
     }
 
@@ -328,26 +320,35 @@ impl Service {
         Ok(actor)
     }
 
-    fn admit(&self, actor: &Actor, message: impl FnOnce(u64) -> Work) -> Api<()> {
+    async fn call<R>(
+        self: &Arc<Self>,
+        game: Uuid,
+        build: impl FnOnce(u64, oneshot::Sender<Api<R>>) -> Work,
+    ) -> Api<(Arc<Actor>, R)> {
+        let actor = self.actor(game)?;
+        let (reply, receive) = oneshot::channel();
         // Timestamp at authenticated admission, under the same short lock
         // that inserts the command or timer into the bounded FIFO mailbox.
-        let ingress = actor.ingress.lock().map_err(|_| Error::Unavailable)?;
-        ingress
-            .try_send(message(self.now()))
-            .map_err(|_| Error::Limited)
+        {
+            let ingress = actor.ingress.lock().map_err(|_| Error::Unavailable)?;
+            ingress
+                .try_send(build(self.now(), reply))
+                .map_err(|_| Error::Limited)?;
+        }
+        let result = receive.await.map_err(|_| Error::Unavailable)??;
+        Ok((actor, result))
     }
 
     pub async fn dispatch(self: &Arc<Self>, account: Uuid, command: GameCommand) -> Api<Outgoing> {
         let game = command.game;
-        let actor = self.actor(game)?;
-        let (reply, receive) = oneshot::channel();
-        self.admit(&actor, |at| Work::Command {
-            account,
-            command,
-            at,
-            reply,
-        })?;
-        let output = receive.await.map_err(|_| Error::Unavailable)??;
+        let (actor, output) = self
+            .call(game, |at, reply| Work::Command {
+                account,
+                command,
+                at,
+                reply,
+            })
+            .await?;
         let binding = output.binding.map(|receiver| Subscription {
             _actor: actor,
             receiver,
@@ -360,21 +361,20 @@ impl Service {
     }
 
     pub async fn snapshot(self: &Arc<Self>, account: Uuid, game: Uuid, from: u32) -> Api<String> {
-        let actor = self.actor(game)?;
-        let (reply, receive) = oneshot::channel();
-        self.admit(&actor, |_| Work::Snapshot {
-            account,
-            from,
-            reply,
-        })?;
-        receive.await.map_err(|_| Error::Unavailable)?
+        Ok(self
+            .call(game, |_, reply| Work::Snapshot {
+                account,
+                from,
+                reply,
+            })
+            .await?
+            .1)
     }
 
     async fn expire(self: &Arc<Self>, game: Uuid, recover: bool) -> Api<()> {
-        let actor = self.actor(game)?;
-        let (reply, receive) = oneshot::channel();
-        self.admit(&actor, |at| Work::Expire { recover, at, reply })?;
-        receive.await.map_err(|_| Error::Unavailable)?
+        self.call(game, |at, reply| Work::Expire { recover, at, reply })
+            .await?;
+        Ok(())
     }
 
     async fn fenced(&self, tx: &mut PgConnection) -> Api<()> {
@@ -516,7 +516,7 @@ impl Service {
                     Action::Ready => (None, state.active.ready(side, received)?),
                     Action::Abort => (None, state.active.abort_waiting()?),
                     other => {
-                        let input = state.active.input(side, received, &other)?;
+                        let input = state.active.input(side, received, other)?;
                         let events = state.active.apply(&input, state.revision + 1)?;
                         (Some(input), events)
                     }
@@ -710,9 +710,9 @@ pub fn fault(game: Uuid, id: String, error: Error) -> Api<String> {
         0,
         Payload::Error(Fault {
             command_id: Some(id),
-            code: code.into(),
+            code,
             retryable,
-            message: message.into(),
+            message,
         }),
     ))
 }

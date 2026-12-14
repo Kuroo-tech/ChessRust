@@ -479,17 +479,17 @@ impl Active {
         Ok(vec![Payload::Finished(finished)])
     }
 
-    pub fn input(&self, side: Color, now: u64, command: &Command) -> Api<Input> {
+    pub fn input(&self, side: Color, now: u64, command: Command) -> Api<Input> {
         if self.projection.started_ms.is_none() || self.projection.terminal.is_some() {
             return Err(Error::Conflict);
         }
         let turn = self.game.position().side_to_move() == side;
         let action = match command {
-            Command::Move(uci) if turn => Applied::Move { uci: uci.clone() },
+            Command::Move(uci) if turn => Applied::Move { uci },
             Command::ClaimDraw(proposed) if turn => {
                 let position = self.game.position();
                 let candidate = proposed
-                    .as_ref()
+                    .as_deref()
                     .map(|uci| {
                         let mv = position.parse_uci(uci).map_err(|_| Error::Invalid)?;
                         position.after(mv).map_err(|_| Error::Invalid)
@@ -500,13 +500,10 @@ impl Active {
                 } else {
                     DrawClaim::ThreefoldRepetition
                 };
-                Applied::Claim {
-                    proposed: proposed.clone(),
-                    claim,
-                }
+                Applied::Claim { proposed, claim }
             }
             Command::OfferDraw if turn => Applied::Offer,
-            Command::AcceptDraw(offer) if self.projection.offer_id.as_ref() == Some(offer) => {
+            Command::AcceptDraw(offer) if self.projection.offer_id.as_ref() == Some(&offer) => {
                 Applied::Accept
             }
             Command::Resign => Applied::Resign,
@@ -768,7 +765,7 @@ mod tests {
         game.ready(Color::Black, 100).unwrap();
         assert_eq!(game.due(), Some(180_100));
         let input = game
-            .input(Color::White, 180_100, &Command::Move("e2e4".into()))
+            .input(Color::White, 180_100, Command::Move("e2e4".into()))
             .unwrap();
         let events = game.apply(&input, 3).unwrap();
         let [Payload::Finished(finished)] = events.as_slice() else {

@@ -19,50 +19,69 @@ use sqlx::{PgConnection, PgPool};
 use subtle::ConstantTimeEq;
 use uuid::Uuid;
 
-use crate::{Api, App, Error, ip, single_header};
+use crate::{Api, App, Error, ip, new_id, random, single_header};
 
 const COOKIE: &str = "__Host-chessrust";
 const SESSION_SECONDS: i64 = 3600;
 const GUEST_SECONDS: i64 = 900;
 const RATE_WINDOW: Duration = Duration::from_secs(60);
 
+pub struct Window {
+    started: Instant,
+    count: u16,
+}
+
+impl Default for Window {
+    fn default() -> Self {
+        Self {
+            started: Instant::now(),
+            count: 0,
+        }
+    }
+}
+
+impl Window {
+    pub fn take(&mut self, limit: u16) -> bool {
+        let now = Instant::now();
+        if now.duration_since(self.started) >= RATE_WINDOW {
+            self.started = now;
+            self.count = 0;
+        }
+        if self.count >= limit {
+            return false;
+        }
+        self.count += 1;
+        true
+    }
+}
+
 #[derive(Default)]
-pub struct Limiter(Mutex<HashMap<String, (Instant, u16)>>);
+pub struct Limiter(Mutex<HashMap<String, Window>>);
 
 impl Limiter {
     pub fn take(&self, key: String, limit: u16) -> Api<()> {
         let mut entries = self.0.lock().map_err(|_| Error::Unavailable)?;
         let now = Instant::now();
         if entries.len() >= 4096 {
-            entries.retain(|_, (started, _)| now.duration_since(*started) < RATE_WINDOW);
+            entries.retain(|_, window| now.duration_since(window.started) < RATE_WINDOW);
             if entries.len() >= 4096 && !entries.contains_key(&key) {
                 return Err(Error::Limited);
             }
         }
-        let entry = entries.entry(key).or_insert((now, 0));
-        if now.duration_since(entry.0) >= RATE_WINDOW {
-            *entry = (now, 0);
-        }
-        if entry.1 >= limit {
-            return Err(Error::Limited);
-        }
-        entry.1 += 1;
-        Ok(())
+        entries
+            .entry(key)
+            .or_default()
+            .take(limit)
+            .then_some(())
+            .ok_or(Error::Limited)
     }
 }
 
-fn random<const N: usize>() -> Api<[u8; N]> {
-    let mut bytes = [0; N];
-    getrandom::fill(&mut bytes).map_err(|_| Error::Unavailable)?;
-    Ok(bytes)
-}
-
-fn new_id() -> Api<Uuid> {
-    Ok(uuid::Builder::from_random_bytes(random()?).into_uuid())
-}
-
-fn new_secret() -> Api<String> {
-    Ok(URL_SAFE_NO_PAD.encode(random::<32>()?))
+fn new_secret_with_hash() -> Api<(String, [u8; 32])> {
+    let raw = random::<32>()?;
+    let secret = URL_SAFE_NO_PAD.encode(raw);
+    let digest = Sha256::digest(raw).into();
+    Ok((secret, digest))
 }
 
 fn hash(secret: &str) -> Option<[u8; 32]> {
@@ -177,9 +196,15 @@ fn credential(headers: &HeaderMap) -> Option<(Transport, [u8; 32])> {
 pub struct Session {
     transport: Transport,
     pub token_hash: [u8; 32],
-    pub account: Option<Uuid>,
+    account: Option<Uuid>,
     pub principal: Uuid,
     csrf: Option<Vec<u8>>,
+}
+
+impl Session {
+    pub fn account_id(&self) -> Api<Uuid> {
+        self.account.ok_or(Error::Denied)
+    }
 }
 
 pub async fn authenticate(app: &App, headers: &HeaderMap) -> Api<Session> {
@@ -292,12 +317,13 @@ async fn issue(
     account: Option<Uuid>,
     guest: Option<Uuid>,
 ) -> Api<Issued> {
-    let token = new_secret()?;
-    let token_hash = hash(&token).ok_or(Error::Unavailable)?;
-    let csrf_token = (transport == Transport::Cookie)
-        .then(new_secret)
-        .transpose()?;
-    let csrf_hash = csrf_token.as_deref().and_then(hash);
+    let (token, token_hash) = new_secret_with_hash()?;
+    let (csrf_token, csrf_hash) = if transport == Transport::Cookie {
+        let (csrf, digest) = new_secret_with_hash()?;
+        (Some(csrf), Some(digest))
+    } else {
+        (None, None)
+    };
     let expires_in = if account.is_some() {
         SESSION_SECONDS
     } else {
@@ -348,8 +374,7 @@ pub async fn signup(
     password_valid(&input.password)?;
     let encoded = password_job(&app, move || password_hash(input.password.as_bytes())).await?;
     let id = new_id()?;
-    let code = new_secret()?;
-    let digest = hash(&code).ok_or(Error::Unavailable)?;
+    let (code, digest) = new_secret_with_hash()?;
     let mut tx = app.db.begin().await?;
     let initial: i32 = sqlx::query_scalar("INSERT INTO chess.accounts (id,handle,password_hash,recovery_hash) VALUES ($1,$2,$3,$4) RETURNING rating")
         .bind(id).bind(handle).bind(encoded).bind(digest.as_slice())
@@ -416,8 +441,7 @@ pub async fn recover(
     app.limiter.take(format!("recovery:{handle}"), 8)?;
     password_valid(&input.new_password)?;
     let old = hash(&input.recovery_code).ok_or(Error::Unauthorized)?;
-    let code = new_secret()?;
-    let next = hash(&code).ok_or(Error::Unavailable)?;
+    let (code, next) = new_secret_with_hash()?;
     let encoded = password_job(&app, move || password_hash(input.new_password.as_bytes())).await?;
     let mut tx = app.db.begin().await?;
     let id: Uuid = sqlx::query_scalar(
@@ -463,10 +487,7 @@ pub struct Profile {
 }
 
 pub async fn account(State(app): State<App>, headers: HeaderMap) -> Api<Json<Profile>> {
-    let id = authenticate(&app, &headers)
-        .await?
-        .account
-        .ok_or(Error::Denied)?;
+    let id = authenticate(&app, &headers).await?.account_id()?;
     let (handle, rating, rated_games, rating_revision) = sqlx::query_as(
         "SELECT handle,rating,rated_games,rating_revision
         FROM chess.accounts WHERE id=$1 AND deleted_at IS NULL",
@@ -525,7 +546,7 @@ async fn consume_current(connection: &mut PgConnection, session: &Session) -> Ap
 
 pub async fn revoke(State(app): State<App>, headers: HeaderMap) -> Api<impl IntoResponse> {
     let session = mutate(&app, &headers).await?;
-    let id = session.account.ok_or(Error::Denied)?;
+    let id = session.account_id()?;
     let mut tx = app.db.begin().await?;
     sqlx::query("SELECT id FROM chess.accounts WHERE id=$1 FOR UPDATE")
         .bind(id)
@@ -543,7 +564,7 @@ pub async fn delete_account(
     input: Result<Json<DeleteAccount>, JsonRejection>,
 ) -> Api<impl IntoResponse> {
     let session = mutate(&app, &headers).await?;
-    let id = session.account.ok_or(Error::Denied)?;
+    let id = session.account_id()?;
     app.limiter.take(format!("delete:{id}"), 5)?;
     let input = json(input)?;
     password_valid(&input.password)?;

@@ -107,7 +107,8 @@ fn bounded_id(value: &str) -> bool {
 
 fn game_id(value: &str) -> Option<Uuid> {
     let id = Uuid::parse_str(value).ok()?;
-    (value == id.hyphenated().to_string()).then_some(id)
+    let mut buffer = Uuid::encode_buffer();
+    (value == id.hyphenated().encode_lower(&mut buffer)).then_some(id)
 }
 
 enum WireError {
@@ -115,13 +116,8 @@ enum WireError {
     Version,
 }
 
-#[derive(Clone, Debug, Deserialize, Serialize)]
-#[serde(
-    tag = "kind",
-    content = "payload",
-    rename_all = "snake_case",
-    deny_unknown_fields
-)]
+#[derive(Serialize)]
+#[serde(tag = "kind", content = "payload", rename_all = "snake_case")]
 pub enum Action {
     Ready,
     Move(String),
@@ -232,10 +228,7 @@ pub async fn receipt(
 }
 
 async fn resource(app: App, game: &str, headers: &HeaderMap, page: Option<i64>) -> Api<Response> {
-    let id = auth::authenticate(&app, headers)
-        .await?
-        .account
-        .ok_or(Error::Denied)?;
+    let id = auth::authenticate(&app, headers).await?.account_id()?;
     app.limiter.take(format!("read:{id}"), 180)?;
     let game = game_id(game).ok_or(Error::Missing)?;
     let data = match (page, &app.games) {
@@ -250,10 +243,7 @@ async fn resource(app: App, game: &str, headers: &HeaderMap, page: Option<i64>) 
 }
 
 pub async fn receipt_key(State(app): State<App>, headers: HeaderMap) -> Api<Response> {
-    auth::authenticate(&app, &headers)
-        .await?
-        .account
-        .ok_or(Error::Denied)?;
+    auth::authenticate(&app, &headers).await?.account_id()?;
     let service = app.games.ok_or(Error::Missing)?;
     Ok(axum::Json(serde_json::json!({
         "key_id": service.key_id(),
@@ -324,7 +314,7 @@ async fn connection(mut socket: WebSocket, app: App, session: auth::Session) {
         tokio::time::interval_at(tokio::time::Instant::now() + HEARTBEAT, HEARTBEAT);
     let mut pending = None;
     let mut sequence = 0u64;
-    let frame_budget = auth::Limiter::default();
+    let mut frame_budget = auth::Window::default();
     let mut subscribed: Option<(Uuid, match_service::Subscription)> = None;
     loop {
         tokio::select! {
@@ -359,7 +349,7 @@ async fn connection(mut socket: WebSocket, app: App, session: auth::Session) {
             }
             frame = socket.recv() => {
                 let Some(Ok(frame)) = frame else { break };
-                if frame_budget.take("frames".into(), 120).is_err()
+                if !frame_budget.take(120)
                     || app.limiter.take(format!("frames:{}", session.principal), 240).is_err() {
                     close(&mut socket, close_code::POLICY, "frame limit").await;
                     break;
@@ -390,7 +380,9 @@ async fn connection(mut socket: WebSocket, app: App, session: auth::Session) {
                                 break;
                             }
                         };
-                        let (Some(service), Some(account)) = (&app.games, session.account) else {
+                        let (Some(service), Some(account)) =
+                            (&app.games, session.account_id().ok())
+                        else {
                             close(&mut socket, close_code::POLICY, "game commands unavailable").await;
                             break;
                         };

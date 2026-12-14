@@ -22,8 +22,10 @@ use axum::{
     response::{IntoResponse, Response},
     routing::{delete, get, post},
 };
+use serde::Serialize;
 use sqlx::PgPool;
 use tokio::sync::Semaphore;
+use uuid::Uuid;
 
 #[derive(Clone)]
 struct App {
@@ -48,6 +50,11 @@ enum Error {
 }
 type Api<T> = Result<T, Error>;
 
+#[derive(Serialize)]
+struct ErrorBody {
+    error: &'static str,
+}
+
 impl IntoResponse for Error {
     fn into_response(self) -> Response {
         let (status, code) = match self {
@@ -59,8 +66,18 @@ impl IntoResponse for Error {
             Self::Limited => (StatusCode::TOO_MANY_REQUESTS, "rate_limited"),
             Self::Unavailable => (StatusCode::SERVICE_UNAVAILABLE, "unavailable"),
         };
-        (status, axum::Json(serde_json::json!({"error": code}))).into_response()
+        (status, axum::Json(ErrorBody { error: code })).into_response()
     }
+}
+
+pub(crate) fn random<const N: usize>() -> Api<[u8; N]> {
+    let mut bytes = [0; N];
+    getrandom::fill(&mut bytes).map_err(|_| Error::Unavailable)?;
+    Ok(bytes)
+}
+
+pub(crate) fn new_id() -> Api<Uuid> {
+    Ok(uuid::Builder::from_random_bytes(random()?).into_uuid())
 }
 
 impl From<sqlx::Error> for Error {
@@ -123,7 +140,7 @@ fn router(app: App) -> Router {
                 let headers = response.headers_mut();
                 headers.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
                 headers.insert(
-                    "x-content-type-options",
+                    header::X_CONTENT_TYPE_OPTIONS,
                     HeaderValue::from_static("nosniff"),
                 );
                 headers.insert(
@@ -165,11 +182,13 @@ async fn main() -> std::process::ExitCode {
     }
 }
 
+const USAGE: &str = "expected serve, migrate, revert, reserve or correct";
+
 async fn run() -> Result<(), &'static str> {
     let mut args = env::args().skip(1);
     let mode = args.next();
     if args.next().is_some() {
-        return Err("expected serve, migrate or revert");
+        return Err(USAGE);
     }
     let mode = mode.as_deref().unwrap_or("serve");
     if matches!(mode, "reserve" | "correct") {
@@ -203,7 +222,7 @@ async fn run() -> Result<(), &'static str> {
         return Ok(());
     }
     if !matches!(mode, "serve" | "migrate" | "revert") {
-        return Err("expected serve, migrate, revert, reserve or correct");
+        return Err(USAGE);
     }
     let database_url = env::var("DATABASE_URL").map_err(|_| "DATABASE_URL is required")?;
     let pool = db::connect(&database_url).await?;

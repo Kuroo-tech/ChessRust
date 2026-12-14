@@ -1,50 +1,42 @@
 use chess_store::receipt::{Clock, CommittedMove, Finished, Match, Side, Started};
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
 use uuid::Uuid;
 
-#[derive(Debug, Deserialize, Serialize)]
-#[serde(deny_unknown_fields)]
+#[derive(Debug, Serialize)]
 pub struct Ready {
     pub side: Side,
     pub ready: bool,
 }
 
-#[derive(Debug, Deserialize, Serialize)]
-#[serde(deny_unknown_fields)]
+#[derive(Debug, Serialize)]
 pub struct DrawOffer {
     pub offer_id: String,
     pub side: Side,
 }
 
-#[derive(Debug, Deserialize, Serialize)]
+#[derive(Debug, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum DeclineReason {
-    Declined,
-    Expired,
     MovePlayed,
     GameFinished,
 }
 
-#[derive(Debug, Deserialize, Serialize)]
-#[serde(deny_unknown_fields)]
+#[derive(Debug, Serialize)]
 pub struct DrawDeclined {
     pub offer_id: String,
     pub reason: DeclineReason,
 }
 
-#[derive(Clone, Copy, Debug, Deserialize, Serialize)]
+#[derive(Clone, Copy, Debug, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum State {
     Waiting,
     Ready,
     Playing,
-    Reconnecting,
-    Suspended,
     Finished,
 }
 
-#[derive(Debug, Deserialize, Serialize)]
-#[serde(deny_unknown_fields)]
+#[derive(Debug, Serialize)]
 pub struct Snapshot {
     #[serde(rename = "match")]
     pub settings: Match,
@@ -61,14 +53,7 @@ pub struct Snapshot {
     pub terminal: Option<Finished>,
 }
 
-#[derive(Debug, Deserialize, Serialize)]
-#[serde(deny_unknown_fields)]
-pub struct Suspended {
-    pub reason: String,
-    pub clock: Clock,
-}
-
-#[derive(Clone, Copy, Debug, Deserialize, Serialize)]
+#[derive(Clone, Copy, Debug, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Disposition {
     Applied,
@@ -76,24 +61,22 @@ pub enum Disposition {
     ResyncRequired,
 }
 
-#[derive(Debug, Deserialize, Serialize)]
-#[serde(deny_unknown_fields)]
+#[derive(Debug, Serialize)]
 pub struct Ack {
     pub command_id: String,
     pub disposition: Disposition,
     pub committed_seq: i64,
 }
 
-#[derive(Debug, Deserialize, Serialize)]
-#[serde(deny_unknown_fields)]
+#[derive(Debug, Serialize)]
 pub struct Fault {
     pub command_id: Option<String>,
-    pub code: String,
+    pub code: &'static str,
     pub retryable: bool,
-    pub message: String,
+    pub message: &'static str,
 }
 
-#[derive(Debug, Deserialize, Serialize)]
+#[derive(Debug, Serialize)]
 #[serde(tag = "kind", content = "payload", rename_all = "snake_case")]
 pub enum Payload {
     Ready(Ready),
@@ -103,7 +86,6 @@ pub enum Payload {
     DrawDeclined(DrawDeclined),
     Finished(Finished),
     Snapshot(Box<Snapshot>),
-    Suspended(Suspended),
     Ack(Ack),
     Error(Fault),
 }
