@@ -1,8 +1,8 @@
 # Offline Web preview
 
-Run `trunk build --release --locked --dist target/task27-dist`, then run
-`C:\Projects\chessrust-venv\Scripts\python.exe scripts/package-pwa.py target/task27-dist target/task27/site`
-from the repository root. Use a fresh output directory for each changed
+Run `trunk build --release --locked --dist target/offline-dist`, then run
+`C:\Projects\chessrust-venv\Scripts\python.exe scripts/package-pwa.py target/offline-dist target/offline/site`
+from the repository root (with Trunk 0.22.2 per `rust-toolchain.toml` and `.github/workflows/web.yml`). Use a fresh output directory for each changed
 release. Only the packaged directory belongs on a dedicated static HTTPS
 origin. No deployment is performed. Keep deployment, test and native
 origins separate. Never serve uploads or arbitrary scripts there.

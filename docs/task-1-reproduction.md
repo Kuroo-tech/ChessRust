@@ -1,6 +1,6 @@
 # Reproduce Task 1 from the repository root
 
-Rust toolchain and targets come from `rust-toolchain.toml`. Use Trunk 0.21.14 with its released checksum and wasm-bindgen 0.2.130. In the Codex Cloud instance, set up its writable tool cache before running the commands.
+Rust toolchain and targets come from `rust-toolchain.toml`. Historical Task 1 used Trunk 0.21.14 and wasm-bindgen 0.2.130 (current `.github/workflows/web.yml` uses Trunk 0.22.2). In the Codex Cloud instance, set up its writable tool cache before running the commands.
 
 ```bash
 export CARGO_HOME=/workspace/.chessrust-tools/cargo

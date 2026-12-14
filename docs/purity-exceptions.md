@@ -105,6 +105,13 @@ SQL injects a rollback fault and an isolated anchor fixture. OpenSSL verifies
 the receipt signatures in the test harness. These tools and the private receipt
 seed are outside the client artifacts.
 
+### Main consolidation & cleanup updates
+
+- Removed dead Task 1 `chess_store::web::probe()` while retaining `rexie` (`0.6.2`) for `legacy_practice` IndexedDB migration; `chess_store::native::write_probe`/`read_probe` remain test/example-scoped (`native`).
+- Removed unused `sha2` from `chess-bot` and made `chess-bot` optional on `chess-ui` (`web` feature).
+- Modularized `crates/chess-ui/src/opponents.rs` into `crates/chess-ui/src/opponents/{mod,session,persistence,game_view,roster}.rs` without altering runtime JS/WASM boundaries.
+- Removed unreferenced `src-tauri/icons/icon.png` while preserving bundled `icons/128x128.png` and `icons/icon.ico` referenced by `src-tauri/tauri.conf.json`.
+
 ## Task 27 offline preview
 
 Rust owns update readiness and the visible installation controls. The only
