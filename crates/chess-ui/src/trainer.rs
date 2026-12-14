@@ -45,7 +45,7 @@ pub(crate) async fn save_puzzle(puzzle: review_data::Puzzle) -> Result<(), Stora
     let saved = local_game(Request::Read { key }).await?;
     let mut incoming = Puzzle {
         puzzle_id: puzzle.id,
-        game_id: format!("{:032x}", source.game.0),
+        game_id: crate::local_game::game_id(source.game),
         ply: source
             .ply
             .checked_sub(1)

@@ -17,6 +17,15 @@ pub(crate) struct Frame {
     pub inspect_targets: bool,
 }
 
+fn ink_label(ink: Ink, language: crate::settings::DisplayLanguage) -> &'static str {
+    match ink {
+        Ink::Green => language.label("Green", "Xanh lá"),
+        Ink::Gold => language.label("Gold", "Vàng"),
+        Ink::Blue => language.label("Blue", "Xanh lam"),
+        Ink::Red => language.label("Red", "Đỏ"),
+    }
+}
+
 fn name(piece: Piece, lang: crate::settings::DisplayLanguage) -> &'static str {
     match piece {
         Piece::King => lang.label("King", "Vua"),
@@ -149,6 +158,7 @@ pub(crate) fn interactive_board(
     facing: Signal<Color>,
     controls: Controls,
 ) -> impl IntoView {
+    let frame = Memo::new(move |_| frame.get());
     let settings = expect_context::<Settings>();
     let focus = RwSignal::new(at(56, facing.get_untracked()));
     let state = controls.interaction;
@@ -542,12 +552,7 @@ pub(crate) fn interactive_board(
                     }
                 }>
                     {Ink::ALL.into_iter().map(|ink| {
-                        let label = match ink {
-                            Ink::Green => language.label("Green", "Xanh lá"),
-                            Ink::Gold => language.label("Gold", "Vàng"),
-                            Ink::Blue => language.label("Blue", "Xanh lam"),
-                            Ink::Red => language.label("Red", "Đỏ"),
-                        };
+                        let label = ink_label(ink, language);
                         view! { <option value=ink.label()>{label}</option> }
                     }).collect_view()}
                 </select>
@@ -588,12 +593,7 @@ pub(crate) fn interactive_board(
             </details>
             <ul class="sr-only" aria-label=language.label("Board annotations", "Chú thích bàn cờ")>
                 {move || state.with(|input| input.marks().iter().map(|mark| {
-                    let color_label = match mark.ink {
-                        Ink::Green => language.label("Green", "Xanh lá"),
-                        Ink::Gold => language.label("Gold", "Vàng"),
-                        Ink::Blue => language.label("Blue", "Xanh lam"),
-                        Ink::Red => language.label("Red", "Đỏ"),
-                    };
+                    let color_label = ink_label(mark.ink, language);
                     let text = if mark.from == mark.to {
                         format!("{color_label} {} {}", language.label("square mark on", "đánh dấu ô"), mark.from)
                     } else {

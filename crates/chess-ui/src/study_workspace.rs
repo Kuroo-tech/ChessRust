@@ -117,7 +117,7 @@ async fn create(title: String, source: Source) -> Result<String, &'static str> {
         "Could not read this game, FEN or single-game PGN. Use the Library to import multiple games.",
         "Không thể đọc ván cờ, FEN hoặc PGN đơn lẻ này. Dùng Thư viện để nhập nhiều ván.",
     ))?;
-    let study_id = format!("{:032x}", id.0);
+    let study_id = crate::local_game::game_id(id);
     let tree_id = format!("study-{study_id}");
     let now = js_sys::Date::now() as u64;
     let study = Study {

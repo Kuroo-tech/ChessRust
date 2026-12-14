@@ -304,12 +304,12 @@ fn editor(
         current
     });
     let access = Signal::derive(move || {
-        let position = frame.get()?.position;
+        let variant = frame.with(|frame| frame.as_ref().map(|frame| frame.position.variant()))?;
         Some(Access {
             key: ContextKey {
                 game: game.with_value(RecordedGame::id),
                 revision: Revision(position_version.get()),
-                variant: position.variant(),
+                variant,
             },
             mode: if reviewing.get() {
                 Mode::Inspect

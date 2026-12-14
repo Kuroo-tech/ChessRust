@@ -236,7 +236,7 @@ pub fn view(
                 records::{Data, Kind},
             };
             let record = chess_store::web::local_game(Request::Read {
-                key: Key::new(Kind::Game, format!("{:032x}", id.0)),
+                key: Key::new(Kind::Game, crate::local_game::game_id(id)),
             })
             .await
             .ok()
@@ -283,7 +283,7 @@ pub fn view(
                 let Some((entry, game, tree)) = game.as_deref().filter(|(entry, _, _)| entry.id == id) else {
                     return missing_personal();
                 };
-                let key = format!("practice/{:032x}", id.0);
+                let key = format!("practice/{}", crate::local_game::game_id(id));
                 let players = if entry.human == Color::White { [None, Some(entry.bot)] } else { [Some(entry.bot), None] };
                 replay(game, tree, ReplaySource::Practice { human: entry.human, players }, ply,
                     ReplayRoute { key, navigation, open: profile, link: move_link })

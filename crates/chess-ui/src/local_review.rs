@@ -400,10 +400,12 @@ fn review(
                 key.limits.wall_ms, lang.label("per ply", "mỗi nước"))
         }))}</p>
         <p id="review-accuracy">{move || run.progress.with(|state| {
-            state.as_ref().and_then(|state| chess_bot::review::Checkpoint::from_portable(state.clone()).ok())
+            state
+                .as_ref()
+                .filter(|state| state.reports.len() <= state.total && state.total <= chess_core::MAX_GAME_NODES)
                 .map_or_else(|| lang.label("ChessRust Accuracy unavailable", "Chưa có Độ chính xác ChessRust").into(), |state| {
                     let side = |color| {
-                        let coverage = state.coverage(color);
+                        let coverage = chess_bot::review::portable_coverage(state, color);
                         let accuracy = coverage.accuracy.map_or_else(|| lang.label("unavailable", "không có").into(), |score| format!("{score:.1}%"));
                         format!("{} {accuracy} ({}/{} {})", lang.color(color), coverage.classified, coverage.eligible, lang.label("classified", "đã phân loại"))
                     };

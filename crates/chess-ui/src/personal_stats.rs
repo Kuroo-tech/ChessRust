@@ -151,9 +151,10 @@ pub(super) fn view(
                         {first.map(|first| view! { <p>{first}</p> })}
                         <p>{lang.label("Weaknesses require classified review data.", "Điểm yếu cần dữ liệu phân tích đã phân loại.")}</p>
                         <ul id="personal-games">{rows.into_iter().map(|game| {
-                            let target = format!("#practice/{:032x}/0", game.id.0);
+                            let id = crate::local_game::game_id(game.id);
+                            let target = format!("#practice/{id}/0");
                             let href = target.clone();
-                            let anchor = format!("personal-{:032x}", game.id.0);
+                            let anchor = format!("personal-{id}");
                             view! {
                                 <li><a id=anchor.clone() href=href on:click=move |event| {
                                     focus(anchor.clone());

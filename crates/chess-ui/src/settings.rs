@@ -215,15 +215,18 @@ pub(crate) enum DisplayLanguage {
 }
 
 pub(crate) fn display_language() -> DisplayLanguage {
-    match window()
-        .navigator()
-        .language()
-        .as_deref()
-        .and_then(|tag| tag.split('-').next())
-    {
-        Some(lang) if lang.eq_ignore_ascii_case("vi") => DisplayLanguage::Vietnamese,
-        _ => DisplayLanguage::English,
-    }
+    static LANGUAGE: std::sync::OnceLock<DisplayLanguage> = std::sync::OnceLock::new();
+    *LANGUAGE.get_or_init(|| {
+        match window()
+            .navigator()
+            .language()
+            .as_deref()
+            .and_then(|tag| tag.split('-').next())
+        {
+            Some(lang) if lang.eq_ignore_ascii_case("vi") => DisplayLanguage::Vietnamese,
+            _ => DisplayLanguage::English,
+        }
+    })
 }
 
 pub(crate) fn sync_html_lang() {

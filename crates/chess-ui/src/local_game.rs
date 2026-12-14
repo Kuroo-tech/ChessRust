@@ -2,7 +2,7 @@
 use chess_bot::{AiRoute, universe::PracticeGame};
 use chess_core::{
     ChessGame, Color, GameId, GameMetadata, GameStatus, LocalPractice, LocalSnapshot, MonotonicMs,
-    Participant, ParticipantKind, RealtimePreset, RecordSource, RecordedGame, Side,
+    Participant, ParticipantKind, RealtimePreset, RecordSource, RecordedGame,
     universe::OpponentProfiles,
 };
 use chess_store::{
@@ -24,11 +24,7 @@ impl From<PracticeGame> for LocalGame {
             board,
             practice: Some(LocalPractice {
                 opponent,
-                human: if human == Color::White {
-                    Side::White
-                } else {
-                    Side::Black
-                },
+                human: human.into(),
             }),
             route: Some(route),
         }
@@ -53,10 +49,7 @@ impl LocalGame {
     }
 
     pub fn human(&self) -> Option<Color> {
-        self.practice.as_ref().map(|p| match p.human {
-            Side::White => Color::White,
-            Side::Black => Color::Black,
-        })
+        self.practice.as_ref().map(|p| p.human.into())
     }
 
     pub fn context(&self) -> BoardContext<'_> {
@@ -208,6 +201,6 @@ impl GameWrite {
     }
 }
 
-pub(super) fn game_id(id: GameId) -> String {
+pub(crate) fn game_id(id: GameId) -> String {
     format!("{:032x}", id.0)
 }

@@ -12,7 +12,7 @@ mod explorer;
 mod game_lease;
 #[cfg(all(feature = "web", target_arch = "wasm32"))]
 mod history;
-#[cfg(all(target_arch = "wasm32", feature = "web"))]
+#[cfg(all(feature = "web", target_arch = "wasm32"))]
 mod library;
 #[cfg(all(feature = "web", target_arch = "wasm32"))]
 mod local_game;
@@ -24,15 +24,15 @@ mod opponents;
 mod settings;
 #[cfg(all(feature = "web", target_arch = "wasm32"))]
 mod study;
-#[cfg(all(target_arch = "wasm32", feature = "web"))]
+#[cfg(all(feature = "web", target_arch = "wasm32"))]
 mod study_marks;
-#[cfg(all(target_arch = "wasm32", feature = "web"))]
+#[cfg(all(feature = "web", target_arch = "wasm32"))]
 mod study_workspace;
-#[cfg(all(target_arch = "wasm32", feature = "web"))]
+#[cfg(all(feature = "web", target_arch = "wasm32"))]
 mod trainer;
 #[cfg(any(test, all(feature = "web", target_arch = "wasm32")))]
 mod update;
-#[cfg(all(target_arch = "wasm32", feature = "web"))]
+#[cfg(all(feature = "web", target_arch = "wasm32"))]
 mod web;
 #[cfg(all(feature = "web", target_arch = "wasm32"))]
 mod worker_client;
