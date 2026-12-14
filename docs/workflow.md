@@ -19,7 +19,7 @@ Canonical specifications (`AGENTS.md`, `docs.md`, `CONTRACTS/`, `SCHEMAS/`, `TAS
 | `main` | Single active & default branch | All owner and AI agent work occurs directly on `main`. Never force-push `main`. |
 | `archive/*` | Immutable archival tags | Preserves historical snapshots (`archive/task-24-local-complete`, `archive/task-29-native-recovery`, `archive/wip-task-19`) without maintaining extra branches. |
 
-Do not create persistent development, `work`, `wip/*`, or release branches.
+Do not create persistent development, `feature/*`, `develop`, `release/*`, `hotfix/*`, `backup/*`, `work`, or `wip/*` branches. Avoid overengineering and unnecessary bureaucracy. Version tags are created only when requested by the product owner.
 
 ---
 
@@ -29,8 +29,8 @@ Do not create persistent development, `work`, `wip/*`, or release branches.
 2. **Implement:** Make minimal, clean, well-scoped changes directly on `main` without weakening contracts, security boundaries, or tests.
 3. **Test:** Run local verification gates (`python tools/check_spec.py`, `git diff --check`, `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets --locked -- -D warnings`, `cargo test --workspace --locked`, `cargo test -p chess-store --features native --locked`, `wasm32-unknown-unknown` checks, and applicable Trunk/browser/PWA/PostgreSQL/`src-tauri` suites).
 4. **Commit:** Create clear commits on `main` (external contributors sign off with `git commit -s` per DCO 1.1; never forge `Signed-off-by` trailers).
-5. **Push:** Push directly to `origin/main` (or open a single PR to `main` if repository rulesets require PR-gated CI checks).
-6. **Verify:** Confirm CI checks pass and hand over for product owner testing.
+5. **Push:** Push directly to `origin/main` (never force-push `main`). External contributors may submit optional pull requests targeting `main`.
+6. **Verify:** Confirm automatic GitHub Actions CI checks pass on the pushed commit and hand over for product owner testing.
 
 ---
 

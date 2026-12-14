@@ -14,9 +14,9 @@ ChessRust has adopted the [Developer Certificate of Origin 1.1](https://develope
 
 ChessRust uses a **single-branch (`main`-only) workflow**:
 
-- `main`: The single permanent development and integration branch. Owner and authorized agent work happens directly on `main` (`main -> Understand -> Implement -> Test -> Commit -> Push origin/main -> Product owner testing`), without mandatory feature branches or PR bureaucracy for direct owner/agent commits.
-- External contributors: Optional Pull Requests target `main` directly and must satisfy the 6 automated CI/security checks when repository rulesets enforce PR checks.
-- Immutable `archive/*` tags (`archive/task-24-local-complete`, `archive/task-29-native-recovery`, `archive/wip-task-19`) preserve historical snapshots without maintaining extra branches. See [docs/workflow.md](docs/workflow.md).
+- `main`: The single permanent development and integration branch. ChessRust is a personal open-source hobby project: owner and authorized AI agent work happens directly on `main` (`main -> Understand -> Implement -> Test -> Commit -> Push origin/main -> Product owner testing`), without creating feature, `develop`, release, hotfix, backup, or `work` branches and without PR bureaucracy for direct commits.
+- External contributors: Optional Pull Requests target `main` directly and trigger the 6 automated CI/security workflows.
+- Version tags are created only when explicitly requested by the product owner; immutable `archive/*` tags (`archive/task-24-local-complete`, `archive/task-29-native-recovery`, `archive/wip-task-19`) preserve historical snapshots without maintaining extra branches. See [docs/workflow.md](docs/workflow.md).
 
 ## Architecture & Invariants
 
