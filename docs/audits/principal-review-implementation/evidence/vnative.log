@@ -1,0 +1,4 @@
+    Checking chess-core v0.1.0 (<repo>\crates\chess-core)
+   Compiling chessrust-native v0.1.0 (<repo>\src-tauri)
+    Checking chess-store v0.1.0 (<repo>\crates\chess-store)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.34s

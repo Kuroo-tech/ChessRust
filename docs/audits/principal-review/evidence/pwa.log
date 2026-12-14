@@ -1,0 +1,26 @@
+installed credentialless first connected ms 531.515000000596
+Isolation, private cache exclusions, CORS, offline worker and lost module passed credentialless
+installed require-corp first connected ms 590.390000000596
+Isolation, private cache exclusions, CORS, offline worker and lost module passed require-corp
+installed compat first connected ms 1083.8999999985099
+Isolation, private cache exclusions, CORS, offline worker and lost module passed compat
+Chromium 160.0.8195.19
+installed require-corp first connected ms 574.1599999964237
+Storage estimate {'quota': 10748457287, 'usage': 11039047, 'usageDetails': {'caches': 11026944, 'indexedDB': 6021, 'serviceWorkerRegistrations': 6082}}
+Cold offline process restart ms 517.5100000053644
+Explorer move input to rendered next position and paint checkpoint 125 ms.
+Offline corpus, deep navigation, real AI move, finalization, unrated statistics passed
+Offline Study and Explorer passed, zero origin requests
+Traceback (most recent call last):
+  File "<scratch>\scripts\task27-browser.py", line 439, in <module>
+    main()
+  File "<scratch>\scripts\task27-browser.py", line 238, in main
+    offline_suite(runner, temp, host)
+  File "<scratch>\scripts\task27-browser.py", line 370, in offline_suite
+    updates(context, page, host, temp)
+  File "<scratch>\scripts\task27-browser.py", line 272, in updates
+    shutil.copytree(dist_source, source, ignore=shutil.ignore_patterns(".stage"))
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 598, in copytree
+    with os.scandir(src) as itr:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [WinError 3] The system cannot find the path specified: 'task27-dist'

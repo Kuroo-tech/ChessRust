@@ -1,0 +1,5 @@
+HEAD unchanged. git diff --check OK. 2572 baseline files + 121 old dossier files SHA-256 unchanged. Production excerpts 26/89.
+16 runner entries, 12 success, 2 locale failures, 2 corrected harness attempts. Core 47 native 7. Claim, WSS, IDB, locale and metadata observations matched.
+8 previous + 3 supplemental findings, 10 scoped tasks, all local links, gates and evidence paths checked.
+PASS: 7 Draft 2020-12 schemas; local reference closure; 30 tasks; 120 acceptance IDs; 1590 Markdown links; DAG and independent preview branch; 189 positive/negative structural fixtures.
+This is specification QA only. No Rust implementation, build, signature, runtime or performance has been verified.

@@ -1,0 +1,24 @@
+link ['rgb(166, 61, 0)', 'rgb(255, 255, 255)'] 6.39
+word ['rgb(166, 61, 0)', 'rgb(255, 255, 255)'] 6.39
+action ['rgb(255, 255, 255)', 'rgb(166, 61, 0)'] 6.39
+field ['rgb(17, 18, 20)', 'rgb(255, 255, 255)'] 18.74
+border ['rgb(102, 113, 125)', 'rgb(255, 255, 255)'] 4.97
+focus ['rgb(166, 61, 0)', 'rgb(255, 255, 255)'] 6.39
+danger ['rgb(180, 35, 45)', 'rgb(255, 255, 255)'] 6.52
+info ['rgb(29, 85, 183)', 'rgb(255, 255, 255)'] 6.92
+success ['rgb(21, 107, 54)', 'rgb(255, 255, 255)'] 6.59
+warning ['rgb(133, 89, 0)', 'rgb(255, 255, 255)'] 6.13
+muted ['rgb(85, 92, 101)', 'rgb(255, 255, 255)'] 6.76
+en-US abort, retry, rotate, reload and preference reset passed
+link ['rgb(255, 118, 0)', 'rgb(30, 34, 40)'] 5.97
+word ['rgb(255, 118, 0)', 'rgb(30, 34, 40)'] 5.97
+action ['rgb(17, 18, 20)', 'rgb(255, 118, 0)'] 7.0
+field ['rgb(250, 247, 240)', 'rgb(30, 34, 40)'] 14.93
+border ['rgb(118, 129, 140)', 'rgb(30, 34, 40)'] 4.02
+focus ['rgb(255, 157, 71)', 'rgb(30, 34, 40)'] 7.73
+danger ['rgb(248, 113, 113)', 'rgb(30, 34, 40)'] 5.77
+info ['rgb(120, 170, 255)', 'rgb(30, 34, 40)'] 6.84
+success ['rgb(34, 197, 94)', 'rgb(30, 34, 40)'] 7.01
+warning ['rgb(245, 158, 11)', 'rgb(30, 34, 40)'] 7.44
+muted ['rgb(181, 186, 195)', 'rgb(30, 34, 40)'] 8.2
+vi-VN abort, retry, rotate, reload and preference reset passed

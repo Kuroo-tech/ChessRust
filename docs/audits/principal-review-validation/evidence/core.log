@@ -1,0 +1,102 @@
+
+running 3 tests
+test rating::tests::half_point_deltas_round_away_from_zero ... ok
+test tests::variants_and_castling ... ok
+test universe::tests::published_identities_and_artwork_are_unique ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 8 tests
+test castles_with_blockers_check_and_rook_pins_and_lost_rights ... ok
+test uci_san_and_xfen_boundaries_resolve_intent ... ok
+test unbiased_injected_random_selection_and_record_provenance ... ok
+test atomic_castles_cover_both_wings_and_both_colors ... ok
+test chess960_ep_underpromotion_and_long_counters ... ok
+test published_chess960_perft ... ok
+test all_starts_bijective_legal_and_index_roundtrip ... ok
+test variant_keys_history_and_random_legal_replay ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+
+running 8 tests
+test dto_negative_metadata_unknown_keys_and_tampered_raw ... ok
+test official_provenance_is_preserved_without_rating_authority ... ok
+test invalid_tree_payloads_and_notes_leave_existing_tree_untouched ... ok
+test path_identity_dedup_delete_and_promote ... ok
+test indexed_chess960_and_en_passant_round_trip ... ok
+test malformed_pgn_has_game_ply_and_byte_context ... ok
+test raw_multigame_utf8_escapes_nested_rav_and_canonical_exports ... ok
+test bounded_input_depth_count_and_seeded_mutation_fuzz ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+
+running 12 tests
+test offer_accept_resign_abort_and_ranked_guards ... ok
+test malformed_and_oversize_inputs_and_checked_counters ... ok
+test repetition_uses_legal_ep_and_castling_rights ... ok
+test fifty_and_seventy_five_move_and_mate_precedence ... ok
+test terminal_and_dead_positions ... ok
+test promotion_ep_and_san_boundaries ... ok
+test standard_castling_both_sides_and_invalid_rights ... ok
+test current_proposed_and_automatic_repetition ... ok
+test clock_command_failures_undo_and_recovery ... ok
+test flag_no_mate_possible_mate_and_uncertainty_both_colors ... ok
+test published_golden_perft ... ok
+test seeded_legal_replay_notation_hash_history_and_counters ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+
+running 2 tests
+test bad_assets_fall_back_without_mutating_personal_state_or_a_pinned_study ... ok
+test coverage_and_every_completed_game_replay ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+
+
+running 6 tests
+test ids_use_system_entropy ... ok
+test wrong_moves_hints_equivalents_explicit_grades_and_concurrent_attempts ... ok
+test replay_permutation_clock_rollback_future_and_correction_migration ... ok
+test fsrs6_again_hard_good_easy_reference_vectors ... ok
+test finite_cache_intervals_and_rebuild_hold_across_seeded_histories ... ok
+test bounded_queues_preserve_overdue_counts_at_utc_boundaries ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+
+
+running 8 tests
+test human_queue_exact_expansion_and_closest_oldest_selection ... ok
+test increment_once_projection_recovery_and_draw_race ... ok
+test all_presets_custom_wire_bounds_and_correspondence_deadline ... ok
+test ranked_locks_all_or_nothing_admission_and_source_rejection ... ok
+test exact_flag_priority_mate_and_duplicate_receipts ... ok
+test rating_overflow_and_seat_provenance_leave_proposals_atomic ... ok
+test rating_wire_shape_and_seeded_properties ... ok
+test independent_elo_vectors_same_delta_in_every_format ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling syn v3.0.10
+   Compiling serde_derive v1.0.230
+   Compiling serde v1.0.230
+   Compiling chess-core v0.1.0 (<scratch>\crates\chess-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 14.09s
+     Running unittests src\lib.rs (host\debug\build\chess-core/b68e44bafd809a52\out\chess_core-b68e44bafd809a52.exe)
+     Running tests\chess960.rs (host\debug\build\chess-core/5784c63461211d78\out\chess960-5784c63461211d78.exe)
+     Running tests\records.rs (host\debug\build\chess-core/d80e7911fbcbd7b3\out\records-d80e7911fbcbd7b3.exe)
+     Running tests\standard.rs (host\debug\build\chess-core/2ca26692837a28ed\out\standard-2ca26692837a28ed.exe)
+     Running tests\task12_corpus.rs (host\debug\build\chess-core/d2123c7d85536d7f\out\task12_corpus-d2123c7d85536d7f.exe)
+     Running tests\task14_trainer.rs (host\debug\build\chess-core/2d41e8dac4b30e8e\out\task14_trainer-2d41e8dac4b30e8e.exe)
+     Running tests\task5_policy.rs (host\debug\build\chess-core/50f0bf9c3465b867\out\task5_policy-50f0bf9c3465b867.exe)
+   Doc-tests chess_core

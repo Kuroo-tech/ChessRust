@@ -1,0 +1,9 @@
+permission committed Unsaved · Local storage could not commit move disabled True RAM only label 0
+retry Unsaved · Local storage could not commit
+version committed Unsaved · Local storage could not commit move disabled True RAM only label 0
+retry Unsaved · Local storage could not commit
+normal committed Saved on this device move disabled False RAM only label 0
+0 race local c5 vs resume Saved on this device Unsaved · Another window changed local storage [[2, 2, False, None]]
+1 race local c5 vs resume Saved on this device Unsaved · Another window changed local storage [[2, 2, False, None]]
+2 race local c5 vs resume Saved on this device Unsaved · Another window changed local storage [[2, 2, False, None]]
+3 race local c5 vs resume Saved on this device Unsaved · Another window changed local storage [[2, 2, False, None]]

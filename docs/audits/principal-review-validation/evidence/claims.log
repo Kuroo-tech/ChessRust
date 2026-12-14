@@ -1,0 +1,23 @@
+error[E0593]: closure is expected to take 1 argument, but it takes 0 arguments
+  --> C:\Projects\ChessRust\docs\audits\principal-review-validation\evidence\claims.rs:20:11
+   |
+20 |    let pg=import_pgn(p.as_bytes(),||GameId(43)).unwrap();
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^--^^^^^^^^^^^
+   |           |                       |
+   |           |                       takes 0 arguments
+   |           expected closure that takes 1 argument
+   |
+help: consider changing the closure to take and ignore the expected argument
+   |
+20 |    let pg=import_pgn(p.as_bytes(),|_|GameId(43)).unwrap();
+   |                                    +
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0593`.
+Traceback (most recent call last):
+  File "C:\Projects\ChessRust\docs\audits\principal-review-validation\evidence/claims.py", line 8, in <module>
+    s.run(['rustc','@validation.rsp'],check=True)
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['rustc', '@validation.rsp']' returned non-zero exit status 1.

@@ -24,7 +24,7 @@ strip = "debuginfo"
 
 [profile.size]
 inherits = "release"
-opt-level = "s"
+opt-level = "z"
 lto = "fat"
 codegen-units = 1
 strip = "symbols"

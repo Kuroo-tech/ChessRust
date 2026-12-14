@@ -14,6 +14,7 @@ import re
 import threading
 from urllib.parse import urlsplit
 
+from game_fixture import read_game, seed_game
 from playwright.sync_api import expect, sync_playwright
 
 WIRE = runpy.run_path("scripts/task9-wire.py")
@@ -141,7 +142,6 @@ def startup(page, url, reload=False):
     response = page.reload() if reload else page.goto(url)
     assert response and response.ok
     expect(page.locator("#worker")).to_have_text("compat", timeout=5000)
-    expect(page.locator("#storage")).to_have_text("reopened" if reload else "committed")
     return {kind: float(page.locator(f"#{kind}-ms").text_content()) for kind in ("ui", "worker")}
 
 
@@ -436,7 +436,9 @@ def main():
                 context.on("weberror", lambda error: errors.append(str(error.error)))
                 page = context.new_page()
                 cold.append(startup(page, origin))
+                fixture = seed_game(page)
                 warm.append(startup(page, origin, reload=True))
+                assert read_game(page) == fixture
                 if index == 0:
                     parity = execution_parity(page, args.wire)
                     live_worker = next(worker for worker in page.workers if "compat-worker" in worker.url)

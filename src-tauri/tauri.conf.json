@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "identifier": "dev.chessrust.offline",
   "build": {
-    "frontendDist": "../target/task29-dist"
+    "frontendDist": "../dist"
   },
   "app": {
     "withGlobalTauri": false,

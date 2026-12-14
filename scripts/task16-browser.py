@@ -234,6 +234,13 @@ def touch_and_pen(browser, url, output, interactive_input):
 
 
 def zoom(playwright, url, output):
+    for locale, label in (("en-US", "Flip board"), ("vi-VN", "Lật bàn cờ")):
+        destination = output / locale
+        destination.mkdir(exist_ok=True)
+        zoom_locale(playwright, url, destination, locale, label)
+
+
+def zoom_locale(playwright, url, output, locale, label):
     with TemporaryDirectory(prefix="chessrust-task16-zoom-") as temp:
         path = Path(temp)
         extension = path / "extension"
@@ -244,33 +251,35 @@ def zoom(playwright, url, output):
         }))
         (extension / "worker.js").write_text("chrome.runtime.onInstalled.addListener(() => {});")
         context = playwright.chromium.launch_persistent_context(
-            str(path / "profile"), executable_path=CHROMIUM, viewport={"width": 1280, "height": 1000},
+            str(path / "profile"), locale=locale, executable_path=CHROMIUM, viewport={"width": 1280, "height": 1000},
             ignore_default_args=["--disable-extensions"],
             args=[f"--disable-extensions-except={extension}", f"--load-extension={extension}"])
-        page = context.pages[0]
-        new_game(page, url)
-        worker = (context.service_workers[0] if context.service_workers
-                  else context.wait_for_event("serviceworker", timeout=5000))
-        actual = worker.evaluate("""async url => {
-            const tab = (await chrome.tabs.query({})).find(tab => tab.url.startsWith(url));
-            await chrome.tabs.setZoom(tab.id, 2);
-            return await chrome.tabs.getZoom(tab.id);
-        }""", url)
-        assert actual == 2
-        page.wait_for_function("innerWidth === 640 && devicePixelRatio === 2")
-        page.locator(GAME).evaluate("(el) => el.scrollIntoView({block:'start'})")
-        check_layout(page, "200% Chromium tab zoom")
-        screenshot(page, output / "zoom-200.png")
-        panel = page.locator(f"{GAME} .side-panel")
-        panel.evaluate("""el => new Promise(resolve => {
-            el.scrollIntoView({block:'start'});
-            requestAnimationFrame(() => requestAnimationFrame(resolve));
-        })""")
-        expect(panel.get_by_role("button", name="Flip board")).to_be_in_viewport()
-        cdp = context.new_cdp_session(page)
-        png = cdp.send("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": False})
-        (output / "zoom-200-controls.png").write_bytes(base64.b64decode(png["data"]))
-        context.close()
+        try:
+            page = context.pages[0]
+            new_game(page, url)
+            worker = (context.service_workers[0] if context.service_workers
+                      else context.wait_for_event("serviceworker", timeout=5000))
+            actual = worker.evaluate("""async url => {
+                const tab = (await chrome.tabs.query({})).find(tab => tab.url.startsWith(url));
+                await chrome.tabs.setZoom(tab.id, 2);
+                return await chrome.tabs.getZoom(tab.id);
+            }""", url)
+            assert actual == 2
+            page.wait_for_function("innerWidth === 640 && devicePixelRatio === 2")
+            page.locator(GAME).evaluate("(el) => el.scrollIntoView({block:'start'})")
+            check_layout(page, "200% Chromium tab zoom")
+            screenshot(page, output / "zoom-200.png")
+            panel = page.locator(f"{GAME} .side-panel")
+            panel.evaluate("""el => new Promise(resolve => {
+                el.scrollIntoView({block:'start'});
+                requestAnimationFrame(() => requestAnimationFrame(resolve));
+            })""")
+            expect(panel.get_by_role("button", name=label, exact=True)).to_be_in_viewport()
+            cdp = context.new_cdp_session(page)
+            png = cdp.send("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": False})
+            (output / "zoom-200-controls.png").write_bytes(base64.b64decode(png["data"]))
+        finally:
+            context.close()
 
 
 @contextmanager

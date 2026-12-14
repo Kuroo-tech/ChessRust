@@ -1,0 +1,12 @@
+ply7 0 [[7, 7, False, None]]
+ply8 [[9, 8, False, {'result': 'Draw', 'reason': {'Claimed': 'ThreefoldRepetition'}}], [9, 8, False, {'result': 'Draw', 'reason': {'Claimed': 'ThreefoldRepetition'}}]]
+ply7 0 [[7, 7, False, None]]
+ply8 [[9, 8, False, {'result': 'Draw', 'reason': {'Claimed': 'ThreefoldRepetition'}}], [9, 8, False, {'result': 'Draw', 'reason': {'Claimed': 'ThreefoldRepetition'}}]]
+Web Locks excluded second tab
+writer closed, retry 0 Unsaved · Another window changed local storage [[3, 2, True, None]]
+writer closed, retry 1 Unsaved · Another window changed local storage [[3, 2, True, None]]
+writer closed, retry 2 Unsaved · Another window changed local storage [[3, 2, True, None]]
+abort analysis committed game Unsaved · Local storage could not commit [[0, 0, False, None]]
+retry committed [[1, 1, False, None]]
+quota analysis committed game Unsaved · Local storage could not commit [[0, 0, False, None]]
+retry committed [[1, 1, False, None]]

@@ -842,15 +842,18 @@ pub(crate) fn strip(
                     }}
                 </span>
                 <span class="clock" id=player.clock_id role="timer" class:active-clock=move || clock_state().is_some_and(|(_, running)| running)>
-                    {move || clock_state().map_or_else(|| lang.label("Untimed", "Không đồng hồ").into(), |(ms, _)| {
-                        if ms < 10_000 { format!("0:{:02}.{}", ms / 1000, (ms % 1000) / 100) }
-                        else {
-                            let seconds = ms.div_ceil(1000);
-                            format!("{}:{:02}", seconds / 60, seconds % 60)
-                        }
-                    })}
+                    {move || clock_state().map_or_else(|| lang.label("Untimed", "Không đồng hồ").into(), |(ms,_)|clock_text(ms))}
                 </span>
             </div>
         </div>
+    }
+}
+
+pub(crate) fn clock_text(ms: u64) -> String {
+    if ms < 10_000 {
+        format!("0:{:02}.{}", ms / 1000, (ms % 1000) / 100)
+    } else {
+        let seconds = ms.div_ceil(1000);
+        format!("{}:{:02}", seconds / 60, seconds % 60)
     }
 }

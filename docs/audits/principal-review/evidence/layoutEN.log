@@ -1,0 +1,19 @@
+light/sage minimum text / nontext contrast (5.29, 3.29)
+320x900 light {"width": 320, "scroll": 320, "board": [300, 300], "geometry": true, "sizing": [], "clipped": []}
+360x900 light {"width": 360, "scroll": 360, "board": [340, 340], "geometry": true, "sizing": [], "clipped": []}
+390x900 light {"width": 390, "scroll": 390, "board": [370, 370], "geometry": true, "sizing": [], "clipped": []}
+768x1000 light {"width": 768, "scroll": 768, "board": [462.609375, 462.609375], "geometry": true, "sizing": [], "clipped": []}
+1024x1000 light {"width": 1024, "scroll": 1024, "board": [450.5625, 450.5625], "geometry": true, "sizing": [], "clipped": []}
+1440x1000 light {"width": 1440, "scroll": 1440, "board": [656, 656], "geometry": true, "sizing": [], "clipped": []}
+667x375 short landscape light {"width": 667, "scroll": 667, "board": [199, 199], "geometry": true, "sizing": [], "clipped": []}
+dark/clay minimum text / nontext contrast (5.36, 3.62)
+320x900 dark {"width": 320, "scroll": 320, "board": [300, 300], "geometry": true, "sizing": [], "clipped": []}
+360x900 dark {"width": 360, "scroll": 360, "board": [340, 340], "geometry": true, "sizing": [], "clipped": []}
+390x900 dark {"width": 390, "scroll": 390, "board": [370, 370], "geometry": true, "sizing": [], "clipped": []}
+768x1000 dark {"width": 768, "scroll": 768, "board": [462.609375, 462.609375], "geometry": true, "sizing": [], "clipped": []}
+1024x1000 dark {"width": 1024, "scroll": 1024, "board": [450.5625, 450.5625], "geometry": true, "sizing": [], "clipped": []}
+1440x1000 dark {"width": 1440, "scroll": 1440, "board": [656, 656], "geometry": true, "sizing": [], "clipped": []}
+667x375 short landscape dark {"width": 667, "scroll": 667, "board": [199, 199], "geometry": true, "sizing": [], "clipped": []}
+Roving focus/AX tree, live selection, canonical flip, editable FEN, persistent preferences, system theme and zero offline requests
+200% Chromium tab zoom {"width": 640, "scroll": 640, "board": [614.40625, 614.40625], "geometry": true, "sizing": [], "clipped": []}
+Task 16 layout, touch, pen and 200% tab zoom passed

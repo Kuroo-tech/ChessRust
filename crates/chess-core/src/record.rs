@@ -147,6 +147,7 @@ pub enum RecordError {
     Metadata,
     IllegalMove { ply: u32 },
     Outcome,
+    ImpossibleClaim,
     OriginalPgn,
 }
 
@@ -350,6 +351,18 @@ impl RecordedGame {
                 return Err(RecordError::Outcome);
             }
             _ => {}
+        }
+        // Local v1 records omit the intended move. Prove feasibility only.
+        if dto.source == RecordSource::Local
+            && let TerminationReason::Claimed(claim) = dto.outcome.reason
+            && !game.can_claim(claim, None)
+            && !game
+                .position()
+                .legal_moves()
+                .into_iter()
+                .any(|mv| game.can_claim(claim, Some(mv)))
+        {
+            return Err(RecordError::ImpossibleClaim);
         }
         let hash = record_hash(&dto)?;
         Ok(Self {

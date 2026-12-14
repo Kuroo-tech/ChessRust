@@ -1,0 +1,34 @@
+Traceback (most recent call last):
+  File "<scratch>\scripts\task27-browser.py", line 439, in <module>
+    main()
+  File "<scratch>\scripts\task27-browser.py", line 233, in main
+    installed_app(runner, temp / "installed", host)
+  File "<scratch>\scripts\task27-browser.py", line 188, in installed_app
+    install(page, host)
+  File "<scratch>\scripts\task27-browser.py", line 120, in install
+    expect(page.locator("#install-status")).to_have_text("Offline copy installed", timeout=10000)
+  File "<home>\AppData\Local\Temp\chessrust-ux-libs-74f1d9f\playwright\sync_api\_generated.py", line 15745, in to_have_text
+    self._sync(
+  File "<home>\AppData\Local\Temp\chessrust-ux-libs-74f1d9f\playwright\_impl\_sync_base.py", line 125, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Temp\chessrust-ux-libs-74f1d9f\playwright\_impl\assertions.py", line 660, in to_have_text
+    await self._expect_impl(
+  File "<home>\AppData\Local\Temp\chessrust-ux-libs-74f1d9f\playwright\_impl\assertions.py", line 122, in _expect_impl
+    _record_soft_or_raise(
+  File "<home>\AppData\Local\Temp\chessrust-ux-libs-74f1d9f\playwright\_impl\_assertions.py", line 50, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to have text 'Offline copy installed'
+Actual value: Đã cài bản ngoại tuyến 
+Call log:
+  - Expect "to_have_text" locator("#install-status") with timeout 10000ms
+  - waiting for locator("#install-status")
+    2 × locator resolved to <p role="status" id="install-status">Chưa cài bản ngoại tuyến</p>
+      - unexpected value "Chưa cài bản ngoại tuyến"
+    5 × locator resolved to <p role="status" id="install-status">Đang kiểm tra tệp ngoại tuyến…</p>
+      - unexpected value "Đang kiểm tra tệp ngoại tuyến…"
+    16 × locator resolved to <p role="status" id="install-status">Đã cài bản ngoại tuyến</p>
+       - unexpected value "Đã cài bản ngoại tuyến"
+
+Aria snapshot:
+- status: Đã cài bản ngoại tuyến

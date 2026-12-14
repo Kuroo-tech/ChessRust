@@ -1,0 +1,10 @@
+unique external name/version 598
+receipts 24
+Counter({'missing': 122, 'digest mismatch': 3})
+tracked rs 121
+crates Counter({'.rs': 118, '.toml': 6, '.sql': 4, '.psql': 2})
+scripts Counter({'.py': 98, '.sh': 19, '.ps1': 5, '.mjs': 4})
+.github Counter({'.yml': 6, '.md': 3})
+src-tauri Counter({'.json': 6, '.rs': 3, '.toml': 2, '.lock': 1, '.ico': 1, '.png': 1})
+assets Counter({'.svg': 37, '.png': 14, '.xml': 3, '.md': 2, '.json': 2, '.jsonl': 1, '.sha256': 1, '.ico': 1, '.css': 1})
+lock sets include all targets and dev

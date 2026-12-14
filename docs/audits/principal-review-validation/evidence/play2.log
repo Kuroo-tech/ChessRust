@@ -1,0 +1,35 @@
+160.0.8195.19
+variants ['Standard', 'Chess960']
+standard ['b1a3', 'b8a6', 'a3b1', 'a6b8', 'b1a3', 'b8a6', 'a3b1', 'a6b8']
+ply7 0 [[7, 7, False, None]]
+ply8 [[9, 8, False, {'result': 'Draw', 'reason': {'Claimed': 'ThreefoldRepetition'}}], [9, 8, False, {'result': 'Draw', 'reason': {'Claimed': 'ThreefoldRepetition'}}]]
+variants ['Standard', 'Chess960']
+960 ['d1c3', 'd8c6', 'c3d1', 'c6d8', 'd1c3', 'd8c6', 'c3d1', 'c6d8']
+ply7 0 [[7, 7, False, None]]
+ply8 [[9, 8, False, {'result': 'Draw', 'reason': {'Claimed': 'ThreefoldRepetition'}}], [9, 8, False, {'result': 'Draw', 'reason': {'Claimed': 'ThreefoldRepetition'}}]]
+Train Personal trainer
+
+Trainer ready
+
+Practice is unrated. Only an explicit grade updates your FSRS schedule.
+
+Reload trainer Review ahead
+
+Due today 0 · New available 0
+
+Due
+No cards in this queue
+New
+No cards in this queue
+Ahead
+No cards in this queue 0
+Web Locks excluded second tab
+writer closed, retry 0 Unsaved · Another window changed local storage [[3, 2, True, None]]
+writer closed, retry 1 Unsaved · Another window changed local storage [[3, 2, True, None]]
+writer closed, retry 2 Unsaved · Another window changed local storage [[3, 2, True, None]]
+reopen winner e4
+e5
+abort analysis committed game Unsaved · Local storage could not commit [[0, 0, False, None]]
+retry committed [[1, 1, False, None]]
+quota analysis committed game Unsaved · Local storage could not commit [[0, 0, False, None]]
+retry committed [[1, 1, False, None]]

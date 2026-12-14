@@ -1,0 +1,15 @@
+flowchart TD
+  View[Play, Study, Review] --> Intent[BoardInteraction và claim intent]
+  Intent --> Local[ChessGame local]
+  Local --> Pending[Snapshot chờ lưu]
+  Pending --> Repo[Repository CAS]
+  Repo -->|commit| Saved[Revision đã lưu]
+  Repo -->|lỗi tạm| Pending
+  Repo -->|revision khác| Conflict[So sánh, giữ nháp]
+  Conflict -->|người chơi chọn| Branch[Nhánh riêng không Elo]
+  Intent -->|khi đủ gate online| Client[chess-connect]
+  Client --> Authority[Server actor và ChessGame]
+  Authority --> Ledger[(PostgreSQL và rating events)]
+  Ledger --> Receipt[Receipt đã ký]
+  Receipt -->|verify| Readonly[Cache chỉ đọc]
+  View -->|sau ván hoặc Study hợp lệ| Worker[Worker Rust]

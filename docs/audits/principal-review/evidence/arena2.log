@@ -1,0 +1,13 @@
+PASS: 7 Draft 2020-12 schemas; local reference closure; 30 tasks; 120 acceptance IDs; 1350 Markdown links; DAG and independent preview branch; 189 positive/negative structural fixtures.
+This is specification QA only. No Rust implementation, build, signature, runtime or performance has been verified.
+Chromium 160.0.8195.19
+18-A/B/D: Standard mate; Chess960 draw and fresh-ID abort; actual atomic IDB abort/retry; history, no hotseat assistance, gesture audio and cleanup, opt-in vibration available=True, Zen clocks.
+Hotseat sample: input to observed move 230.8 ms, main-thread task CPU 1624.8 ms, JS heap sample 4926108 bytes from Chromium CDP.
+18-A/C: standard practice as white, real worker and timed delay 910.9 ms, stale reply ignored, immutable unrated finish and exact Review.
+18-A/C: standard practice as black, real worker and timed delay 1424.8 ms, stale reply ignored, immutable unrated finish and exact Review.
+18-A/C: 960 practice as white, real worker and timed delay 1391.3 ms, stale reply ignored, immutable unrated finish and exact Review.
+18-A/C: 960 practice as black, real worker and timed delay 1417.3 ms, stale reply ignored, immutable unrated finish and exact Review.
+18-B/C: background freeze charges real elapsed time; two tabs contend and release offline; the same saved ID returns paused after close and reload.
+18-C/D: real failure loading /compat-worker_loader.js; explicit failure and working hotseat fallback.
+18-C/D: real failure loading /compat-worker_bg.wasm; explicit failure and working hotseat fallback.
+All exercised paths completed with zero unauthorized browser requests.

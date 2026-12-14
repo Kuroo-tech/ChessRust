@@ -236,6 +236,14 @@ fn row(record: &Record, status: RwSignal<&'static str>) -> impl IntoView + use<>
     match &record.data {
         Data::Game(game) => {
             let id = game.id.clone();
+            if game.source == RecordSource::Local
+                && matches!(game.outcome.reason,chess_core::TerminationReason::Claimed(_))
+                && matches!(RecordedGame::from_dto(game.clone()),Err(chess_core::RecordError::ImpossibleClaim))
+            {
+                return view! {
+                    <li>{lang.label("Draw claim cannot be verified. Keep the original using Import and backup.", "Không xác minh được yêu cầu hòa. Hãy giữ bản gốc bằng Nhập và sao lưu.")} <code>{id}</code></li>
+                }.into_any();
+            }
             let href = format!("#review/{id}");
             let study = format!("study/from/{id}");
             let source = match game.source {

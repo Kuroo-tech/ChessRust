@@ -75,6 +75,46 @@ impl LocalGame {
             .find(|preset| preset.time_control() == control)
     }
 
+    pub fn draft(&self, now: MonotonicMs) -> Option<String> {
+        use chess_store::{Snapshot, backup::ExportBundle};
+        let mut bytes = [0; 16];
+        web_sys::window()?
+            .crypto()
+            .ok()?
+            .get_random_values_with_u8_array(&mut bytes)
+            .ok()?;
+        let id = game_id(GameId(u128::from_le_bytes(bytes)));
+        let mut record = self.write(now, Some(0))?.record;
+        record.id.clone_from(&id);
+        match &mut record.data {
+            Data::ActiveGame(snapshot) => {
+                snapshot.game_id.clone_from(&id);
+                snapshot.restore_paused().ok()?;
+                record.revision = 0;
+            }
+            Data::Game(dto) => {
+                dto.id.clone_from(&id);
+                RecordedGame::from_dto(dto.clone()).ok()?;
+            }
+            _ => return None,
+        }
+        let date = js_sys::Date::new_0().to_iso_string().as_string()?;
+        let ExportBundle::Single { file } = ExportBundle::build(
+            &Snapshot {
+                generation: 0,
+                records: vec![record],
+            },
+            &id,
+            &date,
+            1,
+        )
+        .ok()?
+        else {
+            return None;
+        };
+        String::from_utf8(file).ok()
+    }
+
     pub fn write(&self, now: MonotonicMs, expected: Option<u64>) -> Option<GameWrite> {
         let id = game_id(self.board.id());
         if let Some(finalized) = self.board.finalized_record() {

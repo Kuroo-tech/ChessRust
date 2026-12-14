@@ -1,0 +1,20 @@
+160.0.8195.19
+fresh context goto+expect ms 406
+fresh context goto+expect ms 344
+fresh context goto+expect ms 391
+fresh context goto+expect ms 359
+fresh context goto+expect ms 344
+g1f3 select+2raf ms 47
+g8f6 select+2raf ms 31
+f3g1 select+2raf ms 31
+f6g8 select+2raf ms 32
+g1f3 select+2raf ms 31
+g8f6 select+2raf ms 31
+f3g1 select+2raf ms 31
+7 ['BBlack', '8', '', '', '', '', '', '', '', '7', '', '', '', '', '', '', '', '6', '', '', '', '', '', '', '', '5', '', '', '', '', '', '', '', '4', '', '', '', '', '', '', '', '3', '', '', '', '', '', '', '', '2', '', '', '', '', '', '', '', '1a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'Clear marks', 'WWhite', '⇅ Flip board', 'Zen mode', 'Resign', 'Offer draw', 'Undo', 'Start position', 'Nf3', 'Nf6', 'Ng1', 'Ng8', 'Nf3', 'Nf6', 'Ng1']
+f6g8 select+2raf ms 31
+8 ['BBlack', '8', '', '', '', '', '', '', '', '7', '', '', '', '', '', '', '', '6', '', '', '', '', '', '', '', '5', '', '', '', '', '', '', '', '4', '', '', '', '', '', '', '', '3', '', '', '', '', '', '', '', '2', '', '', '', '', '', '', '', '1a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'Clear marks', 'WWhite', '⇅ Flip board', 'Zen mode', 'Resign', 'Offer draw', 'Claim repetition draw', 'Undo', 'Start position', 'Nf3', 'Nf6', 'Ng1', 'Ng8', 'Nf3', 'Nf6', 'Ng1', 'Ng8']
+Draw · Claimed draw · Unrated
+conflict 0 Unsaved · Another window changed local storage True
+conflict 1 Unsaved · Another window changed local storage True
+conflict 2 Unsaved · Another window changed local storage True

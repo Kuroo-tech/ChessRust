@@ -1,0 +1,22 @@
+git 9cdfe7427ab69e0fa77190387144cec4bf983e2f1f73cbf323839627593f23b4
+.trunk-lock e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+chess-ui-d01fa6fe9a0d7577_bg.wasm c01e6bffacb480c4281d2eddcf213b73bc25d820caf29266a67becfb67911243
+chess-ui-dfd8f215100b7c54.js 8a0bcbe53a523a5cbc09a8f5f63eb3f8a241b7c8d0b738d8a9c4a1e9d982c764
+compat-worker.js 67c56311c648b2e616eb932fc1885a962ed5c4c151a41afa4ca10c0104508f54
+compat-worker_bg.wasm cb75c4c96ab62f1f783c5f1c1f427505ac57da3749e7ac2f9447c6c40b115b7d
+compat-worker_loader.js 31d0214cf6a09da27241332eb3b70601a9a60b47fef5ecf8efae7e04668f22bc
+index.html a872ec0439c844c221a4ed92a13920e1060c902cd8d3ddcde9e4e6f866b0877b
+opponents-bde896a5449b592e.css 5b20b93d7061fdf80a3c9b389b0c926398b17d924e540bf31f22fdd6efd8a9aa
+server debug 0a66c579b74dca0edfea7dcc016569844c6137ecd5f6197c54515300b867542e
+Cargo.toml cargo metadata exit 0
+resolved external 257
+src-tauri/Cargo.toml cargo metadata exit 0
+resolved external 422
+available metadata union 526
+model only healthy 0 oldest [1] last [32] remaining 33
+model only healthy 1 oldest [33] last [64] remaining 1
+model only healthy 2 oldest [65] last [65] remaining 0
+model only persistent_failure 0 oldest [1] last [32] remaining 65
+model only persistent_failure 1 oldest [1] last [32] remaining 65
+model only persistent_failure 2 oldest [1] last [32] remaining 65
+model assumes FIFO ordered unique due times, no external commands, fixed 32 permanent failures in second case

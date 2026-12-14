@@ -515,6 +515,7 @@ impl<B: Backend> Repository<B> {
                 {
                     return Err(StorageError::Invalid);
                 }
+                source.validate(&self.trust)?;
                 add_record(&mut writes, &source)?;
                 records.insert(source.key(), source);
             }
@@ -686,6 +687,9 @@ impl<B: Backend> Repository<B> {
         }
         for (key, record) in &new {
             if old.get(key) != Some(record) {
+                if matches!(record.data, Data::Game(_)) {
+                    record.validate(&self.trust)?;
+                }
                 add_record(&mut writes, record)?;
             }
         }

@@ -1,0 +1,11 @@
+# 03 · Rust và giới hạn tài nguyên
+
+Workspace resolver 3, edition 2024, rust-version 1.100. Cargo.toml chọn thin LTO cho release, fat LTO một codegen unit cho size. [Trunk](evidence/trunk.log) có cảnh báo wasm-bindgen về target_features bị strip. Cần kiểm feature trên module thực khi thử SIMD. Không suy ra lỗi chạy profile compat.
+
+- game.rs:675–744 kiểm ID, revision, terminal và lệnh trước commit. Move typed tránh lẫn đích vua với ô xe. Lỗi từ command stale không được chuyển thành move mặc định. Dùng GameError và StorageError cho boundary rõ hơn string.
+- board.rs memo hóa selection, promotion, vị trí. Clone Position làm snapshot so sánh là hợp lý. opponents.rs:699 sao chép đầu queue trước await để vẫn còn bản retry, tránh giữ borrow qua await. Chi phí tăng theo độ dài record, không xóa clone trước khi đo. Chưa thấy benchmark chứng minh cần đổi Box hay Arc diện rộng.
+- local_review.rs:401–410 clone toàn Checkpoint chỉ để from_portable rồi tính coverage hai bên. review/mod.rs:97–149 nhận ownership và duyệt báo cáo từng bên. Với n báo cáo, chi phí mỗi lần đánh giá tăng tuyến tính theo payload. Nếu cập nhật mỗi ply thì tổng phần duyệt có thể bậc hai. Đo allocation và frame ở 20/200/1000 ply trước khi chuyển sang hàm nhận slice. Không sao chép công thức accuracy sang UI.
+- worker_client.rs dùng Rc/RefCell một luồng, callback weak, generation và terminate. game_lease.rs nhả promise trong Drop. Cần test hủy khi đổi route và response cũ, đã kiểm một phần ở arena2 và review. Server auth.rs:125–140 giữ semaphore trong spawn_blocking. Trong match_service.rs:283–336 mutex registry và ingress không giữ qua await. Chưa có kiểm chứng tổng quát deadlock hoặc soak.
+- web.rs của store:545 expect dựa trên invariant executor Promise chạy đồng bộ. policy.rs:747,862 nằm sau cfg(test):559. Không quy mọi unwrap trong file production thành panic runtime. [Purity](evidence/purity.log) kiểm mẫu unsafe và FFI trực tiếp, không chứng minh an toàn mọi dependency. Xem [Clippy](evidence/clippy.log), [WASM Clippy](evidence/wasmlint.log) và [shell](evidence/shelllint.log).
+
+Build lạnh trong scratch có tải song song, không dùng chênh lệch thời gian giữa profile để xếp hạng trình biên dịch. Hai lock có scope khác nhau. Kiểm tra trùng phiên bản theo graph deployable trước khi tối giản dependency.

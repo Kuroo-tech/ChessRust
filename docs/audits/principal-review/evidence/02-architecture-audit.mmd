@@ -1,0 +1,18 @@
+flowchart LR
+  Browser --> UI[Leptos WASM]
+  Tauri --> UI
+  UI --> Core
+  UI --> Bot[bot selector và review]
+  Bot --> Core
+  UI --> Store
+  Store --> Core
+  Store --> IDB[IndexedDB]
+  Store --> IPC[Tauri local_repository]
+  IPC --> Redb
+  UI -->|DTO| Worker[compat worker]
+  Worker --> Bot
+  WSS[Test client qua TLS] --> Server[Axum]
+  Server --> Core
+  Server --> Store
+  Server --> PG[(PostgreSQL)]
+  Connect[chess-connect chưa có adapter]

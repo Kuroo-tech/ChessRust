@@ -84,18 +84,13 @@ jobs:
           tauri_exit=$?
           set -e
           echo "workspace_audit_exit=$ws_exit tauri_audit_exit=$tauri_exit"
+          python3 -B scripts/test_production_graph.py
           python3 - <<'PY'
           import json, subprocess
 
-          def reachable(flags):
-              out = subprocess.check_output(["cargo", "tree", *flags, "--edges", "normal,build", "--prefix", "none", "--format", "{p}"], text=True)
-              return {line.split()[0] for line in out.splitlines() if line}
-
-          server = reachable(["-p", "chess-server", "--locked"])
-          ui = reachable(["-p", "chess-ui", "--target", "wasm32-unknown-unknown", "--locked", "--features", "web"])
-          worker = reachable(["-p", "chess-bot", "--target", "wasm32-unknown-unknown", "--locked", "--features", "web-worker"])
-          assert not (ui | worker) & {"chess-server", "sqlx", "sqlx-postgres", "argon2", "redb", "tauri", "ring"}
-          assert not server & {"leptos", "tauri", "sqlx-sqlite", "libsqlite3-sys", "sqlx-mysql", "rsa", "aws-lc-rs"}
+          from scripts.production_graph import production, assets, in_production
+          assets()
+          reachable = production()
 
           # Reviewed documented exceptions (must not silently expand):
           reviewed_inactive = {("RUSTSEC-2026-0459", "libsqlite3-sys"), ("RUSTSEC-2023-0071", "rsa")}
@@ -110,7 +105,7 @@ jobs:
                   adv = item["advisory"]["id"]
                   pkg = item["package"]["name"]
                   ver = item["package"]["version"]
-                  in_prod = pkg in (server | ui | worker)
+                  in_prod = in_production(item["package"], reachable)
                   print(f"  vuln {adv} {pkg} {ver} (in_prod_profiles={in_prod})")
                   if (adv, pkg) in reviewed_inactive:
                       assert not in_prod, f"{pkg} unexpectedly became reachable in production profiles!"

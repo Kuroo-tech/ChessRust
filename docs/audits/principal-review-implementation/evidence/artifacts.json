@@ -1,0 +1,6 @@
+{
+  "src-tauri/target/debug/chessrust-native.exe": "83dcf7d8fe57a8500a6f00ab1efb37958c7af7cad7191d59beea9b01e2175899",
+  "target/debug/chess-server.exe": "94e905edf674f2de73db898261c7a444f00cbd04a53ee0a7c8904bd89a33fa80",
+  "target/pr/verified-dist/chess-ui-471b8c036f69c19c_bg.wasm": "75b06c915b8f9fad94418c576abd7c37f54f2e62c724484e905f35bae641e990",
+  "target/pr/verified-dist/compat-worker_bg.wasm": "6af5a6739a0bead6d9ace0d766aca9d97551b349e4d8caebe9df0c148c0ca3b0"
+}

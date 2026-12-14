@@ -14,6 +14,7 @@ import sys
 from tempfile import TemporaryDirectory
 from threading import Thread
 
+from game_fixture import read_game, seed_game
 from playwright.sync_api import sync_playwright, expect
 
 pack = import_module("package-pwa")
@@ -94,7 +95,7 @@ def server(tls, mode):
 
 
 def launch(runner, profile, host, offline=False):
-    context = runner.chromium.launch_persistent_context(profile, args=["--ignore-certificate-errors-spki-list=" + pin],
+    context = runner.chromium.launch_persistent_context(profile, locale="en-US", args=["--ignore-certificate-errors-spki-list=" + pin],
         reduced_motion="reduce", viewport={"width": 320, "height": 820}, offline=offline)
     context.set_default_timeout(12000)
     context.add_init_script(engine.PROXY)
@@ -114,10 +115,10 @@ def load(page, host, route="/", cached=True):
     return page.evaluate("lab.workers[0].ready")
 
 
-def install(page, host):
+def install(page, host, locale="en-US"):
     ms = load(page, host, cached=False)
     page.locator("#install").click()
-    expect(page.locator("#install-status")).to_have_text("Offline copy installed", timeout=10000)
+    expect(page.locator("#install-status")).to_have_text({"en-US": "Offline copy installed", "vi-VN": "Đã cài bản ngoại tuyến"}[locale], timeout=10000)
     print("installed", host.mode or "compat", "first connected ms", ms)
 
 
@@ -174,25 +175,29 @@ def await_failure(page, path):
     return page.evaluate("p=>fetch(p).then(()=>false,()=>true)", path)
 
 
-def installed_app(runner, profile, host):
+def installed_app(runner, profile, host, locale):
     """Exercise Chromium's actual app registry in an isolated disposable profile."""
     def browser(offline):
         return runner.chromium.launch_persistent_context(
-            profile, channel="chromium", offline=offline, headless="headed" not in sys.argv,
+            profile, channel="chromium", offline=offline, locale=locale,
+            headless="headed" not in sys.argv,
             args=["--ignore-certificate-errors-spki-list=" + pin])
 
     app = {"manifestId": host.url + "/"}
     context = browser(False)
-    page = context.pages[0]
-    page.add_init_script(engine.PROXY)
-    install(page, host)
-    load(page, host)
-    session = context.new_cdp_session(page)
-    assert not session.send("Page.getInstallabilityErrors")["installabilityErrors"]
-    session.send("PWA.install", app)
-    session.send("PWA.changeAppUserSettings", {**app, "displayMode": "standalone"})
-    print("Installed", context.browser.version, session.send("PWA.getOsAppState", app))
-    context.close()
+    try:
+        page = context.pages[0]
+        page.add_init_script(engine.PROXY)
+        install(page, host, locale)
+        load(page, host)
+        fixture = seed_game(page, locale)
+        session = context.new_cdp_session(page)
+        assert not session.send("Page.getInstallabilityErrors")["installabilityErrors"]
+        session.send("PWA.install", app)
+        session.send("PWA.changeAppUserSettings", {**app, "displayMode": "standalone"})
+        print("Installed", context.browser.version, session.send("PWA.getOsAppState", app))
+    finally:
+        context.close()
     host.disconnect()
     context = browser(True)
     session = context.new_cdp_session(context.pages[0])
@@ -204,7 +209,7 @@ def installed_app(runner, profile, host):
         assert window.url == host.url + "/"
         assert session.send("Target.getTargetInfo", {"targetId":target})["targetInfo"]["url"] == host.url + "/"
         expect(window.locator("#worker")).to_have_text("compat", timeout=15000)
-        expect(window.locator("#storage")).to_have_text("reopened")
+        assert read_game(window) == fixture, locale
         print("Registered app cold launch without HTTPS listener, worker and database ready",
               window.evaluate("performance.now()"), "ms, standalone media query",
               window.evaluate("matchMedia('(display-mode: standalone)').matches"))
@@ -232,8 +237,9 @@ def main():
         tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
         tls.load_cert_chain(cert, key)
         if "installed" in sys.argv:
-            with server(tls, "require-corp") as host:
-                installed_app(runner, temp / "installed", host)
+            for locale in ("en-US", "vi-VN"):
+                with server(tls, "require-corp") as host:
+                    installed_app(runner, temp / locale, host, locale)
             return
         for mode in ("credentialless", "require-corp", ""):
             matrix(runner, tls, temp, mode)
@@ -350,7 +356,7 @@ def offline_suite(runner, temp, host):
     print("Chromium", context.browser.version)
     page = context.pages[0]
     install(page, host)
-    expect(page.locator("#storage")).to_have_text("committed")
+    fixture = seed_game(page)
     print("Storage estimate", page.evaluate("navigator.storage.estimate()"))
     assert not errors, errors
     context.close()
@@ -359,7 +365,7 @@ def offline_suite(runner, temp, host):
     context, errors = launch(runner, profile, host, True)
     page = context.pages[0]
     cold = load(page, host)
-    expect(page.locator("#storage")).to_have_text("reopened")
+    assert read_game(page) == fixture
     print("Cold offline process restart ms", cold)
     route = study.study_workflow(page, output)
     study.explorer_workflow(page, output)

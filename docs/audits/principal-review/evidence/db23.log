@@ -1,0 +1,9 @@
+PostgreSQL 16.16, compiled by Visual C++ build 1944, 64-bit
+Standard WSS legality, global lock race, server increment, committed event broadcast, missing ACK, second-write rollback and signed two-player Elo
+Friend Chess960 canonical castling, replay offset and the same Elo accounts after Standard
+Contiguous 128+4 ply snapshots and bounded replay over WSS. 132 loopback command-to-ACK samples p50=12.00ms p95=16.10ms p99=17.86ms
+Disconnected bullet flag adjudicated by the actor timer
+Isolated AI anchor fixture finalized over WSS in the same PostgreSQL Elo ledger and rejected client bot moves
+Match database connections lost during an active game, account reads survived, and retry committed once
+Restart aborted an uncertain active clock without Elo, preserved receipts and audited correction
+Live WSS draw offer decline, threefold draw claim, terminal rejection and automatic checkmate

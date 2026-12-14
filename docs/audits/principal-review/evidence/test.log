@@ -1,0 +1,496 @@
+
+running 11 tests
+test review::model::tests::thresholds_proxy_bounds_and_accuracy ... ok
+test tests::rejects_unsupported_command ... ok
+test search::tt::tests::full_key_collision_replacement_and_mate_normalization ... ok
+test search::tests::tt_distinguishes_rule_context_and_resets_after_irreversible_moves ... ok
+test search::tests::quiescence_searches_a_quiet_check_evasion_before_vetting_stand_pat ... ok
+test search::tests::search_stores_and_reuses_proven_tt_bounds ... ok
+test policy::tests::both_variants_use_search_fallback_and_reject_deadline_or_cancellation ... ok
+test policy::tests::tier_seed_boundaries_and_scramble_budget_are_exact ... ok
+test policy::tests::resign_and_draw_require_fresh_exact_evidence_and_respect_timeout ... ok
+test policy::tests::selection_respects_exactness_legality_drop_and_typed_mates ... ok
+test policy::tests::roster_styles_shift_only_eligible_probabilities ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.40s
+
+
+running 2 tests
+test direct_challenge_cancel_rematch_and_personal_records ... ok
+test roster_selection_preserves_branch_color_and_anchor_admission ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.14s
+
+
+running 7 tests
+test canonical_puzzle_context_keeps_only_legal_en_passant_and_castling ... ok
+test missed_mate_is_typed_and_stalemate_yields_equivalent_mates ... ok
+test deadline_unknown_and_stable_puzzle_merge ... ok
+test typed_castling_and_content_hash_invalidation ... ok
+test cancellation_resume_rejects_incompatible_paths_profiles_and_content ... ok
+test both_sides_and_same_root_for_quiet_tactical_and_black_mate ... ok
+test bounded_mate_verification_and_badge_fallback_across_variants ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+
+
+running 1 test
+test training_keeps_progress_when_review_adds_equivalent_solution_provenance ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 2 tests
+test fallback_rematch_challenge_and_qualified_anchor_filters ... ok
+test seeded_10000_selection_distribution_disjoint_bands_and_roster_order ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+
+running 8 tests
+test scalar_scores_invert_with_side_and_color ... ok
+test board_terminals_precede_scores_claims_and_cancellation ... ok
+test delta_special_moves_overlapping_castles_and_king_context ... ok
+test repetition_history_is_ordered_and_automatic_draw_is_distinct_from_claim ... ok
+test tactics_mate_distance_and_legal_unique_multipv ... ok
+test authoritative_snapshot_and_review_replay_share_results ... ok
+test exact_node_depth_memory_and_cancellation_caps_with_stable_fallback ... ok
+test seeded_bitboard_recompute_and_full_rollback_in_both_variants ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+
+running 3 tests
+test review_cache_keys_reject_a_different_evaluator_or_model ... ok
+test ranked_pins_reject_old_evaluators_and_unavailable_models_in_both_variants ... ok
+test unavailable_local_models_fall_back_before_a_job_and_do_not_warm_its_tt ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.40s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test rating::tests::half_point_deltas_round_away_from_zero ... ok
+test tests::variants_and_castling ... ok
+test universe::tests::published_identities_and_artwork_are_unique ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 8 tests
+test uci_san_and_xfen_boundaries_resolve_intent ... ok
+test chess960_ep_underpromotion_and_long_counters ... ok
+test unbiased_injected_random_selection_and_record_provenance ... ok
+test castles_with_blockers_check_and_rook_pins_and_lost_rights ... ok
+test atomic_castles_cover_both_wings_and_both_colors ... ok
+test published_chess960_perft ... ok
+test all_starts_bijective_legal_and_index_roundtrip ... ok
+test variant_keys_history_and_random_legal_replay ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+
+running 8 tests
+test official_provenance_is_preserved_without_rating_authority ... ok
+test invalid_tree_payloads_and_notes_leave_existing_tree_untouched ... ok
+test malformed_pgn_has_game_ply_and_byte_context ... ok
+test path_identity_dedup_delete_and_promote ... ok
+test indexed_chess960_and_en_passant_round_trip ... ok
+test dto_negative_metadata_unknown_keys_and_tampered_raw ... ok
+test raw_multigame_utf8_escapes_nested_rav_and_canonical_exports ... ok
+test bounded_input_depth_count_and_seeded_mutation_fuzz ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+
+running 12 tests
+test fifty_and_seventy_five_move_and_mate_precedence ... ok
+test promotion_ep_and_san_boundaries ... ok
+test current_proposed_and_automatic_repetition ... ok
+test malformed_and_oversize_inputs_and_checked_counters ... ok
+test offer_accept_resign_abort_and_ranked_guards ... ok
+test repetition_uses_legal_ep_and_castling_rights ... ok
+test terminal_and_dead_positions ... ok
+test standard_castling_both_sides_and_invalid_rights ... ok
+test clock_command_failures_undo_and_recovery ... ok
+test flag_no_mate_possible_mate_and_uncertainty_both_colors ... ok
+test published_golden_perft ... ok
+test seeded_legal_replay_notation_hash_history_and_counters ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+
+running 2 tests
+test bad_assets_fall_back_without_mutating_personal_state_or_a_pinned_study ... ok
+test coverage_and_every_completed_game_replay ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+
+
+running 6 tests
+test ids_use_system_entropy ... ok
+test replay_permutation_clock_rollback_future_and_correction_migration ... ok
+test wrong_moves_hints_equivalents_explicit_grades_and_concurrent_attempts ... ok
+test fsrs6_again_hard_good_easy_reference_vectors ... ok
+test finite_cache_intervals_and_rebuild_hold_across_seeded_histories ... ok
+test bounded_queues_preserve_overdue_counts_at_utc_boundaries ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+
+
+running 8 tests
+test human_queue_exact_expansion_and_closest_oldest_selection ... ok
+test all_presets_custom_wire_bounds_and_correspondence_deadline ... ok
+test increment_once_projection_recovery_and_draw_race ... ok
+test rating_overflow_and_seat_provenance_leave_proposals_atomic ... ok
+test ranked_locks_all_or_nothing_admission_and_source_rejection ... ok
+test exact_flag_priority_mate_and_duplicate_receipts ... ok
+test rating_wire_shape_and_seeded_properties ... ok
+test independent_elo_vectors_same_delta_in_every_format ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test match_game::tests::deadline_tie_flags_without_move_or_increment ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 1 test
+test native_executor_uses_live_reducer_and_rejects_late_stale_and_ranked_practice ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.09s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test variants_sources_duplicates_and_rebuild_after_invalid_replay ... ok
+test exact_counts_over_one_thousand_games_and_transpositions ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test update::tests::any_blocker_defers ... ok
+test board_model::tests::orientation_round_trips_every_square ... ok
+test board_model::tests::captures_and_promotion_follow_the_canonical_position ... ok
+test board_model::tests::chess960_stationary_pieces_and_swap ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test board_interaction_contract ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling cfg-if v1.0.5
+   Compiling serde_core v1.0.230
+   Compiling version_check v0.9.5
+   Compiling subtle v2.6.1
+   Compiling serde v1.0.230
+   Compiling typenum v1.20.1
+   Compiling itoa v1.0.19
+   Compiling generic-array v0.14.7
+   Compiling getrandom v0.2.17
+   Compiling cpufeatures v0.2.17
+   Compiling memchr v2.8.4
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.157
+   Compiling syn v3.0.10
+   Compiling cozy-chess-types v0.2.2
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling libm v0.2.16
+   Compiling digest v0.10.7
+   Compiling zerocopy v0.8.66
+   Compiling sha2 v0.10.9
+   Compiling cozy-chess v0.3.4
+   Compiling rand_core v0.6.4
+   Compiling windows-link v0.2.1
+   Compiling pin-project-lite v0.2.19
+   Compiling windows-sys v0.61.2
+   Compiling futures-core v0.3.34
+   Compiling syn v2.0.119
+   Compiling once_cell v1.21.4
+   Compiling zeroize v1.9.2
+   Compiling bytes v1.12.2
+   Compiling synstructure v0.14.0
+   Compiling thiserror v2.0.21
+   Compiling futures-io v0.3.34
+   Compiling ppv-lite86 v0.2.21
+   Compiling stable_deref_trait v1.2.1
+   Compiling semver v1.0.28
+   Compiling socket2 v0.6.5
+   Compiling rand_chacha v0.3.1
+   Compiling rustc_version v0.4.1
+   Compiling mio v1.2.5
+   Compiling serde_derive v1.0.230
+   Compiling thiserror-impl v2.0.21
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerofrom v0.1.8
+   Compiling tokio-macros v2.7.2
+   Compiling parking v2.2.1
+   Compiling yoke v0.8.4
+   Compiling base64 v0.22.1
+   Compiling zerovec-derive v0.11.7
+   Compiling curve25519-dalek v4.1.3
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling displaydoc v0.2.7
+   Compiling tokio v1.54.1
+   Compiling futures-sink v0.3.34
+   Compiling signature v2.2.0
+   Compiling ed25519 v2.2.3
+   Compiling find-msvc-tools v0.1.17
+   Compiling zerovec v0.11.9
+   Compiling shlex v2.0.1
+   Compiling time-core v0.1.9
+   Compiling deranged v0.5.9
+   Compiling chess-core v0.1.0 (<scratch>\crates\chess-core)
+   Compiling smallvec v1.16.6
+   Compiling num-conv v0.2.2
+   Compiling powerfmt v0.2.1
+   Compiling ed25519-dalek v2.1.1
+   Compiling cc v1.13.0
+   Compiling time v0.3.55
+   Compiling equivalent v1.0.3
+   Compiling slab v0.4.12
+   Compiling log v0.4.35
+   Compiling ryu-js v1.0.3
+   Compiling tinystr v0.8.5
+   Compiling http v1.6.0
+   Compiling autocfg v1.5.1
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling utf_types v1.0.0
+   Compiling icu_locale_core v2.4.0
+   Compiling utf8_iter v1.1.0
+   Compiling ring v0.17.14
+   Compiling potential_utf v0.1.6
+   Compiling zerotrie v0.2.5
+   Compiling tracing-attributes v0.1.31
+   Compiling rustls-pki-types v1.16.0
+   Compiling tracing-core v0.1.36
+   Compiling getrandom v0.4.4
+   Compiling icu_normalizer_data v2.4.0
+   Compiling hashbrown v0.17.2
+   Compiling icu_properties_data v2.4.0
+   Compiling tracing v0.1.44
+   Compiling chess-bot v0.1.0 (<scratch>\crates\chess-bot)
+   Compiling chess-store v0.1.0 (<scratch>\crates\chess-store)
+   Compiling indexmap v2.14.2
+   Compiling icu_provider v2.4.0
+   Compiling icu_collections v2.4.0
+   Compiling getrandom v0.3.4
+   Compiling untrusted v0.9.0
+   Compiling httparse v1.10.1
+   Compiling fastrand v2.5.0
+   Compiling rustls v0.23.48
+   Compiling windows_x86_64_msvc v0.48.5
+   Compiling futures-task v0.3.34
+   Compiling parking_lot_core v0.9.12
+   Compiling percent-encoding v2.3.2
+   Compiling form_urlencoded v1.2.3
+   Compiling futures-util v0.3.34
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling tempfile v3.27.0
+   Compiling rustls-webpki v0.103.17
+   Compiling futures-lite v2.7.0
+   Compiling http-body v1.1.0
+   Compiling futures-channel v0.3.34
+   Compiling scopeguard v1.2.0
+   Compiling crossbeam-utils v0.8.23
+   Compiling lock_api v0.4.14
+   Compiling rand_core v0.9.5
+   Compiling idna_adapter v1.2.2
+   Compiling tokio-util v0.7.20
+   Compiling num-traits v0.2.19
+   Compiling allocator-api2 v0.2.22
+   Compiling foldhash v0.1.5
+   Compiling tower-service v0.3.3
+   Compiling atomic-waker v1.1.2
+   Compiling fnv v1.0.7
+   Compiling hashbrown v0.15.5
+   Compiling h2 v0.4.21
+   Compiling parking_lot v0.12.5
+   Compiling rand_chacha v0.9.0
+   Compiling windows-targets v0.48.5
+   Compiling idna v1.1.0
+   Compiling webpki-roots v1.0.12
+   Compiling either v1.19.0
+   Compiling httpdate v1.0.3
+   Compiling rustversion v1.0.23
+   Compiling tinyvec v1.13.3
+   Compiling crc-catalog v2.5.0
+   Compiling crc v3.4.0
+   Compiling crossbeam-queue v0.3.14
+   Compiling unicode-normalization v0.1.26
+   Compiling webpki-roots v0.26.11
+   Compiling url v2.5.9
+   Compiling rand v0.9.5
+   Compiling windows-sys v0.48.0
+   Compiling hashlink v0.10.0
+   Compiling hyper v1.13.1
+   Compiling futures-intrusive v0.5.0
+   Compiling tokio-stream v0.1.19
+   Compiling fs-err v3.3.2
+   Compiling event-listener v5.4.2
+   Compiling home v0.5.12
+   Compiling uuid v1.29.3
+   Compiling hmac v0.12.1
+   Compiling sha1 v0.10.7
+   Compiling unicode-properties v0.1.5
+   Compiling sync_wrapper v1.0.3
+   Compiling data-encoding v2.11.1
+   Compiling unicode-bidi v0.3.18
+   Compiling tower-layer v0.3.3
+   Compiling hyper-util v0.1.22
+   Compiling sqlx-core v0.8.6
+   Compiling stringprep v0.1.5
+   Compiling tungstenite v0.29.0
+   Compiling hkdf v0.12.4
+   Compiling etcetera v0.8.0
+   Compiling atoi v2.0.0
+   Compiling http-body-util v0.1.5
+   Compiling chess-ui v0.1.0 (<scratch>\crates\chess-ui)
+   Compiling rand v0.8.8
+   Compiling md-5 v0.10.6
+   Compiling whoami v1.6.1
+   Compiling hex v0.4.3
+   Compiling base64ct v1.8.3
+   Compiling dotenvy v0.15.7
+   Compiling mime v0.3.18
+   Compiling byteorder v1.5.1
+   Compiling bitflags v2.13.2
+   Compiling ryu v1.0.23
+   Compiling password-hash v0.5.0
+   Compiling axum-core v0.5.6
+   Compiling arc-swap v1.9.5
+   Compiling serde_urlencoded v0.7.1
+   Compiling sqlx-postgres v0.8.6
+   Compiling tokio-tungstenite v0.29.0
+   Compiling tower v0.5.3
+   Compiling tokio-rustls v0.26.6
+   Compiling serde_path_to_error v0.1.20
+   Compiling blake2 v0.10.6
+   Compiling matchit v0.8.4
+   Compiling axum-server v0.9.2
+   Compiling chess-connect v0.1.0 (<scratch>\crates\chess-connect)
+   Compiling argon2 v0.5.3
+   Compiling axum v0.8.9
+   Compiling sqlx v0.8.6
+   Compiling chess-server v0.1.0 (<scratch>\crates\chess-server)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 25s
+     Running unittests src\lib.rs (host\debug\build\chess-bot/fae5c17971f1d12e\out\chess_bot-fae5c17971f1d12e.exe)
+     Running tests\task11_universe.rs (host\debug\build\chess-bot/9b47a5f14c89e574\out\task11_universe-9b47a5f14c89e574.exe)
+     Running tests\task13_review.rs (host\debug\build\chess-bot/5eb4b7db86334238\out\task13_review-5eb4b7db86334238.exe)
+     Running tests\task14_training.rs (host\debug\build\chess-bot/113e25296e3c57c3\out\task14_training-113e25296e3c57c3.exe)
+     Running tests\task5_matchmaking.rs (host\debug\build\chess-bot/ff4cc60a5432468c\out\task5_matchmaking-ff4cc60a5432468c.exe)
+     Running tests\task6_search.rs (host\debug\build\chess-bot/a84d0bca7d20632c\out\task6_search-a84d0bca7d20632c.exe)
+     Running tests\task8_evaluation.rs (host\debug\build\chess-bot/9544bc0405cfd4a9\out\task8_evaluation-9544bc0405cfd4a9.exe)
+     Running unittests src\lib.rs (host\debug\build\chess-connect/5160d056724b5139\out\chess_connect-5160d056724b5139.exe)
+     Running unittests src\lib.rs (host\debug\build\chess-core/a9369a7a40ad1106\out\chess_core-a9369a7a40ad1106.exe)
+     Running tests\chess960.rs (host\debug\build\chess-core/85173daae2b3f045\out\chess960-85173daae2b3f045.exe)
+     Running tests\records.rs (host\debug\build\chess-core/8c642e87da21dbd6\out\records-8c642e87da21dbd6.exe)
+     Running tests\standard.rs (host\debug\build\chess-core/acc050be2be46390\out\standard-acc050be2be46390.exe)
+     Running tests\task12_corpus.rs (host\debug\build\chess-core/895a73dd05383c22\out\task12_corpus-895a73dd05383c22.exe)
+     Running tests\task14_trainer.rs (host\debug\build\chess-core/f5ba142252679d15\out\task14_trainer-f5ba142252679d15.exe)
+     Running tests\task5_policy.rs (host\debug\build\chess-core/306e931361faced5\out\task5_policy-306e931361faced5.exe)
+     Running unittests src\main.rs (host\debug\build\chess-server/dd1d20935ffc849c\out\chess_server-dd1d20935ffc849c.exe)
+     Running tests\bot_policy.rs (host\debug\build\chess-server/3cc4711b046a63bb\out\bot_policy-3cc4711b046a63bb.exe)
+     Running tests\postgres.rs (host\debug\build\chess-server/145f6346bc007c38\out\postgres-145f6346bc007c38.exe)
+     Running unittests src\lib.rs (host\debug\build\chess-store/01b043829d67713e\out\chess_store-01b043829d67713e.exe)
+     Running tests\process_kill.rs (host\debug\build\chess-store/89e7a9b7a24a35f8\out\process_kill-89e7a9b7a24a35f8.exe)
+     Running tests\task11_profiles.rs (host\debug\build\chess-store/9a3fdea7c5e6eb41\out\task11_profiles-9a3fdea7c5e6eb41.exe)
+     Running tests\task17_study.rs (host\debug\build\chess-store/cb9807bdd692249d\out\task17_study-cb9807bdd692249d.exe)
+     Running tests\task18_gameplay.rs (host\debug\build\chess-store/53d30b80f4b21d22\out\task18_gameplay-53d30b80f4b21d22.exe)
+     Running tests\task21_opening.rs (host\debug\build\chess-store/89bc72c21ce044a8\out\task21_opening-89bc72c21ce044a8.exe)
+     Running tests\task21_study.rs (host\debug\build\chess-store/a84e097e343f4471\out\task21_study-a84e097e343f4471.exe)
+     Running tests\ux_display.rs (host\debug\build\chess-store/34cf69322581e46b\out\ux_display-34cf69322581e46b.exe)
+     Running unittests src\lib.rs (host\debug\build\chess-ui/a0b23ea98914da60\out\chess_ui-a0b23ea98914da60.exe)
+     Running unittests src\main.rs (host\debug\build\chess-ui/48613ae3f2b8d4c1\out\chess_ui-48613ae3f2b8d4c1.exe)
+     Running tests\task17.rs (host\debug\build\chess-ui/e230ad3aa6d3ac0c\out\task17-e230ad3aa6d3ac0c.exe)
+   Doc-tests chess_bot
+   Doc-tests chess_connect
+   Doc-tests chess_core
+   Doc-tests chess_store
+   Doc-tests chess_ui

@@ -1,0 +1,9 @@
+    Blocking waiting for file lock on build directory
+    Checking bitflags v2.13.2
+    Checking chess-connect v0.1.0 (<scratch>\crates\chess-connect)
+    Checking rusty-chess-notation v0.10.0
+    Checking chess-core v0.1.0 (<scratch>\crates\chess-core)
+    Checking chess-bot v0.1.0 (<scratch>\crates\chess-bot)
+    Checking chess-store v0.1.0 (<scratch>\crates\chess-store)
+    Checking chess-ui v0.1.0 (<scratch>\crates\chess-ui)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 36.15s

@@ -1,0 +1,9 @@
+# 10 · Khả năng duy trì dự án mở
+
+Có LICENSE, SECURITY, CONTRIBUTING, CODE_OF_CONDUCT, mẫu issue/PR, Dependabot và ADR ban đầu. Nhánh đang xét là feature/ux-10-qualification. Lịch sử gần có commit gắn PR và run ID, không xác nhận lại dịch vụ GitHub. Workflow web áp dụng push/PR main và work, có dispatch. Năm workflow tách host, web, native, security và server. Checkout pin SHA, kiểm object format SHA-256, lệnh Cargo locked và Trunk pin giúp lặp lại.
+
+**Thử nhìn từ contributor mới.** Có thể build host và web từ source, nhưng Python mặc định thiếu jsonschema và Playwright. docs/offline-preview.md:3–5 dùng đường dẫn venv tuyệt đối trên máy cụ thể. web.yml cài Playwright chưa pin version. task27-browser.py:265–272 suy tên thư mục dist. Một checkout thiếu evidence làm test gameplay dừng trước khi mở trình duyệt vì validator duyệt link. Đây là các phụ thuộc thực của quy trình. Nên cho một đường dẫn tương đối chuẩn, liệt kê tool/version và giải thích layout fixture. Để suite chạy đúng trên locale khác xem R05.
+
+Tệp generated của Tauri xuất hiện ngoài tracked. Định nghĩa rõ ai sở hữu schema generated và kiểm drift trong scratch trước khi quyết định ignore hay track. Giữ lịch sử bằng chứng, công bố checksum artifact có thể truy xuất theo commit. Version workspace 0.1.0 không thay thế schema, policy hoặc engine version. Không có căn cứ kết luận deterministic build hai máy hoặc license clearance. F05 cần chốt trước phân phối.
+
+Không quy trách nhiệm cho AI từ số dòng. Rủi ro thấy được là code thử nghiệm đi vào sản phẩm, script kiểm lại đúng marker cũ, mô tả quyền và số liệu bị lệch. Đề xuất mỗi PR nêu invariant, call site, ca âm, delta bundle, rollback, reviewer con người cho auth/rating/storage. ADR mới chỉ khi đổi quyền sở hữu state, profile hoặc protocol. Giữ changelog và security intake tách khỏi bằng chứng task. Không tự tạo tag hoặc release.

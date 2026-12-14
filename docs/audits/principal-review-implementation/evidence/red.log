@@ -1,0 +1,27 @@
+   Compiling chess-core v0.1.0 (C:\Projects\ChessRust\crates\chess-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.78s
+     Running tests\claims.rs (target\debug\build\chess-core/168a0e1b196064f2\out\claims-168a0e1b196064f2.exe)
+
+running 1 test
+test intended_claim_clock_and_record ... FAILED
+
+failures:
+
+---- intended_claim_clock_and_record stdout ----
+delay=200 before=11200 after=11000 plies=7 Finished(Outcome { result: Draw, reason: Claimed(ThreefoldRepetition) })
+[Result "1/2-1/2"]
+
+1. Nf3 1... Nf6 2. Ng1 2... Ng8 3. Nf3 3... Nf6 4. Ng1 1/2-1/2
+
+
+thread 'intended_claim_clock_and_record' (14192) panicked at crates\chess-core\tests\claims.rs:25:4:
+assertion failed: RecordedGame::from_dto(dto).is_err()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    intended_claim_clock_and_record
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p chess-core --test claims`

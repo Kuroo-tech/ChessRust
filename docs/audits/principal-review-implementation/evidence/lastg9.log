@@ -1,0 +1,8 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Checking chess-core v0.1.0 (<repo>\crates\chess-core)
+    Checking chess-bot v0.1.0 (<repo>\crates\chess-bot)
+    Checking chess-store v0.1.0 (<repo>\crates\chess-store)
+    Checking chess-ui v0.1.0 (<repo>\crates\chess-ui)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.10s

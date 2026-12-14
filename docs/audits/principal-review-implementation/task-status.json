@@ -1,0 +1,215 @@
+{
+  "spec_id": "chessrust",
+  "head": "9cdfe7427ab69e0fa77190387144cec4bf983e2f1f73cbf323839627593f23b4",
+  "scope": "principal-review-implementation",
+  "tasks": [
+    {
+      "id": "V01",
+      "findings": [
+        "F01",
+        "N03"
+      ],
+      "requires": [],
+      "canonical": [
+        3,
+        4,
+        5,
+        16,
+        18,
+        23
+      ],
+      "status": "PARTIALLY_VERIFIED",
+      "full_acceptance": false,
+      "evidence": [
+        "claims.rs",
+        "arena7.log",
+        "wss.log"
+      ],
+      "scope": "implemented-local",
+      "limit": "Chọn SAN riêng, xác nhận theo context, không tăng ply. Liệt kê đầy đủ lý do kết thúc. Chưa có ảnh mọi lý do hiếm."
+    },
+    {
+      "id": "V02",
+      "findings": [
+        "F03"
+      ],
+      "requires": [],
+      "canonical": [
+        1,
+        9,
+        15,
+        18,
+        27
+      ],
+      "status": "PARTIALLY_VERIFIED",
+      "full_acceptance": false,
+      "evidence": [
+        "arena7.log",
+        "vshell.log",
+        "vinstall.log"
+      ],
+      "scope": "implemented-local",
+      "limit": "Gỡ marker Analysis, phân biệt phản hồi đọc/ghi, khóa ACK theo phiên và thứ tự. Không có bằng chứng ACK game giả ở baseline."
+    },
+    {
+      "id": "V03",
+      "findings": [
+        "F02"
+      ],
+      "requires": [
+        "V02"
+      ],
+      "canonical": [
+        15,
+        18
+      ],
+      "status": "PARTIALLY_VERIFIED",
+      "full_acceptance": false,
+      "evidence": [
+        "arena7.log",
+        "compare.png"
+      ],
+      "scope": "implemented-local",
+      "limit": "So sánh bản lưu và nháp, export ID mới, xác nhận rồi đối chiếu lại. Giữ CAS. Cần kiểm đa tiến trình native."
+    },
+    {
+      "id": "V04",
+      "findings": [
+        "N01"
+      ],
+      "requires": [
+        "V01"
+      ],
+      "canonical": [
+        3,
+        5,
+        15
+      ],
+      "status": "PARTIALLY_VERIFIED",
+      "full_acceptance": false,
+      "evidence": [
+        "red.log",
+        "arena7.log",
+        "lastg6.log"
+      ],
+      "scope": "implemented-local",
+      "limit": "Replay claim hiện tại và dự định, chặn nhập bất khả thi, giữ backup và ID của bản cũ. Chưa kiểm hết lịch sử có tham chiếu phụ thuộc."
+    },
+    {
+      "id": "V05",
+      "findings": [
+        "F04"
+      ],
+      "requires": [],
+      "canonical": [
+        16,
+        27
+      ],
+      "status": "PARTIALLY_VERIFIED",
+      "full_acceptance": false,
+      "evidence": [
+        "vlayout.log",
+        "vinstall.log"
+      ],
+      "scope": "implemented-local",
+      "limit": "Hai locale ở zoom 200% và cài PWA. Chưa chạy Linux Chromium."
+    },
+    {
+      "id": "V06",
+      "findings": [
+        "F05"
+      ],
+      "requires": [],
+      "canonical": [
+        1,
+        27,
+        29
+      ],
+      "status": "PARTIALLY_VERIFIED",
+      "full_acceptance": false,
+      "evidence": [
+        "security2.log",
+        "neg.log"
+      ],
+      "scope": "implemented-local",
+      "limit": "Metadata, graph theo target, đối chiếu tên, phiên bản, nguồn, hash PNG và quyền. Chưa có artifact phân phối để so."
+    },
+    {
+      "id": "V07",
+      "findings": [
+        "F06"
+      ],
+      "requires": [],
+      "canonical": [
+        23
+      ],
+      "status": "PARTIALLY_VERIFIED",
+      "full_acceptance": false,
+      "evidence": [
+        "load2.log",
+        "wss.log"
+      ],
+      "scope": "measured-local",
+      "limit": "180 đợt PostgreSQL thật, 5.820 ván. Lỗi dai dẳng mới đo bằng mô hình. Không đổi scheduler."
+    },
+    {
+      "id": "V08",
+      "findings": [
+        "F07"
+      ],
+      "requires": [],
+      "canonical": [
+        20,
+        21
+      ],
+      "status": "PARTIALLY_VERIFIED",
+      "full_acceptance": false,
+      "evidence": [
+        "arena7.log",
+        "perf5.log"
+      ],
+      "scope": "implemented-local",
+      "limit": "Link Library khi catalog rỗng, không dùng riêng số thẻ đến hạn. Không sinh thẻ hoặc đánh giá FSRS."
+    },
+    {
+      "id": "V09",
+      "findings": [
+        "F08"
+      ],
+      "requires": [],
+      "canonical": [
+        20
+      ],
+      "status": "PARTIALLY_VERIFIED",
+      "full_acceptance": false,
+      "evidence": [
+        "review5.log",
+        "vi.png"
+      ],
+      "scope": "implemented-local",
+      "limit": "Hai dòng điểm theo góc nhìn, dịch enum bound, mate và bất định, bỏ trường trống. Chưa chụp đủ mọi enum ở cả hai ngôn ngữ."
+    },
+    {
+      "id": "V10",
+      "findings": [
+        "N02"
+      ],
+      "requires": [
+        "V02",
+        "V03"
+      ],
+      "canonical": [
+        15,
+        18
+      ],
+      "status": "PARTIALLY_VERIFIED",
+      "full_acceptance": false,
+      "evidence": [
+        "arena7.log",
+        "temporary.png"
+      ],
+      "scope": "implemented-local",
+      "limit": "Chơi tạm AI và hotseat khi từ chối quyền, banner và xuất ván. Không ghi bù khi quyền trở lại. Chưa xác minh trên thiết bị Android."
+    }
+  ]
+}

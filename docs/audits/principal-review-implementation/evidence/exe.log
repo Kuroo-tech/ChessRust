@@ -1,0 +1,14 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+warning: output filename collision at <repo>\src-tauri\target\debug\chessrust_native.pdb
+  |
+  = note: the bin target `chessrust-native` in package `chessrust-native v0.1.0 (<repo>\src-tauri)` has the same output filename as the lib target `chessrust_native` in package `chessrust-native v0.1.0 (<repo>\src-tauri)`
+  = note: if this looks unexpected, it may be a bug in Cargo. Please file a bug report at https://github.com/rust-lang/cargo/issues/ with as much information as you can provide.
+  = note: cargo 1.100.1 (3acc79c0c 2026-11-05) running on `x86_64-pc-windows-msvc` target `x86_64-pc-windows-msvc`
+  = note: first unit: Unit { pkg: Package { id: PackageId { name: "chessrust-native", version: "0.1.0", source: "C:\\Projects\\ChessRust\\src-tauri" }, ..: ".." }, target: TargetInner { name: "chessrust-native", doc: true, ..: with_path("C:\\Projects\\ChessRust\\src-tauri\\src\\main.rs", Edition2024) }, profile: Profile { ..: default_dev() }, kind: Host, mode: Build, features: [], rustflags: [], rustdocflags: [], links_overrides: {}, artifact: false, artifact_target_for_features: None, is_std: false, dep_hash: 17525503831759739136 }
+  = note: second unit: Unit { pkg: Package { id: PackageId { name: "chessrust-native", version: "0.1.0", source: "C:\\Projects\\ChessRust\\src-tauri" }, ..: ".." }, target: TargetInner { ..: lib_target("chessrust_native", ["lib", "cdylib", "staticlib"], "C:\\Projects\\ChessRust\\src-tauri\\src\\lib.rs", Edition2024) }, profile: Profile { ..: default_dev() }, kind: Host, mode: Build, features: [], rustflags: [], rustdocflags: [], links_overrides: {}, artifact: false, artifact_target_for_features: None, is_std: false, dep_hash: 6863031379259912223 }
+   Compiling chess-core v0.1.0 (<repo>\crates\chess-core)
+   Compiling chessrust-native v0.1.0 (<repo>\src-tauri)
+   Compiling chess-store v0.1.0 (<repo>\crates\chess-store)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 12.72s

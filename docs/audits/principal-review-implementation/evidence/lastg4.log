@@ -1,0 +1,6 @@
+    Checking chess-core v0.1.0 (<repo>\crates\chess-core)
+    Checking chess-bot v0.1.0 (<repo>\crates\chess-bot)
+    Checking chess-store v0.1.0 (<repo>\crates\chess-store)
+    Checking chess-ui v0.1.0 (<repo>\crates\chess-ui)
+    Checking chess-server v0.1.0 (<repo>\crates\chess-server)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.49s

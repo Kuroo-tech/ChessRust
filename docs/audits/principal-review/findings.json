@@ -1,0 +1,260 @@
+[
+  {
+    "id": "F01",
+    "title": "Đòi hòa trước nước đi bị thiếu ở giao diện người chơi",
+    "subsystem": "Luật và Play",
+    "severity": "P1",
+    "confidence": "cao",
+    "verification": "runtime + source",
+    "references": [
+      "CONTRACTS/03-chess-rules.md:21",
+      "crates/chess-core/tests/standard.rs:246-271",
+      "crates/chess-core/src/game.rs:714-716,833-845",
+      "crates/chess-ui/src/opponents.rs:533-538,1481-1486"
+    ],
+    "observed": "Sau 7 ply Đen có quyền đề nghị Ng8 nhưng chưa có nút claim. Sau 8 ply nút thuộc lượt Trắng. Bot nhận được proposed. Nhánh 50 nước có cùng hạn chế theo source.",
+    "expected": "Người đang đi được claim với một nước hợp lệ mà chưa commit nước đó.",
+    "evidence": [
+      "probe.log",
+      "test.log",
+      "views/claim7.png",
+      "views/claim8.png"
+    ],
+    "reproduce": "Hai vòng Nf3 Nf6 Ng1 Ng8, dừng trước Ng8 cuối. So với current_proposed_and_automatic_repetition.",
+    "root_cause": "UI lọc theo vị trí hiện tại rồi luôn truyền None.",
+    "user_impact": "Mất cơ hội hòa khi đối thủ từ chối ở lượt sau.",
+    "technical_impact": "Hai đường gọi core không tương đương.",
+    "long_term_impact": "Dễ lan sang client online.",
+    "recommendation": "Cho phép chọn nước dự định qua MoveIntent, xác nhận claim với revision gốc. Core quyết định, hủy hoặc từ chối giữ nguyên bàn.",
+    "alternatives": "Chọn từ danh sách nước hợp lệ trong hộp thoại riêng. Giữ nguyên chỉ chấp nhận khi công bố hạn chế preview.",
+    "complexity": "M",
+    "regression_risk": "cao",
+    "acceptance": "Tại ply 7 claim thành hòa, lịch sử vẫn 7. Tại halfmove 99 dùng nước yên lặng hợp lệ. Reject nước tốt, capture, stale và cancel không đổi revision.",
+    "dependencies": "Core validate_claim và reducer hiện hành",
+    "tests_scope": "Hai biến thể, bàn phím và touch, current claim, timeout, replay sau lưu. Không đổi luật hay Elo."
+  },
+  {
+    "id": "F02",
+    "title": "Thử lại bản lưu cũ không giải quyết xung đột revision",
+    "subsystem": "Play và IndexedDB",
+    "severity": "P1",
+    "confidence": "cao trong fallback",
+    "verification": "runtime giả lập thiếu Web Locks",
+    "references": [
+      "crates/chess-ui/src/game_lease.rs:14-20",
+      "crates/chess-ui/src/opponents.rs:338-345,674-723,1035-1045",
+      "crates/chess-ui/src/local_game.rs:78-142",
+      "crates/chess-store/src/repository.rs:543-562"
+    ],
+    "observed": "Hai tab đi e5 và c5 sau e4. Tab cũ báo Unsaved và khóa input qua hai lần Retry. Web Locks bình thường đã chặn tab thứ hai.",
+    "expected": "Phân biệt sự cố tạm thời với dữ liệu mới hơn, có lối thoát bảo toàn cả hai.",
+    "evidence": [
+      "probe.py",
+      "probe.log",
+      "views/conflict.png",
+      "arena2.log"
+    ],
+    "reproduce": "Context dùng navigator.locks undefined, phục hồi ở tab B, đi e5 rồi đi c5 ở A, retry hai lần.",
+    "root_cause": "Đầu VecDeque vẫn giữ expected cũ. Retry gửi nguyên bản. Conflict chặn tick.",
+    "user_impact": "Người chơi không thể tiếp tục bản cục bộ qua Retry. Chưa thấy ghi đè hay mất bản đã lưu.",
+    "technical_impact": "CAS đúng nhưng thiếu bước hòa giải.",
+    "long_term_impact": "Tăng rủi ro bỏ bản nháp khi reload.",
+    "recommendation": "Đọc lại theo ID, nếu revision đổi cho lưu nhánh riêng không xếp hạng hoặc tải bản mới sau xác nhận. Nếu chỉ generation đổi thì thử lại có giới hạn.",
+    "alternatives": "Chỉ đọc tab thứ hai khi không bảo đảm lease, cần giải quyết cả tình huống writer cũ.",
+    "complexity": "L",
+    "regression_risk": "cao",
+    "acceptance": "Không spin, không ghi đè, bản mới mở lại đúng, bản nháp xuất riêng được, finalize duy nhất.",
+    "dependencies": "Repository CAS, recovery và định dạng xuất hiện có",
+    "tests_scope": "Hai context có và thiếu locks, abort transaction, quota, terminal đồng thời, reload. Không thay schema hay tự merge nước."
+  },
+  {
+    "id": "F03",
+    "title": "Chỉ báo lưu trữ đo kho thử nghiệm",
+    "subsystem": "Storage, IPC và Analysis",
+    "severity": "P2",
+    "confidence": "cao",
+    "verification": "runtime web + static native",
+    "references": [
+      "crates/chess-ui/src/web.rs:26-28,248",
+      "crates/chess-store/src/web.rs:7-43,350-368",
+      "src-tauri/src/lib.rs:16-24,49-60",
+      "SECURITY.md:12"
+    ],
+    "observed": "Local storage báo committed trong khi ván báo Unsaved. Shell đăng ký hai command dù policy mô tả một.",
+    "expected": "Trạng thái phản ánh kho thật, tách khả năng mở khỏi xác nhận mỗi lần ghi.",
+    "evidence": [
+      "storage.py",
+      "storage.log",
+      "views/status.png"
+    ],
+    "reproduce": "Tạo DB v2 trống ở origin mới, mở app v1 và bắt đầu hotseat.",
+    "root_cause": "Probe ghi chessrust-task1, kho thật dùng chess_rust_db. Native cũng có task1.redb riêng.",
+    "user_impact": "Người chơi có thể hiểu sai độ bền dữ liệu.",
+    "technical_impact": "Smoke reopened không chứng minh game còn đọc được.",
+    "long_term_impact": "Fixture chi phối giao diện và quyền IPC.",
+    "recommendation": "Dùng kết quả mở repository và trạng thái commit thật. Chuyển probe sang fixture sau khi thay các consumer.",
+    "alternatives": "Tạm ghi rõ chẩn đoán thử nghiệm và ẩn khỏi người chơi.",
+    "complexity": "M",
+    "regression_risk": "vừa",
+    "acceptance": "Kho v2, deny và quota không hiện thành công giả. Đọc lại được game thật khi cold launch Web và redb. Danh sách command khớp policy.",
+    "dependencies": "Kiểm kê consumer ở mục 11",
+    "tests_scope": "Test upgrade, mất quyền, PWA offline, ACL native. Không xóa DB cũ hoặc đổi schema."
+  },
+  {
+    "id": "F04",
+    "title": "Test persistent context phụ thuộc ngôn ngữ máy",
+    "subsystem": "Browser QA",
+    "severity": "P2",
+    "confidence": "cao cho install, vừa cho zoom",
+    "verification": "đối chứng locale",
+    "references": [
+      "scripts/task27-browser.py:120,177-188",
+      "scripts/task16-browser.py:246-269",
+      "crates/chess-ui/src/settings.rs:217-231"
+    ],
+    "observed": "Install mong Offline copy installed nhưng nhận tiếng Việt. Zoom không tìm thấy Flip board, sau đó profile bị lock khi dọn. Cả hai qua khi đặt en-US.",
+    "expected": "Fixture kiểm soát ngôn ngữ và giữ nguyên assertion.",
+    "evidence": [
+      "install.log",
+      "installEN.log",
+      "layout.log",
+      "layoutEN.log",
+      "english.py"
+    ],
+    "reproduce": "So sánh cặp runs có và không có english.py.",
+    "root_cause": "Persistent context không pin locale dù query theo tên tiếng Anh. Chưa tách riêng nguyên nhân lock.",
+    "user_impact": "Giảm độ tin cậy của tín hiệu regression cho UI Việt.",
+    "technical_impact": "Gate khác nhau theo máy.",
+    "long_term_impact": "Dễ bỏ qua cảnh báo thực.",
+    "recommendation": "Đặt locale rõ ở launcher, chạy thêm bộ tên accessible và status Việt, đóng context trong finally.",
+    "alternatives": "Dùng selector ổn định kèm kiểm tra bản dịch tách biệt.",
+    "complexity": "S",
+    "regression_risk": "thấp",
+    "acceptance": "Hai locale qua trên profile mới, không sót lock, vẫn bắt sai tên, đúng zoom và launch offline.",
+    "dependencies": "Playwright và Chromium hỗ trợ PWA",
+    "tests_scope": "Chạy en-US và vi-VN trên Windows và Linux. Không nới timeout hay bỏ kiểm tra role."
+  },
+  {
+    "id": "F05",
+    "title": "Đồ thị kiểm tra phụ thuộc thiếu shell và số liệu notices lệch",
+    "subsystem": "Phát hành và dependency governance",
+    "severity": "P2",
+    "confidence": "cao",
+    "verification": "static + đối chiếu lock",
+    "references": [
+      "THIRD_PARTY_NOTICES.md:3",
+      ".github/workflows/security.yml:94-116",
+      "scripts/package-pwa.py:33-40",
+      "src-tauri/Cargo.toml:1"
+    ],
+    "observed": "Hai lock có 598 cặp external tên/version, tài liệu nêu 526. Workflow đọc cả hai lock nhưng in_prod chỉ hợp ba graph. Notices mô tả rook sinh bằng script trong khi package đọc PNG branding.",
+    "expected": "Chỉ rõ mẫu số, target, profile, nguồn icon và graph native trong quyết định reachability.",
+    "evidence": [
+      "counts.log",
+      "graph.log",
+      "tree.log",
+      "pack.log"
+    ],
+    "reproduce": "Hợp package có source trong hai lock theo name/version. Đọc biểu thức in_prod.",
+    "root_cause": "Snapshot tài liệu và tập profile CI khác nhau.",
+    "user_impact": "Người nhận bản phân phối khó kiểm chứng thành phần.",
+    "technical_impact": "Không đủ bằng chứng để loại trừ dependency chỉ có ở shell. Chưa xác định advisory bị bỏ lọt.",
+    "long_term_impact": "Drift theo từng đợt update.",
+    "recommendation": "Sinh bảng riêng cho lock và từng artifact, kiểm tra đúng version, thêm native graph theo target, đồng bộ attribution.",
+    "alternatives": "Duy trì bảng thủ công với diff bắt buộc trước khi đóng gói.",
+    "complexity": "M",
+    "regression_risk": "vừa",
+    "acceptance": "Giải thích mọi chênh lệch, fixture package chỉ native được tính đúng, kiểm tra nguồn PNG và notice trong gói.",
+    "dependencies": "Build matrix Task 29 cho xác minh binary",
+    "tests_scope": "So lock all-targets, dev/build/runtime, nhiều phiên bản cùng tên. Không tự đổi dependency hoặc kết luận pháp lý."
+  },
+  {
+    "id": "F06",
+    "title": "Timer xử lý tuần tự và nạp lại toàn bộ journal",
+    "subsystem": "Server realtime",
+    "severity": "P2",
+    "confidence": "vừa",
+    "verification": "nguy cơ tĩnh, chưa chứng minh chậm dưới tải",
+    "references": [
+      "crates/chess-server/src/match_service.rs:25,391-420,560-579",
+      "crates/chess-server/src/match_game.rs:345-349"
+    ],
+    "observed": "Mỗi vòng lấy tối đa 32 ván, await lần lượt, bỏ kết quả lỗi. Load khóa row và replay đến 60.000 inputs. 132 ACK loopback vẫn tốt.",
+    "expected": "Đo được lag và lỗi, một ván lỗi không làm đói các ván khác.",
+    "evidence": [
+      "db23.log"
+    ],
+    "reproduce": "Đối chiếu watch, Checkpoint::load và Active::load với fixture 132 ply.",
+    "root_cause": "Đơn giản hóa thứ tự bằng tuần tự giữa các game độc lập.",
+    "user_impact": "Có thể thấy kết quả trễ khi nhiều ván hết giờ. Chưa thấy sai Elo.",
+    "technical_impact": "Chi phí từng lần load tăng theo lịch sử, lỗi dai dẳng có thể chiếm đầu batch.",
+    "long_term_impact": "Giới hạn mở rộng chưa biết.",
+    "recommendation": "Đo lag, thời gian giữ lock và error counters trước. Chỉ đổi scheduling nếu vi phạm mục tiêu.",
+    "alternatives": "Giữ FIFO và replay nếu đạt. Nếu cần dùng bounded concurrency giữa game, giữ thứ tự trong game.",
+    "complexity": "M đo, L nếu đổi",
+    "regression_risk": "cao nếu đổi",
+    "acceptance": "Chạy 1/32/64 ván và journal ngắn/dài, một fixture lỗi lặp. Có phân vị, mọi ván lành hoàn tất, không duplicate receipt.",
+    "dependencies": "Disposable PostgreSQL và server Task 23",
+    "tests_scope": "So trước/sau cùng máy, resequence, restart, disconnect, timer đua move. Không phân tán authority hoặc sửa rating."
+  },
+  {
+    "id": "F07",
+    "title": "Train trống thiếu đường tạo thẻ đầu tiên",
+    "subsystem": "Onboarding",
+    "severity": "P3",
+    "confidence": "cao về UI",
+    "verification": "quan sát Chromium",
+    "references": [
+      "crates/chess-ui/src/trainer.rs:357-375",
+      "crates/chess-ui/src/local_review.rs:433-447,532-550"
+    ],
+    "observed": "Tài khoản cục bộ mới thấy ba hàng đợi trống, Reload và Review ahead. Hành động lưu bài tập ở Review.",
+    "expected": "Người mới hiểu cách tạo thẻ mà không cần đoán.",
+    "evidence": [
+      "views/trainer-390.png",
+      "journey.log",
+      "train.log"
+    ],
+    "reproduce": "Mở Train trong context trống, so với Save puzzle from this ply.",
+    "root_cause": "UI mô tả hàng đợi trước khi giải thích nguồn bài tập.",
+    "user_impact": "Khó khám phá vòng học. Chưa đo tỷ lệ rời bỏ.",
+    "technical_impact": "Liên kết giữa Review và Train khó thấy.",
+    "long_term_impact": "Giá trị FSRS bị che khuất.",
+    "recommendation": "Khi chưa có thẻ, giải thích ngắn, dẫn tới Library hoặc chơi ván đầu. Nêu chỉ nước đủ điều kiện mới lưu được.",
+    "alternatives": "Giữ các queue và thêm hướng dẫn inline.",
+    "complexity": "S",
+    "regression_risk": "thấp",
+    "acceptance": "Tách chưa có thẻ, hết bài hôm nay, lỗi đọc. Từ Train tới Library một thao tác, quay về giữ focus.",
+    "dependencies": "Route Library và trạng thái catalog",
+    "tests_scope": "320/390/768/1440, hai ngôn ngữ, keyboard, offline, không tạo grade khi điều hướng. Không sửa scheduler."
+  },
+  {
+    "id": "F08",
+    "title": "Review lộ tên enum và giá trị None",
+    "subsystem": "Review, i18n",
+    "severity": "P3",
+    "confidence": "cao",
+    "verification": "runtime vi-VN và source",
+    "references": [
+      "crates/chess-ui/src/local_review.rs:425-442,461-469"
+    ],
+    "observed": "Dòng so sánh tiếng Việt chứa Exact · None hai lần. Nhánh Unknown cũng dùng Debug theo source.",
+    "expected": "Diễn đạt mức chắc chắn và trạng thái mate bằng ngôn ngữ người chơi.",
+    "evidence": [
+      "views/vi.png",
+      "review.log"
+    ],
+    "reproduce": "Chạy ux-review.py rồi mở so sánh nước thứ 2 trong vi.png.",
+    "root_cause": "Format Debug cho bound, mate và reason.",
+    "user_impact": "Khó biết None là thiếu đánh giá hay không có thông tin chiếu hết.",
+    "technical_impact": "Tên biến thể Rust trở thành bản dịch ngoài ý muốn.",
+    "long_term_impact": "Đổi enum làm thay đổi giao diện không qua review nội dung.",
+    "recommendation": "Map đầy đủ kiểu sang nhãn EN/VI, tách best và played, bỏ token tùy chọn rỗng.",
+    "alternatives": "Giữ thông số thô trong phần chẩn đoán tách biệt.",
+    "complexity": "S",
+    "regression_risk": "vừa",
+    "acceptance": "Không lộ Debug, giữ dấu theo bên đi và Trắng, phân biệt bound, mate, unknown.",
+    "dependencies": "Kiểu Eval, ScoreBound và catalog ngôn ngữ.",
+    "tests_scope": "Dùng hai bên, cp, mate, thiếu dữ liệu và hai locale. Không đổi model."
+  }
+]

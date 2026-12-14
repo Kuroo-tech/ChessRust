@@ -1,0 +1,7 @@
+    Checking chess-core v0.1.0 (<scratch>\crates\chess-core)
+    Checking chess-connect v0.1.0 (<scratch>\crates\chess-connect)
+    Checking chess-bot v0.1.0 (<scratch>\crates\chess-bot)
+    Checking chess-store v0.1.0 (<scratch>\crates\chess-store)
+    Checking chess-ui v0.1.0 (<scratch>\crates\chess-ui)
+    Checking chess-server v0.1.0 (<scratch>\crates\chess-server)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.93s

@@ -1,0 +1,8 @@
+   Compiling chessrust-native v0.1.0 (<repo>\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.53s
+     Running unittests src\lib.rs (src-tauri\target\debug\build\chessrust-native/a2be547b6eb23368\out\chessrust_native-a2be547b6eb23368.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

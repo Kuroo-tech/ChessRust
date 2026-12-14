@@ -199,10 +199,13 @@ impl Trainer {
                     self.catalog.set(Some(catalog));
                     self.status.set(message);
                 }
-                Err(_) => self.status.set(crate::settings::display_language().label(
-                    "Could not load trainer history. Retry loading.",
-                    "Không thể tải lịch sử luyện tập. Hãy tải lại.",
-                )),
+                Err(_) => {
+                    self.catalog.set(None);
+                    self.status.set(crate::settings::display_language().label(
+                        "Could not load trainer history. Retry loading.",
+                        "Không thể tải lịch sử luyện tập. Hãy tải lại.",
+                    ));
+                }
             }
         });
     }
@@ -356,6 +359,9 @@ pub(crate) fn view(initial: Option<String>) -> impl IntoView {
             )}</p>
             <button disabled=trainer.loading on:click=move |_| trainer.refresh(lang.label("Trainer reloaded", "Đã tải lại trình luyện tập"))>{lang.label("Reload trainer", "Tải lại")}</button>
             <label><input type="checkbox" on:change=move |event| ahead.set(event_target_checked(&event)) />{lang.label(" Review ahead", " Ôn trước hạn")}</label>
+            {move || (!trainer.loading.get() && trainer.catalog.with(|c| c.as_ref().is_some_and(|c| c.puzzles.is_empty()))).then(|| view! {
+                <p><a href="#library">{lang.label("Open Library","Mở Thư viện")}</a>{lang.label(" and review a finished game. Choose a move and save a puzzle to create your first card.", " và xem lại một ván đã kết thúc. Chọn nước đi rồi lưu bài tập để tạo thẻ đầu tiên.")}</p>
+            })}
             {move || queue().map(|queue| {
                 let sections = [
                     (lang.label("Due", "Đến hạn"), queue.due, ReviewSource::Scheduled),

@@ -1,0 +1,4 @@
+PostgreSQL 16.16, compiled by Visual C++ build 1944, 64-bit
+Auth, PG least privilege and rollback, account ACLs, revocation, WSS protocol bounds and rate limits
+Chromium secure HttpOnly cookie, CSRF rejection, credential-free browser storage and WSS
+Real pg_dump/pg_restore, process restarts, failed migration rollback, revert and reapply

@@ -1,0 +1,110 @@
+chess-bot v0.1.0 (<scratch>\crates\chess-bot)
+├── chess-core v0.1.0 (<scratch>\crates\chess-core)
+│   ├── cozy-chess v0.3.4
+│   │   [build-dependencies]
+│   ├── getrandom v0.2.17
+│   ├── libm v0.2.16
+│   ├── serde v1.0.230
+│   ├── serde_json v1.0.157
+│   └── sha2 v0.10.9
+├── rand_chacha v0.3.1
+│   ├── ppv-lite86 v0.2.21
+│   └── rand_core v0.6.4
+└── sha2 v0.10.9 (*)
+
+chess-connect v0.1.0 (<scratch>\crates\chess-connect)
+
+chess-core v0.1.0 (<scratch>\crates\chess-core) (*)
+
+chess-server v0.1.0 (<scratch>\crates\chess-server)
+├── argon2 v0.5.3
+│   ├── base64ct v1.8.3
+│   ├── blake2 v0.10.6
+│   ├── cpufeatures v0.2.17
+│   └── password-hash v0.5.0
+├── axum v0.8.9
+│   ├── axum-core v0.5.6
+│   ├── base64 v0.22.1
+│   ├── bytes v1.12.2
+│   ├── form_urlencoded v1.2.3
+│   ├── futures-util v0.3.34
+│   ├── http v1.6.0
+│   ├── http-body v1.1.0
+│   ├── http-body-util v0.1.5
+│   ├── hyper v1.13.1
+│   ├── hyper-util v0.1.22
+│   ├── itoa v1.0.19
+│   ├── matchit v0.8.4
+│   ├── memchr v2.8.4
+│   ├── mime v0.3.18
+│   ├── percent-encoding v2.3.2
+│   ├── pin-project-lite v0.2.19
+│   ├── serde_core v1.0.230
+│   ├── serde_json v1.0.157 (*)
+│   ├── serde_path_to_error v0.1.20
+│   ├── serde_urlencoded v0.7.1
+│   ├── sha1 v0.10.7
+│   ├── sync_wrapper v1.0.3
+│   ├── tokio v1.54.1
+│   ├── tokio-tungstenite v0.29.0
+│   ├── tower v0.5.3
+│   ├── tower-layer v0.3.3
+│   └── tower-service v0.3.3
+├── axum-server v0.9.2
+│   ├── arc-swap v1.9.5
+│   ├── bytes v1.12.2
+│   ├── either v1.19.0
+│   ├── fs-err v3.3.2
+│   │   [build-dependencies]
+│   ├── http v1.6.0 (*)
+│   ├── http-body v1.1.0 (*)
+│   ├── hyper v1.13.1 (*)
+│   ├── hyper-util v0.1.22 (*)
+│   ├── pin-project-lite v0.2.19
+│   ├── rustls v0.23.48
+│   ├── rustls-pki-types v1.16.0
+│   ├── socket2 v0.6.5
+│   ├── tokio v1.54.1 (*)
+│   ├── tokio-rustls v0.26.6
+│   └── tower-service v0.3.3
+├── base64 v0.22.1
+├── chess-core v0.1.0 (<scratch>\crates\chess-core) (*)
+├── chess-store v0.1.0 (<scratch>\crates\chess-store)
+│   ├── base64 v0.22.1
+│   ├── chess-core v0.1.0 (<scratch>\crates\chess-core) (*)
+│   ├── ed25519-dalek v2.1.1
+│   ├── ryu-js v1.0.3
+│   ├── serde v1.0.230 (*)
+│   ├── serde_json v1.0.157 (*)
+│   ├── sha2 v0.10.9 (*)
+│   ├── thiserror v2.0.21
+│   └── time v0.3.55
+│   [dev-dependencies]
+│   ├── chess-bot v0.1.0 (<scratch>\crates\chess-bot) (*)
+│   ├── futures-lite v2.7.0
+│   └── tempfile v3.27.0
+├── ed25519-dalek v2.1.1 (*)
+├── getrandom v0.3.4
+│   └── cfg-if v1.0.5
+├── serde v1.0.230 (*)
+├── serde_json v1.0.157 (*)
+├── sha2 v0.10.9 (*)
+├── sqlx v0.8.6
+│   ├── sqlx-core v0.8.6
+│   └── sqlx-postgres v0.8.6
+├── subtle v2.6.1
+├── time v0.3.55 (*)
+├── tokio v1.54.1 (*)
+├── url v2.5.9
+│   ├── form_urlencoded v1.2.3 (*)
+│   ├── idna v1.1.0
+│   └── percent-encoding v2.3.2
+└── uuid v1.29.3
+    └── serde_core v1.0.230
+[dev-dependencies]
+└── chess-bot v0.1.0 (<scratch>\crates\chess-bot) (*)
+
+chess-store v0.1.0 (<scratch>\crates\chess-store) (*)
+
+chess-ui v0.1.0 (<scratch>\crates\chess-ui)
+└── chess-core v0.1.0 (<scratch>\crates\chess-core) (*)

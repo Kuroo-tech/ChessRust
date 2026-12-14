@@ -9,7 +9,7 @@ ChessRust is a local-first chess application with an authoritative Rust server (
   - Service Worker (`pwa/sw.js`) verifies SHA-256 digests via SubtleCrypto, enforces exact static manifest caching, and rejects private/API paths (`/api/*`, queries, Authorization/Range headers).
   - Portable exports (`ExportBundle` v1) never contain private keys, session tokens, or recovery secrets. Imported games and verified server receipts are read-only history and never mutate official Elo.
 - **Native shell (`src-tauri`)**:
-  - Exposes a single bounded typed IPC command (`local_repository`) restricted to the `main` local window.
+  - Exposes a single bounded IPC command (`local_repository`) restricted to the `main` local window with `local_document` origin checks, `on_navigation` allowlisting, and `on_new_window` denial.
   - Opens `redb` only inside the app-private data directory; no shell plugin, updater, remote capability, or arbitrary filesystem IPC is enabled.
 - **Authoritative server (`chess-server`)**:
   - Enforces Argon2id password hashing, `__Host-` Secure/HttpOnly/SameSite=Strict cookies with SHA-256 hashed CSRF tokens (or native Bearer tokens), exact `Origin` checks, per-IP/per-handle/per-account rate limits, bounded WebSocket frame/concurrency limits (64 KiB), and PostgreSQL least-privilege role separation (`runtime` vs `writer` vs migration `owner`).

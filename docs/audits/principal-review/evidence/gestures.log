@@ -1,0 +1,7 @@
+Chromium 160.0.8195.19
+17-A production mouse click/double-click, captured drag, outside/lost capture/blur/cancel, keyboard, promotion focus, en passant, and three Chess960 castles
+17-B production right mark/arrow, Alt draw, color control, keyboard draw, flip, zoom, toggle, clear
+17-C production timed AI practice queued a mouse move, then played it once after the worker reply
+17-B/D explicit study save, canonical squares bound to the replay node, offline IndexedDB, reload, clear and resave; transient marks disappeared on reload
+17-A/B real Chromium touch taps and CDP touch drag, distinct Draw arrow and Mark square modes
+Board interaction passed with zero requests in disconnected play.

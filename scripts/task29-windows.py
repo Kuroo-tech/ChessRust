@@ -41,8 +41,14 @@ def launch(runner, executable, samples=None):
             page.on("pageerror", lambda error: print("page error", error))
             print(browser.version, page.url)
             page.set_default_timeout(10000)
-            expect(page.locator("#storage")).to_have_text("durable", timeout=15000)
             expect(page.locator("#worker")).to_have_text("compat", timeout=15000)
+            assert page.evaluate("""async () => {
+                const raw = await window.__TAURI_INTERNALS__.invoke('local_repository', {
+                    payload: JSON.stringify({ action: 'capability' })
+                });
+                const parsed = JSON.parse(raw);
+                return parsed.result === 'capability' && parsed.data === 'durable';
+            }""")
             elapsed = round((time.monotonic() - start) * 1000, 2)
             print("Ready including harness ms", elapsed)
             if samples is not None:
@@ -92,7 +98,7 @@ def run(executable):
             expect(page.locator("#ranked-totals")).to_contain_text("No signed ranked history")
             print("Standard AI practice completed without ranked history")
             page.go_back()
-            expect(page.locator("#storage")).to_have_text("durable")
+            expect(page.locator("#worker")).to_have_text("compat")
             page.locator("#opponent-variant").select_option("960")
             page.locator("#start-hotseat").click()
             page.locator("#practice-move").select_option(index=1)

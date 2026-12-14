@@ -425,9 +425,13 @@ impl Service {
             .save(&mut tx, game, Some(&input), events, &self.signer)
             .await?;
         tx.commit().await?;
+        #[cfg(test)]
+        let committed = self.now();
         for frame in frames {
             let _ = events_tx.send(frame);
         }
+        #[cfg(test)]
+        deadlines::observe(game, due, committed, self.now());
         Ok(())
     }
 
@@ -712,3 +716,6 @@ pub fn fault(game: Uuid, id: String, error: Error) -> Api<String> {
         }),
     ))
 }
+
+#[cfg(test)]
+mod deadlines;

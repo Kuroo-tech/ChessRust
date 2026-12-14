@@ -60,8 +60,12 @@ struct Arena {
     favorite_writing: RwSignal<bool>,
     saving: RwSignal<bool>,
     save_error: RwSignal<Option<StorageError>>,
-    revision: StoredValue<Option<u64>>,
-    writes: StoredValue<VecDeque<GameWrite>>,
+    expected_revision: StoredValue<Option<u64>>,
+    session: StoredValue<u64>,
+    sequence: StoredValue<u64>,
+    temporary: RwSignal<bool>,
+    comparison: RwSignal<Option<(chess_store::records::Record, String)>>,
+    writes: StoredValue<VecDeque<(u64, GameWrite)>>,
     checkpoint: StoredValue<MonotonicMs>,
     recovery: RwSignal<Option<Page>>,
     lease: StoredValue<Option<GameLease>, LocalStorage>,
@@ -132,6 +136,16 @@ impl Arena {
     }
 
     fn request(self, choice: StartChoice) {
+        if self.temporary.get_untracked()
+            && !window()
+                .confirm_with_message(
+                    crate::settings::display_language()
+                        .label("Discard this temporary game?", "Bỏ ván tạm này?"),
+                )
+                .unwrap_or(false)
+        {
+            return;
+        }
         if !untrack(|| self.ready_for_game()) {
             return;
         }
@@ -309,7 +323,10 @@ impl Arena {
         self.confirm.set(None);
         self.active.set(true);
         self.now.set(time_now());
-        self.revision.set_value(revision);
+        self.session.update_value(|n| *n += 1);
+        self.sequence.set_value(0);
+        self.temporary.set(false);
+        self.expected_revision.set_value(revision);
         self.game.set(Some(game));
         if revision.is_none() {
             self.enqueue_save(time_now());
@@ -646,7 +663,8 @@ impl Arena {
     }
 
     fn checkpoint_now(self) {
-        if self.writes.with_value(VecDeque::is_empty)
+        if !self.temporary.get_untracked()
+            && self.writes.with_value(VecDeque::is_empty)
             && self.game.with_untracked(|game| {
                 game.as_ref().is_some_and(|game| {
                     game.board.status() == GameStatus::Ongoing && game.board.clock().is_some()
@@ -672,7 +690,10 @@ impl Arena {
     }
 
     fn enqueue_save(self, now: MonotonicMs) {
-        let expected = self.revision.get_value();
+        if self.temporary.get_untracked() {
+            return;
+        }
+        let expected = self.expected_revision.get_value();
         let write = self
             .game
             .with_untracked(|game| game.as_ref()?.write(now, expected));
@@ -682,9 +703,13 @@ impl Arena {
         };
         self.checkpoint.set_value(now);
         if !write.is_final() {
-            self.revision.set_value(Some(write.record.revision));
+            self.expected_revision
+                .set_value(Some(write.record.revision));
         }
-        self.writes.update_value(|writes| writes.push_back(write));
+        self.sequence.update_value(|n| *n += 1);
+        let seq = self.sequence.get_value();
+        self.writes
+            .update_value(|writes| writes.push_back((seq, write)));
         if self.save_error.get_untracked().is_none() {
             self.save();
         }
@@ -695,10 +720,20 @@ impl Arena {
             return;
         }
         self.saving.set(true);
+        let session = self.session.get_value();
         spawn_local(async move {
-            while let Some(write) = self.writes.with_value(|writes| writes.front().cloned()) {
+            while let Some((seq, write)) = self.writes.with_value(|writes| writes.front().cloned())
+            {
                 let finalized = write.is_final();
-                match write.commit().await {
+                let result = write.commit().await;
+                if session != self.session.get_value()
+                    || !self
+                        .writes
+                        .with_value(|q| q.front().is_some_and(|(n, _)| *n == seq))
+                {
+                    return;
+                }
+                match result {
                     Ok(()) => {
                         self.writes.update_value(|writes| {
                             writes.pop_front();
@@ -724,6 +759,125 @@ impl Arena {
         });
     }
 
+    fn compare(self) {
+        if self.saving.get_untracked()
+            || self.save_error.get_untracked() != Some(StorageError::Conflict)
+        {
+            return;
+        }
+        self.saving.set(true);
+        spawn_local(async move {
+            let lang = crate::settings::display_language();
+            let outcome = self.resolve_conflict().await;
+            self.saving.set(false);
+            if matches!(outcome, Ok(true)) {
+                self.save();
+                return;
+            }
+            if outcome.is_err() {
+                self.message.set(lang.label(
+                    "Saved game unavailable or changed again. Keep your draft and try again.",
+                    "Không đọc được ván hoặc ván vừa thay đổi. Hãy giữ bản nháp và thử lại.",
+                ));
+            }
+            self.search();
+        });
+    }
+
+    async fn resolve_conflict(self) -> Result<bool, StorageError> {
+        let lang = crate::settings::display_language();
+        let (id, plies, last) = self
+            .game
+            .with_untracked(|game| {
+                let board = &game.as_ref()?.board;
+                Some((
+                    game_id(board.id()),
+                    board.moves().len(),
+                    board
+                        .moves()
+                        .last()
+                        .map(|m| m.san.clone())
+                        .unwrap_or_default(),
+                ))
+            })
+            .ok_or(StorageError::Missing)?;
+        let confirmed = self.comparison.try_update(Option::take).flatten();
+        let saved = match saved_game(&id).await {
+            Err(StorageError::Missing)
+                if confirmed.is_none()
+                    && self.writes.with_value(|q| {
+                        q.front().is_some_and(|(_, head)| head.expected.is_none())
+                    }) =>
+            {
+                return Ok(true);
+            }
+            other => other?,
+        };
+        if confirmed
+            .as_ref()
+            .is_some_and(|(previous, _)| previous != &saved)
+        {
+            return Err(StorageError::Conflict);
+        }
+        // Retrying is safe only with the original expected revision.
+        if self.writes.with_value(|queue| {
+            queue.front().is_some_and(|(_, head)| {
+                saved == head.record
+                    || (matches!(saved.data, Data::ActiveGame(_))
+                        && Some(saved.revision) == head.expected)
+            })
+        }) {
+            return Ok(true);
+        }
+        let (moves, restored) = match &saved.data {
+            Data::ActiveGame(snapshot) => (
+                &snapshot.moves,
+                Some(LocalGame::restore(snapshot.clone()).map_err(|_| StorageError::Invalid)?),
+            ),
+            Data::Game(dto) => {
+                chess_core::RecordedGame::from_dto(dto.clone())
+                    .map_err(|_| StorageError::Invalid)?;
+                (&dto.moves, None)
+            }
+            _ => return Err(StorageError::Invalid),
+        };
+        if confirmed.is_none() {
+            let summary = self.game.with_untracked(|game| {
+                let players = game.as_ref().and_then(|g| g.practice.as_ref()).map_or(
+                    lang.label("Local two players", "Hai người tại chỗ"),
+                    |p| p.opponent.handle(),
+                );
+                format!(
+                    "{players} · {} {plies} {last} · {} {} {}",
+                    lang.label("Draft · plies", "Nháp · số lượt"),
+                    lang.label("Saved · plies", "Bản lưu · số lượt"),
+                    moves.len(),
+                    moves.last().map_or("", |m| m.uci.as_str())
+                )
+            });
+            self.comparison.set(Some((saved, summary)));
+            return Ok(false);
+        }
+        if restored.is_none() {
+            window()
+                .location()
+                .set_hash(&format!("review/{id}"))
+                .map_err(|_| StorageError::Unavailable)?;
+        }
+        self.writes.update_value(VecDeque::clear);
+        self.save_error.set(None);
+        self.message.set("");
+        if let Some(game) = restored {
+            self.install(game, Some(saved.revision));
+        } else {
+            self.active.set(false);
+            self.game.set(None);
+            self.lease.set_value(None);
+            self.load_recovery(None);
+        }
+        Ok(false)
+    }
+
     fn load_recovery(self, after: Option<String>) {
         spawn_local(async move {
             match chess_store::web::active_games(after).await {
@@ -737,6 +891,16 @@ impl Arena {
     }
 
     fn recover(self, id: String) {
+        if self.temporary.get_untracked()
+            && !window()
+                .confirm_with_message(
+                    crate::settings::display_language()
+                        .label("Discard this temporary game?", "Bỏ ván tạm này?"),
+                )
+                .unwrap_or(false)
+        {
+            return;
+        }
         if !untrack(|| self.ready_for_game()) {
             return;
         }
@@ -849,7 +1013,11 @@ pub fn view(
         favorite_writing: RwSignal::new(false),
         saving: RwSignal::new(false),
         save_error: RwSignal::new(None),
-        revision: StoredValue::new(None),
+        expected_revision: StoredValue::new(None),
+        session: StoredValue::new(0),
+        sequence: StoredValue::new(0),
+        temporary: RwSignal::new(false),
+        comparison: RwSignal::new(None),
         writes: StoredValue::new(VecDeque::new()),
         checkpoint: StoredValue::new(time_now()),
         recovery: RwSignal::new(None),
@@ -887,6 +1055,7 @@ pub fn view(
     let visibility = window_event_listener(ev::visibilitychange, move |_| arena.checkpoint_now());
     let leave = window_event_listener(ev::beforeunload, move |event| {
         if arena.active.get_untracked()
+            || arena.temporary.get_untracked()
             || arena.saving.get_untracked()
             || arena.save_error.get_untracked().is_some()
         {
@@ -953,6 +1122,9 @@ pub fn view(
     let displayed_game = Memo::new(move |_| arena.game.with(|g| g.as_ref().map(|g| g.board.id())));
 
     view! {
+        {move || arena.temporary.get().then(|| view! {
+            <p role="status" class="panel"><a href="#opponents">{lang.label("Temporary game · Download before leaving. Import later in Library.", "Ván tạm · Tải bản sao trước khi thoát. Nhập lại trong Thư viện.")}</a></p>
+        })}
         <section id="opponents" aria-labelledby="opponents-heading">
             <h2 id="opponents-heading">{lang.label("Offline play", "Chơi ngoại tuyến")}</h2>
             <div class="practice-setup panel">
@@ -1033,15 +1205,59 @@ pub fn view(
             </div>
             <p id="arena-status" aria-live="polite">{arena.message}</p>
             <p id="local-save-status" role="status">{move || {
-                if let Some(error) = arena.save_error.get() {
-                    if error == StorageError::Conflict { lang.label("Unsaved · Another window changed local storage", "Chưa lưu · Cửa sổ khác đã thay đổi bộ nhớ cục bộ") }
+                if arena.temporary.get() { lang.label("Temporary game · Not saved", "Ván tạm · Chưa lưu") }
+                else if let Some(error) = arena.save_error.get() {
+                    if error == StorageError::Version { lang.label("Unsaved · Storage version unsupported. Update the app.", "Chưa lưu · Phiên bản dữ liệu không tương thích. Hãy cập nhật ứng dụng.") }
+                    else if error == StorageError::Permission { lang.label("Unsaved · Storage permission denied", "Chưa lưu · Không có quyền lưu trữ") }
+                    else if error == StorageError::Capacity { lang.label("Unsaved · Storage full. Download a copy first.", "Chưa lưu · Hết dung lượng. Hãy tải bản sao trước.") }
+                    else if error == StorageError::Conflict { lang.label("Unsaved · Another window changed local storage", "Chưa lưu · Cửa sổ khác đã thay đổi bộ nhớ cục bộ") }
                     else { lang.label("Unsaved · Local storage could not commit", "Chưa lưu · Bộ nhớ cục bộ không ghi được") }
                 } else if arena.saving.get() { lang.label("Saving", "Đang lưu") }
                 else if displayed_game.get().is_some() { lang.label("Saved on this device", "Đã lưu trên thiết bị này") }
                 else { "" }
             }}</p>
-            {move || arena.save_error.get().is_some().then(|| view! {
+            {move || matches!(arena.save_error.get(), Some(StorageError::Permission | StorageError::Unavailable | StorageError::Capacity | StorageError::Aborted)).then(|| view! {
                 <button id="retry-save" disabled=move || arena.saving.get() on:click=move |_| arena.save()>{lang.label("Retry save", "Thử lưu lại")}</button>
+            })}
+            {move || matches!(arena.save_error.get(),Some(StorageError::Permission | StorageError::Unavailable)).then(|| view! {
+                <button id="play-temporary" disabled=arena.saving on:click=move |_| {
+                    if !arena.saving.get_untracked() && matches!(arena.save_error.get_untracked(), Some(StorageError::Permission | StorageError::Unavailable)) {
+                        arena.temporary.set(true);
+                        arena.writes.update_value(VecDeque::clear);
+                        arena.save_error.set(None);
+                        arena.message.set("");
+                        arena.search();
+                    }
+                }>{lang.label("Continue without saving · Closing loses this game", "Chơi tạm · Đóng ứng dụng sẽ mất ván này")}</button>
+            })}
+            {move || (arena.temporary.get() || arena.save_error.get().is_some()).then(|| view! {
+                <button id="export-draft" on:click=move |_| {
+                    let result = arena.game.with_untracked(|game| game.as_ref()?.draft(time_now()));
+                    if !result.is_some_and(|data| crate::library::download("chessrust-draft.json",&data).is_ok()) {
+                        arena.message.set(lang.label("Download failed. Your draft is still here.", "Không tải được. Bản nháp vẫn còn."));
+                    }
+                }>{lang.label("Download a separate copy", "Tải bản sao riêng")}</button>
+            })}
+            {move || arena.comparison.with(|state| state.as_ref().map(|(_,summary)| {
+                let dialog = NodeRef::<leptos::html::Dialog>::new();
+                Effect::new(move |_| {
+                    if let Some(d) = dialog.get() && d.show_modal().is_err() {
+                        arena.comparison.set(None);
+                        arena.message.set(lang.label("Cannot open saved game comparison", "Không mở được phần so sánh ván"));
+                    }
+                });
+                let title = lang.label("Compare games","So sánh ván cờ");
+                view! {
+                    <dialog class="panel" node_ref=dialog aria-label=title on:close=move |_| arena.comparison.set(None)>
+                        <h3>{title}</h3>
+                        <p>{summary.clone()}</p>
+                        <button id="keep-draft" autofocus on:click=move |_| arena.comparison.set(None)>{lang.label("Keep draft","Giữ bản nháp")}</button>
+                        <button id="discard-draft" disabled=arena.saving on:click=move |_| arena.compare()>{lang.label("Discard draft and open saved game","Bỏ bản nháp và mở ván đã lưu")}</button>
+                    </dialog>
+                }
+            }))}
+            {move || (arena.save_error.get()==Some(StorageError::Conflict)).then(|| view! {
+                <button id="compare-game" disabled=arena.saving on:click=move |_| arena.compare()>{lang.label("Compare with saved game","So sánh với ván đã lưu")}</button>
             })}
             {move || displayed_game.get().and_then(|id| arena.game.with_untracked(|game| {
                 let game = game.as_ref()?;
@@ -1389,21 +1605,7 @@ fn game_actions(arena: Arena, game: &LocalGame) -> impl IntoView + use<> {
     let human_turn = ongoing && human.is_none_or(|human| human == side);
     let player = human.unwrap_or(side);
     let offer = board.draw_offer();
-    let moves = if human_turn {
-        board
-            .position()
-            .legal_moves()
-            .into_iter()
-            .filter_map(|mv| {
-                Some((
-                    board.position().uci(mv).ok()?,
-                    board.position().san(mv).ok()?,
-                ))
-            })
-            .collect::<Vec<_>>()
-    } else {
-        Vec::new()
-    };
+    let moves = human_turn.then(|| move_options(board.position()));
     let lang = crate::settings::display_language();
     let verdict = board.finalized_record().map(|record| {
         let outcome = record.outcome();
@@ -1424,8 +1626,28 @@ fn game_actions(arena: Arena, game: &LocalGame) -> impl IntoView + use<> {
                 chess_core::TerminationReason::AgreedDraw =>
                     lang.label("Agreed draw", "Hòa thỏa thuận"),
                 chess_core::TerminationReason::Aborted => lang.label("Aborted", "Đã hủy"),
-                chess_core::TerminationReason::Claimed(_) => lang.label("Claimed draw", "Đòi hòa"),
-                _ => lang.label("Game ended", "Ván cờ kết thúc"),
+                chess_core::TerminationReason::Claimed(DrawClaim::ThreefoldRepetition) =>
+                    lang.label("Threefold repetition claimed", "Đòi hòa do lặp thế ba lần"),
+                chess_core::TerminationReason::Claimed(DrawClaim::FiftyMove) =>
+                    lang.label("Fifty-move rule claimed", "Đòi hòa theo luật 50 nước"),
+                chess_core::TerminationReason::FivefoldRepetition => lang.label(
+                    "Automatic draw by fivefold repetition",
+                    "Tự động hòa do lặp thế năm lần"
+                ),
+                chess_core::TerminationReason::SeventyFiveMove => lang.label(
+                    "Automatic draw by the 75-move rule",
+                    "Tự động hòa theo luật 75 nước"
+                ),
+                chess_core::TerminationReason::Stalemate =>
+                    lang.label("Stalemate", "Hết nước đi hợp lệ"),
+                chess_core::TerminationReason::DeadPosition =>
+                    lang.label("Dead position", "Thế cờ không thể chiếu hết"),
+                chess_core::TerminationReason::Imported =>
+                    lang.label("Imported result", "Kết quả nhập từ tệp"),
+                chess_core::TerminationReason::AdjudicationUncertain { .. } => lang.label(
+                    "Time expired · Result not adjudicated",
+                    "Hết giờ · Chưa phân xử kết quả"
+                ),
             }
         )
     });
@@ -1462,7 +1684,7 @@ fn game_actions(arena: Arena, game: &LocalGame) -> impl IntoView + use<> {
                 <select id="practice-move" disabled=move || arena.cursor.get().is_some() || arena.save_error.get().is_some() || arena.confirm.get().is_some()
                     on:change=move |event| arena.human_move(&event_target_value(&event))>
                     <option value="">{lang.label("Choose move", "Chọn nước đi")}</option>
-                    {moves.into_iter().map(|(uci, san)| view! { <option value=uci>{san}</option> }).collect_view()}
+                    {moves}
                 </select>
             </label>
         })}
@@ -1478,12 +1700,7 @@ fn game_actions(arena: Arena, game: &LocalGame) -> impl IntoView + use<> {
                         if let Some(by) = offer { arena.apply(time_now(), Action::AcceptDraw { side: !by }); }
                     }>{lang.label("Accept draw", "Chấp nhận hòa")}</button>
                 })}
-                {(human_turn && board.repetition_count() >= 3).then(|| view! {
-                    <button on:click=move |_| arena.apply(time_now(), Action::ClaimDraw { claim: DrawClaim::ThreefoldRepetition, proposed: None })>{lang.label("Claim repetition draw", "Đòi hòa lặp thế cờ")}</button>
-                })}
-                {(human_turn && board.position().halfmove_clock() >= 100).then(|| view! {
-                    <button on:click=move |_| arena.apply(time_now(), Action::ClaimDraw { claim: DrawClaim::FiftyMove, proposed: None })>{lang.label("Claim fifty-move draw", "Đòi hòa 50 nước")}</button>
-                })}
+                {human_turn.then(|| claim_dialog(arena, ContextKey::for_game(board)))}
                 {undo.then(|| view! {
                     <button id="undo-move" on:click=move |_| {
                         arena.cursor.set(None);
@@ -1516,7 +1733,7 @@ fn game_actions(arena: Arena, game: &LocalGame) -> impl IntoView + use<> {
                 on:click=move |_| arena.request(StartChoice::Rematch)>
                 {if human.is_some() { lang.label("Rematch AI", "Đấu lại AI") } else { lang.label("Rematch", "Đấu lại") }}
             </button>
-            {move || arena.ready_for_game().then(|| view! { <a id="review-game" href=review.clone()>{lang.label("Review game", "Xem lại ván")}</a> })}
+            {move || (!arena.temporary.get() && arena.ready_for_game()).then(|| view! { <a id="review-game" href=review.clone()>{lang.label("Review game", "Xem lại ván")}</a> })}
         })}
         <h4>{lang.label("Move history", "Biên bản nước đi")}</h4>
         {move || arena.cursor.get().map(|_| view! {
@@ -1529,5 +1746,131 @@ fn game_actions(arena: Arena, game: &LocalGame) -> impl IntoView + use<> {
                     on:click=move |_| browse(arena, Some(ply))>{san}</button></li>
             }).collect_view()}</ol>
         </div>
+    }
+}
+
+fn move_options(position: &Position) -> impl IntoView + use<> {
+    position
+        .legal_moves()
+        .into_iter()
+        .filter_map(|mv| {
+            let uci = position.uci(mv).ok()?;
+            let san = position.san(mv).ok()?;
+            Some(view! { <option value=uci>{san}</option> })
+        })
+        .collect_view()
+}
+
+fn claim_dialog(arena: Arena, key: ContextKey) -> impl IntoView {
+    let lang = crate::settings::display_language();
+    let dialog = NodeRef::<leptos::html::Dialog>::new();
+    let selected = RwSignal::new(String::new());
+    let opened = RwSignal::new(false);
+    let blocked = move || {
+        arena.cursor.get().is_some()
+            || arena.confirm.get().is_some()
+            || arena.save_error.get().is_some()
+    };
+    let preview = move || {
+        if !opened.get() {
+            return None;
+        }
+        arena.game.with_untracked(|game| {
+            let board = &game.as_ref()?.board;
+            if ContextKey::for_game(board) != key {
+                return None;
+            }
+            let uci = selected.get();
+            let proposed = if uci.is_empty() {
+                None
+            } else {
+                Some(board.position().parse_uci(&uci).ok()?)
+            };
+            let claim = [DrawClaim::FiftyMove, DrawClaim::ThreefoldRepetition]
+                .into_iter()
+                .find(|claim| board.can_claim(*claim, proposed))?;
+            let san = proposed
+                .and_then(|mv| board.position().san(mv).ok())
+                .unwrap_or_default();
+            let rule = match claim {
+                DrawClaim::ThreefoldRepetition => {
+                    lang.label("Claim repetition draw", "Đòi hòa lặp thế cờ")
+                }
+                DrawClaim::FiftyMove => lang.label("Claim fifty-move draw", "Đòi hòa 50 nước"),
+            };
+            Some((
+                Action::ClaimDraw { claim, proposed },
+                format!("{rule} {san}"),
+            ))
+        })
+    };
+    let remaining = move || {
+        if !opened.get() {
+            return None;
+        }
+        let now = arena.now.get();
+        arena.game.with_untracked(|game| {
+            let clock = game.as_ref()?.board.clock_view(now).ok()??;
+            Some(board::clock_text(
+                clock.remaining_ms[clock.active_side? as usize],
+            ))
+        })
+    };
+    let title = lang.label("Claim a draw", "Đòi hòa theo luật");
+    view! {
+        <button id="claim-draw" disabled=blocked on:click=move |_| {
+            opened.set(true);
+            if let Some(d) = dialog.get_untracked() && d.show_modal().is_err() {
+                opened.set(false);
+                arena.message.set(lang.label("Cannot open draw options", "Không mở được tùy chọn hòa"));
+            }
+        }>{title}</button>
+        <dialog class="panel" node_ref=dialog aria-label=title on:close=move |_| { opened.set(false); selected.set(String::new()); }>
+            <label>{title}
+                <select id="claim-move" prop:value=selected autofocus on:change=move |ev| selected.set(event_target_value(&ev))>
+                    <option value="">{lang.label("Current position", "Thế cờ hiện tại")}</option>
+                    {move || opened.get().then(|| arena.game.with_untracked(|game| {
+                        let board = &game.as_ref()?.board;
+                        Some(move_options(board.position()))
+                    }))}
+                </select>
+            </label>
+            <p>{lang.label("The move will not be played.", "Nước dự định sẽ không được đi.")}</p>
+            <span role="timer">{move || remaining().map(|time|format!("{} {time}",lang.label("Clock running","Đồng hồ đang chạy")))}</span>
+            <div class="button-row"><button id="submit-claim" disabled=move || blocked() || preview().is_none() on:click=move |_| {
+                if let Some(d) = dialog.get_untracked() && d.open() && !untrack(blocked)
+                    && let Some((action,_)) = untrack(preview) {
+                    d.close();
+                    arena.apply(time_now(), action);
+                }
+            }>{move || preview().map_or_else(||lang.label("Claim unavailable","Chưa đủ điều kiện").to_owned(), |(_,label)| label)}</button>
+            <button on:click=move |_| if let Some(d) = dialog.get_untracked() { d.close(); }>{lang.label("Cancel","Hủy")}</button></div>
+        </dialog>
+    }
+}
+
+async fn saved_game(id: &str) -> Result<chess_store::records::Record, StorageError> {
+    use chess_store::{
+        Key,
+        ipc::Request,
+        records::Kind,
+        web::{library_generation, local_game},
+    };
+    let generation = library_generation().await?;
+    let active = local_game(Request::Read {
+        key: Key::new(Kind::ActiveGame, id),
+    })
+    .await?;
+    let finished = local_game(Request::Read {
+        key: Key::new(Kind::Game, id),
+    })
+    .await?;
+    if library_generation().await? != generation {
+        return Err(StorageError::Conflict);
+    }
+    match (active, finished) {
+        (None, None) => Err(StorageError::Missing),
+        (Some(row), None) | (None, Some(row)) if row.id == id => Ok(row),
+        _ => Err(StorageError::Invalid),
     }
 }

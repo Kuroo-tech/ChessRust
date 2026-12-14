@@ -8,6 +8,7 @@ import threading
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from game_fixture import read_game, seed_game
 from playwright.sync_api import expect, sync_playwright
 
 
@@ -39,7 +40,10 @@ def run(browser, origin, count):
             for storage, samples in [("committed", cold), ("reopened", warm)]:
                 response = page.goto(origin) if storage == "committed" else page.reload()
                 assert response and response.ok
-                expect(page.locator("#storage")).to_have_text(storage, timeout=10000)
+                if storage == "committed":
+                    fixture = seed_game(page)
+                else:
+                    assert read_game(page) == fixture
                 expect(page.locator("#worker")).to_have_text(
                     "standard+chess960+pgn+rav; rejected unknown version", timeout=10000)
                 assert page.evaluate("crossOriginIsolated")

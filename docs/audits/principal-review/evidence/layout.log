@@ -1,0 +1,543 @@
+light/sage minimum text / nontext contrast (5.29, 3.29)
+320x900 light {"width": 320, "scroll": 320, "board": [300, 300], "geometry": true, "sizing": [], "clipped": []}
+360x900 light {"width": 360, "scroll": 360, "board": [340, 340], "geometry": true, "sizing": [], "clipped": []}
+390x900 light {"width": 390, "scroll": 390, "board": [370, 370], "geometry": true, "sizing": [], "clipped": []}
+768x1000 light {"width": 768, "scroll": 768, "board": [462.609375, 462.609375], "geometry": true, "sizing": [], "clipped": []}
+1024x1000 light {"width": 1024, "scroll": 1024, "board": [450.5625, 450.5625], "geometry": true, "sizing": [], "clipped": []}
+1440x1000 light {"width": 1440, "scroll": 1440, "board": [656, 656], "geometry": true, "sizing": [], "clipped": []}
+667x375 short landscape light {"width": 667, "scroll": 667, "board": [199, 199], "geometry": true, "sizing": [], "clipped": []}
+dark/clay minimum text / nontext contrast (5.36, 3.62)
+320x900 dark {"width": 320, "scroll": 320, "board": [300, 300], "geometry": true, "sizing": [], "clipped": []}
+360x900 dark {"width": 360, "scroll": 360, "board": [340, 340], "geometry": true, "sizing": [], "clipped": []}
+390x900 dark {"width": 390, "scroll": 390, "board": [370, 370], "geometry": true, "sizing": [], "clipped": []}
+768x1000 dark {"width": 768, "scroll": 768, "board": [462.609375, 462.609375], "geometry": true, "sizing": [], "clipped": []}
+1024x1000 dark {"width": 1024, "scroll": 1024, "board": [450.5625, 450.5625], "geometry": true, "sizing": [], "clipped": []}
+1440x1000 dark {"width": 1440, "scroll": 1440, "board": [656, 656], "geometry": true, "sizing": [], "clipped": []}
+667x375 short landscape dark {"width": 667, "scroll": 667, "board": [199, 199], "geometry": true, "sizing": [], "clipped": []}
+Roving focus/AX tree, live selection, canonical flip, editable FEN, persistent preferences, system theme and zero offline requests
+200% Chromium tab zoom {"width": 640, "scroll": 640, "board": [614.40625, 614.40625], "geometry": true, "sizing": [], "clipped": []}
+Traceback (most recent call last):
+  File "<scratch>\scripts\task16-browser.py", line 269, in zoom
+    expect(panel.get_by_role("button", name="Flip board")).to_be_in_viewport()
+  File "<home>\AppData\Local\Temp\chessrust-ux-libs-74f1d9f\playwright\sync_api\_generated.py", line 14985, in to_be_in_viewport
+    self._sync(
+  File "<home>\AppData\Local\Temp\chessrust-ux-libs-74f1d9f\playwright\_impl\_sync_base.py", line 125, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Temp\chessrust-ux-libs-74f1d9f\playwright\_impl\assertions.py", line 911, in to_be_in_viewport
+    await self._expect_impl(
+  File "<home>\AppData\Local\Temp\chessrust-ux-libs-74f1d9f\playwright\_impl\assertions.py", line 122, in _expect_impl
+    _record_soft_or_raise(
+  File "<home>\AppData\Local\Temp\chessrust-ux-libs-74f1d9f\playwright\_impl\_assertions.py", line 50, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to be in viewport
+Actual value: None
+Error: element(s) not found 
+Call log:
+  - Expect "to_be_in_viewport" locator("#practice-game .side-panel").get_by_role("button", name="Flip board") with timeout 5000ms
+  - waiting for locator("#practice-game .side-panel").get_by_role("button", name="Flip board")
+
+Aria snapshot:
+- banner:
+  - heading "ChessRust" [level=1]
+  - navigation "Điều hướng chính":
+    - link "Chơi":
+      - /url: "#opponents"
+    - link "Thư viện":
+      - /url: "#library"
+    - link "Luyện":
+      - /url: "#train"
+    - link "Học":
+      - /url: "#study"
+    - button "Thêm"
+  - link "Cài đặt":
+    - /url: "#settings"
+- main:
+  - region "Chơi ngoại tuyến":
+    - heading "Chơi ngoại tuyến" [level=2]
+    - paragraph:
+      - strong: Không tính Elo
+      - text: Ván ngoại tuyến không bao giờ đổi Elo. Mức tập AI mục tiêu 1200.
+    - text: Biến thể
+    - combobox "Biến thể":
+      - option "Tiêu chuẩn" [selected]
+      - option "Chess960"
+    - text: Thời gian
+    - combobox "Thời gian":
+      - option "Không đồng hồ"
+      - option "1+0"
+      - option "3+0"
+      - option "3+2" [selected]
+      - option "5+0"
+      - option "5+3"
+      - option "10+0"
+      - option "10+5"
+      - option "15+10"
+      - option "30+0"
+    - text: Cầm quân
+    - combobox "Cầm quân":
+      - option "Trắng" [selected]
+      - option "Đen"
+      - option "Ngẫu nhiên"
+    - button "Tìm AI đấu tập" [disabled]
+    - button "Hai người tại chỗ" [disabled]
+    - button "Chơi trực tuyến" [disabled]
+    - text: Bản xem trước ngoại tuyến chưa hỗ trợ đấu trực tuyến và Elo chính thức.
+    - paragraph: Đã bắt đầu đấu tập AI
+    - status: Đã lưu trên thiết bị này
+    - article:
+      - button "Porcelain Reef · AI"
+      - text: Đen · Chỉ đấu tập Chưa ăn quân Lực lượng +0
+      - timer: 3:00
+      - grid "Bàn cờ":
+        - 'row "a8: Đen Xe b8: Đen Mã c8: Đen Tượng d8: Đen Hậu e8: Đen Vua f8: Đen Tượng g8: Đen Mã h8: Đen Xe"':
+          - 'gridcell "a8: Đen Xe"':
+            - 'button "a8: Đen Xe"'
+          - 'gridcell "b8: Đen Mã"':
+            - 'button "b8: Đen Mã"'
+          - 'gridcell "c8: Đen Tượng"':
+            - 'button "c8: Đen Tượng"'
+          - 'gridcell "d8: Đen Hậu"':
+            - 'button "d8: Đen Hậu"'
+          - 'gridcell "e8: Đen Vua"':
+            - 'button "e8: Đen Vua"'
+          - 'gridcell "f8: Đen Tượng"':
+            - 'button "f8: Đen Tượng"'
+          - 'gridcell "g8: Đen Mã"':
+            - 'button "g8: Đen Mã"'
+          - 'gridcell "h8: Đen Xe"':
+            - 'button "h8: Đen Xe"'
+        - 'row "a7: Đen Tốt b7: Đen Tốt c7: Đen Tốt d7: Đen Tốt e7: Đen Tốt f7: Đen Tốt g7: Đen Tốt h7: Đen Tốt"':
+          - 'gridcell "a7: Đen Tốt"':
+            - 'button "a7: Đen Tốt"'
+          - 'gridcell "b7: Đen Tốt"':
+            - 'button "b7: Đen Tốt"'
+          - 'gridcell "c7: Đen Tốt"':
+            - 'button "c7: Đen Tốt"'
+          - 'gridcell "d7: Đen Tốt"':
+            - 'button "d7: Đen Tốt"'
+          - 'gridcell "e7: Đen Tốt"':
+            - 'button "e7: Đen Tốt"'
+          - 'gridcell "f7: Đen Tốt"':
+            - 'button "f7: Đen Tốt"'
+          - 'gridcell "g7: Đen Tốt"':
+            - 'button "g7: Đen Tốt"'
+          - 'gridcell "h7: Đen Tốt"':
+            - 'button "h7: Đen Tốt"'
+        - 'row "a6: trống b6: trống c6: trống d6: trống e6: trống f6: trống g6: trống h6: trống"':
+          - 'gridcell "a6: trống"':
+            - 'button "a6: trống"'
+          - 'gridcell "b6: trống"':
+            - 'button "b6: trống"'
+          - 'gridcell "c6: trống"':
+            - 'button "c6: trống"'
+          - 'gridcell "d6: trống"':
+            - 'button "d6: trống"'
+          - 'gridcell "e6: trống"':
+            - 'button "e6: trống"'
+          - 'gridcell "f6: trống"':
+            - 'button "f6: trống"'
+          - 'gridcell "g6: trống"':
+            - 'button "g6: trống"'
+          - 'gridcell "h6: trống"':
+            - 'button "h6: trống"'
+        - 'row "a5: trống b5: trống c5: trống d5: trống e5: trống f5: trống g5: trống h5: trống"':
+          - 'gridcell "a5: trống"':
+            - 'button "a5: trống"'
+          - 'gridcell "b5: trống"':
+            - 'button "b5: trống"'
+          - 'gridcell "c5: trống"':
+            - 'button "c5: trống"'
+          - 'gridcell "d5: trống"':
+            - 'button "d5: trống"'
+          - 'gridcell "e5: trống"':
+            - 'button "e5: trống"'
+          - 'gridcell "f5: trống"':
+            - 'button "f5: trống"'
+          - 'gridcell "g5: trống"':
+            - 'button "g5: trống"'
+          - 'gridcell "h5: trống"':
+            - 'button "h5: trống"'
+        - 'row "a4: trống b4: trống c4: trống d4: trống e4: trống f4: trống g4: trống h4: trống"':
+          - 'gridcell "a4: trống"':
+            - 'button "a4: trống"'
+          - 'gridcell "b4: trống"':
+            - 'button "b4: trống"'
+          - 'gridcell "c4: trống"':
+            - 'button "c4: trống"'
+          - 'gridcell "d4: trống"':
+            - 'button "d4: trống"'
+          - 'gridcell "e4: trống"':
+            - 'button "e4: trống"'
+          - 'gridcell "f4: trống"':
+            - 'button "f4: trống"'
+          - 'gridcell "g4: trống"':
+            - 'button "g4: trống"'
+          - 'gridcell "h4: trống"':
+            - 'button "h4: trống"'
+        - 'row "a3: trống b3: trống c3: trống d3: trống e3: trống f3: trống g3: trống h3: trống"':
+          - 'gridcell "a3: trống"':
+            - 'button "a3: trống"'
+          - 'gridcell "b3: trống"':
+            - 'button "b3: trống"'
+          - 'gridcell "c3: trống"':
+            - 'button "c3: trống"'
+          - 'gridcell "d3: trống"':
+            - 'button "d3: trống"'
+          - 'gridcell "e3: trống"':
+            - 'button "e3: trống"'
+          - 'gridcell "f3: trống"':
+            - 'button "f3: trống"'
+          - 'gridcell "g3: trống"':
+            - 'button "g3: trống"'
+          - 'gridcell "h3: trống"':
+            - 'button "h3: trống"'
+        - 'row "a2: Trắng Tốt b2: Trắng Tốt c2: Trắng Tốt d2: Trắng Tốt e2: Trắng Tốt f2: Trắng Tốt g2: Trắng Tốt h2: Trắng Tốt"':
+          - 'gridcell "a2: Trắng Tốt"':
+            - 'button "a2: Trắng Tốt"'
+          - 'gridcell "b2: Trắng Tốt"':
+            - 'button "b2: Trắng Tốt"'
+          - 'gridcell "c2: Trắng Tốt"':
+            - 'button "c2: Trắng Tốt"'
+          - 'gridcell "d2: Trắng Tốt"':
+            - 'button "d2: Trắng Tốt"'
+          - 'gridcell "e2: Trắng Tốt"':
+            - 'button "e2: Trắng Tốt"'
+          - 'gridcell "f2: Trắng Tốt"':
+            - 'button "f2: Trắng Tốt"'
+          - 'gridcell "g2: Trắng Tốt"':
+            - 'button "g2: Trắng Tốt"'
+          - 'gridcell "h2: Trắng Tốt"':
+            - 'button "h2: Trắng Tốt"'
+        - 'row "a1: Trắng Xe b1: Trắng Mã c1: Trắng Tượng d1: Trắng Hậu e1: Trắng Vua f1: Trắng Tượng g1: Trắng Mã h1: Trắng Xe"':
+          - 'gridcell "a1: Trắng Xe"':
+            - 'button "a1: Trắng Xe"'
+          - 'gridcell "b1: Trắng Mã"':
+            - 'button "b1: Trắng Mã"'
+          - 'gridcell "c1: Trắng Tượng"':
+            - 'button "c1: Trắng Tượng"'
+          - 'gridcell "d1: Trắng Hậu"':
+            - 'button "d1: Trắng Hậu"'
+          - 'gridcell "e1: Trắng Vua"':
+            - 'button "e1: Trắng Vua"'
+          - 'gridcell "f1: Trắng Tượng"':
+            - 'button "f1: Trắng Tượng"'
+          - 'gridcell "g1: Trắng Mã"':
+            - 'button "g1: Trắng Mã"'
+          - 'gridcell "h1: Trắng Xe"':
+            - 'button "h1: Trắng Xe"'
+      - text: Công cụ bàn cờ
+      - combobox "Công cụ bàn cờ":
+        - option "Đi quân" [selected]
+        - option "Vẽ mũi tên"
+        - option "Đánh dấu ô"
+      - text: Màu đánh dấu
+      - combobox "Màu đánh dấu":
+        - option "Xanh lá" [selected]
+        - option "Vàng"
+        - option "Xanh lam"
+        - option "Đỏ"
+      - button "Xóa dấu" [disabled]
+      - checkbox "Giữ dấu sau nước đi"
+      - text: Giữ dấu sau nước đi
+      - checkbox "Bật đi trước"
+      - text: Bật đi trước
+      - button "Hủy đi trước" [disabled]
+      - checkbox "Tự phong hậu trên bàn này"
+      - text: Tự phong hậu trên bàn này
+      - group: Hướng dẫn vẽ
+      - list "Chú thích bàn cờ"
+      - status
+      - button "Bạn"
+      - text: Trắng · Không tính Elo Chưa ăn quân Lực lượng +0 Đang chạy
+      - timer: 2:55
+      - button "Lật bàn cờ"
+      - button "Chế độ Zen"
+      - group: Phím tắt bàn cờ
+      - heading "Tiêu chuẩn · Thách đấu AI trực tiếp" [level=3]
+      - text: Nước đi hợp lệ
+      - combobox "Nước đi hợp lệ":
+        - option "Chọn nước đi" [selected]
+        - option "a3"
+        - option "a4"
+        - option "b3"
+        - option "b4"
+        - option "c3"
+        - option "c4"
+        - option "d3"
+        - option "d4"
+        - option "e3"
+        - option "e4"
+        - option "f3"
+        - option "f4"
+        - option "g3"
+        - option "g4"
+        - option "h3"
+        - option "h4"
+        - option "Na3"
+        - option "Nc3"
+        - option "Nf3"
+        - option "Nh3"
+      - button "Đầu hàng"
+      - button "Đề nghị hòa"
+      - button "Hủy ván"
+      - heading "Biên bản nước đi" [level=4]
+      - button "Thế cờ đầu"
+      - list
+    - group: Âm thanh và rung
+    - button "Tất cả đối thủ"
+    - article:
+      - heading "Porcelain Reef" [level=3]
+      - paragraph: AI hư cấu · Độ khó tập ước tính Challenging
+      - paragraph: Chưa có mốc chuẩn xếp hạng
+      - paragraph: Defensive · Looks for quiet ways to cover weaknesses.
+      - paragraph: "Khai cuộc cấu hình: Quiet development"
+      - paragraph: Cờ tiêu chuẩn và Chess960 · Không đồng hồ, Siêu chớp, Chớp và Nhanh
+      - paragraph: Kho ván AI mô phỏng v1 · 2 ván · 2 thắng · 0 hòa · 0 thua
+      - button "Thách đấu AI" [disabled]
+      - button "Thêm yêu thích"
+      - button "Đánh dấu đối thủ"
+      - paragraph: Chưa có ván cá nhân hoàn chỉnh cho biến thể này
+    - region "Thống kê cá nhân":
+      - heading "Thống kê cá nhân" [level=3]
+      - heading "Luyện tập" [level=4]
+      - text: Biến thể ván cá nhân
+      - combobox "Biến thể ván cá nhân":
+        - option "Cả hai biến thể" [selected]
+        - option "Tiêu chuẩn"
+        - option "Chess960"
+      - text: Nhịp thời gian cá nhân
+      - combobox "Nhịp thời gian cá nhân":
+        - option "Mọi nhịp thời gian" [selected]
+        - option "Không đồng hồ"
+        - option "1+0"
+        - option "3+0"
+        - option "3+2"
+        - option "5+0"
+        - option "5+3"
+        - option "10+0"
+        - option "10+5"
+        - option "15+10"
+        - option "30+0"
+      - paragraph: Các ván đấu tập AI hoàn chỉnh khớp bộ lọc này. Không tính ván mô phỏng và ván nhập.
+      - paragraph: 0 ván · 0 thắng · 0 hòa · 0 thua
+      - list
+      - paragraph: Điểm yếu cần dữ liệu phân tích đã phân loại.
+      - list
+      - button "Ván cá nhân trước" [disabled]
+      - button "Thêm ván cá nhân" [disabled]
+      - heading "Xếp hạng" [level=4]
+      - paragraph: Chưa có lịch sử xếp hạng đã ký cho tài khoản nào trên thiết bị này.
+    - region "Lịch sử AI mô phỏng":
+      - heading "Lịch sử AI mô phỏng" [level=3]
+      - button "Xem lịch sử mô phỏng"
+  - region "Phân tích thế cờ":
+    - heading "Phân tích thế cờ" [level=2]
+    - grid "Bàn cờ":
+      - 'row "a8: Đen Xe b8: Đen Mã c8: Đen Tượng d8: Đen Hậu e8: Đen Vua f8: Đen Tượng g8: Đen Mã h8: Đen Xe"':
+        - 'gridcell "a8: Đen Xe"':
+          - 'button "a8: Đen Xe"'
+        - 'gridcell "b8: Đen Mã"':
+          - 'button "b8: Đen Mã"'
+        - 'gridcell "c8: Đen Tượng"':
+          - 'button "c8: Đen Tượng"'
+        - 'gridcell "d8: Đen Hậu"':
+          - 'button "d8: Đen Hậu"'
+        - 'gridcell "e8: Đen Vua"':
+          - 'button "e8: Đen Vua"'
+        - 'gridcell "f8: Đen Tượng"':
+          - 'button "f8: Đen Tượng"'
+        - 'gridcell "g8: Đen Mã"':
+          - 'button "g8: Đen Mã"'
+        - 'gridcell "h8: Đen Xe"':
+          - 'button "h8: Đen Xe"'
+      - 'row "a7: Đen Tốt b7: Đen Tốt c7: Đen Tốt d7: Đen Tốt e7: Đen Tốt f7: Đen Tốt g7: Đen Tốt h7: Đen Tốt"':
+        - 'gridcell "a7: Đen Tốt"':
+          - 'button "a7: Đen Tốt"'
+        - 'gridcell "b7: Đen Tốt"':
+          - 'button "b7: Đen Tốt"'
+        - 'gridcell "c7: Đen Tốt"':
+          - 'button "c7: Đen Tốt"'
+        - 'gridcell "d7: Đen Tốt"':
+          - 'button "d7: Đen Tốt"'
+        - 'gridcell "e7: Đen Tốt"':
+          - 'button "e7: Đen Tốt"'
+        - 'gridcell "f7: Đen Tốt"':
+          - 'button "f7: Đen Tốt"'
+        - 'gridcell "g7: Đen Tốt"':
+          - 'button "g7: Đen Tốt"'
+        - 'gridcell "h7: Đen Tốt"':
+          - 'button "h7: Đen Tốt"'
+      - 'row "a6: trống b6: trống c6: trống d6: trống e6: trống f6: trống g6: trống h6: trống"':
+        - 'gridcell "a6: trống"':
+          - 'button "a6: trống"'
+        - 'gridcell "b6: trống"':
+          - 'button "b6: trống"'
+        - 'gridcell "c6: trống"':
+          - 'button "c6: trống"'
+        - 'gridcell "d6: trống"':
+          - 'button "d6: trống"'
+        - 'gridcell "e6: trống"':
+          - 'button "e6: trống"'
+        - 'gridcell "f6: trống"':
+          - 'button "f6: trống"'
+        - 'gridcell "g6: trống"':
+          - 'button "g6: trống"'
+        - 'gridcell "h6: trống"':
+          - 'button "h6: trống"'
+      - 'row "a5: trống b5: trống c5: trống d5: trống e5: trống f5: trống g5: trống h5: trống"':
+        - 'gridcell "a5: trống"':
+          - 'button "a5: trống"'
+        - 'gridcell "b5: trống"':
+          - 'button "b5: trống"'
+        - 'gridcell "c5: trống"':
+          - 'button "c5: trống"'
+        - 'gridcell "d5: trống"':
+          - 'button "d5: trống"'
+        - 'gridcell "e5: trống"':
+          - 'button "e5: trống"'
+        - 'gridcell "f5: trống"':
+          - 'button "f5: trống"'
+        - 'gridcell "g5: trống"':
+          - 'button "g5: trống"'
+        - 'gridcell "h5: trống"':
+          - 'button "h5: trống"'
+      - 'row "a4: trống b4: trống c4: trống d4: trống e4: trống f4: trống g4: trống h4: trống"':
+        - 'gridcell "a4: trống"':
+          - 'button "a4: trống"'
+        - 'gridcell "b4: trống"':
+          - 'button "b4: trống"'
+        - 'gridcell "c4: trống"':
+          - 'button "c4: trống"'
+        - 'gridcell "d4: trống"':
+          - 'button "d4: trống"'
+        - 'gridcell "e4: trống"':
+          - 'button "e4: trống"'
+        - 'gridcell "f4: trống"':
+          - 'button "f4: trống"'
+        - 'gridcell "g4: trống"':
+          - 'button "g4: trống"'
+        - 'gridcell "h4: trống"':
+          - 'button "h4: trống"'
+      - 'row "a3: trống b3: trống c3: trống d3: trống e3: trống f3: trống g3: trống h3: trống"':
+        - 'gridcell "a3: trống"':
+          - 'button "a3: trống"'
+        - 'gridcell "b3: trống"':
+          - 'button "b3: trống"'
+        - 'gridcell "c3: trống"':
+          - 'button "c3: trống"'
+        - 'gridcell "d3: trống"':
+          - 'button "d3: trống"'
+        - 'gridcell "e3: trống"':
+          - 'button "e3: trống"'
+        - 'gridcell "f3: trống"':
+          - 'button "f3: trống"'
+        - 'gridcell "g3: trống"':
+          - 'button "g3: trống"'
+        - 'gridcell "h3: trống"':
+          - 'button "h3: trống"'
+      - 'row "a2: Trắng Tốt b2: Trắng Tốt c2: Trắng Tốt d2: Trắng Tốt e2: Trắng Tốt f2: Trắng Tốt g2: Trắng Tốt h2: Trắng Tốt"':
+        - 'gridcell "a2: Trắng Tốt"':
+          - 'button "a2: Trắng Tốt"'
+        - 'gridcell "b2: Trắng Tốt"':
+          - 'button "b2: Trắng Tốt"'
+        - 'gridcell "c2: Trắng Tốt"':
+          - 'button "c2: Trắng Tốt"'
+        - 'gridcell "d2: Trắng Tốt"':
+          - 'button "d2: Trắng Tốt"'
+        - 'gridcell "e2: Trắng Tốt"':
+          - 'button "e2: Trắng Tốt"'
+        - 'gridcell "f2: Trắng Tốt"':
+          - 'button "f2: Trắng Tốt"'
+        - 'gridcell "g2: Trắng Tốt"':
+          - 'button "g2: Trắng Tốt"'
+        - 'gridcell "h2: Trắng Tốt"':
+          - 'button "h2: Trắng Tốt"'
+      - 'row "a1: Trắng Xe b1: Trắng Mã c1: Trắng Tượng d1: Trắng Hậu e1: Trắng Vua f1: Trắng Tượng g1: Trắng Mã h1: Trắng Xe"':
+        - 'gridcell "a1: Trắng Xe"':
+          - 'button "a1: Trắng Xe"'
+        - 'gridcell "b1: Trắng Mã"':
+          - 'button "b1: Trắng Mã"'
+        - 'gridcell "c1: Trắng Tượng"':
+          - 'button "c1: Trắng Tượng"'
+        - 'gridcell "d1: Trắng Hậu"':
+          - 'button "d1: Trắng Hậu"'
+        - 'gridcell "e1: Trắng Vua"':
+          - 'button "e1: Trắng Vua"'
+        - 'gridcell "f1: Trắng Tượng"':
+          - 'button "f1: Trắng Tượng"'
+        - 'gridcell "g1: Trắng Mã"':
+          - 'button "g1: Trắng Mã"'
+        - 'gridcell "h1: Trắng Xe"':
+          - 'button "h1: Trắng Xe"'
+    - text: Công cụ bàn cờ
+    - combobox "Công cụ bàn cờ":
+      - option "Đi quân" [selected]
+      - option "Vẽ mũi tên"
+      - option "Đánh dấu ô"
+    - text: Màu đánh dấu
+    - combobox "Màu đánh dấu":
+      - option "Xanh lá" [selected]
+      - option "Vàng"
+      - option "Xanh lam"
+      - option "Đỏ"
+    - button "Xóa dấu" [disabled]
+    - checkbox "Giữ dấu sau nước đi"
+    - text: Giữ dấu sau nước đi
+    - checkbox "Tự phong hậu trên bàn này"
+    - text: Tự phong hậu trên bàn này
+    - group: Hướng dẫn vẽ
+    - list "Chú thích bàn cờ"
+    - status
+    - status
+    - term: Lưu trữ cục bộ
+    - definition: committed
+    - term: Luồng máy cờ
+    - definition: compat
+    - button "Lật bàn cờ"
+    - text: Biến thể
+    - combobox "Biến thể":
+      - option "Tiêu chuẩn" [selected]
+      - option "Chess960"
+    - text: Thế cờ (FEN)
+    - textbox "Thế cờ (FEN)": rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+    - link "Học thế cờ này":
+      - /url: "#study/position"
+    - button "Tìm nước đi"
+    - button "Phân tích sâu"
+    - button "Nước tập AI"
+    - button "Dừng"
+    - paragraph: Đã hủy
+    - status
+  - group: Cài đặt bàn cờ
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\<user>\\AppData\\Local\\Temp\\chessrust-task16-zoom-oga_pmjn\\profile\\Default\\Cache\\No_Vary_Search\\journal.baj'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<scratch>\scripts\ux-layout.py", line 17, in <module>
+    fixture.zoom(runner, url, output)
+  File "<scratch>\scripts\task16-browser.py", line 237, in zoom
+    with TemporaryDirectory(prefix="chessrust-task16-zoom-") as temp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\<user>\\AppData\\Local\\Temp\\chessrust-task16-zoom-oga_pmjn\\profile\\Default\\Cache\\No_Vary_Search\\journal.baj'
+

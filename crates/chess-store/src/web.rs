@@ -501,7 +501,8 @@ fn js_error(error: JsValue) -> StorageError {
                 "QuotaExceededError" => StorageError::Capacity,
                 "SecurityError" | "NotAllowedError" => StorageError::Permission,
                 "VersionError" => StorageError::Version,
-                "AbortError" => StorageError::Aborted,
+                // A synchronous abort can surface on the following generation write.
+                "AbortError" | "TransactionInactiveError" => StorageError::Aborted,
                 _ => StorageError::Unavailable,
             }
         })
@@ -774,9 +775,10 @@ impl Backend for BrowserStorage {
 pub async fn local_game(
     request: crate::ipc::Request,
 ) -> StoreResult<Option<crate::records::Record>> {
+    let reading = matches!(request, crate::ipc::Request::Read { .. });
     match local_game_request(request).await? {
-        crate::ipc::Response::Record(record) => Ok(record.map(|record| *record)),
-        crate::ipc::Response::Committed => Ok(None),
+        crate::ipc::Response::Record(record) if reading => Ok(record.map(|record| *record)),
+        crate::ipc::Response::Committed if !reading => Ok(None),
         _ => Err(StorageError::Invalid),
     }
 }

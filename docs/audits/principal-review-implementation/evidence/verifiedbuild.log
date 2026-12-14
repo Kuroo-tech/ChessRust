@@ -1,0 +1,9 @@
+   Compiling chess-core v0.1.0 (<repo>\crates\chess-core)
+   Compiling chess-bot v0.1.0 (<repo>\crates\chess-bot)
+    Finished `release` profile [optimized] target(s) in 11.02s
+   Compiling chess-core v0.1.0 (<repo>\crates\chess-core)
+   Compiling chess-bot v0.1.0 (<repo>\crates\chess-bot)
+   Compiling chess-store v0.1.0 (<repo>\crates\chess-store)
+   Compiling chess-ui v0.1.0 (<repo>\crates\chess-ui)
+    Finished `size` profile [optimized] target(s) in 1m 29s
+warning: the `target_features` custom section is missing, likely due to `strip = true`, so wasm-bindgen cannot detect which Wasm features are enabled. Avoid `strip = true` and run `wasm-opt` on the wasm-bindgen output instead.

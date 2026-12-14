@@ -311,6 +311,16 @@ fn fifty_and_seventy_five_move_and_mate_precedence() {
         GameResult::Draw,
         TerminationReason::Claimed(DrawClaim::FiftyMove),
     );
+    let record = RecordedGame::from_finalized(
+        &copy.finalized_record().unwrap(),
+        RecordSource::Local,
+        GameMetadata::default(),
+    )
+    .unwrap();
+    assert_eq!(
+        RecordedGame::from_dto(record.dto().clone()).unwrap(),
+        record
+    );
     assert_eq!(copy.moves().len(), 0);
     play(&mut game, "a1b1", 0);
     assert_eq!(game.status(), GameStatus::Ongoing);

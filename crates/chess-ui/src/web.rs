@@ -1,9 +1,6 @@
 use chess_core::{GameId, Position, Rating, Revision, Variant, worker};
 use chess_ui::interaction::{BoardInteraction, ContextKey, Mode, MoveRequest};
-use leptos::{
-    ev, leptos_dom::helpers::window_event_listener, mount::mount_to_body, prelude::*,
-    task::spawn_local,
-};
+use leptos::{ev, leptos_dom::helpers::window_event_listener, mount::mount_to_body, prelude::*};
 
 use crate::worker_client::{Client, Notice, Priority};
 use crate::{
@@ -15,7 +12,6 @@ pub fn mount() {
     mount_to_body(|| {
         let settings = Settings::mount();
         let lang = crate::settings::display_language();
-        let storage = RwSignal::new("opening");
         let worker_state = RwSignal::new("starting");
         let status = RwSignal::new(lang.label("Idle", "Chờ").to_owned());
         let result = RwSignal::new(String::new());
@@ -23,9 +19,6 @@ pub fn mount() {
         let clock = web_sys::window().and_then(|window| window.performance());
         let ready_at = clock.as_ref().map_or(0.0, |clock| clock.now());
 
-        spawn_local(async move {
-            storage.set(chess_store::web::probe().await.unwrap_or("error"));
-        });
         let arena_active = RwSignal::new(false);
         let install = crate::update::browser::panel(arena_active);
         let opponent_decision = RwSignal::new(None);
@@ -245,7 +238,6 @@ pub fn mount() {
                 </div>
                 <div class="side-panel panel analysis-controls">
                 <dl class="system-status">
-                    <dt>{lang.label("Local storage", "Lưu trữ cục bộ")}</dt><dd id="storage">{storage}</dd>
                     <dt>{lang.label("Engine worker", "Luồng máy cờ")}</dt><dd id="worker">{worker_state}</dd>
                 </dl>
                 {board::flip_button(settings)}

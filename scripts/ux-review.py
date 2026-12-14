@@ -93,6 +93,8 @@ with sync_playwright() as runner, ui.serve(Path(sys.argv[1]).resolve()) as origi
     expect(review.locator("#review-evidence h4")).to_contain_text("Đen")
     expect(review.locator(".review-graph .current")).to_have_count(1)
     review.locator("#review-evidence summary").click()
+    evidence = review.locator("#review-evidence details").inner_text()
+    assert not any(token in evidence for token in ("Exact", "None", "Upper", "Lower", "EngineReported")), evidence
     review.locator("#review-evidence").screenshot(path=out/"vi.png")
     review.locator(".review-graph circle").first.click()
     expect(review.locator("#review-evidence h4")).to_contain_text("Trắng")

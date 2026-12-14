@@ -1,0 +1,1 @@
+Windows x64 / locked debug / 2 Tokio workers / seed 23 / PG16 loopback. 30 bursts per 1,32,64 games per 8,132 ply. Admission gate for harness: all healthy games exactly one black_win receipt, commit and publish by 10s. Origin shifted 25ms before common due. p50/p95/p99 nearest rank. No product SLO. Faults 0/1/32 in model only.

@@ -1,0 +1,14 @@
+    Checking chess-core v0.1.0 (<repo>\crates\chess-core)
+    Checking chess-bot v0.1.0 (<repo>\crates\chess-bot)
+    Checking chess-store v0.1.0 (<repo>\crates\chess-store)
+    Checking chess-ui v0.1.0 (<repo>\crates\chess-ui)
+warning: unused dependency `chess-bot`
+  --> crates\chess-ui\Cargo.toml:18:1
+   |
+18 | chess-bot = { path = "../chess-bot" }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `chess-bot`
+warning: `chess-ui` (manifest) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.40s

@@ -1,7 +1,8 @@
 use chess_core::{
     Color, GameRecordDto, RecordedGame,
     review_data::{
-        Assessment, Checkpoint, Eval, LineEvidence, MoveClass, Profile, ScoreBound, browser_job,
+        Assessment, Checkpoint, Eval, LineEvidence, MateEvidence, MoveClass, Profile, ScoreBound,
+        Uncertainty, browser_job,
     },
 };
 use chess_store::{
@@ -422,10 +423,18 @@ fn review(
                     let evaluation = report.played.as_ref().filter(|line| line.bound == ScoreBound::Exact);
                     let value = evaluation.map_or(50.0, |line| 50.0 + 45.0 * height(line.white_score));
                     let comparison = |line: Option<&LineEvidence>| line.map_or_else(|| lang.label("Unavailable", "Không có").into(),
-                        |line| format!("{} {} · {} {} · {:?} · {:?}",
+                        |line| format!("{} {} · {} {} · {}{}",
                             lang.label("Mover", "Bên đi"), score(line.mover_score, lang),
                             lang.label("White", "Trắng"), score(line.white_score, lang),
-                            line.bound, line.mate));
+                            match line.bound {
+                                ScoreBound::Exact => lang.label("Exact score","Điểm chính xác"),
+                                ScoreBound::Lower => lang.label("Lower bound for mover","Cận dưới cho bên đi"),
+                                ScoreBound::Upper => lang.label("Upper bound for mover","Cận trên cho bên đi"),
+                            }, match line.mate {
+                                MateEvidence::None => "",
+                                MateEvidence::EngineReported => lang.label(" · Engine reports mate"," · Máy báo chiếu hết"),
+                                MateEvidence::Verified => lang.label(" · Verified mate"," · Đã xác minh chiếu hết"),
+                            }));
                     let best = comparison(report.best.as_ref());
                     let played = comparison(report.played.as_ref());
                     let (class, explanation) = describe(report.assessment);
@@ -439,7 +448,8 @@ fn review(
                                 <meter aria-label=lang.label("White evaluation indication", "Chỉ báo đánh giá phía Trắng") min=0 max=100 value=value />
                             })}
                             <details><summary>{lang.label("Compare scores and search depth", "So sánh điểm và độ sâu tìm kiếm")}</summary>
-                            <p>{format!("{} {best} · {} {played}", lang.label("Best (blue)", "Tốt nhất (xanh dương)"), lang.label("Played (gold)", "Đã đi (vàng)"))}</p>
+                            <p>{format!("{} {best}", lang.label("Best (blue)", "Tốt nhất (xanh dương)"))}</p>
+                            <p>{format!("{} {played}", lang.label("Played (gold)", "Đã đi (vàng)"))}</p>
                             <p>{format!("{} {} · {} {} · {} ms", lang.label("Depth", "Độ sâu"), report.evidence_depth, report.total_nodes, lang.label("nodes", "nút"), report.total_wall_ms)}</p>
                             </details>
                             {variation.map(|moves| crate::study::preview(run.game, report.ply, moves))}
@@ -461,11 +471,25 @@ fn describe(assessment: Assessment) -> (&'static str, String) {
             return (
                 lang.label("Unknown", "Chưa phân loại"),
                 format!(
-                    "{} · {reason:?}",
+                    "{} · {}",
                     lang.label(
                         "Insufficient evidence for a comparison",
                         "Chưa đủ dữ liệu để so sánh"
-                    )
+                    ),
+                    match reason {
+                        Uncertainty::Budget =>
+                            lang.label("Search limit reached", "Đã hết hạn mức tìm kiếm"),
+                        Uncertainty::IncompleteSearch =>
+                            lang.label("Search incomplete", "Tìm kiếm chưa hoàn tất"),
+                        Uncertainty::UnverifiedMate =>
+                            lang.label("Mate unverified", "Chưa xác minh chiếu hết"),
+                        Uncertainty::ConflictingEvidence =>
+                            lang.label("Conflicting scores", "Điểm đánh giá mâu thuẫn"),
+                        Uncertainty::Boundary =>
+                            lang.label("Near a classification threshold", "Gần ngưỡng phân loại"),
+                        Uncertainty::DrawClaim =>
+                            lang.label("Draw claim possible", "Có thể đòi hòa"),
+                    }
                 ),
             );
         }

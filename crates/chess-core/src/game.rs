@@ -830,6 +830,11 @@ impl ChessGame {
         Ok(GameEvent::MovePlayed(ply))
     }
 
+    /// Preview a claim without advancing the position or clock. Apply rechecks it.
+    pub fn can_claim(&self, claim: DrawClaim, proposed: Option<Move>) -> bool {
+        self.status() == GameStatus::Ongoing && self.validate_claim(claim, proposed).is_ok()
+    }
+
     fn validate_claim(&self, claim: DrawClaim, proposed: Option<Move>) -> Result<(), GameError> {
         let candidate = proposed.map(|mv| self.position.after(mv)).transpose()?;
         let position = candidate.as_ref().unwrap_or(&self.position);

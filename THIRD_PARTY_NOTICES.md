@@ -103,5 +103,5 @@ This summary is derived from locked Cargo metadata across `Cargo.lock` and `src-
 ## First-Party Assets & Embedded Data
 
 - Bot avatars (`assets/bot-avatars/*.svg`) and CSS (`assets/opponents.css`): original local assets.
-- PWA icons (`rook-*.png`): procedurally generated geometric rook artwork in `scripts/package-pwa.py`.
+- PWA icons use the ChessRust artwork in `assets/branding/{app,maskable}-{192,512}.png`. The packager verifies each SHA-256 against `assets/branding/manifest.json`.
 - Simulated AI-vs-AI corpus: locally generated self-play corpus from `chess-bot` and `chess-core`.

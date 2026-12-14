@@ -1,0 +1,75 @@
+{
+  "method": "Targeted path review and runtime tests. Input hashing does not establish line-by-line coverage.",
+  "paths": [
+    {
+      "owner": "ChessGame",
+      "route": "preview → validate_claim → apply → finish → checked → PGN",
+      "files": [
+        "core/game.rs",
+        "core/record.rs",
+        "core/position.rs",
+        "core/adjudication.rs",
+        "core/pgn/mod.rs",
+        "core/corpus.rs",
+        "ui/opponents.rs",
+        "ui/interaction.rs",
+        "server/match_game.rs"
+      ]
+    },
+    {
+      "owner": "Arena",
+      "route": "enqueue_save → commit → IPC → transaction complete → compare → recover",
+      "files": [
+        "ui/opponents.rs",
+        "ui/game_lease.rs",
+        "ui/local_game.rs",
+        "ui/web.rs",
+        "store/ipc.rs",
+        "store/web.rs",
+        "store/repository.rs",
+        "store/records.rs",
+        "store/native.rs"
+      ]
+    },
+    {
+      "owner": "Repository",
+      "route": "draft → export → preview → activate → library",
+      "files": [
+        "store/backup.rs",
+        "store/records.rs",
+        "ui/library.rs",
+        "ui/local_game.rs"
+      ]
+    },
+    {
+      "owner": "Review and trainer",
+      "route": "checkpoint → evidence → catalog → Library",
+      "files": [
+        "core/review_data.rs",
+        "ui/local_review.rs",
+        "ui/trainer.rs",
+        "ui/settings.rs",
+        "ui/board.rs"
+      ]
+    },
+    {
+      "owner": "Service",
+      "route": "watch → expire → actor → replay → commit → publish",
+      "files": [
+        "server/match_service.rs",
+        "server/match_game.rs",
+        "server/match_rating.rs"
+      ]
+    },
+    {
+      "owner": "Shell",
+      "route": "capability → native IPC → redb",
+      "files": [
+        "src-tauri/build.rs",
+        "src-tauri/src/lib.rs",
+        "src-tauri/capabilities/task1-local.json"
+      ]
+    }
+  ],
+  "aliases": "core/, ui/, server/, store/ expand to crates/chess-<name>/src/. Scope is by path, no claim of full independent audit."
+}

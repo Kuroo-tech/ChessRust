@@ -397,6 +397,10 @@ impl Record {
     }
 
     pub(crate) fn validate(&self, trust: &ReceiptTrust) -> Result<()> {
+        self.validate_contents(trust, false)
+    }
+
+    fn validate_contents(&self, trust: &ReceiptTrust, existing_set: bool) -> Result<()> {
         if !valid_id(&self.id) || self.revision > SAFE_INTEGER {
             return Err(StorageError::Invalid);
         }
@@ -409,7 +413,13 @@ impl Record {
                 profile.id.clone()
             }
             Data::Game(game) if game.revision == self.revision => {
-                RecordedGame::from_dto(game.clone()).map_err(|_| StorageError::Invalid)?;
+                match RecordedGame::from_dto(game.clone()) {
+                    Ok(_) => (),
+                    // Existing immutable rows must remain exportable. Admission and
+                    // references still require strict replay, even for a legacy row.
+                    Err(chess_core::RecordError::ImpossibleClaim) if existing_set => (),
+                    Err(_) => return Err(StorageError::Invalid),
+                }
                 game.id.clone()
             }
             Data::ActiveGame(active) if active.game_revision <= SAFE_INTEGER => {
@@ -478,7 +488,7 @@ pub(crate) fn validate_set(records: &BTreeMap<Key, Record>, trust: &ReceiptTrust
     };
     let mut entries = Vec::new();
     for record in records.values() {
-        record.validate(trust)?;
+        record.validate_contents(trust, true)?;
         match &record.data {
             Data::Profile(profile) if profile.practice.is_some() => {
                 if let Some(history) = &profile.practice {

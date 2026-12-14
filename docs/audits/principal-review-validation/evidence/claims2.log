@@ -1,0 +1,13 @@
+delay=200 before=11200 after=11000 plies=7 Finished(Outcome { result: Draw, reason: Claimed(ThreefoldRepetition) })
+[Result "1/2-1/2"]
+
+1. Nf3 1... Nf6 2. Ng1 2... Ng8 3. Nf3 3... Nf6 4. Ng1 1/2-1/2
+
+claimed fifty with only seven plies accepted by local DTO? true
+delay=11199 before=11200 after=1 plies=7 Finished(Outcome { result: Draw, reason: Claimed(ThreefoldRepetition) })
+[Result "1/2-1/2"]
+
+1. Nf3 1... Nf6 2. Ng1 2... Ng8 3. Nf3 3... Nf6 4. Ng1 1/2-1/2
+
+claimed fifty with only seven plies accepted by local DTO? true
+delay=11200 before=11200 after=0 plies=7 Finished(Outcome { result: Win(White), reason: Timeout { flagged: Black } })
