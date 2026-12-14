@@ -1,6 +1,6 @@
 //! Ordered analysis variations, bound to immutable game content.
 
-use std::collections::{BTreeMap, BTreeSet, HashSet};
+use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 
 use serde::{Deserialize, Serialize};
@@ -186,14 +186,7 @@ impl AnalysisTree {
 
         let mut tree = Self::unbound(record.id(), record.initial_position().clone());
         let root = raw.remove(&ROOT_NODE).ok_or(TreeError::MissingNode)?;
-        if root.parent.is_some()
-            || root.uci.is_some()
-            || root.san.is_some()
-            || root
-                .notes
-                .after
-                .iter()
-                .any(|note| matches!(note, NodeNote::Nag(_)))
+        if root.parent.is_some() || root.uci.is_some() || root.san.is_some() || has_nag(&root.notes)
         {
             return Err(TreeError::InvalidLink);
         }
@@ -208,28 +201,31 @@ impl AnalysisTree {
             let position = parent.position.clone();
             let depth = parent.rav_depth;
             let ply = parent.ply + 1;
-            let mut siblings = HashSet::new();
+            let mut siblings = Vec::new();
             for (index, id) in parent.dto.children.clone().into_iter().enumerate() {
                 let node = raw.remove(&id).ok_or(TreeError::InvalidLink)?;
                 if node.parent != Some(parent_id) {
                     return Err(TreeError::InvalidLink);
                 }
                 let uci = node.uci.as_deref().ok_or(TreeError::IllegalMove)?;
-                let mv = position
-                    .parse_uci(uci)
+                let (mv, backend) = position
+                    .parse_uci_raw(uci)
                     .map_err(|_| TreeError::IllegalMove)?;
-                if node.san != Some(position.san(mv).map_err(|_| TreeError::IllegalMove)?) {
+                if node.san.as_deref() != Some(position.format_san(backend).as_str()) {
                     return Err(TreeError::IllegalMove);
                 }
-                if !siblings.insert(uci.to_owned()) {
+                if siblings.contains(&mv) {
                     return Err(TreeError::DuplicateMove);
                 }
+                siblings.push(mv);
                 let rav_depth = depth + usize::from(index != 0);
                 tree.note_bytes = bounded_notes(tree.note_bytes, notes_size(&node.notes)?)?;
                 if rav_depth > MAX_RAV_DEPTH {
                     return Err(TreeError::Limit);
                 }
-                let next = position.after(mv).map_err(|_| TreeError::IllegalMove)?;
+                let next = position
+                    .after_generated(backend)
+                    .map_err(|_| TreeError::IllegalMove)?;
                 tree.nodes.insert(
                     id,
                     AnalysisNode {
@@ -311,7 +307,8 @@ impl AnalysisTree {
     pub(crate) fn add_at(&mut self, parent: NodeId, mv: Move) -> Result<NodeId, TreeError> {
         let head = self.node(parent)?;
         let position = &head.position;
-        let uci = position.uci(mv).map_err(|_| TreeError::IllegalMove)?;
+        let raw = position.validate(mv).map_err(|_| TreeError::IllegalMove)?;
+        let uci = position.format_uci(raw);
         if let Some(child) = self.child_with_uci(parent, &uci)? {
             return Ok(child);
         }
@@ -321,8 +318,10 @@ impl AnalysisTree {
         }
         let id = NodeId(self.next_id);
         let next_id = self.next_id.checked_add(1).ok_or(TreeError::Limit)?;
-        let san = position.san(mv).map_err(|_| TreeError::IllegalMove)?;
-        let next = position.after(mv).map_err(|_| TreeError::IllegalMove)?;
+        let san = position.format_san(raw);
+        let next = position
+            .after_generated(raw)
+            .map_err(|_| TreeError::IllegalMove)?;
         let ply = head.ply + 1;
         let node = AnalysisNode {
             dto: AnalysisNodeDto {
@@ -349,12 +348,7 @@ impl AnalysisTree {
     }
 
     pub fn set_notes(&mut self, node: NodeId, notes: NodeNotes) -> Result<(), TreeError> {
-        if node == ROOT_NODE
-            && notes
-                .after
-                .iter()
-                .any(|note| matches!(note, NodeNote::Nag(_)))
-        {
+        if node == ROOT_NODE && has_nag(&notes) {
             return Err(TreeError::InvalidComment);
         }
         let old = notes_size(&self.node(node)?.dto.notes)?;
@@ -382,10 +376,7 @@ impl AnalysisTree {
     }
 
     pub(crate) fn push_after(&mut self, node: NodeId, note: NodeNote) -> Result<(), TreeError> {
-        let size = match &note {
-            NodeNote::Comment(text) => comment_size(text)?,
-            NodeNote::Nag(_) => size_of::<NodeNote>(),
-        };
+        let size = note_size(&note)?;
         let new_total = bounded_notes(self.note_bytes, size)?;
         self.nodes
             .get_mut(&node)
@@ -482,10 +473,6 @@ impl AnalysisTree {
         Ok(())
     }
 
-    pub(crate) fn bound_to(&self, record: &RecordedGame) -> bool {
-        self.game_id == record.id() && self.game_hash == record.hash()
-    }
-
     fn child_with_uci(&self, parent: NodeId, uci: &str) -> Result<Option<NodeId>, TreeError> {
         for &child in &self.node(parent)?.dto.children {
             if self.node(child)?.dto.uci.as_deref() == Some(uci) {
@@ -532,17 +519,27 @@ fn comment_size(text: &str) -> Result<usize, TreeError> {
     Ok(text.len() + size_of::<String>())
 }
 
+fn has_nag(notes: &NodeNotes) -> bool {
+    notes
+        .after
+        .iter()
+        .any(|note| matches!(note, NodeNote::Nag(_)))
+}
+
+fn note_size(note: &NodeNote) -> Result<usize, TreeError> {
+    match note {
+        NodeNote::Comment(text) => comment_size(text),
+        NodeNote::Nag(_) => Ok(size_of::<NodeNote>()),
+    }
+}
+
 fn notes_size(notes: &NodeNotes) -> Result<usize, TreeError> {
     let mut total = 0;
     for text in &notes.before {
         total = bounded_notes(total, comment_size(text)?)?;
     }
     for note in &notes.after {
-        let size = match note {
-            NodeNote::Comment(text) => comment_size(text)?,
-            NodeNote::Nag(_) => size_of::<NodeNote>(),
-        };
-        total = bounded_notes(total, size)?;
+        total = bounded_notes(total, note_size(note)?)?;
     }
     Ok(total)
 }

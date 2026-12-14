@@ -315,12 +315,13 @@ impl<'a> Parser<'a> {
                         .pop()
                         .ok_or_else(|| self.error(PgnErrorKind::InvalidVariation, ply, offset))?;
                 }
-                Token::Atom(result) if parse_result(result).is_some() => {
+                Token::Atom(atom) if parse_result(atom).is_some() => {
+                    let Some(result) = parse_result(atom) else {
+                        unreachable!();
+                    };
                     if !stack.is_empty() || line.pending_number {
                         return Err(self.error(PgnErrorKind::InvalidVariation, ply, offset));
                     }
-                    let result = parse_result(result)
-                        .ok_or_else(|| self.error(PgnErrorKind::ResultMismatch, ply, offset))?;
                     if tag(&tags, "Result").is_some_and(|value| parse_result(value) != Some(result))
                     {
                         return Err(self.error(PgnErrorKind::ResultMismatch, ply, offset));
@@ -466,7 +467,7 @@ pub(super) fn tag<'a>(tags: &'a [PgnTag], name: &str) -> Option<&'a str> {
         .map(|tag| tag.value.as_str())
 }
 
-pub(super) fn parse_result(value: &str) -> Option<GameResult> {
+fn parse_result(value: &str) -> Option<GameResult> {
     match value {
         "1-0" => Some(GameResult::Win(Color::White)),
         "0-1" => Some(GameResult::Win(Color::Black)),

@@ -58,6 +58,7 @@ fn sealed_pawn_position(board: &Board) -> bool {
                 squares | get_pawn_attacks(pawn, side)
             })
     };
+    let attacks = [pawn_attacks(Color::White), pawn_attacks(Color::Black)];
     for side in [Color::White, Color::Black] {
         let own = board.colored_pieces(side, Piece::Pawn);
         let enemy = pawns - own;
@@ -65,13 +66,13 @@ fn sealed_pawn_position(board: &Board) -> bool {
             Color::White => BitBoard(own.0 << 8),
             Color::Black => BitBoard(own.0 >> 8),
         };
-        if !(pushes - pawns).is_empty() || !(pawn_attacks(side) & enemy).is_empty() {
+        if !(pushes - pawns).is_empty() || !(attacks[side as usize] & enemy).is_empty() {
             return false;
         }
 
         // Ignore the enemy king to overestimate reach. If there is still no pawn
         // capture, no first pawn change or new check (by pawn or king) is possible.
-        let inaccessible = own | pawn_attacks(!side);
+        let inaccessible = own | attacks[!side as usize];
         let mut reachable = board.king(side).bitboard();
         loop {
             let neighbors = reachable
@@ -140,11 +141,11 @@ pub(crate) fn mate_possibility(
         if next.is_empty() {
             break;
         }
-        let mut candidates: Vec<_> = next.into_values().collect();
-        candidates.sort_by_cached_key(|board| Reverse(mate_priority(&board.board, attacker)));
+        let mut candidates: Vec<_> = next.into_iter().collect();
+        candidates.sort_by_cached_key(|(_, board)| Reverse(mate_priority(&board.board, attacker)));
         candidates.truncate(WIDTH);
-        visited.extend(candidates.iter().map(Position::repetition_hash));
-        frontier = candidates;
+        visited.extend(candidates.iter().map(|(key, _)| *key));
+        frontier = candidates.into_iter().map(|(_, board)| board).collect();
     }
     MatePossibility::Uncertain
 }

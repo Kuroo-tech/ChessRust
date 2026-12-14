@@ -277,21 +277,14 @@ impl Position {
 
     /// Parse Standard UCI (king destination) or UCI_Chess960 (rook origin).
     pub fn parse_uci(&self, text: &str) -> Result<Move, PositionError> {
-        let bytes = text.as_bytes();
-        if bytes.len() > 5 {
+        self.parse_uci_raw(text).map(|(mv, _)| mv)
+    }
+
+    pub(crate) fn parse_uci_raw(&self, text: &str) -> Result<(Move, BackendMove), PositionError> {
+        if text.len() > 5 {
             return Err(PositionError::InputTooLong);
         }
-        if !matches!(
-            bytes,
-            [b'a'..=b'h', b'1'..=b'8', b'a'..=b'h', b'1'..=b'8']
-                | [
-                    b'a'..=b'h',
-                    b'1'..=b'8',
-                    b'a'..=b'h',
-                    b'1'..=b'8',
-                    b'n' | b'b' | b'r' | b'q'
-                ]
-        ) {
+        if !is_uci_syntax(text) {
             return Err(PositionError::InvalidUci);
         }
         let raw = match self.variant {
@@ -305,7 +298,7 @@ impl Position {
         if self.format_uci(raw) != text {
             return Err(PositionError::InvalidUci);
         }
-        Ok(self.decode(raw))
+        Ok((self.decode(raw), raw))
     }
 
     pub fn parse_san(&self, text: &str) -> Result<Move, PositionError> {
@@ -313,7 +306,7 @@ impl Position {
             return Err(PositionError::InputTooLong);
         }
         let raw = util::parse_san_move(&self.board, text).map_err(|_| PositionError::InvalidSan)?;
-        if util::display_san_move(&self.board, raw).to_string() != text {
+        if self.format_san(raw) != text {
             return Err(PositionError::InvalidSan);
         }
         Ok(self.decode(raw))
@@ -324,7 +317,7 @@ impl Position {
         Ok(self.format_uci(raw))
     }
 
-    fn format_uci(&self, raw: BackendMove) -> String {
+    pub(crate) fn format_uci(&self, raw: BackendMove) -> String {
         match self.variant {
             Variant::Standard => util::display_uci_move(&self.board, raw).to_string(),
             Variant::Chess960 => raw.to_string(),
@@ -333,7 +326,11 @@ impl Position {
 
     pub fn san(&self, mv: Move) -> Result<String, PositionError> {
         let raw = self.validate(mv)?;
-        Ok(util::display_san_move(&self.board, raw).to_string())
+        Ok(self.format_san(raw))
+    }
+
+    pub(crate) fn format_san(&self, raw: BackendMove) -> String {
+        util::display_san_move(&self.board, raw).to_string()
     }
 
     pub fn after(&self, mv: Move) -> Result<Self, PositionError> {
@@ -455,38 +452,47 @@ pub(crate) fn encode_move(mv: Move) -> BackendMove {
     }
 }
 
+impl Promotion {
+    fn from_piece(piece: Piece) -> Option<Self> {
+        match piece {
+            Piece::Knight => Some(Self::Knight),
+            Piece::Bishop => Some(Self::Bishop),
+            Piece::Rook => Some(Self::Rook),
+            Piece::Queen => Some(Self::Queen),
+            _ => None,
+        }
+    }
+}
+
+pub(crate) fn is_uci_syntax(text: &str) -> bool {
+    matches!(
+        text.as_bytes(),
+        [b'a'..=b'h', b'1'..=b'8', b'a'..=b'h', b'1'..=b'8']
+            | [
+                b'a'..=b'h',
+                b'1'..=b'8',
+                b'a'..=b'h',
+                b'1'..=b'8',
+                b'n' | b'b' | b'r' | b'q'
+            ]
+    )
+}
+
 pub(crate) fn decode_move(board: &Board, mv: BackendMove) -> Move {
     let BackendMove {
         from,
         to,
         promotion,
     } = mv;
-    match promotion {
-        Some(Piece::Knight) => Move::Promotion {
-            from,
-            to,
-            piece: Promotion::Knight,
-        },
-        Some(Piece::Bishop) => Move::Promotion {
-            from,
-            to,
-            piece: Promotion::Bishop,
-        },
-        Some(Piece::Rook) => Move::Promotion {
-            from,
-            to,
-            piece: Promotion::Rook,
-        },
-        Some(Piece::Queen) => Move::Promotion {
-            from,
-            to,
-            piece: Promotion::Queen,
-        },
-        _ if board.color_on(to) == Some(board.side_to_move()) => Move::Castle {
+    if let Some(piece) = promotion.and_then(Promotion::from_piece) {
+        Move::Promotion { from, to, piece }
+    } else if board.color_on(to) == Some(board.side_to_move()) {
+        Move::Castle {
             king: from,
             rook: to,
-        },
-        _ => Move::Ordinary { from, to },
+        }
+    } else {
+        Move::Ordinary { from, to }
     }
 }
 
@@ -534,12 +540,8 @@ fn minimum_promotions(board: &Board, color: Color) -> u32 {
     excess(Piece::Queen, 1)
         + excess(Piece::Rook, 2)
         + excess(Piece::Knight, 2)
-        + (bishops & cozy_chess::BitBoard::LIGHT_SQUARES)
-            .len()
-            .saturating_sub(1)
-        + (bishops & cozy_chess::BitBoard::DARK_SQUARES)
-            .len()
-            .saturating_sub(1)
+        + (bishops & BitBoard::LIGHT_SQUARES).len().saturating_sub(1)
+        + (bishops & BitBoard::DARK_SQUARES).len().saturating_sub(1)
 }
 
 impl fmt::Display for Position {

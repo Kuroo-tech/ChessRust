@@ -45,7 +45,7 @@ impl RecordedGame {
 impl AnalysisTree {
     /// Export this analysis copy. A promoted line gets its own result from replay.
     pub fn export_annotated_pgn(&self, record: &RecordedGame) -> Result<String, PgnExportError> {
-        if !self.bound_to(record) {
+        if !self.belongs_to(record) {
             return Err(TreeError::WrongGame.into());
         }
         let result = result_text(principal_result(self, record)?);

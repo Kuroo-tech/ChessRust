@@ -27,24 +27,54 @@ pub enum Side {
     Black,
 }
 
+impl From<Color> for Side {
+    fn from(color: Color) -> Self {
+        match color {
+            Color::White => Self::White,
+            Color::Black => Self::Black,
+        }
+    }
+}
+
+impl From<Side> for Color {
+    fn from(side: Side) -> Self {
+        match side {
+            Side::White => Self::White,
+            Side::Black => Self::Black,
+        }
+    }
+}
+
+impl From<&crate::MoveRecord> for RecordedMove {
+    fn from(mv: &crate::MoveRecord) -> Self {
+        Self {
+            uci: mv.uci.clone(),
+            provenance: mv.provenance,
+            clock_after_ms: mv.clock_after_ms,
+        }
+    }
+}
+
+impl From<crate::Chess960Start> for IndexedStartDto {
+    fn from(start: crate::Chess960Start) -> Self {
+        Self {
+            index: start.index().get(),
+            selection: start.selection(),
+        }
+    }
+}
+
 pub(crate) mod color_serde {
     use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
     use super::{Color, Side};
 
     pub fn serialize<S: Serializer>(color: &Color, serializer: S) -> Result<S::Ok, S::Error> {
-        match color {
-            Color::White => Side::White,
-            Color::Black => Side::Black,
-        }
-        .serialize(serializer)
+        Side::from(*color).serialize(serializer)
     }
 
     pub fn deserialize<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Color, D::Error> {
-        Ok(match Side::deserialize(deserializer)? {
-            Side::White => Color::White,
-            Side::Black => Color::Black,
-        })
+        Ok(Color::from(Side::deserialize(deserializer)?))
     }
 }
 
@@ -218,24 +248,14 @@ impl RecordedGame {
             revision: record.revision().0,
             rules_version: record.rules_version(),
             variant: record.variant(),
-            indexed_start: record.chess960_start().map(|start| IndexedStartDto {
-                index: start.index().get(),
-                selection: start.selection(),
-            }),
+            indexed_start: record.chess960_start().map(IndexedStartDto::from),
             initial_fen: record.initial_position().to_string(),
             source,
             mode: record.mode(),
             time_control: record.time_control(),
             metadata,
             tags: Vec::new(),
-            moves: record
-                .moves()
-                .map(|mv| RecordedMove {
-                    uci: mv.uci.clone(),
-                    provenance: mv.provenance,
-                    clock_after_ms: mv.clock_after_ms,
-                })
-                .collect(),
+            moves: record.moves().map(RecordedMove::from).collect(),
             outcome: record.outcome(),
             original_pgn: None,
         };
@@ -467,7 +487,7 @@ fn is_board_termination(reason: TerminationReason) -> bool {
     )
 }
 
-pub(crate) fn validate_tags(tags: &[PgnTag]) -> Result<(), RecordError> {
+fn validate_tags(tags: &[PgnTag]) -> Result<(), RecordError> {
     if tags.len() > MAX_TAGS {
         return Err(RecordError::Limit);
     }
@@ -507,7 +527,7 @@ pub(crate) fn parse_game_id(id: &str) -> Result<GameId, RecordError> {
         .map_err(|_| RecordError::Identity)
 }
 
-fn is_hex(s: &str, len: usize) -> bool {
+pub(crate) fn is_hex(s: &str, len: usize) -> bool {
     s.len() == len && s.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
 }
 

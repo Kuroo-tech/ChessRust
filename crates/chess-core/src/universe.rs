@@ -5,7 +5,11 @@ use std::fmt;
 
 use serde::{Deserialize, Serialize};
 
-use crate::{BotAnchor, BotId, Rating, RealtimePreset, Variant, worker::PlayStyle};
+use crate::{
+    BotAnchor, BotId, ChessGame, Color, GameId, GameMetadata, GameMode, GameRecordDto, GameResult,
+    MoveProvenance, Participant, ParticipantKind, Rating, RealtimePreset, RecordSource,
+    RecordedGame, Side, Variant, worker, worker::PlayStyle,
+};
 
 pub const ROSTER_VERSION: u16 = 1;
 
@@ -56,6 +60,11 @@ impl BotProfile {
     pub fn by_slug(slug: &str) -> Option<&'static Self> {
         ROSTER.iter().find(|profile| profile.slug == slug)
     }
+
+    const fn with_id(mut self, number: u8) -> Self {
+        self.id.0[15] = number;
+        self
+    }
 }
 
 macro_rules! bot {
@@ -74,13 +83,6 @@ macro_rules! bot {
         }
         .with_id($id)
     };
-}
-
-impl BotProfile {
-    const fn with_id(mut self, number: u8) -> Self {
-        self.id.0[15] = number;
-        self
-    }
 }
 
 pub static ROSTER: [BotProfile; 24] = [
@@ -325,11 +327,6 @@ pub static ROSTER: [BotProfile; 24] = [
         "a2806252879d9b1199b27d263f01037407e7199d9c26acf216381f4b329be2ce"
     ),
 ];
-
-use crate::{
-    ChessGame, Color, GameId, GameMetadata, GameMode, GameResult, MoveProvenance, Participant,
-    ParticipantKind, RecordSource, RecordedGame, Side, worker,
-};
 
 const PROFILE_VERSION: u16 = 1;
 const PROFILE_BYTES: usize = 16 * 1024 * 1024;
@@ -661,11 +658,7 @@ impl OpponentProfiles {
         .map_err(|_| ProfileError::Invalid)?;
         Ok(PracticeRecord {
             opponent,
-            human: if human == Color::White {
-                Side::White
-            } else {
-                Side::Black
-            },
+            human: Side::from(human),
             game: record.dto().clone(),
         })
     }
@@ -701,12 +694,12 @@ impl OpponentProfiles {
             .encounters
             .iter()
             .map(|encounter| {
-                let record = RecordedGame::from_json(encounter.record_json.as_bytes())
+                let game: GameRecordDto = serde_json::from_str(&encounter.record_json)
                     .map_err(|_| ProfileError::Invalid)?;
                 Ok(PracticeRecord {
                     opponent: encounter.opponent.clone(),
                     human: encounter.human,
-                    game: record.dto().clone(),
+                    game,
                 })
             })
             .collect::<Result<_, _>>()?;
@@ -771,36 +764,34 @@ impl Encounter {
     }
 
     fn human(&self) -> Color {
-        match self.human {
-            Side::White => Color::White,
-            Side::Black => Color::Black,
-        }
+        Color::from(self.human)
     }
 
     fn valid(&self, record: &RecordedGame) -> bool {
         let data = record.dto();
+        let human = self.human();
+        let initial_side = record.initial_position().side_to_move();
         self.opponent.valid(record.id())
             && data.source == RecordSource::Local
             && data.mode == GameMode::Casual
             && data.outcome.result != GameResult::Unfinished
             && data.moves.iter().enumerate().all(|(ply, mv)| {
                 let side = if ply % 2 == 0 {
-                    record.initial_position().side_to_move()
+                    initial_side
                 } else {
-                    !record.initial_position().side_to_move()
+                    !initial_side
                 };
                 mv.provenance
-                    == if side == self.human() {
+                    == if side == human {
                         MoveProvenance::Human
                     } else {
                         MoveProvenance::Bot
                     }
             })
             && data.metadata.participants.as_ref().is_some_and(|players| {
-                players[self.human() as usize].kind == ParticipantKind::Local
-                    && players[!self.human() as usize].kind == ParticipantKind::Bot
-                    && players[!self.human() as usize].label.as_deref()
-                        == Some(self.opponent.handle())
+                players[human as usize].kind == ParticipantKind::Local
+                    && players[!human as usize].kind == ParticipantKind::Bot
+                    && players[!human as usize].label.as_deref() == Some(self.opponent.handle())
             })
     }
 }

@@ -6,9 +6,9 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
 use crate::{
-    Action, BotId, ChessGame, Color, GameCommand, GameId, GameMetadata, GameRecordDto, GameResult,
+    Action, BotId, ChessGame, Color, GameCommand, GameMetadata, GameRecordDto, GameResult,
     GameStatus, MonotonicMs, MoveProvenance, Outcome, Participant, ParticipantKind, Position,
-    RecordSource, RecordedGame, TerminationReason, Variant, analysis_game, game_id_text,
+    RecordSource, RecordedGame, TerminationReason, Variant, analysis_game,
     universe::{BotProfile, HeadToHead, PracticeOpponent},
 };
 
@@ -46,11 +46,7 @@ pub struct CorpusBuild {
 
 impl CorpusBuild {
     fn valid(&self) -> bool {
-        self.source_sha256.len() == 64
-            && self
-                .source_sha256
-                .bytes()
-                .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+        crate::record::is_hex(&self.source_sha256, 64)
             && !self.rustc.is_empty()
             && self.rustc.len() <= 256
             && !self.generator.is_empty()
@@ -137,12 +133,15 @@ impl CorpusGame {
         });
         let record = RecordedGame::from_dto(transcript.clone()).map_err(|_| CorpusError)?;
         let pgn = record.export_canonical_pgn().map_err(|_| CorpusError)?;
-        Self::validate(Payload {
-            bots,
-            transcript,
-            claim_move,
-            pgn,
-        })
+        Self::validate_with_record(
+            Payload {
+                bots,
+                transcript,
+                claim_move,
+                pgn,
+            },
+            record,
+        )
     }
 
     pub fn record(&self) -> &RecordedGame {
@@ -157,6 +156,11 @@ impl CorpusGame {
     }
 
     fn validate(payload: Payload) -> Result<Self, CorpusError> {
+        let record = RecordedGame::from_dto(payload.transcript.clone()).map_err(|_| CorpusError)?;
+        Self::validate_with_record(payload, record)
+    }
+
+    fn validate_with_record(payload: Payload, record: RecordedGame) -> Result<Self, CorpusError> {
         let dto = &payload.transcript;
         let bots = &payload.bots;
         if dto.moves.is_empty()
@@ -182,7 +186,6 @@ impl CorpusGame {
         {
             return Err(CorpusError);
         }
-        let record = RecordedGame::from_dto(dto.clone()).map_err(|_| CorpusError)?;
         if !bots
             .iter()
             .all(|bot| bot.valid_corpus_snapshot(record.id()))
@@ -269,7 +272,18 @@ pub struct Corpus<'a> {
 
 impl<'a> Corpus<'a> {
     pub fn load(index: &[u8], pack: &'a [u8]) -> Result<Self, CorpusError> {
-        if index.len() > MAX_PACK || pack.len() > MAX_PACK {
+        if index.len() > MAX_PACK {
+            return Err(CorpusError);
+        }
+        Self::load_with_hash(index, pack, digest(index))
+    }
+
+    fn load_with_hash(
+        index: &[u8],
+        pack: &'a [u8],
+        manifest_hash: [u8; 32],
+    ) -> Result<Self, CorpusError> {
+        if pack.len() > MAX_PACK {
             return Err(CorpusError);
         }
         let manifest: Manifest = serde_json::from_slice(index).map_err(|_| CorpusError)?;
@@ -290,12 +304,7 @@ impl<'a> Corpus<'a> {
         for (i, entry) in manifest.games.iter().enumerate() {
             let g = &entry.summary;
             if g.sequence as usize != i + 1
-                || g.id.len() != 32
-                || u128::from_str_radix(&g.id, 16)
-                    .ok()
-                    .map(|id| game_id_text(GameId(id)))
-                    .as_ref()
-                    != Some(&g.id)
+                || !crate::record::is_hex(&g.id, 32)
                 || !ids.insert(&g.id)
                 || g.bots[0] == g.bots[1]
                 || g.bots.iter().any(|id| BotProfile::by_id(*id).is_none())
@@ -320,7 +329,7 @@ impl<'a> Corpus<'a> {
             pack,
             entries,
             participants,
-            manifest_hash: digest(index),
+            manifest_hash,
         })
     }
 
@@ -329,12 +338,14 @@ impl<'a> Corpus<'a> {
         pack: &'a [u8],
         manifest_sha256: &str,
     ) -> Result<Self, CorpusError> {
-        if index.len() > MAX_PACK
-            || format!("{:x}", Sha256::digest(index)) != manifest_sha256.trim_end()
-        {
+        if index.len() > MAX_PACK {
             return Err(CorpusError);
         }
-        Self::load(index, pack)
+        let hash = Sha256::digest(index);
+        if format!("{hash:x}") != manifest_sha256.trim_end() {
+            return Err(CorpusError);
+        }
+        Self::load_with_hash(index, pack, hash.into())
     }
 
     pub fn version(&self) -> u16 {
@@ -375,20 +386,24 @@ impl<'a> Corpus<'a> {
         bot: Option<BotId>,
         variant: Option<Variant>,
     ) -> impl Iterator<Item = &GameSummary> {
-        let matches = bot
-            .and_then(|id| self.participants.get(&id).map(Vec::as_slice))
-            .unwrap_or_default();
-        let indices = match bot {
-            Some(_) => 0..matches.len(),
-            None => 0..self.manifest.games.len(),
-        };
-        indices
+        let matches = bot.map(|id| {
+            self.participants
+                .get(&id)
+                .map(Vec::as_slice)
+                .unwrap_or_default()
+        });
+        let count = matches.map_or(self.manifest.games.len(), |list| list.len());
+        (0..count)
             .rev()
-            .map(move |i| &self.manifest.games[bot.map_or(i, |_| matches[i])].summary)
+            .map(move |i| &self.manifest.games[matches.map_or(i, |list| list[i])].summary)
             .filter(move |g| variant.is_none_or(|v| v == g.variant))
     }
 
     pub fn game(&self, id: &str) -> Result<CorpusGame, CorpusError> {
+        self.game_entry(id).map(|(_, game)| game)
+    }
+
+    fn game_entry(&self, id: &str) -> Result<(&Entry, CorpusGame), CorpusError> {
         let i = self
             .manifest
             .games
@@ -411,19 +426,13 @@ impl<'a> Corpus<'a> {
         {
             return Err(CorpusError);
         }
-        Ok(game)
+        Ok((e, game))
     }
 
     /// Persist these bytes alongside a study's tree to resolve the original
     /// game even if a later app bundle replaces or removes that corpus version.
     pub fn pin_study_source(&self, id: &str) -> Result<Vec<u8>, CorpusError> {
-        let game = self.game(id)?;
-        let entry = self
-            .manifest
-            .games
-            .iter()
-            .find(|e| e.summary.id == id)
-            .ok_or(CorpusError)?;
+        let (entry, game) = self.game_entry(id)?;
         let snapshot = StudySource {
             format: FORMAT,
             version: self.version(),

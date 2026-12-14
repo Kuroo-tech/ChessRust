@@ -134,7 +134,7 @@ impl SearchPosition {
             .try_play(raw)
             .map_err(|_| PositionError::IllegalMove)?;
         let halfmoves = if self.board.piece_on(raw.from) == Some(Piece::Pawn)
-            || self.captured_piece(mv).is_some()
+            || self.board.color_on(raw.to) == Some(!self.side_to_move())
         {
             0
         } else {

@@ -194,8 +194,10 @@ impl ReviewLog {
         if source == target {
             return Err(TrainerError::EventConflict);
         }
-        let prefix =
-            Sha256::digest([b"ChessRust/copied-fsrs-event/v1".as_slice(), &target].concat());
+        let prefix = Sha256::new()
+            .chain_update(b"ChessRust/copied-fsrs-event/v1")
+            .chain_update(target)
+            .finalize();
         let remap = self
             .entries
             .iter()
@@ -214,14 +216,11 @@ impl ReviewLog {
                 ReviewEntry::Review(mut review) => {
                     review.event_id = new_id;
                     review.puzzle_id = target;
-                    let hash = Sha256::digest(
-                        [
-                            b"ChessRust/copied-fsrs-attempt/v1".as_slice(),
-                            &target,
-                            &review.attempt_id.bytes(),
-                        ]
-                        .concat(),
-                    );
+                    let hash = Sha256::new()
+                        .chain_update(b"ChessRust/copied-fsrs-attempt/v1")
+                        .chain_update(target)
+                        .chain_update(review.attempt_id.bytes())
+                        .finalize();
                     let mut bytes = [0; 16];
                     bytes.copy_from_slice(&hash[..16]);
                     review.attempt_id = AttemptId::from_bytes(bytes);
@@ -367,10 +366,9 @@ impl ReviewLog {
         puzzle: PuzzleId,
         scheduler: &Scheduler,
         as_of: UtcSeconds,
-        extra: Option<ReviewEvent>,
+        mut extra: Option<ReviewEvent>,
         excluded: Option<ReviewEventId>,
     ) -> Option<PuzzleSchedule> {
-        let mut extra = extra;
         let mut schedule = None;
         let advance = |previous: Option<PuzzleSchedule>, review: ReviewEvent| {
             Some(scheduler.step(

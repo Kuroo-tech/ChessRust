@@ -388,27 +388,12 @@ impl LocalSnapshot {
             game_revision: game.revision().0,
             variant: game.variant(),
             initial_fen: game.initial_position().to_string(),
-            indexed_start: game
-                .chess960_start()
-                .map(|selection| crate::IndexedStartDto {
-                    index: selection.index().get(),
-                    selection: selection.selection(),
-                }),
-            moves: game
-                .moves()
-                .map(|entry| crate::RecordedMove {
-                    uci: entry.uci.clone(),
-                    provenance: entry.provenance,
-                    clock_after_ms: entry.clock_after_ms,
-                })
-                .collect(),
+            indexed_start: game.chess960_start().map(crate::IndexedStartDto::from),
+            moves: game.moves().map(crate::RecordedMove::from).collect(),
             time_control: game.clock().map(|clock| clock.time_control()),
             remaining_ms: game.clock_view(now)?.map(|view| view.remaining_ms),
             practice: None,
-            draw_offer: game.draw_offer().map(|side| match side {
-                Color::White => crate::Side::White,
-                Color::Black => crate::Side::Black,
-            }),
+            draw_offer: game.draw_offer().map(crate::Side::from),
         })
     }
 
@@ -442,17 +427,17 @@ impl LocalSnapshot {
         let mut now = MonotonicMs(0);
         let mut command = StartGame::casual(id, start, None, now);
         command.time_control = self.time_control;
+        let human = self
+            .practice
+            .as_ref()
+            .map(|practice| Color::from(practice.human));
         let mut game = ChessGame::start(command)?;
         for entry in &self.moves {
             let mover = game.position().side_to_move();
-            if let Some(practice) = &self.practice {
-                let human = match practice.human {
-                    crate::Side::White => Color::White,
-                    crate::Side::Black => Color::Black,
-                };
-                if (mover == human) != (entry.provenance == MoveProvenance::Human) {
-                    return Err(GameError::InvalidState);
-                }
+            if let Some(human) = human
+                && (mover == human) != (entry.provenance == MoveProvenance::Human)
+            {
+                return Err(GameError::InvalidState);
             }
             match (game.clock, entry.clock_after_ms) {
                 (None, None) => (),
@@ -473,9 +458,6 @@ impl LocalSnapshot {
                 _ => return Err(GameError::InvalidState),
             }
             let mv = game.position().parse_uci(&entry.uci)?;
-            if game.position().uci(mv)? != entry.uci {
-                return Err(GameError::InvalidState);
-            }
             game.apply(GameCommand {
                 game_id: id,
                 expected_revision: game.revision(),
@@ -500,10 +482,7 @@ impl LocalSnapshot {
             }
             _ => return Err(GameError::InvalidState),
         }
-        game.draw_offer = self.draw_offer.map(|side| match side {
-            crate::Side::White => Color::White,
-            crate::Side::Black => Color::Black,
-        });
+        game.draw_offer = self.draw_offer.map(Color::from);
         game.pause(game.clock, PauseReason::ClockContinuityLost);
         game.revision = Revision(self.game_revision);
         Ok(game)
@@ -710,7 +689,10 @@ impl ChessGame {
         let clock = self.clock.map(|clock| clock.at(side, now)).transpose()?;
         // Validate before committing anything, even when a rejected command arrives after expiry.
         let next = match action {
-            Action::Play { mv, .. } => Some(self.position.after(mv)?),
+            Action::Play { mv, .. } => {
+                let raw = self.position.validate(mv)?;
+                Some((raw, self.position.after_generated(raw)?))
+            }
             Action::ClaimDraw { claim, proposed } => {
                 self.validate_claim(claim, proposed)?;
                 None
@@ -748,8 +730,8 @@ impl ChessGame {
         }
         match action {
             Action::Play { mv, provenance } => {
-                let next = next.ok_or(GameError::InvalidState)?;
-                self.commit_move(mv, provenance, next, clock)
+                let (raw, next) = next.ok_or(GameError::InvalidState)?;
+                self.commit_move(mv, raw, provenance, next, clock)
             }
             Action::ClaimDraw { claim, .. } => {
                 Ok(self.finish(clock, GameResult::Draw, TerminationReason::Claimed(claim)))
@@ -780,11 +762,11 @@ impl ChessGame {
     fn commit_move(
         &mut self,
         mv: Move,
+        raw: cozy_chess::Move,
         provenance: MoveProvenance,
         next: Position,
-        clock: Option<ClockState>,
+        mut clock: Option<ClockState>,
     ) -> Result<GameEvent, GameError> {
-        let mut clock = clock;
         if let Some(time) = &mut clock {
             let remaining = &mut time.remaining[self.position.side_to_move() as usize];
             *remaining = remaining
@@ -798,8 +780,8 @@ impl ChessGame {
             ply,
             mv,
             provenance,
-            uci: self.position.uci(mv)?,
-            san: self.position.san(mv)?,
+            uci: self.position.format_uci(raw),
+            san: self.position.format_san(raw),
             fen_before: self.position.to_string(),
             fen_after: next.to_string(),
             clock_after_ms: clock.map(|time| time.remaining),

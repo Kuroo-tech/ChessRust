@@ -37,22 +37,21 @@ pub struct PuzzleChallenge {
     solutions: Vec<Move>,
 }
 
+pub(crate) fn valid_solutions(position: &Position, solutions: &[Move]) -> bool {
+    !solutions.is_empty()
+        && !solutions
+            .iter()
+            .enumerate()
+            .any(|(i, &mv)| solutions[..i].contains(&mv) || position.validate(mv).is_err())
+}
+
 impl PuzzleChallenge {
     pub fn new(
         puzzle_id: PuzzleId,
         position: Position,
         solutions: Vec<Move>,
     ) -> Result<Self, TrainerError> {
-        let mut seen = Vec::with_capacity(solutions.len().min(256));
-        if solutions.is_empty()
-            || solutions.iter().any(|&mv| {
-                if seen.contains(&mv) || position.validate(mv).is_err() {
-                    return true;
-                }
-                seen.push(mv);
-                false
-            })
-        {
+        if !valid_solutions(&position, &solutions) {
             return Err(TrainerError::InvalidSolutions);
         }
         Ok(Self {

@@ -374,9 +374,6 @@ pub fn advance_context(
 
 impl Checkpoint {
     pub fn validates(&self, game: &crate::RecordedGame, path: &[(&str, Option<NodeId>)]) -> bool {
-        // On a delayed poll the measured wall charge can exceed the deadline.
-        // Preserve that charge so resumed Review exhausts the same budget.
-        const MAX_SAFE_DURATION: u64 = (1 << 53) - 1;
         let key = &self.key;
         if key.game_id != game.id()
             || key.game_hash != game.hash()
@@ -387,7 +384,7 @@ impl Checkpoint {
             || self.puzzles.len() > self.reports.len()
             || key.limits != key.profile.limits()
             || self.interrupted_nodes > key.limits.nodes
-            || self.interrupted_ms > MAX_SAFE_DURATION
+            || self.interrupted_ms > crate::worker::SAFE_INTEGER
             || (self.reports.len() == self.total
                 && (self.interrupted_nodes != 0 || self.interrupted_ms != 0))
             || [
@@ -424,7 +421,7 @@ impl Checkpoint {
                     || report.mover != position.side_to_move()
                     || report.played_move != played
                     || report.total_nodes > key.limits.nodes
-                    || report.total_wall_ms > MAX_SAFE_DURATION
+                    || report.total_wall_ms > crate::worker::SAFE_INTEGER
                     || report.evidence_depth > key.limits.depth
                     || matches!(report.assessment, Assessment::Confident { loss, .. } if !(0.0..=1.0).contains(&loss))
                     || [report.best.as_ref(), report.played.as_ref()]
@@ -464,12 +461,7 @@ impl Checkpoint {
                         || report.best.as_ref() != Some(&source.best)
                         || puzzle.id
                             != puzzle_identity(puzzle.goal, puzzle_context(&position, &reversible))
-                        || PuzzleChallenge::new(
-                            puzzle.id,
-                            position.clone(),
-                            source.solutions.clone(),
-                        )
-                        .is_err()
+                        || !crate::trainer::valid_solutions(&position, &source.solutions)
                     {
                         return false;
                     }

@@ -403,11 +403,7 @@ impl Identity {
         text_range(&self.request_id, 128)
             && text_range(&self.game_id, 128)
             && self.generation <= SAFE_INTEGER
-            && self.position_key.len() == 64
-            && self
-                .position_key
-                .bytes()
-                .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+            && crate::record::is_hex(&self.position_key, 64)
     }
 }
 
@@ -494,8 +490,7 @@ impl SearchResult {
 }
 
 pub fn canonical_move(position: &Position, uci: &str) -> Option<crate::Move> {
-    let mv = position.parse_uci(uci).ok()?;
-    (position.uci(mv).ok()?.as_str() == uci).then_some(mv)
+    position.parse_uci(uci).ok()
 }
 
 fn text_range(s: &str, max: usize) -> bool {
@@ -503,12 +498,7 @@ fn text_range(s: &str, max: usize) -> bool {
 }
 
 fn uci(s: &str) -> bool {
-    let square = |file, rank| (b'a'..=b'h').contains(&file) && (b'1'..=b'8').contains(&rank);
-    match *s.as_bytes() {
-        [a, b, c, d] => square(a, b) && square(c, d),
-        [a, b, c, d, b'q' | b'r' | b'b' | b'n'] => square(a, b) && square(c, d),
-        _ => false,
-    }
+    crate::position::is_uci_syntax(s)
 }
 
 impl Body {
