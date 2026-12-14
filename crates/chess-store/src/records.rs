@@ -1,4 +1,4 @@
-use std::collections::BTreeMap;
+use std::{borrow::Cow, collections::BTreeMap};
 
 use chess_core::{
     AnalysisTree, AnalysisTreeDto, GameMode, GameRecordDto, Position, RecordSource, RecordedGame,
@@ -174,9 +174,7 @@ impl Study {
             })
             && match (self.created_at_ms, self.updated_at_ms) {
                 (None, None) => true,
-                (Some(created), Some(updated)) => {
-                    created <= updated && updated <= 9_007_199_254_740_991
-                }
+                (Some(created), Some(updated)) => created <= updated && updated <= SAFE_INTEGER,
                 _ => false,
             }
     }
@@ -372,14 +370,11 @@ pub(crate) fn hex(bytes: &[u8]) -> String {
     text
 }
 
-fn encoded_id(id: impl Serialize) -> Result<String> {
-    let bytes: Vec<u8> =
-        serde_json::from_value(serde_json::to_value(id).map_err(|_| StorageError::Invalid)?)
-            .map_err(|_| StorageError::Invalid)?;
-    Ok(hex(&bytes))
-}
-
 impl Record {
+    pub fn kind(&self) -> Kind {
+        self.data.kind()
+    }
+
     pub fn key(&self) -> Key {
         Key::new(self.data.kind(), &self.id)
     }
@@ -404,13 +399,13 @@ impl Record {
         if !valid_id(&self.id) || self.revision > SAFE_INTEGER {
             return Err(StorageError::Invalid);
         }
-        let expected = match &self.data {
+        let expected: Cow<'_, str> = match &self.data {
             Data::Profile(profile) if profile.display_name.len() <= 1024 => {
                 if let Some(history) = &profile.practice {
                     chess_core::universe::OpponentProfiles::from_practice_history(history.clone())
                         .map_err(|_| StorageError::Invalid)?;
                 }
-                profile.id.clone()
+                Cow::Borrowed(&profile.id)
             }
             Data::Game(game) if game.revision == self.revision => {
                 match RecordedGame::from_dto(game.clone()) {
@@ -420,7 +415,7 @@ impl Record {
                     Err(chess_core::RecordError::ImpossibleClaim) if existing_set => (),
                     Err(_) => return Err(StorageError::Invalid),
                 }
-                game.id.clone()
+                Cow::Borrowed(&game.id)
             }
             Data::ActiveGame(active) if active.game_revision <= SAFE_INTEGER => {
                 active.restore_paused().map_err(|_| StorageError::Invalid)?;
@@ -432,12 +427,12 @@ impl Record {
                 {
                     return Err(StorageError::Invalid);
                 }
-                active.game_id.clone()
+                Cow::Borrowed(&active.game_id)
             }
             Data::AnalysisTree(_) | Data::ReviewReport(_) | Data::ReviewCheckpoint(_) => {
-                self.id.clone()
+                Cow::Borrowed(&self.id)
             }
-            Data::Study(study) if study.valid() => study.id.clone(),
+            Data::Study(study) if study.valid() => Cow::Borrowed(&study.id),
             Data::Puzzle(puzzle)
                 if !puzzle.solutions.is_empty() && puzzle.solutions.len() <= 256 =>
             {
@@ -445,30 +440,30 @@ impl Record {
                 for mv in &puzzle.solutions {
                     play(root.clone(), mv)?;
                 }
-                hex(&puzzle.puzzle_id)
+                Cow::Owned(hex(&puzzle.puzzle_id))
             }
-            Data::FsrsEvent(event) => encoded_id(event.id())?,
-            Data::FsrsSchedule(state) => hex(&state.puzzle_id),
-            Data::Setting(setting) => setting.name().to_owned(),
-            Data::BotRoster(roster) => roster.roster_version.clone(),
+            Data::FsrsEvent(event) => Cow::Owned(hex(&event.id().bytes())),
+            Data::FsrsSchedule(state) => Cow::Owned(hex(&state.puzzle_id)),
+            Data::Setting(setting) => Cow::Borrowed(setting.name()),
+            Data::BotRoster(roster) => Cow::Borrowed(&roster.roster_version),
             Data::BotReference(reference)
                 if chess_core::universe::BotProfile::by_id(reference.bot_id).is_some()
                     && reference.corpus_id.as_deref().is_none_or(valid_id) =>
             {
-                hex(&reference.bot_id.0)
+                Cow::Owned(hex(&reference.bot_id.0))
             }
             Data::Favorite(favorite)
                 if chess_core::universe::BotProfile::by_id(favorite.bot_id).is_some() =>
             {
-                hex(&favorite.bot_id.0)
+                Cow::Owned(hex(&favorite.bot_id.0))
             }
             Data::ServerReceipt(receipt) => {
                 trust.verify(&receipt.receipt)?;
-                receipt.receipt.game_id.clone()
+                Cow::Borrowed(&receipt.receipt.game_id)
             }
             _ => return Err(StorageError::Invalid),
         };
-        if self.id != expected {
+        if self.id != expected.as_ref() {
             return Err(StorageError::Invalid);
         }
         Ok(())

@@ -128,41 +128,35 @@ impl ExportBundle {
         created_at: &str,
         records_per_part: usize,
     ) -> Result<Self> {
-        if !valid_id(snapshot_id)
-            || !utc(created_at)
-            || !(1..=MAX_PART_RECORDS).contains(&records_per_part)
-        {
-            return Err(StorageError::Invalid);
-        }
+        validate_export_args(snapshot_id, created_at, records_per_part)?;
         let mut part = new_part(snapshot_id, 0);
         let mut length = 0;
         let mut total = 0;
         let mut infos = Vec::new();
         let mut parts = Vec::new();
         for record in &snapshot.records {
-            let records = encode_record(record)?;
-            for portable in records {
-                let size = jcs(&portable)?.len() + 1;
-                if part.records.len() == records_per_part || length + size > MAX_PART_BYTES - 1024 {
-                    push_part(part, &mut infos, &mut parts, &mut total)?;
+            for (portable, size) in encode_record(record)? {
+                let entry_size = size + 1;
+                if part.records.len() == records_per_part
+                    || length + entry_size > MAX_PART_BYTES - 1024
+                {
+                    let (info, bytes) = serialize_part(&part)?;
+                    total = checked_part_bytes(total, bytes.len(), parts.len())?;
+                    infos.push(info);
+                    parts.push(bytes);
                     part = new_part(snapshot_id, parts.len());
                     length = 0;
                 }
-                length += size;
+                length += entry_size;
                 part.records.push(portable);
             }
         }
-        push_part(part, &mut infos, &mut parts, &mut total)?;
-        let manifest = Manifest {
-            schema_version: 1,
-            kind: ManifestKind::Manifest,
-            snapshot_id: snapshot_id.to_owned(),
-            created_at: created_at.to_owned(),
-            part_count: parts.len(),
-            parts: infos,
-        };
+        let (info, bytes) = serialize_part(&part)?;
+        total = checked_part_bytes(total, bytes.len(), parts.len())?;
+        infos.push(info);
+        parts.push(bytes);
+        let manifest = build_manifest(snapshot_id, created_at, infos);
         if parts.len() == 1 && total <= MAX_PART_BYTES - 2048 {
-            let part = parse(&parts[0])?;
             Ok(Self::Single {
                 file: jcs(&Single {
                     schema_version: 1,
@@ -212,7 +206,7 @@ impl ExportBundle {
     }
 }
 
-fn encode_record(record: &Record) -> Result<Vec<Portable>> {
+fn encode_record(record: &Record) -> Result<Vec<(Portable, usize)>> {
     let (encoded, must_chunk) = match jcs(record) {
         Ok(encoded) => (encoded, false),
         Err(_) => (
@@ -220,30 +214,58 @@ fn encode_record(record: &Record) -> Result<Vec<Portable>> {
             true,
         ),
     };
-    Ok(if must_chunk || encoded.len() > CHUNK_BYTES {
+    if must_chunk || encoded.len() > CHUNK_BYTES {
+        let kind = record.kind();
         encoded
             .chunks(CHUNK_BYTES)
             .enumerate()
             .map(|(index, bytes)| {
-                let id = chunk_id(record.key().kind, &record.id, index);
-                Portable::Chunk(Chunk {
+                let chunk = Chunk {
                     kind: ChunkKind::RecordChunk,
-                    id,
+                    id: chunk_id(kind, &record.id, index),
                     revision: record.revision,
                     record_version: 1,
                     data: ChunkData {
-                        owner_type: record.key().kind,
+                        owner_type: kind,
                         owner_id: record.id.clone(),
                         index,
                         bytes_base64url: URL_SAFE_NO_PAD.encode(bytes),
                         sha256: digest(bytes),
                     },
-                })
+                };
+                let size = jcs(&chunk)?.len();
+                Ok((Portable::Chunk(chunk), size))
             })
             .collect()
     } else {
-        vec![Portable::Record(Box::new(record.clone()))]
-    })
+        let size = encoded.len();
+        Ok(vec![(Portable::Record(Box::new(record.clone())), size)])
+    }
+}
+
+fn validate_export_args(
+    snapshot_id: &str,
+    created_at: &str,
+    records_per_part: usize,
+) -> Result<()> {
+    if !valid_id(snapshot_id)
+        || !utc(created_at)
+        || !(1..=MAX_PART_RECORDS).contains(&records_per_part)
+    {
+        return Err(StorageError::Invalid);
+    }
+    Ok(())
+}
+
+fn build_manifest(snapshot_id: &str, created_at: &str, parts: Vec<PartInfo>) -> Manifest {
+    Manifest {
+        schema_version: 1,
+        kind: ManifestKind::Manifest,
+        snapshot_id: snapshot_id.to_owned(),
+        created_at: created_at.to_owned(),
+        part_count: parts.len(),
+        parts,
+    }
 }
 
 fn new_part(id: &str, index: usize) -> Part {
@@ -256,28 +278,14 @@ fn new_part(id: &str, index: usize) -> Part {
     }
 }
 
-fn push_part(
-    part: Part,
-    infos: &mut Vec<PartInfo>,
-    parts: &mut Vec<Vec<u8>>,
-    total: &mut usize,
-) -> Result<()> {
-    let bytes = jcs(&part)?;
-    if bytes.len() > MAX_PART_BYTES || parts.len() >= MAX_PART_RECORDS {
+fn checked_part_bytes(total: usize, part_bytes: usize, existing_parts: usize) -> Result<usize> {
+    if existing_parts >= MAX_PART_RECORDS {
         return Err(StorageError::Capacity);
     }
-    *total = total
-        .checked_add(bytes.len())
+    total
+        .checked_add(part_bytes)
         .filter(|bytes| *bytes <= MAX_STAGE_BYTES)
-        .ok_or(StorageError::Capacity)?;
-    infos.push(PartInfo {
-        index: part.index,
-        bytes: bytes.len(),
-        sha256: digest(&bytes),
-        records: part.records.len(),
-    });
-    parts.push(bytes);
-    Ok(())
+        .ok_or(StorageError::Capacity)
 }
 
 /// Validate the closed portable record structure before processing its contents.
@@ -478,25 +486,21 @@ impl<B: Backend> Repository<B> {
         for record in &incoming {
             record.validate(self.trust())?;
         }
-        let current: BTreeMap<_, _> = before
-            .records
-            .iter()
-            .map(|record| (record.key(), record))
-            .collect();
         let mut overlay = by_key(before.records.clone());
-        for record in &incoming {
-            overlay.insert(record.key(), record.clone());
-        }
         let mut conflicts = Vec::new();
         let mut identical = 0;
         for record in &incoming {
-            if let Some(existing) = current.get(&record.key()) {
-                if *existing == record {
+            let key = record.key();
+            if let Some(existing) = overlay.get(&key) {
+                if existing == record {
                     identical += 1;
                 } else {
-                    conflicts.push(record.key());
+                    conflicts.push(key);
                 }
             }
+        }
+        for record in &incoming {
+            overlay.insert(record.key(), record.clone());
         }
         if let Err(error) = validate_set(&overlay, self.trust()) {
             if conflicts.is_empty() {
@@ -518,11 +522,12 @@ impl<B: Backend> Repository<B> {
         if policy == ConflictPolicy::Reject && !preview.conflicts.is_empty() {
             return Err(StorageError::Conflict);
         }
-        let mut result = by_key(preview.before.records.clone());
+        let before = by_key(preview.before.records);
+        let mut result = before.clone();
         for record in preview.incoming {
             result.entry(record.key()).or_insert(record);
         }
-        self.activate(preview.before, result.into_values().collect())
+        self.activate(preview.before.generation, before, result)
             .await
     }
 
@@ -537,11 +542,13 @@ impl<B: Backend> Repository<B> {
             return Err(StorageError::Conflict);
         }
         let prior = by_key(pre_import_backup.decode()?);
-        if prior != by_key(preview.before.records.clone()) {
+        let before = by_key(preview.before.records);
+        if prior != before {
             return Err(StorageError::Conflict);
         }
         validate_set(&prior, self.trust())?;
-        self.activate(preview.before, preview.incoming).await
+        self.activate(preview.before.generation, before, by_key(preview.incoming))
+            .await
     }
 }
 
@@ -597,8 +604,8 @@ impl Manifest {
     }
 }
 
-fn serialize_part(part: Part) -> Result<(PartInfo, Vec<u8>)> {
-    let bytes = jcs(&part)?;
+fn serialize_part(part: &Part) -> Result<(PartInfo, Vec<u8>)> {
+    let bytes = jcs(part)?;
     if bytes.len() > MAX_PART_BYTES || part.index >= MAX_PART_RECORDS {
         return Err(StorageError::Capacity);
     }
@@ -630,12 +637,7 @@ impl<B: Backend> Repository<B> {
         F: FnMut(usize, Vec<u8>) -> Fut,
         Fut: std::future::Future<Output = Result<()>>,
     {
-        if !valid_id(snapshot_id)
-            || !utc(created_at)
-            || !(1..=MAX_PART_RECORDS).contains(&records_per_part)
-        {
-            return Err(StorageError::Invalid);
-        }
+        validate_export_args(snapshot_id, created_at, records_per_part)?;
         let generation = self.generation().await?;
         let mut after = crate::repository::RECORD_PREFIX.to_owned();
         let mut part = new_part(snapshot_id, 0);
@@ -646,10 +648,12 @@ impl<B: Backend> Repository<B> {
             if !include(&record) {
                 continue;
             }
-            for portable in encode_record(&record)? {
-                let size = jcs(&portable)?.len() + 1;
-                if part.records.len() == records_per_part || len + size > MAX_PART_BYTES - 1024 {
-                    let (info, bytes) = serialize_part(part)?;
+            for (portable, size) in encode_record(&record)? {
+                let entry_size = size + 1;
+                if part.records.len() == records_per_part
+                    || len + entry_size > MAX_PART_BYTES - 1024
+                {
+                    let (info, bytes) = serialize_part(&part)?;
                     emit(info.index, bytes).await?;
                     infos.push(info);
                     if self.generation().await? != generation {
@@ -658,24 +662,17 @@ impl<B: Backend> Repository<B> {
                     part = new_part(snapshot_id, infos.len());
                     len = 0;
                 }
-                len += size;
+                len += entry_size;
                 part.records.push(portable);
             }
         }
-        let (info, bytes) = serialize_part(part)?;
+        let (info, bytes) = serialize_part(&part)?;
         emit(info.index, bytes).await?;
         infos.push(info);
         if self.generation().await? != generation {
             return Err(StorageError::Conflict);
         }
-        jcs(&Manifest {
-            schema_version: 1,
-            kind: ManifestKind::Manifest,
-            snapshot_id: snapshot_id.to_owned(),
-            created_at: created_at.to_owned(),
-            part_count: infos.len(),
-            parts: infos,
-        })
+        jcs(&build_manifest(snapshot_id, created_at, infos))
     }
 
     /// Read one bounded file at a time. `read` receives the admitted length so

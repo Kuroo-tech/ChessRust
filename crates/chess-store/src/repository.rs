@@ -223,16 +223,18 @@ impl<B: Backend> Repository<B> {
         // Limit each UI request even when there are no matches in a large library.
         for _ in 0..8 {
             let page = self.library(next.as_deref(), MAX_PAGE).await?;
-            for (offset, row) in page.records.iter().enumerate() {
+            let total = page.records.len();
+            for (offset, row) in page.records.into_iter().enumerate() {
                 if matches!(&row.data, Data::Game(game) if filter.matches(game)) {
-                    records.push(row.clone());
-                    if records.len() == limit {
-                        let next = if offset + 1 < page.records.len() || page.next.is_some() {
-                            library_key(row)
-                                .and_then(|key| key.strip_prefix("library/").map(str::to_owned))
-                        } else {
-                            None
-                        };
+                    let reached_limit = records.len() + 1 == limit;
+                    let next = if reached_limit && (offset + 1 < total || page.next.is_some()) {
+                        library_key(&row)
+                            .and_then(|key| key.strip_prefix("library/").map(str::to_owned))
+                    } else {
+                        None
+                    };
+                    records.push(row);
+                    if reached_limit {
                         return Ok(Page { records, next });
                     }
                 }
@@ -340,29 +342,10 @@ impl<B: Backend> Repository<B> {
             .transpose()
     }
 
-    pub async fn persist_transition(
-        &self,
-        expected: Option<u64>,
-        game: &chess_core::ChessGame,
-        now: chess_core::MonotonicMs,
-    ) -> Result<()> {
-        let snapshot =
-            crate::records::ActiveGame::capture(game, now).map_err(|_| StorageError::Invalid)?;
-        self.persist(
-            expected,
-            &Record {
-                id: snapshot.game_id.clone(),
-                revision: expected.map_or(0, |value| value.saturating_add(1)),
-                data: Data::ActiveGame(snapshot),
-            },
-        )
-        .await
-    }
-
     pub async fn persist(&self, expected: Option<u64>, record: &Record) -> Result<()> {
         use crate::records::Kind;
         if matches!(
-            record.key().kind,
+            record.kind(),
             Kind::Game | Kind::ServerReceipt | Kind::FsrsEvent | Kind::FsrsSchedule
         ) {
             return Err(StorageError::Invalid);
@@ -371,7 +354,8 @@ impl<B: Backend> Repository<B> {
             return Err(StorageError::Invalid);
         }
         let generation = self.generation().await?;
-        let current = self.get(&record.key()).await?;
+        let key = record.key();
+        let current = self.get(&key).await?;
         if current.as_ref() == Some(record) {
             return Ok(());
         }
@@ -404,7 +388,7 @@ impl<B: Backend> Repository<B> {
                 return Err(StorageError::Conflict);
             }
             let mut records = by_key(snapshot.records);
-            records.insert(record.key(), record.clone());
+            records.insert(key, record.clone());
             validate_set(&records, &self.trust)?;
         }
         self.backend.commit(generation, writes).await
@@ -570,7 +554,7 @@ impl<B: Backend> Repository<B> {
         {
             use chess_core::universe::{OpponentProfiles, PracticeRecord};
 
-            let key = Key::new(Kind::Profile, "opponent-profiles-v1");
+            let key = Key::new(Kind::Profile, chess_core::universe::PROFILE_KEY);
             let existing = self.get(&key).await?;
             let mut profile = match existing.as_ref().map(|row| &row.data) {
                 Some(Data::Profile(profile)) => profile.clone(),
@@ -672,9 +656,12 @@ impl<B: Backend> Repository<B> {
         self.backend.commit(snapshot.generation, writes).await
     }
 
-    pub(crate) async fn activate(&self, before: Snapshot, after: Vec<Record>) -> Result<()> {
-        let old = by_key(before.records);
-        let new = by_key(after);
+    pub(crate) async fn activate(
+        &self,
+        generation: u64,
+        old: BTreeMap<Key, Record>,
+        new: BTreeMap<Key, Record>,
+    ) -> Result<()> {
         validate_set(&new, &self.trust)?;
         let mut writes = Writes::new();
         for (key, record) in &old {
@@ -694,13 +681,13 @@ impl<B: Backend> Repository<B> {
             }
         }
         if writes.is_empty() {
-            return if self.generation().await? == before.generation {
+            return if self.generation().await? == generation {
                 Ok(())
             } else {
                 Err(StorageError::Conflict)
             };
         }
-        self.backend.commit(before.generation, writes).await
+        self.backend.commit(generation, writes).await
     }
 
     pub(crate) fn trust(&self) -> &ReceiptTrust {
@@ -715,7 +702,10 @@ impl<B: Backend> Repository<B> {
         legacy: Option<chess_core::universe::PracticeHistory>,
     ) -> Result<Option<chess_core::universe::PracticeHistory>> {
         use chess_core::universe::OpponentProfiles;
-        let key = Key::new(crate::records::Kind::Profile, "opponent-profiles-v1");
+        let key = Key::new(
+            crate::records::Kind::Profile,
+            chess_core::universe::PROFILE_KEY,
+        );
         let generation = self.generation().await?;
         let existing = self.get(&key).await?;
         let prior = match &existing {
@@ -793,13 +783,16 @@ impl<B: Backend> Repository<B> {
             data: Data::Profile(crate::records::Profile {
                 id: key.id,
                 display_name: String::new(),
-                practice: Some(state.clone()),
+                practice: Some(state),
             }),
         };
         record.validate(&self.trust)?;
         add_record(&mut writes, &record)?;
         self.backend.commit(generation, writes).await?;
-        Ok(Some(state))
+        let Data::Profile(profile) = record.data else {
+            return Err(StorageError::Invalid);
+        };
+        Ok(profile.practice)
     }
 
     pub async fn cache_put(&self, value: &[u8]) -> Result<String> {
@@ -921,7 +914,7 @@ impl Backend for Memory {
         Ok(self
             .0
             .borrow()
-            .range((Excluded(after.to_owned()), Unbounded))
+            .range::<str, _>((Excluded(after), Unbounded))
             .take_while(|(key, _)| key.starts_with(prefix))
             .take(limit)
             .map(|(key, value)| (key.clone(), value.clone()))

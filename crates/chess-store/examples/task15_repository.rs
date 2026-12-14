@@ -201,7 +201,7 @@ mod suite {
         *conflicting
             .records
             .iter_mut()
-            .find(|record| record.key().kind == Kind::Profile)
+            .find(|record| record.kind() == Kind::Profile)
             .unwrap() = profile(2, "Other".into());
         let conflict = ExportBundle::build(&conflicting, "conflict", DATE, 100_000).unwrap();
         let preview = repo.preview_import(&conflict).await.unwrap();

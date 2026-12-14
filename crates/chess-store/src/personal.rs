@@ -59,10 +59,10 @@ impl<B: Backend> Repository<B> {
             let Data::Game(ref game) = game_row.data else {
                 return Err(StorageError::Invalid);
             };
-            if row.validate(self.trust()).is_err()
+            if game.outcome.result == GameResult::Unfinished
+                || row.validate(self.trust()).is_err()
                 || game_row.validate(self.trust()).is_err()
                 || signed.verify_game(game, self.trust()).is_err()
-                || game.outcome.result == GameResult::Unfinished
             {
                 continue;
             }

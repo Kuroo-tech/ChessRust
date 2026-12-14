@@ -29,7 +29,8 @@ impl<B: Backend> Repository<B> {
         remainder: ConflictPolicy,
     ) -> Result<()> {
         let mut incoming = by_key(preview.incoming);
-        let mut current = by_key(preview.before.records.clone());
+        let before = by_key(preview.before.records);
+        let mut current = before.clone();
         let mut reserved: BTreeSet<Key> = current.keys().chain(incoming.keys()).cloned().collect();
         let mut destinations = BTreeSet::new();
         for choice in choices {
@@ -62,7 +63,7 @@ impl<B: Backend> Repository<B> {
                 std::collections::btree_map::Entry::Occupied(_) => (),
             }
         }
-        self.activate(preview.before, current.into_values().collect())
+        self.activate(preview.before.generation, before, current)
             .await
     }
 }
@@ -87,12 +88,11 @@ fn copy_graph(choice: &GameCopy, incoming: &mut BTreeMap<Key, Record>) -> Result
     let mut trees = BTreeMap::new();
     let mut puzzles = BTreeMap::new();
 
-    for record in take_matching(incoming, |record| match &record.data {
+    for mut record in take_matching(incoming, |record| match &record.data {
         Data::AnalysisTree(tree) => tree.game_id == *old,
         Data::Puzzle(puzzle) => puzzle.game_id == *old,
         _ => false,
     })? {
-        let mut record = record;
         match &mut record.data {
             Data::AnalysisTree(tree) => {
                 tree.game_id.clone_from(&id);
@@ -120,7 +120,7 @@ fn copy_graph(choice: &GameCopy, incoming: &mut BTreeMap<Key, Record>) -> Result
         Data::FsrsSchedule(state) => puzzles.contains_key(&state.puzzle_id),
         _ => false,
     })? {
-        let kind = record.key().kind;
+        let kind = record.kind();
         match &mut record.data {
             Data::Study(study) => {
                 study.id = copy_id(&id, kind, &study.id);

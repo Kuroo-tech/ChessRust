@@ -138,7 +138,7 @@ pub enum IndexError {
 
 #[derive(Default)]
 pub struct Index {
-    positions: BTreeMap<(Start, String), PositionRows>,
+    positions: BTreeMap<Start, BTreeMap<String, PositionRows>>,
     seen: BTreeSet<(usize, [u8; 32])>,
     rows: usize,
 }
@@ -217,7 +217,11 @@ impl PendingGame<'_, '_> {
                 .position
                 .after(mv)
                 .map_err(|_| IndexError::InvalidReplay)?;
-            let existing = pending.index.positions.get(&(pending.start, key.clone()));
+            let existing = pending
+                .index
+                .positions
+                .get(&pending.start)
+                .and_then(|rows| rows.get(&key));
             let moves = pending.staged.entry(key).or_default();
             if moves.is_empty() {
                 pending.staged_rows += 1;
@@ -246,7 +250,9 @@ impl PendingGame<'_, '_> {
             let rows = pending
                 .index
                 .positions
-                .entry((pending.start, key))
+                .entry(pending.start)
+                .or_default()
+                .entry(key)
                 .or_default();
             rows.samples[pending.source as usize].add_result(result);
             for mv in moves {
@@ -270,8 +276,13 @@ impl Index {
             moves: Vec::new(),
             next: None,
         };
-        if let Some(rows) = self.positions.get(&(start, position.repetition_fen()))
-            && position.variant() == start.position().variant()
+        if matches!(
+            (start, position.variant()),
+            (Start::Standard, Variant::Standard) | (Start::Chess960(_), Variant::Chess960)
+        ) && let Some(rows) = self
+            .positions
+            .get(&start)
+            .and_then(|rows| rows.get(&position.repetition_fen()))
         {
             page.samples = filter.counts(&rows.samples);
             for (mv, counts) in &rows.moves {

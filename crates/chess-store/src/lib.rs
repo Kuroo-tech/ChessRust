@@ -1,4 +1,4 @@
-//! Task 1 persistence fixtures with one key and separate platform adapters.
+//! Local persistence core, backup codecs, and native/WASM repository adapters.
 
 #[cfg(all(feature = "native", not(target_arch = "wasm32")))]
 pub mod native;
