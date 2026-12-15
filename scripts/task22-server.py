@@ -292,7 +292,10 @@ def exercise(client, sql):
     primary, signup = client.sign("/v1/signup", alice, 201)
     client.sign("/v1/signup", dict(alice, handle="ALICE_ONE"), 409)
     profile, _ = client.request("GET", "/v1/account", 200, credential=primary)
-    assert profile == {"id": profile["id"], "handle": "alice_one", "rating": 1200, "rated_games": 0, "rating_revision": 0}
+    assert profile == {"id": profile["id"], "handle": "alice_one", "ratings": [
+        dict(pool=pool, initial=1200, rating=1200, peak=1200, rated_games=0, rating_revision=0,
+             wins=0, draws=0, losses=0, provisional=True)
+        for pool in ("blitz", "bullet", "chess960", "daily", "rapid")]}
     alice_id = profile["id"]
     assert sql("SELECT (password_hash LIKE '$argon2id$%m=19456,t=2,p=1$%') AND octet_length(recovery_hash)=32 "
                "FROM chess.accounts WHERE handle='alice_one'", "task22") == "t"
@@ -415,6 +418,35 @@ def exercise(client, sql):
     return outsider
 
 
+def upgrade_fixture(sql):
+    sql("CREATE DATABASE legacy")
+    migrations = Path("crates/chess-server/migrations")
+    for version in ("0001_foundation", "0002_live_authority"):
+        sql((migrations / f"{version}.up.sql").read_text(), "legacy")
+    account, game = uuid4(), uuid4()
+    sql(f"""
+        INSERT INTO chess.accounts(id,handle,password_hash,recovery_hash,rating,rated_games,rating_revision)
+        VALUES ('{account}','legacy_user','fixture',decode(repeat('00',32),'hex'),1216,1,1);
+        INSERT INTO chess.matches(id,mode) VALUES ('{game}','ai_ranked');
+        INSERT INTO chess.match_accounts VALUES ('{game}','{account}');
+        INSERT INTO chess.active_ranked_locks VALUES ('{account}','{game}');
+        INSERT INTO chess.rating_events VALUES ('{game}','{account}',1,jsonb_build_object('after',1216));
+        INSERT INTO chess.final_receipts VALUES ('{game}', json_build_object('policy_version','rating-v1')::text);
+    """, "legacy")
+    snapshot = """SELECT rating, rated_games, accounts.rating_revision, event, receipt FROM chess.accounts
+        JOIN chess.rating_events e ON e.account_id=accounts.id JOIN chess.final_receipts USING(game_id)"""
+    previous = sql(snapshot, "legacy")
+    migration = (migrations / "0003_pools.up.sql").read_text()
+    sql(migration, "legacy", check=False)
+    assert sql("SELECT to_regclass('chess.pool_ratings') IS NULL", "legacy") == "t"
+    sql("DELETE FROM chess.active_ranked_locks", "legacy")
+    sql(migration, "legacy")
+    assert previous == sql(snapshot, "legacy")
+    assert sql("SELECT pool IS NULL FROM chess.rating_events", "legacy") == "t"
+    assert sql("SELECT count(*) FROM chess.pool_ratings", "legacy") == "0"
+    print("v1 upgrade refused active locks, preserved legacy rows and left all pools unseeded")
+
+
 def main():
     binary, pg, openssl = map(Path, sys.argv[1:])
     binary = binary.resolve()
@@ -427,6 +459,7 @@ def main():
         public_der = subprocess.check_output([openssl, "pkey", "-in", key, "-pubout", "-outform", "DER"])
         spki = base64.b64encode(hashlib.sha256(public_der).digest()).decode("ascii")
         with postgres(directory, pg) as (pg, url, sql):
+            upgrade_fixture(sql)
             listen = f"127.0.0.1:{port()}"
             env = os.environ | {"CHESSRUST_LISTEN": listen, "CHESSRUST_ORIGIN": "https://" + listen,
                                 "CHESSRUST_TLS_CERT": str(cert), "CHESSRUST_TLS_KEY": str(key)}
@@ -458,7 +491,7 @@ def main():
             assert sql("SELECT count(*) FROM public._sqlx_migrations", "restored") == "0"
             sql("DROP SCHEMA chess", "restored")
             run(binary, "migrate", env=database("restored"))
-            assert sql("SELECT version FROM public._sqlx_migrations ORDER BY version", "restored") == "1\n2"
+            assert sql("SELECT version FROM public._sqlx_migrations ORDER BY version", "restored") == "1\n2\n3"
             print("Real pg_dump/pg_restore, process restarts, failed migration rollback, revert and reapply")
 
 

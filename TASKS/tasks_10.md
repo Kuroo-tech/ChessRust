@@ -1,7 +1,7 @@
-# Task 10/30 — Bot policy, human-like decisions and common-scale calibration
+# Task 10/30 — Bot policy, human-like decisions and practice calibration
 **Canonical specification | Planned — not implemented or verified**
 
-Read [AGENTS.md](../AGENTS.md), [docs.md](../docs.md), [manifest](tasks_manifest.json), this task and prerequisite evidence. One official ChessRust Elo; no separate pools. Greenfield application; no Apple targets or unauthorized deployment. Scope-specific Core gates mandatory; evaluate Qualified/Optional with tested fallback. Do not reinterpret a contract independently.
+Read [AGENTS.md](../AGENTS.md), [docs.md](../docs.md), [manifest](tasks_manifest.json), this task and prerequisite evidence. Human ratings are independent per §4 pool. Computer play is practice only. Greenfield application; no Apple targets or unauthorized deployment. Scope-specific Core gates mandatory; evaluate Qualified/Optional with tested fallback. Do not reinterpret a contract independently.
 
 ## 1. Prerequisites and required context
 Dependencies: [5](tasks_5.md), [6](tasks_6.md), [7](tasks_7.md), [8](tasks_8.md), [9](tasks_9.md). Validate actual prerequisite evidence/scope fingerprints per §12.4 and focused smoke before coding; a Planned document is not implementation evidence.
@@ -20,7 +20,7 @@ Structural schemas (Rust semantic validation still mandatory):
 
 ## 2. Implementation checklist
 - Implement versioned tier seed table, legal exact candidate softmax/temperature/drop and mate ordering, bounded style/time behavior, draw/resign rules, time scramble under 10s with real deadline; no rubber-banding. One BotDecision contract for local/server. Optional Polyglot <=512 KiB licensed and validated, Standard only, search fallback; Optional Maia-style prior only as legal rerank after qualification.
-- Calibrate each variant/time/runtime configuration against reference and paired matches, report confidence and monotonicity; initial anchors on ChessRust common scale and later consented human pilot in Task 24. No ranking with unsupported anchor/config, practice label. Frozen policy for rated start. Fixed display anchor per bot; no synthetic Elo inflation or extra player pool.
+- Calibrate each variant/time/runtime configuration against reference and paired matches, report confidence and monotonicity; disclose estimates without mapping to human ratings.
 - Human-like metrics (CPL, mate errors, opening diversity, time distribution) and reproducible fixtures; choose explicit fallback where evidence insufficient.
 
 ## 3. Acceptance groups

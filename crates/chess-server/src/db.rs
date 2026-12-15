@@ -74,6 +74,18 @@ fn migrator() -> Migrator {
                 MigrationType::ReversibleDown,
                 include_str!("../migrations/0002_live_authority.down.sql"),
             ),
+            migration(
+                3,
+                "competitive pools",
+                MigrationType::ReversibleUp,
+                include_str!("../migrations/0003_pools.up.sql"),
+            ),
+            migration(
+                3,
+                "competitive pools",
+                MigrationType::ReversibleDown,
+                include_str!("../migrations/0003_pools.down.sql"),
+            ),
         ]),
         ..Migrator::DEFAULT
     }
@@ -94,7 +106,7 @@ pub async fn ready(pool: &PgPool) -> Api<()> {
         sqlx::query_scalar("SELECT max(version) FROM public._sqlx_migrations WHERE success")
             .fetch_one(pool)
             .await?;
-    if version != Some(2) {
+    if version != Some(3) {
         return Err(Error::Unavailable);
     }
     let restricted: bool = sqlx::query_scalar(
@@ -108,6 +120,7 @@ pub async fn ready(pool: &PgPool) -> Api<()> {
         AND NOT has_column_privilege(current_user, 'chess.accounts', 'rated_games', 'UPDATE')
         AND NOT has_column_privilege(current_user, 'chess.accounts', 'rating_revision', 'UPDATE')
         AND NOT has_table_privilege(current_user, 'chess.accounts', 'DELETE')
+        AND NOT has_table_privilege(current_user, 'chess.pool_ratings', 'INSERT,UPDATE,DELETE')
         AND NOT has_table_privilege(current_user, 'chess.rating_events', 'INSERT,UPDATE,DELETE')
         AND NOT has_table_privilege(current_user, 'chess.final_receipts', 'INSERT,UPDATE,DELETE')",
     )

@@ -9,12 +9,12 @@ Read [docs.md](../docs.md), [AGENTS.md](../AGENTS.md) and [tasks_manifest.json](
 | [02](tasks_2.md) | Canonical board, Standard rules and state machine | 1 | 02-A..D |
 | [03](tasks_3.md) | Chess960 first-class rules, indexed starts and castling | 2 | 03-A..D |
 | [04](tasks_4.md) | GameRecord, PGN/FEN and immutable Variation Tree | 2, 3 | 04-A..D |
-| [05](tasks_5.md) | Clock domain, unified Elo, AI matchmaking policy | 2, 3, 4 | 05-A..D |
+| [05](tasks_5.md) | Clock domain, pool Elo, AI matchmaking policy | 2, 3, 4 | 05-A..D |
 | [06](tasks_6.md) | Scalar bitboard engine and PositionDelta baseline | 2, 3, 4, 5 | 06-A..D |
 | [07](tasks_7.md) | Benchmark-gated modern search | 6 | 07-A..D |
 | [08](tasks_8.md) | Evaluation qualification: tuned HCE and compact NNUE | 6, 7 | 08-A..D |
 | [09](tasks_9.md) | Adaptive runtime, worker protocol, SIMD and threads | 6, 7, 8 | 09-A..D |
-| [10](tasks_10.md) | Bot policy, human-like decisions and common-scale calibration | 5, 6, 7, 8, 9 | 10-A..D |
+| [10](tasks_10.md) | Bot policy, human-like decisions and practice calibration | 5, 6, 7, 8, 9 | 10-A..D |
 | [11](tasks_11.md) | Stable Bot Universe identity, avatars and personality | 3, 5, 10 | 11-A..D |
 | [12](tasks_12.md) | Legal AI-vs-AI history corpus and provenance | 4, 6, 10, 11 | 12-A..D |
 | [13](tasks_13.md) | Review intelligence, WDL, classification and puzzles | 3, 4, 6, 7, 8, 9, 10 | 13-A..D |
@@ -27,8 +27,8 @@ Read [docs.md](../docs.md), [AGENTS.md](../AGENTS.md) and [tasks_manifest.json](
 | [20](tasks_20.md) | Review, Variation Tree, Library and FSRS Trainer UI | 4, 13, 14, 15, 16, 17, 18, 19 | 20-A..D |
 | [21](tasks_21.md) | Offline Study, Opening Explorer and optional World Explorer | 4, 13, 15, 16, 19, 20 | 21-A..D |
 | [22](tasks_22.md) | Rust server foundation, accounts, auth and database | 1, 5, 15 | 22-A..D |
-| [23](tasks_23.md) | Authoritative match actor, clocks and single Elo transaction | 3, 4, 5, 6, 15, 22 | 23-A..D |
-| [24](tasks_24.md) | Public matchmaking, friend rooms and server-rated AI | 10, 11, 18, 22, 23 | 24-A..D |
+| [23](tasks_23.md) | Authoritative match actor, clocks and pool Elo transaction | 3, 4, 5, 6, 15, 22 | 23-A..D |
+| [24](tasks_24.md) | Human matchmaking and friend rooms | 22, 23 | 24-A..D |
 | [25](tasks_25.md) | Friend correspondence, signed fallback and qualified direct P2P | 3, 4, 5, 15, 22, 23, 24 | 25-A..D |
 | [26](tasks_26.md) | Unified online UX, profiles, standings and local competition | 17, 18, 19, 20, 21, 22, 23, 24, 25 | 26-A..D |
 | [27](tasks_27.md) | Offline PWA install, update safety and runtime isolation | 9, 15, 16, 18, 19, 20, 21 | 27-A..D |
@@ -38,7 +38,7 @@ Read [docs.md](../docs.md), [AGENTS.md](../AGENTS.md) and [tasks_manifest.json](
 
 ## Milestones
 
-- Foundation: 1–5, canonical rules/notation/clock and one Elo domain.
+- Foundation: 1–5, canonical rules/notation/clock and one pool classification domain.
 - Engine and learning: 6–15, measured search, bot policy/corpus, Review, FSRS and storage.
 - Offline development preview: 16–21 then 27 and 29, actual offline PWA and native packages. Tasks 22–26 are not prerequisites for this milestone. Preview excludes unimplemented online and signed correspondence features, is not a full release, and requires offline security/purity/egress and target tests for any package claimed usable.
 - Online: 22–26 when their own prerequisites are accepted; can proceed independently of preview packaging. Server qualification and human calibration are required, not simulated.

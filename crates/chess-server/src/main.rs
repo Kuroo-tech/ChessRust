@@ -123,6 +123,8 @@ fn router(app: App) -> Router {
             "/v1/account",
             get(auth::account).merge(delete(auth::delete_account)),
         )
+        .route("/v2/account", get(auth::account))
+        .route("/v2/account/ratings/{pool}", get(auth::rating_history))
         .route("/v1/games/{game}/snapshot", get(protocol::snapshot))
         .route("/v1/games/{game}/receipt", get(protocol::receipt))
         .route("/v1/receipt-key", get(protocol::receipt_key))

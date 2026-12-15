@@ -1,4 +1,4 @@
-//! Unified Elo and a pure ranked reservation/proposal policy.
+//! Pool Elo and a pure ranked reservation/proposal policy.
 
 use std::collections::BTreeMap;
 use std::fmt;
@@ -12,7 +12,83 @@ use crate::{
     TerminationReason, Variant,
 };
 
-pub const RATING_POLICY_VERSION: u16 = 1;
+pub const RATING_POLICY_VERSION: u16 = 2;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum RatingPool {
+    Bullet,
+    Blitz,
+    Rapid,
+    Daily,
+    Chess960,
+}
+
+impl RatingPool {
+    pub fn classify(variant: Variant, time: RankedTime) -> Self {
+        if variant == Variant::Chess960 {
+            return Self::Chess960;
+        }
+        match time {
+            RankedTime::Correspondence24h => Self::Daily,
+            RankedTime::Realtime(preset) => Self::speed(preset.time_control()),
+        }
+    }
+
+    fn speed(time: crate::TimeControl) -> Self {
+        match u128::from(time.base_ms) + 40 * u128::from(time.increment_ms) {
+            0..180_000 => Self::Bullet,
+            180_000..600_000 => Self::Blitz,
+            _ => Self::Rapid,
+        }
+    }
+
+    pub fn key(self) -> &'static str {
+        match self {
+            Self::Bullet => "bullet",
+            Self::Blitz => "blitz",
+            Self::Rapid => "rapid",
+            Self::Daily => "daily",
+            Self::Chess960 => "chess960",
+        }
+    }
+
+    pub fn policy(self) -> String {
+        format!("rating-v{RATING_POLICY_VERSION}-{}", self.key())
+    }
+}
+
+#[test]
+fn category_edges() {
+    use RatingPool::*;
+    for (base_ms, expected) in [
+        (139999, Bullet),
+        (140000, Blitz),
+        (559999, Blitz),
+        (560000, Rapid),
+    ] {
+        assert_eq!(
+            RatingPool::speed(crate::TimeControl {
+                base_ms,
+                increment_ms: 1000
+            }),
+            expected
+        );
+    }
+    assert_eq!(
+        RatingPool::classify(Variant::Standard, RankedTime::Correspondence24h),
+        Daily
+    );
+    for preset in RealtimePreset::ALL {
+        let time = RankedTime::Realtime(preset);
+        assert_eq!(RatingPool::classify(Variant::Chess960, time), Chess960);
+        assert!(
+            preset
+                .control_id()
+                .starts_with(RatingPool::classify(Variant::Standard, time).key())
+        );
+    }
+}
 
 #[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd, Serialize, Deserialize)]
 #[serde(transparent)]
@@ -628,6 +704,10 @@ pub struct RankedLocks {
 
 impl RankedLocks {
     pub fn reserve(&mut self, snapshot: RankedSnapshot) -> Result<(), RatingError> {
+        // Legacy AI pins remain readable, but can never enter live settlement.
+        if snapshot.terms.format == RankedFormat::Ai {
+            return Err(RatingError::IneligibleFormat);
+        }
         let id = snapshot.terms.game_id;
         if let Some(current) = self.reserved.get(&id) {
             return if *current == snapshot {

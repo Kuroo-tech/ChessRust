@@ -55,6 +55,9 @@
       "maxLength": 64
     },
     "policy_version": {
+      "description": "Policy v2 signs the server-derived pool. Legacy policies remain historical.",
+      "if": { "pattern": "^rating-v2" },
+      "then": { "enum": ["rating-v2-bullet", "rating-v2-blitz", "rating-v2-rapid", "rating-v2-daily", "rating-v2-chess960"] },
       "type": "string",
       "minLength": 1,
       "maxLength": 128

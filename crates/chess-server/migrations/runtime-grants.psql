@@ -7,3 +7,6 @@ GRANT SELECT ON chess.accounts, chess.sessions, chess.active_ranked_locks,
 GRANT INSERT (id, handle, password_hash, recovery_hash) ON chess.accounts TO :"runtime";
 GRANT UPDATE (handle, password_hash, recovery_hash, deleted_at) ON chess.accounts TO :"runtime";
 GRANT INSERT, DELETE ON chess.sessions TO :"runtime";
+GRANT SELECT ON chess.pool_ratings TO :"runtime";
+GRANT SELECT ON chess.rating_events TO :"runtime";
+GRANT SELECT (account_id, game_id, pool, rating_revision, rating_after) ON chess.rating_corrections TO :"runtime";

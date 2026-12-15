@@ -125,7 +125,7 @@ def start(client, white, black, game):
 
 def accounts(sql, ids):
     values = ",".join(f"'{value}'" for value in ids)
-    return sql(f"SELECT handle, rating, rated_games, rating_revision FROM chess.accounts "
+    return sql(f"SELECT handle, p.rating, p.rated_games, p.rating_revision FROM chess.accounts a JOIN chess.pool_ratings p ON p.account_id=a.id AND p.pool='blitz' "
                f"WHERE id IN ({values}) ORDER BY handle", "task22")
 
 
@@ -260,49 +260,33 @@ def chess960(client, white, black, binary, env):
     assert state["payload"]["moves"][-1]["uci"] == "e1h1"
     data = receipt(client, white[0], game)
     assert data["variant"] == "chess960" and data["mode"] == "friend_ranked"
-    assert {row["rating_revision_after"] for row in data["rating_events"]} == {2}
-    assert {row["before"] for row in data["rating_events"]} == {1216, 1184}
-    print("Friend Chess960 canonical castling, replay offset and the same Elo accounts after Standard")
+    assert {row["rating_revision_after"] for row in data["rating_events"]} == {1}
+    assert {row["before"] for row in data["rating_events"]} == {1200}
+    assert data["policy_version"] == "rating-v2-chess960"
+    print("Friend Chess960 canonical castling, replay offset and independent pool after Standard")
 
 
-def anchor_transaction(client, sql, white, black, binary, env):
-    # The shipped catalog is practice-only. Seed an isolated authority fixture
-    # to test the transaction branch without exposing a bot admission endpoint.
-    game, bot = uuid4(), uuid4()
-    profile = client.request("GET", "/v1/account", 200, credential=white[0])[0]
-    pin = dict(settings=dict(variant="standard", start_fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-                             chess960_index=None, mode="ai_ranked", time_control_id="blitz_3_2",
-                             policy_version="rating-v1",
-                             white=dict(id=white[1], kind="human", handle=profile["handle"]),
-                             black=dict(id=str(bot), kind="bot", handle="transaction_fixture")),
-               preset="Blitz3_2", random_start=None,
-               accounts=[dict(id=list(bytes.fromhex(white[1].replace("-", ""))), rating=profile["rating"],
-                              rated_games=profile["rated_games"], revision=profile["rating_revision"]), None],
-               anchor=dict(id=list(bot.bytes), rating=1200, variant="Standard", preset="Blitz3_2",
-                           qualification={"Qualified": dict(anchor=1, strength=1, evaluator=1, model=None,
-                                                            book=None, runtime="Native", time=1)}))
-    projection = dict(ready=[False, True], started_ms=None, offer_id=None, terminal=None)
-    sql(f"""BEGIN;
-        INSERT INTO chess.matches (id,mode) VALUES ('{game}','ai_ranked');
-        INSERT INTO chess.match_accounts VALUES ('{game}','{white[1]}');
-        INSERT INTO chess.active_ranked_locks VALUES ('{white[1]}','{game}');
-        INSERT INTO chess.live_matches (game_id,reservation,projection)
-          VALUES ('{game}', '{json.dumps(pin)}', '{json.dumps(projection)}');
-        COMMIT""", "task22")
-    assert invoke(binary, "reserve", pair(white, black), env).returncode == 1
-    with client.ws(white[0]) as socket:
-        ack, _ = send(socket, request(str(game), 0, "ready"))
-        ack, _ = send(socket, request(str(game), ack["revision"], "move", {"uci": "e2e4"}))
-        send(socket, request(str(game), ack["revision"], "move", {"uci": "e7e5"}), "invalid_command")
-        send(socket, request(str(game), ack["revision"], "resign"))
-    data = receipt(client, white[0], game)
-    assert data["mode"] == "ai_ranked" and len(data["rating_events"]) == 1
-    event = data["rating_events"][0]
-    assert event["account_id"] == white[1] and event["before"] == profile["rating"]
-    assert event["rated_games_after"] == event["rating_revision_after"] == 3
-    expected = 1 / (1 + 10 ** ((1200 - event["before"]) / 400))
-    assert event["delta"] == -int(32 * expected + 0.5)
-    print("Isolated AI anchor fixture finalized over WSS in the same PostgreSQL Elo ledger and rejected client bot moves")
+def isolation(client, sql, white, black, binary, env):
+    def profile():
+        raw = client.request("GET", "/v1/account", 200, credential=white[0])[0]
+        assert "rating" not in raw
+        return {r["pool"]: r for r in raw["ratings"]}
+
+    before = profile()
+    assert before["blitz"]["wins"] == before["chess960"]["wins"] == 1
+    for data in (pair(white, black, "ai_ranked"), dict(pair(white, black), pool="rapid")):
+        assert invoke(binary, "reserve", data, env).returncode != 0
+    assert profile() == before
+    game = reserve(binary, env, pair(white, black, preset="Rapid10_0"))
+    revision = start(client, white[0], black[0], game)
+    command(client, black[0], request(game, revision, "resign"))
+    assert receipt(client, white[0], game)["policy_version"] == "rating-v2-rapid"
+    after = profile()
+    rapid = after.pop("rapid")
+    assert rapid["rating"] == rapid["peak"] == 1216 and rapid["wins"] == 1
+    assert before.pop("rapid")["rated_games"] == 0 and after == before
+    assert sql(f"SELECT rated_games FROM chess.accounts WHERE id='{white[1]}'", "task22") == "0"
+    print("Rapid updates only Rapid. Ranked AI and client pool overrides rejected.")
 
 
 def terminal_rules(client, white, black, binary, env):
@@ -385,7 +369,7 @@ def main():
                 assert finish["termination"] == "timeout" and finish["result"] == "black_win"
                 assert finish["clock"]["white_ms"] == 0
                 print("Disconnected bullet flag adjudicated by the actor timer")
-                anchor_transaction(client, sql, *users[:2], binary, env)
+                isolation(client, sql, *users[:2], binary, env)
                 pending = reserve(binary, env, pair(*users[:2]))
                 revision = start(client, users[0][0], users[1][0], pending)
                 command(client, users[0][0], request(pending, revision, "move", {"uci": "e2e4"}))
@@ -393,7 +377,7 @@ def main():
                 sql("ALTER ROLE task23_writer NOLOGIN", "task22")
                 sql("SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE usename='task23_writer'", "task22")
                 command(client, users[1][0], next_move, "service_unavailable")
-                assert client.request("GET", "/v1/account", 200, credential=users[0][0])[0]["rated_games"] == 3
+                assert sum(p["rated_games"] for p in client.request("GET", "/v1/account", 200, credential=users[0][0])[0]["ratings"]) == 3
                 sql("ALTER ROLE task23_writer LOGIN", "task22")
                 command(client, users[1][0], next_move)
                 assert snapshot(client, users[0][0], pending)["payload"]["ply"] == 2
@@ -406,13 +390,20 @@ def main():
                 assert sql(f"SELECT reason FROM chess.match_incidents WHERE game_id='{pending}'",
                            "task22") == "clock_continuity_lost"
                 correction = dict(id=str(uuid4()), game=game, account=users[0][1],
-                                  expected_revision=3, rating=1200, reason="disposable audit fixture")
+                                  expected_revision=1, rating=1200, reason="disposable audit fixture")
                 for value, code in [(correction, 0), (correction, 0), (dict(correction, rating=1201), 1)]:
                     result = invoke(binary, "correct", value, owner)
                     assert result.returncode == code, result.stderr
                 assert sql("SELECT count(*) FROM chess.rating_corrections", "task22") == "1"
-                assert "white_user|1200|3|4" in accounts(sql, [users[0][1]])
+                assert "white_user|1200|1|2" in accounts(sql, [users[0][1]])
                 assert receipt(client, users[0][0], game) == saved
+                def history(category):
+                    return client.request("GET", "/v2/account/ratings/" + category, 200, credential=users[0][0])[0]
+                blitz = history("blitz")
+                assert [(p["rating"], p["correction"]) for p in blitz] == [(1200, True), (1216, False)]
+                assert history("blitz?before=2") == blitz[1:]
+                assert history("legacy") == history("daily") == []
+                assert history("rapid")[0]["rating"] == 1216 and history("chess960")[0]["rating"] == 1216
                 print("Restart aborted an uncertain active clock without Elo, preserved receipts and audited correction")
                 terminal_rules(client, *users[2:], binary, env)
 

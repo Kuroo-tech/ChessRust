@@ -1,7 +1,7 @@
 # Task 25/30 — Friend correspondence, signed fallback and qualified direct P2P
 **Canonical specification | Planned — not implemented or verified**
 
-Read [AGENTS.md](../AGENTS.md), [docs.md](../docs.md), [manifest](tasks_manifest.json), this task and prerequisite evidence. One official ChessRust Elo; no separate pools. Greenfield application; no Apple targets or unauthorized deployment. Scope-specific Core gates mandatory; evaluate Qualified/Optional with tested fallback. Do not reinterpret a contract independently.
+Read [AGENTS.md](../AGENTS.md), [docs.md](../docs.md), [manifest](tasks_manifest.json), this task and prerequisite evidence. Human ratings are independent per §4 pool. Computer play is practice only. Greenfield application; no Apple targets or unauthorized deployment. Scope-specific Core gates mandatory; evaluate Qualified/Optional with tested fallback. Do not reinterpret a contract independently.
 
 ## 1. Prerequisites and required context
 Dependencies: [3](tasks_3.md), [4](tasks_4.md), [5](tasks_5.md), [15](tasks_15.md), [22](tasks_22.md), [23](tasks_23.md), [24](tasks_24.md). Validate actual prerequisite evidence/scope fingerprints per §12.4 and focused smoke before coding; a Planned document is not implementation evidence.
@@ -29,7 +29,7 @@ Structural schemas (Rust semantic validation still mandatory):
 - Finalize closed peer-session/peer-envelope backup DTO schema and typed parity tests, including local schema registry, signature/identity/chunk bounds and unknown-field rejection. No peer identity private key in ordinary backup.
 
 ## 3. Acceptance groups
-- **25-A** — Actual server correspondence deadlines/resume and same Elo, concurrency/forged time negative.
+- **25-A** — Actual server correspondence deadlines/resume and Daily or Chess960 rating, concurrency/forged time negative.
 - **25-B** — Signed offline link/file JCS/signature/sequence/legal replay, tamper/replay/fork rejected, zero rating.
 - **25-C** — Qualified direct RTC/manual SDP actual network evidence or disabled with fallback.
 - **25-D** — Key/identity backup, network consent/teardown, offline/friend UX contract and no forged points.

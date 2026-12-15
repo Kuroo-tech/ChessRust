@@ -1,7 +1,7 @@
 # Task 11/30 — Stable Bot Universe identity, avatars and personality
 **Canonical specification | Planned — not implemented or verified**
 
-Read [AGENTS.md](../AGENTS.md), [docs.md](../docs.md), [manifest](tasks_manifest.json), this task and prerequisite evidence. One official ChessRust Elo; no separate pools. Greenfield application; no Apple targets or unauthorized deployment. Scope-specific Core gates mandatory; evaluate Qualified/Optional with tested fallback. Do not reinterpret a contract independently.
+Read [AGENTS.md](../AGENTS.md), [docs.md](../docs.md), [manifest](tasks_manifest.json), this task and prerequisite evidence. Human ratings are independent per §4 pool. Computer play is practice only. Greenfield application; no Apple targets or unauthorized deployment. Scope-specific Core gates mandatory; evaluate Qualified/Optional with tested fallback. Do not reinterpret a contract independently.
 
 ## 1. Prerequisites and required context
 Dependencies: [3](tasks_3.md), [5](tasks_5.md), [10](tasks_10.md). Validate actual prerequisite evidence/scope fingerprints per §12.4 and focused smoke before coding; a Planned document is not implementation evidence.
@@ -20,7 +20,7 @@ Structural schemas (Rust semantic validation still mandatory):
 
 ## 2. Implementation checklist
 - >=24 stable fictional BotIds, unique handles, licensed/original local SVG avatars, six meaningful style families, profile descriptions, variant/time capabilities, anchor status, repertoire labels. Same ID/asset across restart/upgrade, deterministic bounded generated opponent if necessary.
-- Style weights normalize, within eligible legal skill envelope; compare measured distribution, no person impersonation or fake online count. Rated bot catalog uses qualified anchor only; practice may show difficulty/estimated, one displayed strength number and actual corpus statistics separate.
+- Style weights normalize, within eligible legal skill envelope; compare measured distribution, no person impersonation or fake online count. Computer catalog is practice only; practice may show difficulty/estimated, one displayed strength number and actual corpus statistics separate.
 - Favorites/rivals/head-to-head domain, immutable opponent snapshots with policy/engine/evaluator/anchor versions. Direct challenge vs 90/10, cancel/rematch stable new IDs. Do not fabricate profile history or create endless roster.
 
 ## 3. Acceptance groups

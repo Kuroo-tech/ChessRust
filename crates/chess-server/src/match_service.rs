@@ -101,20 +101,6 @@ fn decode<T: DeserializeOwned>(value: &str) -> Api<T> {
     serde_json::from_str(value).map_err(|_| Error::Unavailable)
 }
 
-fn control_id(value: RealtimePreset) -> &'static str {
-    match value {
-        RealtimePreset::Bullet1_0 => "bullet_1_0",
-        RealtimePreset::Blitz3_0 => "blitz_3_0",
-        RealtimePreset::Blitz3_2 => "blitz_3_2",
-        RealtimePreset::Blitz5_0 => "blitz_5_0",
-        RealtimePreset::Blitz5_3 => "blitz_5_3",
-        RealtimePreset::Rapid10_0 => "rapid_10_0",
-        RealtimePreset::Rapid10_5 => "rapid_10_5",
-        RealtimePreset::Rapid15_10 => "rapid_15_10",
-        RealtimePreset::Rapid30_0 => "rapid_30_0",
-    }
-}
-
 pub async fn reserve(pool: &PgPool, pair: Pair) -> Api<Uuid> {
     let mode = match pair.mode {
         Mode::PublicRanked => "public_ranked",
@@ -151,7 +137,11 @@ pub async fn reserve(pool: &PgPool, pair: Pair) -> Api<Uuid> {
     let terms = match_game::terms(game, pair.mode, pair.preset, index, random_start.as_ref())?;
     let mut tx = pool.begin().await?;
     let ids = [pair.white, pair.black];
-    let accounts = match_rating::lock_accounts(&mut tx, &ids).await?;
+    let pool_id = chess_core::RatingPool::classify(
+        pair.variant,
+        chess_core::RankedTime::Realtime(pair.preset),
+    );
+    let accounts = match_rating::lock_accounts(&mut tx, &ids, pool_id.key()).await?;
     let previous: i64 = sqlx::query_scalar(
         "SELECT count(*) FROM chess.matches m
          JOIN chess.match_accounts w ON w.game_id=m.id AND w.account_id=$1
@@ -183,8 +173,8 @@ pub async fn reserve(pool: &PgPool, pair: Pair) -> Api<Uuid> {
             start_fen: initial.position().to_string(),
             chess960_index: index,
             mode: pair.mode,
-            time_control_id: control_id(pair.preset).into(),
-            policy_version: format!("rating-v{}", terms.policy_version()),
+            time_control_id: pair.preset.control_id().into(),
+            policy_version: pool_id.policy(),
             white: Participant {
                 id: pair.white.to_string(),
                 kind: ParticipantKind::Human,
@@ -411,9 +401,17 @@ impl Service {
             .await;
             if let Ok(due) = due {
                 cursor = due.get(31).map(|&(at, id)| (until, at, id));
+                // Keep connections available for live commands. Each game's actor
+                // still serializes its own expiry against moves and recovery.
+                let mut pending = tokio::task::JoinSet::new();
                 for (_, id) in due {
-                    let _ = self.expire(id, false).await;
+                    if pending.len() == 4 {
+                        pending.join_next().await;
+                    }
+                    let service = Arc::clone(&self);
+                    pending.spawn(async move { service.expire(id, false).await });
                 }
+                while pending.join_next().await.is_some() {}
             }
         }
     }

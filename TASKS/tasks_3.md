@@ -1,7 +1,7 @@
 # Task 03/30 — Chess960 first-class rules, indexed starts and castling
 **Canonical specification | Planned — not implemented or verified**
 
-Read [AGENTS.md](../AGENTS.md), [docs.md](../docs.md), [manifest](tasks_manifest.json), this task and prerequisite evidence. One official ChessRust Elo; no separate pools. Greenfield application; no Apple targets or unauthorized deployment. Scope-specific Core gates mandatory; evaluate Qualified/Optional with tested fallback. Do not reinterpret a contract independently.
+Read [AGENTS.md](../AGENTS.md), [docs.md](../docs.md), [manifest](tasks_manifest.json), this task and prerequisite evidence. Human ratings are independent per §4 pool. Computer play is practice only. Greenfield application; no Apple targets or unauthorized deployment. Scope-specific Core gates mandatory; evaluate Qualified/Optional with tested fallback. Do not reinterpret a contract independently.
 
 ## 1. Prerequisites and required context
 Dependencies: [2](tasks_2.md). Validate actual prerequisite evidence/scope fingerprints per §12.4 and focused smoke before coding; a Planned document is not implementation evidence.
@@ -26,7 +26,7 @@ Structural schemas (Rust semantic validation still mandatory):
 - **03-A** — All 960 unique starts and legal constraints/index roundtrip.
 - **03-B** — Castling special cases both colors, rights/check/blocked paths and canonical notation.
 - **03-C** — Random/differential perft and replay for variants, strict malformed FEN rejection.
-- **03-D** — Variant keys and native/WASM parity; no Standard-only assumptions or rating pools.
+- **03-D** — Variant keys and native/WASM parity; no Standard-only assumptions or cross-pool writes.
 
 ## 4. Scope and evidence
 Deliver only this slice and necessary contract-aligned regression fixes. Run AGENTS section 4 gates and focused tests, record actual commands, exit codes, target and environment; missing runtime is NOT RUN, never pass. Preserve verified prerequisite behavior, no stubs as features. Write `evidence/task_3/report.md` and `result.json` conforming to the task-result schema. Include source identity and scope/spec fingerprints, all four acceptance IDs, capability statuses/reasons, actual outputs/benchmarks, blockers, security/purity/rights implications and rollback. No automatic publication; no unqualified claims. Do not start another task automatically or a dependent task with failed mandatory prerequisite.

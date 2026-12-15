@@ -19,7 +19,7 @@ The canonical architecture is modular. Read section 1 and 2 first, then only the
 | 12 | [12-quality-release.md](CONTRACTS/12-quality-release.md) |
 
 ## 13. Execution
-Follow [TASKS/tasks_roadmap.md](TASKS/tasks_roadmap.md) and [TASKS/tasks_manifest.json](TASKS/tasks_manifest.json). 30 tasks, 120 acceptance groups. No automatic public deployment. One authoritative account Elo across all qualified ranked formats; offline practice remains usable and never creates another rating. No Apple.
+Follow [TASKS/tasks_roadmap.md](TASKS/tasks_roadmap.md) and [TASKS/tasks_manifest.json](TASKS/tasks_manifest.json). 30 tasks, 120 acceptance groups. No automatic public deployment. Independent authoritative human rating pools per §4; offline practice remains usable and never creates another rating. No Apple.
 
 
 The task manifest is the canonical dependency graph. Task numbers are stable IDs, not a compulsory chronological order. The offline-preview branch (Tasks 1–21, 27, 29) and online branch (22–26) converge in Tasks 28 and 30. A preview is development-only, not a full release. See §12.4 for evidence invalidation and milestone gates. The technical schema/protocol versions remain independent of the project name.

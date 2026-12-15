@@ -1,7 +1,7 @@
 # Task 19/30 — Bot profiles, recursive history and local personal statistics
 **Canonical specification | Planned — not implemented or verified**
 
-Read [AGENTS.md](../AGENTS.md), [docs.md](../docs.md), [manifest](tasks_manifest.json), this task and prerequisite evidence. One official ChessRust Elo; no separate pools. Greenfield application; no Apple targets or unauthorized deployment. Scope-specific Core gates mandatory; evaluate Qualified/Optional with tested fallback. Do not reinterpret a contract independently.
+Read [AGENTS.md](../AGENTS.md), [docs.md](../docs.md), [manifest](tasks_manifest.json), this task and prerequisite evidence. Human ratings are independent per §4 pool. Computer play is practice only. Greenfield application; no Apple targets or unauthorized deployment. Scope-specific Core gates mandatory; evaluate Qualified/Optional with tested fallback. Do not reinterpret a contract independently.
 
 ## 1. Prerequisites and required context
 Dependencies: [11](tasks_11.md), [12](tasks_12.md), [15](tasks_15.md), [16](tasks_16.md), [18](tasks_18.md). Validate actual prerequisite evidence/scope fingerprints per §12.4 and focused smoke before coding; a Planned document is not implementation evidence.
@@ -19,7 +19,7 @@ Structural schemas (Rust semantic validation still mandatory):
 - [export-bundle.v1.schema.json](../SCHEMAS/export-bundle.v1.schema.json)
 
 ## 2. Implementation checklist
-- Profile route stable BotId, avatar/AI label, qualified anchor or estimated difficulty, actual W/D/L with denominators, favorite/rival/head-to-head, repertoire config vs observed, personal and simulated corpus labels. One user Elo cached read-only, no fabricated league score.
+- Profile route stable BotId, avatar/AI label, estimated practice difficulty, actual W/D/L with denominators, favorite/rival/head-to-head, repertoire config vs observed, personal and simulated corpus labels. Per-pool ratings cached read-only, no fabricated league score.
 - Both clickable avatars on saved games, legal replay, A→game→B→game→C→Challenge C; stable stack up to 32, page20, LRU100, route generation guard, preserve cursor/branch/filter/scroll/focus, safe missing version and no stale route. Active match quick sheet does not pause clock or run analysis.
 - Dashboard actual game counts/variant/time/color/opening/weakness, source filters, no unsupported conclusions, separate stats not rating. Optional tournament later Task 26.
 

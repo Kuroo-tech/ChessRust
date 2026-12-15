@@ -110,7 +110,6 @@ pub fn terms(
     let format = match mode {
         Mode::PublicRanked => RankedFormat::PublicHuman,
         Mode::FriendRanked => RankedFormat::Friend,
-        Mode::AiRanked => RankedFormat::Ai,
         _ => return Err(Error::Invalid),
     };
     let start = match (index, random) {
@@ -159,22 +158,6 @@ pub fn admit(
         ([Some(white), Some(black)], None) => {
             RankedSnapshot::humans(terms, human(white)?, human(black)?, admission, limits)
         }
-        ([Some(account), None], Some(anchor)) => RankedSnapshot::ai(
-            terms,
-            human(account)?,
-            Color::White,
-            anchor,
-            admission,
-            limits,
-        ),
-        ([None, Some(account)], Some(anchor)) => RankedSnapshot::ai(
-            terms,
-            human(account)?,
-            Color::Black,
-            anchor,
-            admission,
-            limits,
-        ),
         _ => return Err(Error::Invalid),
     }
     .map_err(|_| Error::Conflict)
@@ -299,6 +282,16 @@ impl Active {
         inputs: Vec<Input>,
     ) -> Api<Self> {
         let settings = &reservation.settings;
+        if settings.policy_version
+            != chess_core::RatingPool::classify(
+                settings.variant,
+                RankedTime::Realtime(reservation.preset),
+            )
+            .policy()
+            || settings.time_control_id != reservation.preset.control_id()
+        {
+            return Err(Error::Unavailable);
+        }
         let terms = terms(
             id,
             settings.mode,
@@ -691,7 +684,16 @@ impl Active {
                 .propose(self.game.id(), RatingEvidence::Authoritative(&record))
                 .map_err(|_| Error::Unavailable)?
                 .changes;
-            match_rating::apply_changes(tx, self.id, changes).await?
+            match_rating::apply_changes(
+                tx,
+                self.id,
+                chess_core::RatingPool::classify(
+                    self.reservation.settings.variant,
+                    RankedTime::Realtime(self.reservation.preset),
+                ),
+                changes,
+            )
+            .await?
         } else {
             Vec::new()
         };
@@ -745,7 +747,7 @@ mod tests {
                 chess960_index: None,
                 mode: Mode::PublicRanked,
                 time_control_id: "blitz_3_2".into(),
-                policy_version: "rating-v1".into(),
+                policy_version: "rating-v2-blitz".into(),
                 white: member(0),
                 black: member(1),
             },

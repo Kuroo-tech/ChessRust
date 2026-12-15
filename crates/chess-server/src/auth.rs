@@ -376,12 +376,15 @@ pub async fn signup(
     let id = new_id()?;
     let (code, digest) = new_secret_with_hash()?;
     let mut tx = app.db.begin().await?;
-    let initial: i32 = sqlx::query_scalar("INSERT INTO chess.accounts (id,handle,password_hash,recovery_hash) VALUES ($1,$2,$3,$4) RETURNING rating")
-        .bind(id).bind(handle).bind(encoded).bind(digest.as_slice())
-        .fetch_one(&mut *tx).await?;
-    if initial != i32::from(chess_core::Rating::INITIAL.get()) {
-        return Err(Error::Unavailable);
-    }
+    sqlx::query(
+        "INSERT INTO chess.accounts (id,handle,password_hash,recovery_hash) VALUES ($1,$2,$3,$4)",
+    )
+    .bind(id)
+    .bind(handle)
+    .bind(encoded)
+    .bind(digest.as_slice())
+    .execute(&mut *tx)
+    .await?;
     discard_previous(&mut tx, &headers).await?;
     let session = issue(&mut tx, transport, Some(id), None).await?;
     tx.commit().await?;
@@ -481,28 +484,93 @@ pub async fn guest(
 pub struct Profile {
     id: Uuid,
     handle: String,
+    ratings: Vec<PoolStats>,
+}
+
+#[derive(Serialize)]
+struct PoolStats {
+    pool: String,
+    initial: i32,
     rating: i32,
+    peak: i32,
     rated_games: i64,
     rating_revision: i64,
+    wins: i64,
+    draws: i64,
+    losses: i64,
+    provisional: bool,
 }
 
 pub async fn account(State(app): State<App>, headers: HeaderMap) -> Api<Json<Profile>> {
     let id = authenticate(&app, &headers).await?.account_id()?;
-    let (handle, rating, rated_games, rating_revision) = sqlx::query_as(
-        "SELECT handle,rating,rated_games,rating_revision
-        FROM chess.accounts WHERE id=$1 AND deleted_at IS NULL",
-    )
-    .bind(id)
-    .fetch_optional(&app.db)
-    .await?
-    .ok_or(Error::Unauthorized)?;
+    let handle =
+        sqlx::query_scalar("SELECT handle FROM chess.accounts WHERE id=$1 AND deleted_at IS NULL")
+            .bind(id)
+            .fetch_optional(&app.db)
+            .await?
+            .ok_or(Error::Unauthorized)?;
+    let ratings = sqlx::query_as("SELECT c.pool,coalesce(initial,1200),coalesce(rating,1200),coalesce(peak,1200),
+        coalesce(rated_games,0),coalesce(rating_revision,0),coalesce(wins,0),coalesce(draws,0),coalesce(losses,0)
+        FROM (VALUES ('bullet'),('blitz'),('rapid'),('daily'),('chess960')) c(pool)
+        LEFT JOIN chess.pool_ratings p ON p.pool=c.pool AND account_id=$1 ORDER BY c.pool")
+        .bind(id).fetch_all(&app.db).await?.into_iter()
+        .map(|(pool,initial,rating,peak,rated_games,rating_revision,wins,draws,losses)|PoolStats{
+            pool,initial,rating,peak,rated_games,rating_revision,wins,draws,losses,provisional:rated_games<30
+        }).collect();
     Ok(Json(Profile {
         id,
         handle,
-        rating,
-        rated_games,
-        rating_revision,
+        ratings,
     }))
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct HistoryPage {
+    before: Option<i64>,
+}
+
+#[derive(Serialize)]
+pub struct RatingPoint {
+    game: Uuid,
+    revision: i64,
+    rating: i32,
+    correction: bool,
+}
+
+pub async fn rating_history(
+    State(app): State<App>,
+    headers: HeaderMap,
+    axum::extract::Path(pool): axum::extract::Path<String>,
+    axum::extract::Query(page): axum::extract::Query<HistoryPage>,
+) -> Api<Json<Vec<RatingPoint>>> {
+    let account = authenticate(&app, &headers).await?.account_id()?;
+    let pool = if pool == "legacy" {
+        None
+    } else {
+        let category: chess_core::RatingPool =
+            serde_json::from_value(serde_json::Value::String(pool)).map_err(|_| Error::Invalid)?;
+        Some(category.key())
+    };
+    let rows = sqlx::query_as(
+        "SELECT game_id, rating_revision, (event->>'after')::integer AS rating,false
+         FROM chess.rating_events WHERE account_id=$1 AND pool IS NOT DISTINCT FROM $2 AND rating_revision<$3
+         UNION ALL
+         SELECT game_id, rating_revision, rating_after,true FROM chess.rating_corrections
+         WHERE account_id=$1 AND pool IS NOT DISTINCT FROM $2 AND rating_revision<$3
+         ORDER BY rating_revision DESC LIMIT 50")
+        .bind(account).bind(pool).bind(page.before.unwrap_or(i64::MAX))
+        .fetch_all(&app.db).await?;
+    Ok(Json(
+        rows.into_iter()
+            .map(|(game, revision, rating, correction)| RatingPoint {
+                game,
+                revision,
+                rating,
+                correction,
+            })
+            .collect(),
+    ))
 }
 
 fn cleared() -> impl IntoResponse {

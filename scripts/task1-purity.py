@@ -17,6 +17,8 @@ def main():
         "crates/chess-server/migrations/runtime-grants.psql",
         "crates/chess-server/migrations/0002_live_authority.up.sql",
         "crates/chess-server/migrations/0002_live_authority.down.sql",
+        "crates/chess-server/migrations/0003_pools.up.sql",
+        "crates/chess-server/migrations/0003_pools.down.sql",
         "crates/chess-server/migrations/match-grants.psql",
     }
     for root in (Path("crates"), Path("src-tauri/src")):

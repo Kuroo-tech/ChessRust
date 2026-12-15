@@ -9,7 +9,7 @@
 | `chess-store` | Local Repository contract, IndexedDB/OPFS Web adapter and redb native adapter, backup/migration/local indexes | core |
 | `chess-connect` | Rust network client/protocol, account/session adapter, correspondence identity/signing, optional WebRTC/providers | core |
 | `chess-ui` | Leptos CSR shared UI and orchestration; inject storage/connect and worker ports | core, bot, store, connect |
-| `chess-server` | Authoritative account/auth, matchmaking, game actors, bot executor, clocks, results, unified rating ledger, PostgreSQL transactions, operational health | core, bot |
+| `chess-server` | Authoritative account/auth, matchmaking, game actors, bot executor, clocks, results, per-pool ledger, PostgreSQL transactions, operational health | core, bot |
 | `src-tauri` | Native shell, scoped IPC, native store and optional same-engine native executor | core, store, bot if required |
 
 No circular dependencies, no server dependency in WASM graph, no second game-rule or rating implementation. Server uses the same native `chess-core` and `chess-bot` source, versioned engine/policy/assets. Client may predict a move for animation, never commit an authoritative result/clock/rating from prediction. Pure DTO/signature verification live in core; key IO/signing in connect/server. Local store verifies server-signed receipts for history/cache only, not authorization to alter official Elo. Only server DB owns official ratings. No database access in UI or connect. No extra runtime services by default.

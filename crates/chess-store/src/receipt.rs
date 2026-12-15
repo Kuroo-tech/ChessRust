@@ -201,6 +201,24 @@ impl Receipt {
     }
 
     fn validate(&self) -> Result<()> {
+        if self.policy_version.starts_with("rating-v2") {
+            use chess_core::{RankedTime, RatingPool, RealtimePreset};
+            let time = match self.mode {
+                Mode::PublicRanked | Mode::FriendRanked => RankedTime::Realtime(
+                    RealtimePreset::ALL
+                        .into_iter()
+                        .find(|p| p.control_id() == self.time_control_id)
+                        .ok_or(StorageError::Invalid)?,
+                ),
+                Mode::FriendCorrespondenceRanked if self.time_control_id == "daily_24h" => {
+                    RankedTime::Correspondence24h
+                }
+                _ => return Err(StorageError::Invalid),
+            };
+            if RatingPool::classify(self.variant, time).policy() != self.policy_version {
+                return Err(StorageError::Invalid);
+            }
+        }
         if self.schema_version != 1
             || !valid_id(&self.game_id)
             || !valid_id(&self.key_id)

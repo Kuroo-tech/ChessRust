@@ -1,7 +1,7 @@
-# Task 23/30 — Authoritative match actor, clocks and single Elo transaction
+# Task 23/30 — Authoritative match actor, clocks and pool Elo transaction
 **Canonical specification | Planned — not implemented or verified**
 
-Read [AGENTS.md](../AGENTS.md), [docs.md](../docs.md), [manifest](tasks_manifest.json), this task and prerequisite evidence. One official ChessRust Elo; no separate pools. Greenfield application; no Apple targets or unauthorized deployment. Scope-specific Core gates mandatory; evaluate Qualified/Optional with tested fallback. Do not reinterpret a contract independently.
+Read [AGENTS.md](../AGENTS.md), [docs.md](../docs.md), [manifest](tasks_manifest.json), this task and prerequisite evidence. Human ratings are independent per §4 pool. Computer play is practice only. Greenfield application; no Apple targets or unauthorized deployment. Scope-specific Core gates mandatory; evaluate Qualified/Optional with tested fallback. Do not reinterpret a contract independently.
 
 ## 1. Prerequisites and required context
 Dependencies: [3](tasks_3.md), [4](tasks_4.md), [5](tasks_5.md), [6](tasks_6.md), [15](tasks_15.md), [22](tasks_22.md). Validate actual prerequisite evidence/scope fingerprints per §12.4 and focused smoke before coding; a Planned document is not implementation evidence.
@@ -22,14 +22,14 @@ Structural schemas (Rust semantic validation still mandatory):
 - [task-result.v1.schema.json](../SCHEMAS/task-result.v1.schema.json)
 
 ## 2. Implementation checklist
-- Server creates authenticated eligible match, pins start/variant/preset/account+anchor snapshots, locks one active ranked per account across every mode/device. One actor per game, canonical commands, expected revision/idempotency key, ordered committed events and ACK after DB commit; replay/snapshot and stale/resync/authorization. No client result, clock or rating accepted.
-- Server monotonic live deadline, ready/start, flag-before-move/increment once, legal claims/resign/draw/abort, disconnect continues clocks, restart trusted checkpoint or suspend/abort unrated if uncertain. Atomic finalization locks accounts deterministic order, same pure formula/K/clamp, both human rating events and profiles together (bot anchor fixed), unique game/account, durable receipt data and signed server receipt. Retries/reconnect fetch same receipt. Explicit correction/audit, no silent overwrite.
+- Server creates authenticated eligible match, pins start/variant/preset/pool and participant snapshots, locks one active ranked per account across every mode/device. One actor per game, canonical commands, expected revision/idempotency key, ordered committed events and ACK after DB commit; replay/snapshot and stale/resync/authorization. No client result, clock or rating accepted.
+- Server monotonic live deadline, ready/start, flag-before-move/increment once, legal claims/resign/draw/abort, disconnect continues clocks, restart trusted checkpoint or suspend/abort unrated if uncertain. Atomic finalization locks accounts deterministic order, same pure formula/K/clamp, both human rating events and profiles together, unique game/account, durable receipt data and signed server receipt. Retries/reconnect fetch same receipt. Explicit correction/audit, no silent overwrite.
 - Actual PostgreSQL integration race tests, concurrent requests across modes/variants/devices, two-human rollback midway, duplicate/missing ACK, forged receipts/client time, server crash/restart/outage and snapshot replay. Server result remains independent of local save failure.
 - Implement exact discriminated command/event schema §10.6 and DTO parity. Verify snapshot pagination, ACK idempotency, malformed/unknown payload rejection, receipt fetch and no bare-event Elo. Local registry only; validate bytes/field bounds and semantic replay.
 
 ## 3. Acceptance groups
 - **23-A** — Both variants authoritative legal game, clock/flag/revision and no forged move/result.
-- **23-B** — Atomic same Elo across AI/public/friend/variants/time; both-human rollback, one active lock.
+- **23-B** — Atomic pool isolation across public/friend/variants/time, rejected AI and preserved legacy history; both-human rollback, one active lock.
 - **23-C** — Signed receipt/idempotency/reconnect/restart, malformed or imported records cannot score.
 - **23-D** — Actual DB/actor fault injection and audit/correction; offline core unaffected.
 

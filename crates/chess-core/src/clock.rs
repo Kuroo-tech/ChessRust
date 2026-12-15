@@ -22,6 +22,20 @@ pub enum RealtimePreset {
 }
 
 impl RealtimePreset {
+    pub fn control_id(self) -> &'static str {
+        match self {
+            RealtimePreset::Bullet1_0 => "bullet_1_0",
+            RealtimePreset::Blitz3_0 => "blitz_3_0",
+            RealtimePreset::Blitz3_2 => "blitz_3_2",
+            RealtimePreset::Blitz5_0 => "blitz_5_0",
+            RealtimePreset::Blitz5_3 => "blitz_5_3",
+            RealtimePreset::Rapid10_0 => "rapid_10_0",
+            RealtimePreset::Rapid10_5 => "rapid_10_5",
+            RealtimePreset::Rapid15_10 => "rapid_15_10",
+            RealtimePreset::Rapid30_0 => "rapid_30_0",
+        }
+    }
+
     pub const ALL: [Self; 9] = [
         Self::Bullet1_0,
         Self::Blitz3_0,

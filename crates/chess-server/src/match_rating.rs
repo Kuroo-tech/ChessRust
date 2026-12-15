@@ -51,14 +51,19 @@ pub fn timestamp() -> Api<String> {
 pub async fn lock_accounts(
     tx: &mut PgConnection,
     ids: &[Uuid],
+    pool: &str,
 ) -> Api<BTreeMap<Uuid, (String, AccountRating)>> {
+    let locked: Vec<Uuid> = sqlx::query_scalar("SELECT id FROM chess.accounts WHERE id=ANY($1) AND deleted_at IS NULL ORDER BY id FOR UPDATE")
+        .bind(ids).fetch_all(&mut *tx).await?;
+    if locked.len() != ids.len() {
+        return Err(Error::Denied);
+    }
+    sqlx::query("INSERT INTO chess.pool_ratings (account_id,pool) SELECT unnest($1::uuid[]),$2 ON CONFLICT DO NOTHING")
+        .bind(&locked).bind(pool).execute(&mut *tx).await?;
     let rows: Vec<(Uuid, String, i32, i64, i64)> = sqlx::query_as(
-        "SELECT id, handle, rating, rated_games, rating_revision FROM chess.accounts
-         WHERE id=ANY($1) AND deleted_at IS NULL ORDER BY id FOR UPDATE",
-    )
-    .bind(ids)
-    .fetch_all(tx)
-    .await?;
+        "SELECT a.id, a.handle, p.rating, p.rated_games, p.rating_revision FROM chess.accounts a
+         JOIN chess.pool_ratings p ON p.account_id=a.id WHERE a.id=ANY($1) AND p.pool=$2 ORDER BY a.id FOR UPDATE OF p",
+    ).bind(ids).bind(pool).fetch_all(tx).await?;
     if rows.len() != ids.len() {
         return Err(Error::Denied);
     }
@@ -80,6 +85,7 @@ pub async fn lock_accounts(
 pub async fn apply_changes(
     tx: &mut PgConnection,
     game: Uuid,
+    pool: chess_core::RatingPool,
     changes: [Option<RatingChange>; 2],
 ) -> Api<Vec<Event>> {
     let mut changes: Vec<_> = changes.into_iter().flatten().collect();
@@ -88,7 +94,10 @@ pub async fn apply_changes(
         .iter()
         .map(|c| Uuid::from_bytes(c.before.id().0))
         .collect();
-    let accounts = lock_accounts(tx, &ids).await?;
+    if ids.len() != 2 {
+        return Err(Error::Invalid);
+    }
+    let accounts = lock_accounts(tx, &ids, pool.key()).await?;
     let mut events = Vec::with_capacity(changes.len());
     for (account, change) in ids.into_iter().zip(changes) {
         if accounts.get(&account).map(|(_, current)| *current) != Some(change.before) {
@@ -113,22 +122,25 @@ pub async fn apply_changes(
         let revision =
             i64::try_from(event.rating_revision_after).map_err(|_| Error::Unavailable)?;
         sqlx::query(
-            "INSERT INTO chess.rating_events (game_id, account_id, rating_revision, event)
-             VALUES ($1, $2, $3, $4::jsonb)",
+            "INSERT INTO chess.rating_events (game_id, account_id, rating_revision, event, pool)
+             VALUES ($1, $2, $3, $4::jsonb,$5)",
         )
         .bind(game)
         .bind(account)
         .bind(revision)
         .bind(serde_json::to_string(&event).map_err(|_| Error::Unavailable)?)
+        .bind(pool.key())
         .execute(&mut *tx)
         .await?;
         sqlx::query(
-            "UPDATE chess.accounts SET rating=$2, rated_games=$3, rating_revision=$4 WHERE id=$1",
+            "UPDATE chess.pool_ratings SET rating=$2, rated_games=$3, rating_revision=$4,
+             peak=greatest(peak,$2), wins=wins+($6::float8=1)::int, draws=draws+($6::float8=0.5)::int,
+             losses=losses+($6::float8=0)::int WHERE account_id=$1 AND pool=$5",
         )
         .bind(account)
         .bind(i32::from(event.after.get()))
         .bind(i64::from(change.after.rated_games()))
-        .bind(revision)
+        .bind(revision).bind(pool.key()).bind(event.score)
         .execute(&mut *tx)
         .await?;
         events.push(event);
@@ -153,7 +165,9 @@ pub async fn correct(pool: &sqlx::PgPool, correction: Correction) -> Api<()> {
         return Err(Error::Invalid);
     }
     let mut tx = pool.begin().await?;
-    let accounts = lock_accounts(&mut tx, &[correction.account]).await?;
+    let category:String=sqlx::query_scalar("SELECT pool FROM chess.rating_events WHERE game_id=$1 AND account_id=$2 AND pool IS NOT NULL")
+        .bind(correction.game).bind(correction.account).fetch_optional(&mut *tx).await?.ok_or(Error::Invalid)?;
+    let accounts = lock_accounts(&mut tx, &[correction.account], &category).await?;
     let (_, current) = accounts.get(&correction.account).ok_or(Error::Missing)?;
     let target = i32::from(correction.rating.get());
     let next = correction
@@ -183,8 +197,8 @@ pub async fn correct(pool: &sqlx::PgPool, correction: Correction) -> Api<()> {
     }
     sqlx::query(
         "INSERT INTO chess.rating_corrections
-         (id, account_id, game_id, rating_revision, rating_before, rating_after, reason)
-         VALUES ($1,$2,$3,$4,$5,$6,$7)",
+         (id, account_id, game_id, rating_revision, rating_before, rating_after, reason,pool)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8)",
     )
     .bind(correction.id)
     .bind(correction.account)
@@ -193,12 +207,13 @@ pub async fn correct(pool: &sqlx::PgPool, correction: Correction) -> Api<()> {
     .bind(i32::from(current.rating().get()))
     .bind(target)
     .bind(reason)
+    .bind(&category)
     .execute(&mut *tx)
     .await?;
-    sqlx::query("UPDATE chess.accounts SET rating=$2, rating_revision=$3 WHERE id=$1")
+    sqlx::query("UPDATE chess.pool_ratings SET rating=$2, peak=greatest(peak,$2), rating_revision=$3 WHERE account_id=$1 AND pool=$4")
         .bind(correction.account)
         .bind(target)
-        .bind(next)
+        .bind(next).bind(category)
         .execute(&mut *tx)
         .await?;
     tx.commit().await?;

@@ -99,7 +99,7 @@
     },
     {
       "id": 5,
-      "title": "Clock domain, unified Elo, AI matchmaking policy",
+      "title": "Clock domain, pool Elo, AI matchmaking policy",
       "file": "TASKS/tasks_5.md",
       "dependencies": [
         2,
@@ -228,7 +228,7 @@
     },
     {
       "id": 10,
-      "title": "Bot policy, human-like decisions and common-scale calibration",
+      "title": "Bot policy, human-like decisions and practice calibration",
       "file": "TASKS/tasks_10.md",
       "dependencies": [
         5,
@@ -612,7 +612,7 @@
     },
     {
       "id": 23,
-      "title": "Authoritative match actor, clocks and single Elo transaction",
+      "title": "Authoritative match actor, clocks and pool Elo transaction",
       "file": "TASKS/tasks_23.md",
       "dependencies": [
         3,
@@ -646,12 +646,9 @@
     },
     {
       "id": 24,
-      "title": "Public matchmaking, friend rooms and server-rated AI",
+      "title": "Human matchmaking and friend rooms",
       "file": "TASKS/tasks_24.md",
       "dependencies": [
-        10,
-        11,
-        18,
         22,
         23
       ],

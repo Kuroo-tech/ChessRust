@@ -378,6 +378,10 @@ fn independent_elo_vectors_same_delta_in_every_format() {
                     .unwrap()
                 };
                 let mut locks = RankedLocks::default();
+                if format == RankedFormat::Ai {
+                    assert_eq!(locks.reserve(snapshot), Err(RatingError::IneligibleFormat));
+                    continue;
+                }
                 locks.reserve(snapshot).unwrap();
                 let mut reducer = locks.start_game(ID, MonotonicMs(0)).unwrap();
                 conclude(&mut reducer, result);
@@ -397,12 +401,12 @@ fn independent_elo_vectors_same_delta_in_every_format() {
                 );
                 assert_eq!(delta.after.rated_games(), count + 1);
                 assert_eq!(delta.after.revision(), delta.before.revision() + 1);
-                assert_eq!(first.changes[1].is_none(), format == RankedFormat::Ai);
+                assert!(first.changes[1].is_some());
             }
         }
     }
     println!(
-        "15 independently fixed Elo vectors across 4 ranked formats and 2 variants (120 proposals)"
+        "15 independently fixed Elo vectors across 3 human formats and 2 variants, plus rejected AI reservations"
     );
 }
 
@@ -814,43 +818,10 @@ fn rating_overflow_and_seat_provenance_leave_proposals_atomic() {
         OpponentLimits::default(),
     )
     .unwrap();
-    locks.reserve(snapshot).unwrap();
-    let mut game = locks.start_game(ID, MonotonicMs(0)).unwrap();
-    let human_move = play("e2e4", &game);
-    let mut incorrect = game.clone();
-    incorrect
-        .apply(ordinary(human_move, &incorrect, 0))
-        .unwrap();
-    conclude(&mut incorrect, RatedScore::Loss);
-    assert_eq!(
-        locks.propose(
-            ID,
-            RatingEvidence::Authoritative(&incorrect.finalized_record().unwrap())
-        ),
-        Err(RatingError::RecordMismatch)
-    );
-    let mv = game.position().parse_uci("e2e4").unwrap();
-    game.apply(ordinary(
-        Action::Play {
-            mv,
-            provenance: MoveProvenance::Bot,
-        },
-        &game,
-        0,
-    ))
-    .unwrap();
-    conclude(&mut game, RatedScore::Loss);
-    let proposal = locks
-        .propose(
-            ID,
-            RatingEvidence::Authoritative(&game.finalized_record().unwrap()),
-        )
-        .unwrap();
-    assert_eq!(
-        proposal
-            .changes
-            .map(|change| change.map(|delta| delta.delta)),
-        [Some(16), None]
-    );
     assert_eq!(snapshot.bot_anchor(), Some(pin));
+    assert_eq!(locks.reserve(snapshot), Err(RatingError::IneligibleFormat));
+    assert_eq!(
+        locks.start_game(ID, MonotonicMs(0)).unwrap_err(),
+        RatingError::NoReservation
+    );
 }

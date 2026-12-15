@@ -15,20 +15,20 @@ ChessRust is a local-first chess application written in Rust (native and WebAsse
 | Offline App & PWA (Tasks 1–21, 27, UX-01..UX-10, V01–V10) | `main` | **Accepted (Disabled Capabilities)** | Local play, Review, FSRS Trainer, Study, Opening Explorer, Library backup/restore, brand/UX polish, V01–V10 correctness/recovery fixes, and PWA offline update safety verified locally. |
 | Authoritative Server & Match Actor (Tasks 22–23) | `main` | **Accepted (Loopback Qualified)** | Argon2id auth, `__Host-` cookies + CSRF, PostgreSQL 16 migrations/grants, WSS match actor, atomic two-player Elo, and Ed25519 receipts verified on disposable PostgreSQL 16. |
 | Offline Native Shell & Hardening (Task 29) | `main` | **Partially Verified (Blocked on Full Device Matrix)** | Single `local_repository` IPC, `local_document` origin/navigation hardening, cross-platform `redb` tests, and Windows NSIS/WebView2 CI checks integrated on `main`; interactive Linux desktop and physical Android device runtime qualification remain pending. |
-| Matchmaking, Friend Rooms & Ranked AI (Task 24) | `archive/task-24-local-complete` | **Blocked** | Local matchmaking, friend rooms, bounded native bot pool, and 30m soak passed with `fixture-anchors`; archived cleanly pending authorized staging and consented human calibration pilot (0 observations). |
+| Human matchmaking and friend rooms (Task 24) | Pending | **Blocked** | Requires fresh pool-aware qualification and authorized staging. |
 | Correspondence / Online UX / Security / Release (Tasks 25, 26, 28, 30) | — | **Not Started** | Blocked by upstream prerequisites (Tasks 24 and 29). |
 
 ### Disabled & Unqualified Capabilities
 
 - **World Explorer**: Disabled (no licensed dataset or opt-in provider configured; local Opening Explorer works offline).
 - **Engine Acceleration & Advanced Review**: Shipped client uses scalar WASM and handcrafted evaluation (`scalar-search-1`, `scalar-hce-1`). NNUE, SIMD, multi-threaded WASM workers, advanced WDL, Great/Brilliant classifications, and Syzygy tablebases remain disabled/unqualified.
-- **Server Ranked AI**: Default server returns `practice_only`; zero roster anchors are qualified for ranked play.
+- Computer games are always practice. See [the transformation report](docs/product-transformation/README.md) for current scope.
 
 ## Architecture
 
 | Component | Responsibility |
 | --- | --- |
-| `crates/chess-core` | Canonical Standard & Chess960 rules, clocks, PGN/FEN, variation trees, FSRS equations, and unified Elo domain |
+| `crates/chess-core` | Canonical Standard & Chess960 rules, clocks, PGN/FEN, variation trees, FSRS equations, and pool Elo domain |
 | `crates/chess-bot` | Scalar engine, deterministic bot policy, Review analyzer, and WASM `compat-worker` |
 | `crates/chess-store` | `IndexedDB` and `redb` persistence, portable `ExportBundle` v1, Study/Opening indexes, and scoped native IPC |
 | `crates/chess-ui` | Leptos CSR interface with shared board reducer, local workflows, and PWA update readiness |
