@@ -1,28 +1,33 @@
-use chess_core::{GameId, Position, Rating, Revision, Variant, worker};
-use chess_ui::interaction::{BoardInteraction, ContextKey, Mode, MoveRequest};
+use chess_core::worker;
 use leptos::{ev, leptos_dom::helpers::window_event_listener, mount::mount_to_body, prelude::*};
 
-use crate::worker_client::{Client, Notice, Priority};
 use crate::{
-    board::{self, Frame},
-    settings::Settings,
+    analysis,
+    opponents::{Arena, WorkerDecision},
+    router::{Route, Router},
+    settings::{Settings, display_language},
+    ui::{
+        ICON_ANALYSIS, ICON_GAMES, ICON_HOME, ICON_LEARN, ICON_MORE, ICON_PLAY, ICON_PROFILE,
+        ICON_PUZZLE, ICON_SETTINGS, ICON_SUN_MOON, icon, page_header_plain,
+    },
+    worker_client::{Client, Notice},
 };
 
 pub fn mount() {
     mount_to_body(|| {
         let settings = Settings::mount();
-        let lang = crate::settings::display_language();
+        let router = Router::mount();
+        let lang = display_language();
         let worker_state = RwSignal::new("starting");
-        let status = RwSignal::new(lang.label("Idle", "Chờ").to_owned());
-        let result = RwSignal::new(String::new());
         let elapsed = RwSignal::new(0.0);
         let clock = web_sys::window().and_then(|window| window.performance());
         let ready_at = clock.as_ref().map_or(0.0, |clock| clock.now());
 
         let arena_active = RwSignal::new(false);
         let install = crate::update::browser::panel(arena_active);
-        let opponent_decision = RwSignal::new(None);
+        let opponent_decision = RwSignal::new(None::<(String, worker::BotResponse)>);
         let worker_failure = RwSignal::new(0_u64);
+        let analysis = analysis::State::new(lang);
         let handle = clock.and_then(|clock| {
             Client::mount(clock, move |event| match event {
                 Notice::Ready(ms) => {
@@ -30,274 +35,200 @@ pub fn mount() {
                     elapsed.set(ms);
                 }
                 Notice::Started(priority, progress) => {
-                    status.set(format!(
-                        "{} · {} {} · {} {}",
-                        label(priority, lang),
-                        lang.label("Depth", "Độ sâu"),
-                        progress.completed_depth,
-                        progress.nodes,
-                        lang.label("nodes", "nút"),
-                    ));
+                    analysis.on_started(priority, progress, lang);
                 }
                 Notice::Finished(priority, search) => {
                     if arena_active.get_untracked() {
                         return;
                     }
-                    status.set(format!(
-                        "{} {}",
-                        label(priority, lang),
-                        lang.label("complete", "hoàn tất"),
-                    ));
-                    result.set(search.best_move.unwrap_or_else(|| {
-                        lang.label("Terminal position", "Thế cờ kết thúc").into()
-                    }));
+                    analysis.on_finished(priority, search, lang);
                 }
                 Notice::Practice(id, decision) if id != "local-position" => {
                     opponent_decision.set(Some((id, decision)));
                 }
                 Notice::Practice(_, decision) => {
-                    status.set(lang.label("Practice decision", "Nước đi luyện tập").into());
-                    result.set(match decision.action {
-                        worker::BotAction::Play { r#move } => r#move,
-                        worker::BotAction::ClaimDraw { .. } => {
-                            lang.label("Claim draw", "Đòi hòa").into()
-                        }
-                        worker::BotAction::AcceptDraw {} => {
-                            lang.label("Accept draw", "Chấp nhận hòa").into()
-                        }
-                        worker::BotAction::Resign {} => lang.label("Resign", "Đầu hàng").into(),
-                        worker::BotAction::Terminal {} => {
-                            lang.label("Terminal position", "Thế cờ kết thúc").into()
-                        }
-                    });
+                    analysis.on_practice(decision, lang);
                 }
                 Notice::Cancelled => {
-                    status.set(lang.label("Cancelled", "Đã hủy").into());
-                    result.set(String::new());
+                    analysis.on_cancelled(lang);
                 }
                 Notice::Failed(reason) => {
                     worker_failure.update(|count| *count += 1);
-                    status.set(reason.into());
-                    result.set(String::new());
+                    analysis.on_failed(reason);
                 }
             })
         });
         if handle.is_none() {
             worker_state.set("Worker unavailable");
         }
+        analysis.attach_worker(handle.clone());
 
-        let fen = RwSignal::new(Position::default().to_string());
-        let variant = RwSignal::new(Variant::Standard);
-        let start = {
-            let handle = handle.clone();
-            move |priority, practice: bool| {
-                if arena_active.get_untracked() {
-                    return;
-                }
-                let Some(handle) = handle.as_ref() else {
-                    return;
-                };
-                let Ok(root) =
-                    Position::from_variant_fen(variant.get_untracked(), &fen.get_untracked())
-                else {
-                    status.set(lang.label("Invalid position", "Thế cờ không hợp lệ").into());
-                    return;
-                };
-                let request = worker::Search {
-                    variant: root.variant().into(),
-                    initial_fen: root.to_string(),
-                    history: Vec::new(),
-                    budget: worker::Budget {
-                        max_nodes: if practice {
-                            20_000
-                        } else if priority == Priority::Play {
-                            4000
-                        } else {
-                            1_500_000
-                        },
-                        max_depth: if practice {
-                            5
-                        } else if priority == Priority::Play {
-                            4
-                        } else {
-                            12
-                        },
-                        deadline_ms: None,
-                        multi_pv: if practice { 3 } else { 1 },
-                        memory_cap_bytes: (1 << 20) + (1 << 18),
-                        thread_cap: 1,
-                    },
-                };
-                result.set(String::new());
-                status.set(lang.label("Queued", "Đang xếp hàng").into());
-                let bot = practice.then_some(worker::BotOptions {
-                    policy_version: worker::BOT_POLICY_VERSION,
-                    target: Rating::INITIAL,
-                    style: worker::PlayStyle::Balanced,
-                    seed: 1,
-                    turn_started_ms: 0,
-                    flag_at_ms: None,
-                    opponent_ms: None,
-                    offered_draw: false,
-                    previous: None,
-                });
-                Client::enqueue(
-                    handle,
-                    priority,
-                    "local-position".into(),
-                    root,
-                    request,
-                    bot,
-                );
-            }
-        };
-        let arena_worker = handle.clone();
-        let worker_for_edits = StoredValue::new_local(handle);
-        let invalidate = move || {
-            if arena_active.get_untracked() {
-                return;
-            }
-            worker_for_edits.with_value(|worker| {
-                if let Some(handle) = worker {
-                    Client::stop(handle);
-                }
-            });
-        };
-        let review = start.clone();
-        let practice = start.clone();
+        let arena = Arena::mount(
+            router,
+            handle,
+            arena_active,
+            opponent_decision as RwSignal<WorkerDecision>,
+            worker_failure,
+        );
 
-        let state = RwSignal::new(BoardInteraction::default());
-        let route = window_event_listener(ev::hashchange, move |_| {
-            state.update(|input| input.position_changed(false));
+        let route_reset = window_event_listener(ev::hashchange, move |_| {
+            analysis.on_hash_change();
         });
-        on_cleanup(move || route.remove());
-        let revision = RwSignal::new(Revision(0));
-        let transition = RwSignal::new(None);
-        let key = move || ContextKey {
-            game: GameId(0),
-            revision: revision.get(),
-            variant: variant.get(),
-        };
-        let reset = move || {
-            revision.update(|value| value.0 = value.0.saturating_add(1));
-            transition.set(None);
-            state.update(|input| input.position_changed(false));
-        };
-        let play = Callback::new(move |request: MoveRequest| {
-            if arena_active.get_untracked() || request.key != untrack(key) {
-                return;
-            }
-            let Ok(before) = Position::from_variant_fen(request.key.variant, &fen.get_untracked())
-            else {
-                return;
-            };
-            if let Ok(after) = before.after(request.mv) {
-                invalidate();
-                transition.set(crate::board_model::Transition::legal(&before, request.mv));
-                fen.set(after.to_string());
-                revision.update(|value| value.0 = value.0.saturating_add(1));
-                state.update(|input| input.position_changed(true));
-            }
-        });
-        let frame = Signal::derive(move || {
-            Position::from_variant_fen(variant.get(), &fen.get())
-                .ok()
-                .map(|position| Frame {
-                    position,
-                    transition: transition.get(),
-                    inspect_targets: !arena_active.get(),
-                })
-        });
-        let controls = board::Controls {
-            access: Signal::derive(move || {
-                Some(board::Access {
-                    key: key(),
-                    mode: Mode::Analysis,
-                    available: !arena_active.get(),
-                })
-            }),
-            interaction: state,
-            play,
-            premove: false,
-            save: None,
-            suggestions: None,
-        };
-        let facing = board::facing(chess_core::Color::White, settings);
+        on_cleanup(move || route_reset.remove());
+
+        let position_pair = analysis.position_pair();
+
         view! {
             <div class="app" data-theme=move || settings.theme() data-palette=move || settings.palette()>
-            {navigation()}
-            <main>
-                {crate::opponents::view(arena_worker, arena_active, opponent_decision, worker_failure)}
-                {crate::library::routes(arena_active, Signal::derive(move || (variant.get(), fen.get())))}
-                <section id="analysis" aria-labelledby="analysis-title">
-                <h2 id="analysis-title">{lang.label("Position analysis", "Phân tích thế cờ")}</h2>
-                <div class="workspace">
-                <div class="board-column">
-                    {board::interactive_board(frame, facing, controls)}
-                    <p role="status">{move || frame.with(|f| f.is_none().then_some(lang.label("Enter a valid FEN for this variant.", "Nhập FEN hợp lệ cho biến thể này.")))}</p>
+                {navigation(router, arena, settings)}
+                <main class="app-main">
+                    {move || arena.temporary.get().then(|| view! {
+                        <div class="temp-banner card" role="status">
+                            <a href="#game">{lang.label(
+                                "Temporary game · Download before leaving. Import later in Games.",
+                                "Ván tạm · Tải bản sao trước khi thoát. Nhập lại trong Kho ván.",
+                            )}</a>
+                        </div>
+                    })}
+                    {move || match router.route.get() {
+                        Route::Home => crate::home::view(arena, router).into_any(),
+                        Route::Play | Route::BotProfile(_) => crate::opponents::play_view(arena).into_any(),
+                        Route::PlayLocal => crate::opponents::local_play_view(arena).into_any(),
+                        Route::Game => crate::opponents::game_workspace(arena).into_any(),
+                        Route::Puzzles { starter, id } => {
+                            if arena_active.get() {
+                                active_game_guard(
+                                    arena,
+                                    lang.label(
+                                        "Finish your active game before opening Puzzles.",
+                                        "Hãy hoàn tất ván đang chơi trước khi mở Bài tập.",
+                                    ),
+                                ).into_any()
+                            } else if starter {
+                                crate::trainer::mates().into_any()
+                            } else {
+                                crate::trainer::view(id).into_any()
+                            }
+                        }
+                        Route::Learn { .. } => {
+                            if arena_active.get() {
+                                active_game_guard(
+                                    arena,
+                                    lang.label(
+                                        "Finish your active game before opening Study or Explorer.",
+                                        "Hãy hoàn tất ván đang chơi trước khi mở Học hoặc Khai cuộc.",
+                                    ),
+                                ).into_any()
+                            } else {
+                                router.hash.with(|hash| {
+                                    let target = if hash == "#learn" || hash.is_empty() {
+                                        "#study"
+                                    } else {
+                                        hash.as_str()
+                                    };
+                                    crate::study_workspace::route(target, position_pair)
+                                })
+                            }
+                        }
+                        Route::Analysis => analysis::view(analysis, arena_active, settings).into_any(),
+                        Route::Games => crate::library::view().into_any(),
+                        Route::Review(_) => crate::local_review::view(
+                            arena.worker,
+                            arena_active,
+                            arena.saving,
+                            arena.save_error,
+                        ).into_any(),
+                        Route::Profile => profile_workspace(arena, router).into_any(),
+                        Route::Settings => settings_workspace(settings, arena.audio).into_any(),
+                    }}
+                    {arena.comparison_dialog()}
+                    {install}
+                </main>
+                <div class="sr-only" aria-hidden="true">
+                    <output id="worker">{worker_state}</output>
+                    <output id="ui-ms">{ready_at}</output>
+                    <output id="worker-ms">{elapsed}</output>
                 </div>
-                <div class="side-panel panel analysis-controls">
-                <details><summary>{lang.label("Diagnostics","Chẩn đoán")}</summary><dl class="system-status">
-                    <dt>{lang.label("Engine worker", "Luồng máy cờ")}</dt><dd id="worker">{worker_state}</dd>
-                </dl></details>
-                {board::flip_button(settings)}
-                <label for="variant">{lang.label("Variant", "Biến thể")}</label>
-                <select id="variant" on:change=move |event| {
-                    variant.set(if event_target_value(&event) == "chess960" {
-                        Variant::Chess960
-                    } else {
-                        Variant::Standard
-                    });
-                    reset();
-                    invalidate();
-                }>
-                    <option value="standard">{lang.label("Standard", "Tiêu chuẩn")}</option>
-                    <option value="chess960">"Chess960"</option>
-                </select>
-                <label for="position">{lang.label("Position (FEN)", "Thế cờ (FEN)")}</label>
-                <input id="position" maxlength="256" prop:value=move || fen.get() on:input=move |event| {
-                    fen.set(event_target_value(&event));
-                    reset();
-                    invalidate();
-                }/>
-                <div class="button-row">
-                    <a href="#study/position">{lang.label("Study this position", "Học thế cờ này")}</a>
-                    <button id="play" on:click=move |_| start(Priority::Play, false)>{lang.label("Play search", "Tìm nước đi")}</button>
-                    <button id="review" on:click=move |_| review(Priority::Review, false)>{lang.label("Review search", "Phân tích sâu")}</button>
-                    <button id="practice" on:click=move |_| practice(Priority::Play, true)>{lang.label("AI practice move", "Nước tập AI")}</button>
-                    <button id="stop" on:click=move |_| invalidate()>{lang.label("Stop", "Dừng")}</button>
-                </div>
-                <p id="search-status" aria-live="polite">{status}</p>
-                <output id="search-result">{result}</output>
-                <output id="ui-ms" hidden>{ready_at}</output>
-                <output id="worker-ms" hidden>{elapsed}</output>
-                </div>
-                </div>
-                </section>
-                {settings.controls()}
-                {install}
-            </main>
             </div>
         }
     });
 }
 
-fn label(priority: Priority, lang: crate::settings::DisplayLanguage) -> &'static str {
-    match priority {
-        Priority::Play => lang.label("Play", "Đấu"),
-        Priority::Review => lang.label("Review", "Xem lại"),
+fn active_game_guard(arena: Arena, msg: &'static str) -> impl IntoView {
+    let lang = display_language();
+    view! {
+        <section class="workspace-page">
+            <div class="card empty-state" role="status">
+                <p>{msg}</p>
+                <button type="button" class="btn-primary" on:click=move |_| arena.router.go("game")>
+                    {icon(ICON_PLAY, 16)}
+                    {lang.label("Return to active game", "Quay lại ván đang chơi")}
+                </button>
+            </div>
+        </section>
     }
 }
 
-fn destination() -> &'static str {
-    let hash = window().location().hash().unwrap_or_default();
-    match hash.split('/').next() {
-        Some("#library" | "#review") => "library",
-        Some("#study" | "#explorer") => "study",
-        Some("#train") => "train",
-        Some("#analysis") => "analysis",
-        Some("#settings") => "settings",
-        _ => "opponents",
+fn profile_workspace(arena: Arena, router: Router) -> impl IntoView {
+    let lang = display_language();
+    let bot_slug = RwSignal::new("");
+    view! {
+        <section id="profile-workspace" class="workspace-page" aria-labelledby="profile-title">
+            {page_header_plain(
+                "profile-title",
+                lang.label("Profile & Statistics", "Hồ sơ & Thống kê"),
+                lang.label(
+                    "Personal offline practice records, opponent encounters and verified simulated history.",
+                    "Lịch sử đấu tập cá nhân ngoại tuyến, đối đầu và kho ván mô phỏng đã xác minh.",
+                ),
+            )}
+            <div class="card">
+                {crate::history::view(bot_slug, arena.profiles, move |slug| router.open_bot(slug))}
+            </div>
+        </section>
+    }
+}
+
+fn settings_workspace(settings: Settings, audio: crate::audio::Audio) -> impl IntoView {
+    let lang = display_language();
+    let open_settings = move || {
+        leptos::leptos_dom::helpers::request_animation_frame(move || {
+            if let Some(el) = document().get_element_by_id("settings") {
+                let _ = el.set_attribute("open", "");
+            }
+        });
+    };
+    open_settings();
+    view! {
+        <section id="settings-workspace" class="workspace-page settings-page" aria-labelledby="settings-page-title">
+            {page_header_plain(
+                "settings-page-title",
+                lang.label("Settings", "Cài đặt"),
+                lang.label(
+                    "Appearance, board and pieces, audio, accessibility and local privacy.",
+                    "Giao diện, bàn cờ và quân cờ, âm thanh, trợ năng và quyền riêng tư cục bộ.",
+                ),
+            )}
+            {settings.controls()}
+            <section class="card settings-card" id="game-audio" aria-labelledby="audio-settings-title">
+                <h3 id="audio-settings-title">{lang.label("Sound and haptics", "Âm thanh và rung")}</h3>
+                <div class="audio-controls-grid">
+                    {audio.controls()}
+                </div>
+            </section>
+            <section class="card settings-card" aria-labelledby="language-about-title">
+                <h3 id="language-about-title">{lang.label("Language, data & about", "Ngôn ngữ, dữ liệu & thông tin")}</h3>
+                <p class="muted">{format!(
+                    "{}: {}",
+                    lang.label("Active display language (follows browser locale)", "Ngôn ngữ hiển thị hiện tại (theo trình duyệt)"),
+                    lang.label("English", "Tiếng Việt"),
+                )}</p>
+                <p class="muted">{lang.label(
+                    "ChessRust · GPL-3.0-or-later · Local games, studies and FSRS cards are stored exclusively on this device unless exported.",
+                    "ChessRust · GPL-3.0-or-later · Ván đấu, bài học và thẻ FSRS được lưu cục bộ trên thiết bị này cho đến khi bạn xuất tệp.",
+                )}</p>
+            </section>
+        </section>
     }
 }
 
@@ -322,7 +253,6 @@ fn toggle_tools() {
     }
 }
 
-// Keep Back scoped to the menu without changing the hash or remounting the workspace.
 fn tools_changed(_: ev::Event) {
     if let Ok(history) = window().history() {
         match (tools_open(), tools_entry(&history)) {
@@ -337,8 +267,8 @@ fn tools_changed(_: ev::Event) {
     }
 }
 
-fn navigation() -> impl IntoView {
-    let language = crate::settings::display_language();
+fn navigation(router: Router, arena: Arena, settings: Settings) -> impl IntoView {
+    let language = display_language();
     let label = move |en, vi| language.label(en, vi);
     let history = window_event_listener(ev::popstate, move |_| {
         if let Ok(history) = window().history()
@@ -348,94 +278,136 @@ fn navigation() -> impl IntoView {
         }
     });
     on_cleanup(move || history.remove());
-    let current = RwSignal::new(destination());
-    let listener = window_event_listener(ev::hashchange, move |_| {
-        current.set(destination());
-        let route = window().location().hash().unwrap_or_default();
-        leptos::leptos_dom::helpers::request_animation_frame(move || {
-            // A child view may already have accepted input while the route was mounting.
-            if route != window().location().hash().unwrap_or_default()
-                || route.starts_with("#study/")
-            {
-                return;
-            }
-            let target = match destination() {
-                "train" => "trainer",
-                "opponents" if route == "#opponents-heading" => "opponents-heading",
-                "study" if document().get_element_by_id("explorer").is_some() => "explorer",
-                "library" if document().get_element_by_id("local-review").is_some() => {
-                    "local-review"
-                }
-                id => id,
-            };
-            if let Some(section) = document().get_element_by_id(target) {
-                if section.matches(":focus-within").unwrap_or(false) {
-                    return;
-                }
-                if target == "settings" {
-                    let _ = section.set_attribute("open", "");
-                }
-                let _ = section.set_attribute("tabindex", "-1");
-                if let Some(element) =
-                    wasm_bindgen::JsCast::dyn_ref::<web_sys::HtmlElement>(&section)
-                {
-                    let _ = element.focus();
-                }
-                section.scroll_into_view();
-            }
-        });
-    });
-    on_cleanup(move || listener.remove());
-    let icon = |path: &'static str| {
-        view! {
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none"
-                stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
-                <path d=path/>
-            </svg>
-        }
-    };
-    let link = move |id: &'static str, label: &'static str, path| {
-        view! {
-            <a href=format!("#{id}") aria-current=move || (current.get()==id).then_some("page")>
-                {icon(path)}{label}
-            </a>
-        }
-    };
+
+    let active_section = move || router.route.with(Route::nav_section);
+    let nav_links = [
+        (
+            "home",
+            "#home",
+            label("Home", "Trang chủ"),
+            ICON_HOME,
+            false,
+        ),
+        ("play", "#play", label("Play", "Chơi"), ICON_PLAY, false),
+        (
+            "puzzles",
+            "#train/mate",
+            label("Puzzles", "Bài tập"),
+            ICON_PUZZLE,
+            false,
+        ),
+        ("learn", "#study", label("Learn", "Học"), ICON_LEARN, true),
+        (
+            "analysis",
+            "#analysis",
+            label("Analysis", "Phân tích"),
+            ICON_ANALYSIS,
+            true,
+        ),
+        (
+            "games",
+            "#games",
+            label("Games", "Ván cờ"),
+            ICON_GAMES,
+            false,
+        ),
+        (
+            "profile",
+            "#profile",
+            label("Profile", "Hồ sơ"),
+            ICON_PROFILE,
+            true,
+        ),
+    ];
+
     view! {
         <header class="app-header" lang=language.code()>
             <div class="header-inner">
-                <h1>"Chess"<span>"Rust"</span></h1>
-                <nav aria-label=label("Main","Điều hướng chính")>
-                    {link("opponents",label("Play","Chơi"),"M6 3L20 12L6 21Z")}
-                    {link("library",label("Library","Thư viện"),"M4 4V20M9 4V20M14 4L20 20")}
-                    {link("train",label("Train","Luyện"),"M12 2V6M12 18V22M2 12H6M18 12H22M20 12A8 8 0 1 1 4 12A8 8 0 1 1 20 12M11 12H13")}
-                    {link("study",label("Study","Học"),"M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20")}
-                    <button type="button" id="tools-toggle" popovertarget="more-tools">
-                        {icon("M4 12H5M11 12H12M18 12H19")}{label("More","Thêm")}
+                <div class="brand-row">
+                    <a class="brand-link" href="#home" on:click=move |event| {
+                        event.prevent_default();
+                        router.go("home");
+                    }>
+                        <h1>"Chess"<span>"Rust"</span></h1>
+                    </a>
+                    <div class="mobile-header-actions">
+                        {move || (arena.has_live_game() && !matches!(router.route.get(), Route::Game)).then(|| view! {
+                            <button type="button" class="btn-primary btn-sm" on:click=move |_| router.go("game")>
+                                {icon(ICON_PLAY, 14)}
+                                {label("Game", "Ván")}
+                            </button>
+                        })}
+                        <a class="mobile-settings-btn" href="#settings"
+                            aria-label=label("Settings", "Cài đặt")
+                            aria-current=move || (active_section() == "settings").then_some("page")
+                            on:click=move |event| {
+                                event.prevent_default();
+                                router.go("settings");
+                            }>
+                            {icon(ICON_SETTINGS, 20)}
+                        </a>
+                    </div>
+                </div>
+
+                <nav class="primary-nav" aria-label=label("Main", "Điều hướng chính")>
+                    {nav_links.into_iter().map(|(section, href, text, icon_path, desktop_only)| view! {
+                        <a class="nav-item" class:nav-desktop-only=desktop_only href=href
+                            aria-current=move || (active_section() == section).then_some("page")
+                            on:click=move |event| {
+                                event.prevent_default();
+                                router.go(href);
+                            }>
+                            {icon(icon_path, 20)}
+                            <span class="nav-label">{text}</span>
+                            {(section == "play").then_some(move || arena.has_live_game().then(|| view! {
+                                <span class="live-dot" aria-hidden="true"></span>
+                            }))}
+                        </a>
+                    }).collect_view()}
+                    <button type="button" id="tools-toggle" class="nav-item nav-mobile-only" popovertarget="more-tools">
+                        {icon(ICON_MORE, 20)}
+                        <span class="nav-label">{label("More", "Thêm")}</span>
                     </button>
                 </nav>
+
+                <div class="sidebar-footer">
+                    <a class="nav-item" href="#settings"
+                        aria-current=move || (active_section() == "settings").then_some("page")
+                        on:click=move |event| {
+                            event.prevent_default();
+                            router.go("#settings");
+                        }>
+                        {icon(ICON_SETTINGS, 20)}
+                        <span class="nav-label">{label("Settings", "Cài đặt")}</span>
+                    </a>
+                    <button type="button" class="nav-item theme-cycle-btn"
+                        aria-label=label("Switch theme", "Đổi giao diện")
+                        on:click=move |_| settings.cycle_theme()>
+                        {icon(ICON_SUN_MOON, 20)}
+                        <span class="nav-label">{move || match settings.theme() {
+                            "dark" => label("Theme: Dark", "Giao diện: Tối"),
+                            "light" => label("Theme: Light", "Giao diện: Sáng"),
+                            _ => label("Theme: System", "Giao diện: Hệ thống"),
+                        }}</span>
+                    </button>
+                </div>
+
                 <div id="more-tools" popover="auto" on:toggle=tools_changed>
-                    {[("#analysis",label("Position analysis","Phân tích thế cờ")), ("#explorer",label("Opening Explorer","Khai cuộc")), ("#opponents",label("Opponents","Đối thủ"))].into_iter().map(|(href, text)| view!{
+                    {[
+                        ("#analysis", label("Analysis", "Phân tích")),
+                        ("#study", label("Learn · Studies", "Học · Bài học")),
+                        ("#explorer", label("Opening Explorer", "Khai cuộc")),
+                        ("#profile", label("Profile & Stats", "Hồ sơ & Thống kê")),
+                        ("#play/local", label("Local Two Players", "Hai người tại chỗ")),
+                        ("#settings", label("Settings", "Cài đặt")),
+                    ].into_iter().map(|(href, text)| view! {
                         <a href=href on:click=move |event| {
-                            if window().history().is_ok_and(|h| tools_entry(&h)) {
-                                event.prevent_default();
-                                if window().location().hash().ok().as_deref()!=Some(href) {
-                                    let _ = window().location().replace(href);
-                                }
-                            }
+                            event.prevent_default();
                             if tools_open() { toggle_tools(); }
+                            router.go(href);
                         }>{text}</a>
                     }).collect_view()}
                 </div>
-                <a class="settings-link" href="#settings" aria-current=move || (current.get()=="settings").then_some("page")
-                    on:click=move |_| {
-                        if let Some(settings) = document().get_element_by_id("settings") {
-                            let _ = settings.set_attribute("open", "");
-                        }
-                    }>
-                    {icon("M3 7H8M12 7H21M3 17H13M17 17H21M12 7A2 2 0 1 1 8 7A2 2 0 1 1 12 7M17 17A2 2 0 1 1 13 17A2 2 0 1 1 17 17")}
-                    {label("Settings","Cài đặt")}
-                </a>
             </div>
         </header>
     }

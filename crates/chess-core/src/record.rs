@@ -2,7 +2,6 @@
 
 use std::collections::HashSet;
 use std::fmt;
-use std::io::{self, Write as _};
 use std::sync::Arc;
 
 use serde::{Deserialize, Serialize};
@@ -539,30 +538,13 @@ fn valid_identifier(s: &str) -> bool {
 }
 
 fn record_hash(dto: &GameRecordDto) -> Result<RecordHash, RecordError> {
-    struct HashWriter {
-        hash: Sha256,
-        bytes: usize,
+    const HEADER: &[u8] = b"ChessRust/GameRecord/v1\0";
+    let json = serde_json::to_vec(dto).map_err(|_| RecordError::Limit)?;
+    if HEADER.len().saturating_add(json.len()) > MAX_PORTABLE_BYTES {
+        return Err(RecordError::Limit);
     }
-    impl io::Write for HashWriter {
-        fn write(&mut self, data: &[u8]) -> io::Result<usize> {
-            self.bytes = self.bytes.saturating_add(data.len());
-            if self.bytes > MAX_PORTABLE_BYTES {
-                return Err(io::Error::other("record exceeds limit"));
-            }
-            self.hash.update(data);
-            Ok(data.len())
-        }
-        fn flush(&mut self) -> io::Result<()> {
-            Ok(())
-        }
-    }
-    let mut writer = HashWriter {
-        hash: Sha256::new(),
-        bytes: 0,
-    };
-    writer
-        .write_all(b"ChessRust/GameRecord/v1\0")
-        .map_err(|_| RecordError::Limit)?;
-    serde_json::to_writer(&mut writer, dto).map_err(|_| RecordError::Limit)?;
-    Ok(writer.hash.finalize().into())
+    let mut hash = Sha256::new();
+    hash.update(HEADER);
+    hash.update(&json);
+    Ok(hash.finalize().into())
 }

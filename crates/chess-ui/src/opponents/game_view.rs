@@ -1,16 +1,18 @@
 use chess_bot::AiRoute;
-use chess_core::{
-    Action, Color, DrawClaim, GameId, GameResult, GameStatus, Position, universe::BotProfile,
-};
+use chess_core::{Action, Color, DrawClaim, GameId, GameStatus, Position, universe::BotProfile};
 use chess_ui::interaction::{ContextKey, Mode};
-use leptos::prelude::*;
+use leptos::{either::Either, prelude::*};
 
-use super::{Arena, StartChoice, avatar, time_now};
+use super::{Arena, StartChoice, avatar, save_banner, time_now};
 use crate::{
     board::{self, Frame, Material, Player},
     board_model::record_transition,
     local_game::{LocalGame, game_id},
-    settings::Settings,
+    settings::{Settings, display_language},
+    ui::{
+        ICON_FLAG, ICON_FLIP, ICON_HANDSHAKE, ICON_PLAY, ICON_UNDO, ICON_ZEN, NotationMove, Step,
+        action_button, format_result, format_time_control, icon, notation_grid, transport_bar,
+    },
 };
 
 pub(super) fn view(arena: Arena, id: GameId, human: Option<Color>) -> impl IntoView + use<> {
@@ -106,15 +108,19 @@ pub(super) fn view(arena: Arena, id: GameId, human: Option<Color>) -> impl IntoV
                 .then(|| BotProfile::by_id(practice.opponent.id()))
                 .flatten()
         });
-        let lang = crate::settings::display_language();
+        let lang = display_language();
         let player = Player {
             name: match (human, bot) {
-                (_, Some(bot)) => format!("{} · AI", bot.handle),
+                (_, Some(bot)) => bot.handle.to_owned(),
                 (Some(_), None) => lang.label("You", "Bạn").into(),
                 (None, _) => lang.color(color).into(),
             },
-            rating_label: if bot.is_some() {
-                lang.label("Practice only", "Chỉ đấu tập")
+            rating_label: if let Some(bot) = bot {
+                if bot.difficulty() == "Moderate" {
+                    lang.label("AI · Moderate", "AI · Vừa")
+                } else {
+                    lang.label("AI · Challenging", "AI · Khó")
+                }
             } else {
                 lang.label("Unrated", "Không tính Elo")
             },
@@ -128,29 +134,26 @@ pub(super) fn view(arena: Arena, id: GameId, human: Option<Color>) -> impl IntoV
         };
         board::strip(color, player, material, clock.into())
     };
-    let lang = crate::settings::display_language();
+    let lang = display_language();
     view! {
-        <article id="practice-game" class:zen=move || arena.zen.get() data-game-id=game_id(id)>
+        <article id="practice-game" class="game-workspace" class:zen=move || arena.zen.get() data-game-id=game_id(id)>
             <div class="workspace">
                 <div class="board-column">
                     {move || player(!facing.get())}
                     {board::interactive_board(frame, facing, controls)}
                     {move || player(facing.get())}
-                    <button class="zen-exit" on:click=move |_| arena.zen.set(false)>{lang.label("Exit Zen", "Thoát Zen")}</button>
+                    <button type="button" class="zen-exit btn-secondary btn-sm"
+                        on:click=move |_| arena.zen.set(false)>
+                        {icon(ICON_ZEN, 16)}
+                        {lang.label("Exit Zen", "Thoát Zen")}
+                    </button>
                     {move || arena.quick_sheet.get().map(|color| quick_sheet(arena, color))}
-                    {move || arena.zen.get().then(|| view! { <p role="status">{arena.message}</p> })}
+                    {move || arena.zen.get().then(|| view! {
+                        <p class="zen-status" role="status">{arena.message}</p>
+                    })}
                 </div>
-                <div class="side-panel panel">
-                    {board::flip_button(settings)}
-                    <button on:click=move |_| arena.zen.set(true)>{lang.label("Zen mode", "Chế độ Zen")}</button>
-                    <details>
-                        <summary>{lang.label("Board keyboard help", "Phím tắt bàn cờ")}</summary>
-                        <p>{lang.label(
-                            "Arrow keys move focus. Enter or Space selects a square. Escape clears selection or exits Zen. F flips the focused board.",
-                            "Phím mũi tên để di chuyển ô. Enter hoặc Space để chọn ô. Escape để bỏ chọn hoặc thoát Zen. F để lật bàn cờ đang chọn.",
-                        )}</p>
-                    </details>
-                    {move || arena.game.with(|game| game.as_ref().map(|game| game_actions(arena, game)))}
+                <div class="side-panel card game-panel">
+                    {move || arena.game.with(|game| game.as_ref().map(|game| game_panel(arena, game, settings)))}
                 </div>
             </div>
         </article>
@@ -158,7 +161,7 @@ pub(super) fn view(arena: Arena, id: GameId, human: Option<Color>) -> impl IntoV
 }
 
 fn quick_sheet(arena: Arena, color: Color) -> impl IntoView + use<> {
-    let lang = crate::settings::display_language();
+    let lang = display_language();
     let bot = arena.game.with_untracked(|game| {
         let game = game.as_ref()?;
         (game.human()? != color)
@@ -166,8 +169,12 @@ fn quick_sheet(arena: Arena, color: Color) -> impl IntoView + use<> {
             .flatten()
     });
     view! {
-        <aside class="local-quick-sheet panel" role="dialog" aria-label=lang.label("Player profile", "Hồ sơ người chơi")>
-            <button autofocus on:click=move |_| arena.close_profile()>{lang.label("Close profile", "Đóng hồ sơ")}</button>
+        <aside class="local-quick-sheet card" role="dialog" aria-label=lang.label("Player profile", "Hồ sơ người chơi")>
+            <div class="quick-sheet-head">
+                <strong>{lang.label("Player details", "Thông tin người chơi")}</strong>
+                <button type="button" class="btn-ghost btn-sm" autofocus
+                    on:click=move |_| arena.close_profile()>{lang.label("Close profile", "Đóng hồ sơ")}</button>
+            </div>
             {move || arena.game.with(|g| g.as_ref().and_then(|game| {
                 (game.board.status() == GameStatus::Ongoing && game.board.clock()?.anchor().is_some())
                     .then(|| view! { <p class="profile-clock" role="status">{lang.label(
@@ -176,11 +183,19 @@ fn quick_sheet(arena: Arena, color: Color) -> impl IntoView + use<> {
                     )}</p> })
             }))}
             {bot.map_or_else(
-                || view! { <p>{format!("{} · {}", lang.color(color), lang.label("Local player · Unrated", "Người chơi tại chỗ · Không tính Elo"))}</p> }.into_any(),
-                |bot| view! { <img src=avatar(bot) width="44" height="44" alt=""/>
-                    <p>{bot.handle}{lang.label(" · Fictional AI · Practice difficulty ", " · AI hư cấu · Độ khó tập ")}{bot.difficulty()}</p>
-                    <p>{bot.description}</p>
-                }.into_any(),
+                || Either::Left(view! {
+                    <p>{format!("{} · {}", lang.color(color), lang.label("Local player · Unrated", "Người chơi tại chỗ · Không tính Elo"))}</p>
+                }),
+                |bot| Either::Right(view! {
+                    <div class="quick-sheet-bot">
+                        <img src=avatar(bot) width="44" height="44" alt=""/>
+                        <div>
+                            <strong>{bot.handle}</strong>
+                            <small class="muted">{format!("{} · {}", lang.label("Fictional AI", "AI hư cấu"), bot.difficulty())}</small>
+                        </div>
+                    </div>
+                    <p class="muted">{bot.description}</p>
+                }),
             )}
         </aside>
     }
@@ -193,7 +208,7 @@ fn browse(arena: Arena, cursor: Option<usize>) {
     arena.cursor.set(cursor);
 }
 
-fn game_actions(arena: Arena, game: &LocalGame) -> impl IntoView + use<> {
+fn game_panel(arena: Arena, game: &LocalGame, settings: Settings) -> impl IntoView + use<> {
     let board = &game.board;
     let human = game.human();
     let side = board.position().side_to_move();
@@ -203,55 +218,7 @@ fn game_actions(arena: Arena, game: &LocalGame) -> impl IntoView + use<> {
     let player = human.unwrap_or(side);
     let offer = board.draw_offer();
     let moves = human_turn.then(|| move_options(board.position()));
-    let lang = crate::settings::display_language();
-    let verdict = board.finalized_record().map(|record| {
-        let outcome = record.outcome();
-        let result = match outcome.result {
-            GameResult::Unfinished => lang.label("Unscored", "Không tính điểm").into(),
-            GameResult::Draw => lang.label("Draw", "Hòa").into(),
-            GameResult::Win(winner) if human == Some(winner) => {
-                lang.label("You won", "Bạn thắng").into()
-            }
-            GameResult::Win(_) if human.is_some() => lang.label("You lost", "Bạn thua").into(),
-            GameResult::Win(winner) => {
-                format!("{} {}", lang.color(winner), lang.label("wins", "thắng"))
-            }
-        };
-        format!(
-            "{result} · {}",
-            match outcome.reason {
-                chess_core::TerminationReason::Checkmate => lang.label("Checkmate", "Chiếu hết"),
-                chess_core::TerminationReason::Resignation { .. } =>
-                    lang.label("Resignation", "Đầu hàng"),
-                chess_core::TerminationReason::Timeout { .. } => lang.label("Flag", "Hết giờ"),
-                chess_core::TerminationReason::AgreedDraw =>
-                    lang.label("Agreed draw", "Hòa thỏa thuận"),
-                chess_core::TerminationReason::Aborted => lang.label("Aborted", "Đã hủy"),
-                chess_core::TerminationReason::Claimed(DrawClaim::ThreefoldRepetition) =>
-                    lang.label("Threefold repetition claimed", "Đòi hòa do lặp thế ba lần"),
-                chess_core::TerminationReason::Claimed(DrawClaim::FiftyMove) =>
-                    lang.label("Fifty-move rule claimed", "Đòi hòa theo luật 50 nước"),
-                chess_core::TerminationReason::FivefoldRepetition => lang.label(
-                    "Automatic draw by fivefold repetition",
-                    "Tự động hòa do lặp thế năm lần"
-                ),
-                chess_core::TerminationReason::SeventyFiveMove => lang.label(
-                    "Automatic draw by the 75-move rule",
-                    "Tự động hòa theo luật 75 nước"
-                ),
-                chess_core::TerminationReason::Stalemate =>
-                    lang.label("Stalemate", "Hết nước đi hợp lệ"),
-                chess_core::TerminationReason::DeadPosition =>
-                    lang.label("Dead position", "Thế cờ không thể chiếu hết"),
-                chess_core::TerminationReason::Imported =>
-                    lang.label("Imported result", "Kết quả nhập từ tệp"),
-                chess_core::TerminationReason::AdjudicationUncertain { .. } => lang.label(
-                    "Time expired · Result not adjudicated",
-                    "Hết giờ · Chưa phân xử kết quả"
-                ),
-            }
-        )
-    });
+    let lang = display_language();
     let id = game_id(board.id());
     let review = format!("#review/{id}");
     let history = board
@@ -259,98 +226,291 @@ fn game_actions(arena: Arena, game: &LocalGame) -> impl IntoView + use<> {
         .map(|mv| (mv.ply.0 as usize, mv.san.clone()))
         .collect::<Vec<_>>();
     let plies = history.len();
-    let undo = ongoing && plies > 0 && (human.is_none() || human_turn && plies > 1);
-    let mode = match game.route {
-        Some(AiRoute::Challenge) => lang.label("Direct AI challenge", "Thách đấu AI trực tiếp"),
-        Some(AiRoute::RequestedBand) => lang.label("AI practice", "Đấu tập AI"),
-        Some(AiRoute::OtherBand) => {
-            lang.label("AI practice · Alternate band", "Đấu tập AI · Nhóm thay thế")
+    let undo = ongoing && plies > 0 && (human.is_none() || (human_turn && plies > 1));
+
+    let opponent_title = game.practice.as_ref().map_or_else(
+        || {
+            lang.label("Local Two Players", "Hai người tại chỗ")
+                .to_owned()
+        },
+        |p| format!("vs {}", p.opponent.handle()),
+    );
+    let mode_tag = match game.route {
+        Some(AiRoute::Challenge) => lang.label("Practice", "Đấu tập"),
+        Some(AiRoute::RequestedBand | AiRoute::OtherBand | AiRoute::WidenedPractice) => {
+            lang.label("Quick match AI", "Ghép nhanh AI")
         }
-        Some(AiRoute::WidenedPractice) => {
-            lang.label("AI practice · Widened range", "Đấu tập AI · Mở rộng khoảng")
-        }
-        None if human.is_some() => lang.label("AI practice", "Đấu tập AI"),
-        None => lang.label("Local two players", "Hai người tại chỗ"),
+        None if human.is_some() => lang.label("Practice", "Đấu tập"),
+        None => lang.label("Pass & Play", "Luân phiên"),
     };
+    let time_tag = format_time_control(board.clock().map(|c| c.time_control()), lang);
+    let variant_tag = lang.variant(board.variant());
+
+    let verdict = board.finalized_record().map(|record| {
+        let outcome = record.outcome();
+        let (tone, reason, headline) = format_result(outcome.result, outcome.reason, human, lang);
+        (tone, reason, headline)
+    });
+
     view! {
-        <h3>{format!("{} · {mode}", lang.variant(board.variant()))}</h3>
-        {paused.then(|| view! {
-            <button id="resume-game" on:click=move |_| {
-                arena.audio.unlock();
-                arena.apply(time_now(), Action::Resume);
-            }>{lang.label("Resume game", "Tiếp tục ván cờ")}</button>
+        <header class="game-panel-header">
+            <div class="game-context-info">
+                <h3 class="game-title">{opponent_title}</h3>
+                <span class="game-meta muted">{format!("{variant_tag} · {time_tag} · {mode_tag}")}</span>
+            </div>
+            <div class="game-header-tools">
+                <button type="button" class="btn-icon flip-board"
+                    aria-label=lang.label("Flip board", "Lật bàn cờ")
+                    title=lang.label("Flip board", "Lật bàn cờ")
+                    disabled=move || settings.loading()
+                    aria-pressed=move || settings.flipped().to_string()
+                    on:click=move |_| settings.flip()>
+                    {icon(ICON_FLIP, 18)}
+                </button>
+                <button type="button" class="btn-icon"
+                    aria-label=lang.label("Zen mode", "Chế độ Zen")
+                    title=lang.label("Zen mode", "Chế độ Zen")
+                    on:click=move |_| arena.zen.set(true)>
+                    {icon(ICON_ZEN, 18)}
+                </button>
+            </div>
+        </header>
+
+        {verdict.map(|(tone, reason, headline)| {
+            let banner_class = match tone {
+                "win" => "game-result result-win",
+                "loss" => "game-result result-loss",
+                _ => "game-result result-draw",
+            };
+            view! {
+                <section class=banner_class aria-label=lang.label("Game result", "Kết quả ván cờ")>
+                    <div id="local-verdict" role="status" class="result-headline">
+                        <strong>{headline}</strong>
+                        <span class="muted">{format!("{reason} · {}", lang.label("Unrated", "Không tính Elo"))}</span>
+                    </div>
+                    <div class="result-actions">
+                        {move || (!arena.temporary.get() && arena.ready_for_game()).then(|| view! {
+                            <a id="review-game" class="btn-primary result-review-cta" href=review.clone()>
+                                {lang.label("Review game", "Xem lại ván")}
+                            </a>
+                        })}
+                        {action_button(
+                            Some("rematch-bot"),
+                            "btn-secondary btn-sm",
+                            lang.label("Rematch", "Đấu lại"),
+                            None,
+                            Signal::derive(move || !arena.ready_for_game()),
+                            Callback::new(move |()| arena.request(StartChoice::Rematch)),
+                        )}
+                        {action_button(
+                            None,
+                            "btn-secondary btn-sm",
+                            lang.label("New game", "Ván mới"),
+                            None,
+                            Signal::derive(|| false),
+                            Callback::new(move |()| arena.router.go("play")),
+                        )}
+                        {action_button(
+                            None,
+                            "btn-secondary btn-sm",
+                            lang.label("Games", "Kho ván"),
+                            None,
+                            Signal::derive(|| false),
+                            Callback::new(move |()| arena.router.go("games")),
+                        )}
+                    </div>
+                </section>
+            }
         })}
-        {human_turn.then(|| view! {
-            <label class="field">{lang.label("Legal moves", "Nước đi hợp lệ")}
-                <select id="practice-move" disabled=move || arena.cursor.get().is_some() || arena.save_error.get().is_some() || arena.confirm.get().is_some()
-                    on:change=move |event| arena.human_move(&event_target_value(&event))>
-                    <option value="">{lang.label("Choose move", "Chọn nước đi")}</option>
-                    {moves}
-                </select>
-            </label>
-        })}
-        {ongoing.then(|| view! {
-            <div class="button-row">
-                <button class="secondary" id="resign-practice" on:click=move |_| arena.confirm.set(Some(Action::Resign { side: player }))>{lang.label("Resign", "Đầu hàng")}</button>
+
+        <section class="notation-panel" aria-label=lang.label("Move history", "Biên bản nước đi")
+            on:keydown=move |event| {
+                match event.key().as_str() {
+                    "Home" => {
+                        event.prevent_default();
+                        browse(arena, Some(0));
+                    }
+                    "End" => {
+                        event.prevent_default();
+                        browse(arena, None);
+                    }
+                    "ArrowLeft" => {
+                        event.prevent_default();
+                        let cur = arena.cursor.get_untracked().unwrap_or(plies);
+                        browse(arena, Some(cur.saturating_sub(1)));
+                    }
+                    "ArrowRight" => {
+                        event.prevent_default();
+                        if let Some(cur) = arena.cursor.get_untracked() {
+                            if cur + 1 >= plies {
+                                browse(arena, None);
+                            } else {
+                                browse(arena, Some(cur + 1));
+                            }
+                        }
+                    }
+                    _ => {}
+                }
+            }>
+            {transport_bar(
+                [
+                    lang.label("Start position", "Thế cờ đầu"),
+                    lang.label("Previous move", "Nước trước"),
+                    lang.label("Next move", "Nước sau"),
+                    lang.label("Latest move", "Nước mới nhất"),
+                ],
+                Signal::derive(move || plies > 0 && arena.cursor.get() != Some(0)),
+                Signal::derive(move || arena.cursor.get().is_some()),
+                Callback::new(move |step| match step {
+                    Step::First => browse(arena, Some(0)),
+                    Step::Prev => {
+                        let cur = arena.cursor.get_untracked().unwrap_or(plies);
+                        browse(arena, Some(cur.saturating_sub(1)));
+                    }
+                    Step::Next => {
+                        if let Some(cur) = arena.cursor.get_untracked() {
+                            if cur + 1 >= plies {
+                                browse(arena, None);
+                            } else {
+                                browse(arena, Some(cur + 1));
+                            }
+                        }
+                    }
+                    Step::Last => browse(arena, None),
+                }),
+                Some(view! {
+                    {move || arena.cursor.get().map(|_| view! {
+                        <button type="button" id="return-live" class="btn-primary btn-sm return-live-btn"
+                            on:click=move |_| browse(arena, None)>
+                            {lang.label("Return to live", "Về nước hiện tại")}
+                        </button>
+                    })}
+                }.into_any()),
+            )}
+
+            {notation_grid(
+                Signal::derive(move || {
+                    let cur = arena.cursor.get();
+                    history
+                        .iter()
+                        .map(|(ply, san)| NotationMove {
+                            id: *ply,
+                            move_no: ply.div_ceil(2) as u64,
+                            is_white: ply % 2 == 1,
+                            san: san.clone(),
+                            active: cur == Some(*ply) || (cur.is_none() && *ply == plies),
+                            dot: None,
+                        })
+                        .collect()
+                }),
+                lang.label(
+                    "No moves yet · Make a move on the board.",
+                    "Chưa có nước đi · Hãy đi quân trên bàn cờ.",
+                ),
+                Callback::new(move |ply| {
+                    if ply == plies {
+                        browse(arena, None);
+                    } else {
+                        browse(arena, Some(ply));
+                    }
+                }),
+            )}
+        </section>
+
+        {(ongoing || paused).then(|| view! {
+            <div class="game-actions-bar">
+                {paused.then(|| view! {
+                    <button type="button" id="resume-game" class="btn-primary" on:click=move |_| {
+                        arena.audio.unlock();
+                        arena.apply(time_now(), Action::Resume);
+                    }>
+                        {icon(ICON_PLAY, 16)}
+                        {lang.label("Resume game", "Tiếp tục ván cờ")}
+                    </button>
+                })}
+                {((ongoing || paused) && plies < 2).then(|| view! {
+                    <button type="button" id="abort-game" class="btn-secondary"
+                        on:click=move |_| arena.confirm.set(Some(Action::Abort))>
+                        {lang.label("Abort", "Hủy ván")}
+                    </button>
+                })}
+                {ongoing.then(|| view! {
+                    <button type="button" id="resign-practice" class="btn-secondary"
+                        on:click=move |_| arena.confirm.set(Some(Action::Resign { side: player }))>
+                        {icon(ICON_FLAG, 16)}
+                        {lang.label("Resign", "Đầu hàng")}
+                    </button>
+                })}
                 {human_turn.then_some(view! {
-                    <button id="offer-draw" disabled=offer.is_some()
-                        on:click=move |_| arena.apply(time_now(), Action::OfferDraw { side: player })>{lang.label("Offer draw", "Đề nghị hòa")}</button>
+                    <button type="button" id="offer-draw" class="btn-secondary" disabled=offer.is_some()
+                        on:click=move |_| arena.apply(time_now(), Action::OfferDraw { side: player })>
+                        {icon(ICON_HANDSHAKE, 16)}
+                        {lang.label("Offer draw", "Đề nghị hòa")}
+                    </button>
                 })}
                 {(human.is_none() && offer.is_some()).then(|| view! {
-                    <button id="accept-draw" on:click=move |_| {
+                    <button type="button" id="accept-draw" class="btn-primary" on:click=move |_| {
                         if let Some(by) = offer { arena.apply(time_now(), Action::AcceptDraw { side: !by }); }
                     }>{lang.label("Accept draw", "Chấp nhận hòa")}</button>
                 })}
                 {human_turn.then(|| claim_dialog(arena, ContextKey::for_game(board)))}
                 {undo.then(|| view! {
-                    <button id="undo-move" on:click=move |_| {
+                    <button type="button" id="undo-move" class="btn-ghost" on:click=move |_| {
                         arena.cursor.set(None);
                         arena.apply(time_now(), Action::Undo);
                         if human.is_some() { arena.apply(time_now(), Action::Undo); }
                         arena.search();
-                    }>{lang.label("Undo", "Đi lại")}</button>
+                    }>
+                        {icon(ICON_UNDO, 16)}
+                        {lang.label("Undo", "Đi lại")}
+                    </button>
                 })}
-                {(human.is_some() && !human_turn).then(|| view! {
-                    <button id="retry-ai" on:click=move |_| arena.search()>{lang.label("Retry AI", "Thử lại AI")}</button>
+                {(human.is_some() && !human_turn && ongoing).then(|| view! {
+                    <button type="button" id="retry-ai" class="btn-secondary"
+                        on:click=move |_| arena.search()>
+                        {lang.label("Retry AI", "Thử lại AI")}
+                    </button>
                 })}
             </div>
         })}
-        {((ongoing || paused) && plies < 2).then(|| view! {
-            <button id="abort-game" on:click=move |_| arena.confirm.set(Some(Action::Abort))>{lang.label("Abort game", "Hủy ván")}</button>
-        })}
+
         {move || arena.confirm.get().map(|action| view! {
-            <div class="panel" role="alertdialog" aria-label=lang.label("Confirm end of game", "Xác nhận kết thúc ván")>
-                <p>{if matches!(action, Action::Abort) { lang.label("Abort this game?", "Hủy ván cờ này?") } else { lang.label("Resign this game?", "Đầu hàng ván cờ này?") }}</p>
-                <button id="confirm-end-game" on:click=move |_| {
-                    arena.confirm.set(None);
-                    arena.apply(time_now(), action);
-                }>{lang.label("Confirm", "Xác nhận")}</button>
-                <button autofocus on:click=move |_| arena.confirm.set(None)>{lang.label("Keep playing", "Chơi tiếp")}</button>
+            <div class="confirm-bar" role="alertdialog" aria-label=lang.label("Confirm end of game", "Xác nhận kết thúc ván")>
+                <p>{if matches!(action, Action::Abort) {
+                    lang.label("Abort this game?", "Hủy ván cờ này?")
+                } else {
+                    lang.label("Resign this game?", "Đầu hàng ván cờ này?")
+                }}</p>
+                <div class="button-row">
+                    <button type="button" id="confirm-end-game" class="btn-danger btn-sm" on:click=move |_| {
+                        arena.confirm.set(None);
+                        arena.apply(time_now(), action);
+                    }>{lang.label("Confirm", "Xác nhận")}</button>
+                    <button type="button" class="btn-secondary btn-sm" autofocus
+                        on:click=move |_| arena.confirm.set(None)>{lang.label("Keep playing", "Chơi tiếp")}</button>
+                </div>
             </div>
         })}
-        {verdict.map(|verdict| view! {
-            <section class="game-result">
-            <p id="local-verdict" role="status">{verdict}" · "{lang.label("Unrated", "Không tính Elo")}</p>
-            <button id="rematch-bot" disabled=move || !arena.ready_for_game()
-                on:click=move |_| arena.request(StartChoice::Rematch)>
-                {lang.label("Rematch", "Đấu lại")}
-            </button>
-            {move || (!arena.temporary.get() && arena.ready_for_game()).then(|| view! { <a id="review-game" href=review.clone()>{lang.label("Review game", "Xem lại ván")}</a> })}
-            <a href="#opponents-heading">{lang.label("New game","Ván mới")}</a>
-            <a href="#library">{lang.label("Game archive","Kho ván cờ")}</a>
-            </section>
-        })}
-        <h4>{lang.label("Move history", "Biên bản nước đi")}</h4>
-        {move || arena.cursor.get().map(|_| view! {
-            <button id="return-live" on:click=move |_| browse(arena, None)>{lang.label("Return to live", "Về nước hiện tại")}</button>
-        })}
-        <div class="local-moves">
-            <button on:click=move |_| browse(arena, Some(0))>{lang.label("Start position", "Thế cờ đầu")}</button>
-            <ol class="moves">{history.into_iter().map(|(ply, san)| view! {
-                <li><button aria-pressed=move || (arena.cursor.get() == Some(ply)).to_string()
-                    on:click=move |_| browse(arena, Some(ply))>{san}</button></li>
-            }).collect_view()}</ol>
-        </div>
+
+        <details class="game-advanced">
+            <summary>{lang.label("Accessibility, keyboard & save details", "Trợ năng, phím tắt & lưu trữ")}</summary>
+            <div class="game-advanced-body">
+                {save_banner(arena)}
+                {human_turn.then(|| view! {
+                    <label class="field">{lang.label("Legal moves (keyboard/screen reader)", "Nước đi hợp lệ (bàn phím)")}
+                        <select id="practice-move" disabled=move || arena.cursor.get().is_some() || arena.save_error.get().is_some() || arena.confirm.get().is_some()
+                            on:change=move |event| arena.human_move(&event_target_value(&event))>
+                            <option value="">{lang.label("Choose move", "Chọn nước đi")}</option>
+                            {moves}
+                        </select>
+                    </label>
+                })}
+                <p class="muted small-copy">{lang.label(
+                    "Arrow keys navigate squares. Enter or Space selects. Escape clears selection or exits Zen. F flips the board.",
+                    "Phím mũi tên di chuyển ô. Enter hoặc Space chọn ô. Escape bỏ chọn hoặc thoát Zen. F lật bàn cờ.",
+                )}</p>
+            </div>
+        </details>
     }
 }
 
@@ -367,7 +527,7 @@ fn move_options(position: &Position) -> impl IntoView + use<> {
 }
 
 fn claim_dialog(arena: Arena, key: ContextKey) -> impl IntoView {
-    let lang = crate::settings::display_language();
+    let lang = display_language();
     let dialog = NodeRef::<leptos::html::Dialog>::new();
     let selected = RwSignal::new(String::new());
     let opened = RwSignal::new(false);
@@ -423,15 +583,15 @@ fn claim_dialog(arena: Arena, key: ContextKey) -> impl IntoView {
     };
     let title = lang.label("Claim a draw", "Đòi hòa theo luật");
     view! {
-        <button id="claim-draw" disabled=blocked on:click=move |_| {
+        <button type="button" id="claim-draw" class="btn-ghost btn-sm" disabled=blocked on:click=move |_| {
             opened.set(true);
             if let Some(d) = dialog.get_untracked() && d.show_modal().is_err() {
                 opened.set(false);
                 arena.message.set(lang.label("Cannot open draw options", "Không mở được tùy chọn hòa"));
             }
         }>{title}</button>
-        <dialog class="panel" node_ref=dialog aria-label=title on:close=move |_| { opened.set(false); selected.set(String::new()); }>
-            <label>{title}
+        <dialog class="panel modal-dialog" node_ref=dialog aria-label=title on:close=move |_| { opened.set(false); selected.set(String::new()); }>
+            <label class="field">{title}
                 <select id="claim-move" prop:value=selected autofocus on:change=move |ev| selected.set(event_target_value(&ev))>
                     <option value="">{lang.label("Current position", "Thế cờ hiện tại")}</option>
                     {move || opened.get().then(|| arena.game.with_untracked(|game| {
@@ -440,16 +600,18 @@ fn claim_dialog(arena: Arena, key: ContextKey) -> impl IntoView {
                     }))}
                 </select>
             </label>
-            <p>{lang.label("The move will not be played.", "Nước dự định sẽ không được đi.")}</p>
-            <span role="timer">{move || remaining().map(|time|format!("{} {time}",lang.label("Clock running","Đồng hồ đang chạy")))}</span>
-            <div class="button-row"><button id="submit-claim" disabled=move || blocked() || preview().is_none() on:click=move |_| {
-                if let Some(d) = dialog.get_untracked() && d.open() && !untrack(blocked)
-                    && let Some((action,_)) = untrack(preview) {
-                    d.close();
-                    arena.apply(time_now(), action);
-                }
-            }>{move || preview().map_or_else(||lang.label("Claim unavailable","Chưa đủ điều kiện").to_owned(), |(_,label)| label)}</button>
-            <button on:click=move |_| if let Some(d) = dialog.get_untracked() { d.close(); }>{lang.label("Cancel","Hủy")}</button></div>
+            <p class="muted">{lang.label("The move will not be played.", "Nước dự định sẽ không được đi.")}</p>
+            <span role="timer">{move || remaining().map(|time| format!("{} {time}", lang.label("Clock running", "Đồng hồ đang chạy")))}</span>
+            <div class="button-row">
+                <button type="button" id="submit-claim" class="btn-primary" disabled=move || blocked() || preview().is_none() on:click=move |_| {
+                    if let Some(d) = dialog.get_untracked() && d.open() && !untrack(blocked)
+                        && let Some((action, _)) = untrack(preview) {
+                        d.close();
+                        arena.apply(time_now(), action);
+                    }
+                }>{move || preview().map_or_else(|| lang.label("Claim unavailable", "Chưa đủ điều kiện").to_owned(), |(_, label)| label)}</button>
+                <button type="button" class="btn-secondary" on:click=move |_| if let Some(d) = dialog.get_untracked() { d.close(); }>{lang.label("Cancel", "Hủy")}</button>
+            </div>
         </dialog>
     }
 }

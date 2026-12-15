@@ -110,6 +110,20 @@ impl Settings {
         }
     }
 
+    // Used by the full web shell theme toggle; task16_transitions includes settings.rs standalone.
+    #[allow(dead_code)]
+    pub fn cycle_theme(self) {
+        if self.ready.get_untracked() {
+            self.preferences.update(|p| {
+                p.theme = match p.theme {
+                    Theme::System => Theme::Dark,
+                    Theme::Dark => Theme::Light,
+                    Theme::Light => Theme::System,
+                };
+            });
+        }
+    }
+
     pub fn controls(self) -> impl IntoView {
         let language = display_language();
         let reset = language.label("Reset display", "Đặt lại hiển thị");

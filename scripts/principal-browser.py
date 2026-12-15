@@ -19,10 +19,33 @@ def open_game(context):
 
 
 def saved(page):
+    if page.locator("#practice-game").count():
+        adv = page.locator("#practice-game details.game-advanced")
+        if adv.count() and adv.first.get_attribute("open") is None:
+            adv.first.locator("summary").click()
     expect(page.locator("#local-save-status")).to_have_text("Saved on this device")
 
 
+def open_advanced(page, timeout=6000):
+    adv = page.locator("#practice-game details.game-advanced")
+    expect(adv).to_be_visible(timeout=timeout)
+    if adv.first.get_attribute("open") is None:
+        adv.first.locator("summary").click()
+
+
+def open_play(page, local=True, variant=None, color=None):
+    page.evaluate(f"location.hash = '{'play/local' if local else 'play'}'")
+    scope = page.locator("#local-play-workspace" if local else "#play-workspace")
+    expect(scope).to_be_visible()
+    if variant is not None:
+        label = "Chess960" if variant == "960" else "Standard"
+        scope.get_by_role("button", name=label, exact=True).click()
+    if color is not None:
+        scope.get_by_role("button", name=color.title(), exact=True).click()
+
+
 def move(page, uci):
+    open_advanced(page)
     page.locator("#practice-move").select_option(uci)
     saved(page)
 
@@ -42,6 +65,7 @@ def draft(page, name, last):
         expect(other.locator("#library-transfer-status")).to_have_text("Import committed")
         other.reload()
         if name != "final":
+            other.evaluate("location.hash = 'play/local'")
             other.locator("[data-recover-id]").first.click()
             expect(other.locator("#resume-game")).to_be_visible()
     print("Clean import", name, last)
@@ -92,7 +116,7 @@ def legacy_case(page):
 def claims(variant, count):
     with browser.new_context(locale="en-US", viewport={"width": 320 if variant=="960" else 1280, "height":800}) as ctx:
         p = open_game(ctx)
-        p.locator("#opponent-variant").select_option(variant)
+        open_play(p, local=True, variant=variant)
         p.locator("#start-hotseat").click()
         saved(p)
         a = p.locator("#practice-move option").evaluate_all("a=>a.find(x=>x.textContent.startsWith('N')).value")
@@ -111,7 +135,7 @@ def claims(variant, count):
                 p.screenshot(path=out/(variant+"-claim.png"))
             p.locator("#submit-claim").click()
             saved(p)
-        expect(p.locator("#local-verdict")).to_contain_text("fivefold" if count==16 else "Threefold")
+        expect(p.locator("#local-verdict")).to_contain_text("Fivefold" if count==16 else "Threefold")
         expect(p.locator("#practice-game .moves li")).to_have_count(count)
         print(variant, count, p.locator("#local-verdict").inner_text())
         if variant == "standard" and count == 7:
@@ -126,15 +150,18 @@ with sync_playwright() as runner, import_module("task12-browser").serve(sys.argv
     with browser.new_context(locale="en-US") as c:
         c.add_init_script('Object.defineProperty(navigator,"locks",{value:undefined})')
         a = open_game(c)
+        open_play(a, local=True)
         a.locator("#start-hotseat").click()
         saved(a)
         move(a,"e2e4")
         b = open_game(c)
+        open_play(b, local=True)
         b.locator("[data-recover-id]").first.click()
         b.locator("#resume-game").click()
         saved(b)
         move(b,"e7e5")
         b.close()
+        open_advanced(a)
         a.locator("#practice-move").select_option("c7c5")
         expect(a.locator("#local-save-status")).to_contain_text("Unsaved")
         a.screenshot(path=out/"conflict.png")
@@ -155,10 +182,12 @@ with sync_playwright() as runner, import_module("task12-browser").serve(sys.argv
     with browser.new_context(locale="en-US") as c:
         c.add_init_script('Object.defineProperty(navigator,"locks",{value:undefined})')
         a = open_game(c)
+        open_play(a, local=True)
         a.locator("#start-hotseat").click()
         saved(a)
         move(a,"e2e4")
         b = open_game(c)
+        open_play(b, local=True)
         b.locator("[data-recover-id]").first.click()
         b.locator("#resume-game").click()
         saved(b)
@@ -185,7 +214,9 @@ with sync_playwright() as runner, import_module("task12-browser").serve(sys.argv
           if(name==='chess_rust_db')throw new DOMException('fixture','SecurityError');
           return open.call(this,name,...args)}""")
         p = open_game(c)
+        open_play(p, local=True)
         p.locator("#start-hotseat").click()
+        open_advanced(p)
         p.locator("#play-temporary").click()
         p.locator("#practice-move").select_option("e2e4")
         expect(p.locator("#local-save-status")).to_contain_text("Not saved")
@@ -198,7 +229,7 @@ with sync_playwright() as runner, import_module("task12-browser").serve(sys.argv
     with browser.new_context(locale="en-US") as c:
         p = open_game(c)
         p.evaluate("location.hash='train'")
-        p.locator("#trainer a").click()
+        p.locator("#trainer a[href='#library']").click()
         expect(p.locator("#library")).to_be_visible()
         print("Empty trainer opens Library")
     with browser.new_context(locale="en-US") as c:
@@ -224,9 +255,11 @@ with sync_playwright() as runner, import_module("task12-browser").serve(sys.argv
             return d.set.call(this,fn ? e=>this.held ? pending.push(()=>fn.call(this,e)) : fn.call(this,e) : fn);
         }});""")
         p = open_game(c)
+        open_play(p, local=True)
         p.locator("#start-hotseat").click()
         saved(p)
         p.evaluate("window.hold=true")
+        open_advanced(p)
         p.locator("#practice-move").select_option("e2e4")
         p.wait_for_function("pending.length===1")
         p.locator("#practice-move").select_option("e7e5")
@@ -242,11 +275,13 @@ with sync_playwright() as runner, import_module("task12-browser").serve(sys.argv
         for error,uci in [("abort","g1f3"),("capacity","b8c6"),("permission","f1c4")]:
             before=read_game(p)
             p.evaluate("failure=>window.failure=failure", error)
+            open_advanced(p)
             p.locator("#practice-move").select_option(uci)
             expect(status).to_contain_text("Unsaved")
             assert read_game(p)==before
             if error=="permission":
                 p.locator("#play-temporary").click()
+                open_advanced(p)
                 p.locator("#practice-move").select_option("g8f6")
                 expect(status).to_contain_text("Not saved")
                 assert read_game(p)==before
@@ -264,7 +299,9 @@ with sync_playwright() as runner, import_module("task12-browser").serve(sys.argv
             req.onsuccess=()=>{req.result.close();resolve(true)};
         })""")
         p = open_game(c)
+        open_play(p, local=True)
         p.locator("#start-hotseat").click()
+        open_advanced(p)
         expect(p.locator("#local-save-status")).to_contain_text("version unsupported")
         expect(p.locator("#play-temporary, #retry-save")).to_have_count(0)
         assert p.evaluate("async()=> (await indexedDB.databases()).find(x=>x.name==='chess_rust_db').version")==2
@@ -282,15 +319,16 @@ with sync_playwright() as runner, import_module("task12-browser").serve(sys.argv
         }""")
         p=open_game(c)
         c.set_offline(True)
-        p.locator("#opponent-color").select_option("white")
+        open_play(p, local=False, color="white")
         p.locator("#find-opponent").tap()
+        open_advanced(p, timeout=15000)
         p.locator("#play-temporary").tap(timeout=15000)
         p.evaluate("window.allow=true")
         p.locator("#practice-move").select_option("e2e4")
         expect(p.locator("#practice-game .moves li")).to_have_count(2,timeout=15000)
         p.evaluate("location.hash='library'")
         expect(p.get_by_text("Temporary game · Download",exact=False)).to_be_visible()
-        p.evaluate("location.hash='opponents'")
+        p.evaluate("location.hash='game'")
         p.locator("#resign-practice").tap()
         p.locator("#confirm-end-game").tap()
         expect(p.locator("#local-save-status")).to_contain_text("Not saved")
@@ -299,7 +337,9 @@ with sync_playwright() as runner, import_module("task12-browser").serve(sys.argv
     with browser.new_context(locale="vi-VN",viewport={"width":320,"height":640},has_touch=True,
                              color_scheme="dark", reduced_motion="reduce") as c:
         p=open_game(c)
+        p.evaluate("location.hash = 'play/local'")
         p.locator("#start-hotseat").tap()
+        open_advanced(p)
         for uci in "g1f3 g8f6 f3g1 f6g8 g1f3 g8f6 f3g1".split():
             p.locator("#practice-move").select_option(uci)
             expect(p.locator("#local-save-status")).to_have_text("Đã lưu trên thiết bị này")
@@ -309,6 +349,6 @@ with sync_playwright() as runner, import_module("task12-browser").serve(sys.argv
         expect(p.locator("#submit-claim")).to_be_in_viewport()
         p.screenshot(path=out/"vi-claim.png")
         p.locator("#submit-claim").tap()
-        expect(p.locator("#local-verdict")).to_contain_text("lặp thế ba lần")
+        expect(p.locator("#local-verdict")).to_contain_text("Lặp thế ba lần")
         print("Vietnamese touch claim, 320x640 dark")
     browser.close()

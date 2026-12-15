@@ -403,7 +403,7 @@ def cancel_samples(page, samples):
             await until(() => worker.replies.slice(previousReplies).some(text => text.includes('"kind":"progress"')));
             const begin = performance.now();
             document.querySelector('#stop').click();
-            await until(() => document.querySelector('#search-status').textContent === 'Cancelled');
+            await until(() => ['Cancelled', 'Stopped'].includes(document.querySelector('#search-status').textContent));
             const ack = performance.now() - begin;
             await until(() => lab.workers.at(-1).index > worker.index && lab.workers.at(-1).ready);
             // A search reply over the terminated link would have remained in

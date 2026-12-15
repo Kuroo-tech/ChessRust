@@ -28,13 +28,19 @@ with sync_playwright() as runner, import_module("task16-browser").serve(sys.argv
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             page.screenshot(path=out/f"{name}-{width}.png")
 
+        expect(page.locator("#home-workspace")).to_be_visible()
+        capture("home")
+
+        page.locator("#home-play-computer").tap()
+        play = page.locator("#play-workspace")
+        expect(play).to_be_visible()
         capture("play")
+
         if "--baseline" not in sys.argv:
-            for difficulty in ("Challenging", "Moderate", ""):
-                page.locator("#bot-level").select_option(difficulty)
-                expect(page.locator("#bot-level")).to_have_value(difficulty)
+            for difficulty in ("Challenging", "Moderate", "All levels"):
+                play.get_by_role("button", name=difficulty, exact=True).tap()
                 expect(page.locator("#bot-roster button").first).to_be_visible()
-            page.locator(".puzzle-link").tap()
+            page.locator("nav a[href='#train/mate']").tap()
             for number, move in enumerate(("a1a8", "g1g7", "g5f7")):
                 board = page.locator("#trainer .board")
                 expect(board).to_be_visible()
@@ -49,40 +55,59 @@ with sync_playwright() as runner, import_module("task16-browser").serve(sys.argv
                     board.locator(f"button[data-square={square}]").tap()
                 expect(page.locator("#mate-feedback")).to_have_text("Checkmate!")
                 page.locator("#next-mate").tap()
-            page.locator("nav a[href='#opponents']").tap()
+            page.locator("nav a[href='#play']").tap()
+
+        expect(page.locator("#bot-roster button").first).to_be_visible()
         page.locator("#bot-roster button").first.tap()
         expect(page.locator("#bot-profile")).to_be_visible()
         capture("profile")
+
         page.locator("#challenge-bot").tap()
-        expect(page.locator("#practice-move")).to_be_visible()
+        expect(page.locator("#practice-game [role=grid]")).to_be_visible(timeout=15000)
         capture("game")
-        for square in ("e2", "e4"):
-            page.locator(f"#practice-game button[data-square={square}]").tap()
+
+        # Play a short multi-ply opening against the computer (d2-d4 is always legal after any Black ply 1 reply)
+        for idx, (from_sq, to_sq) in enumerate([("e2", "e4"), ("d2", "d4")], start=1):
+            for sq in (from_sq, to_sq):
+                page.locator(f"#practice-game button[data-square={sq}]").tap()
+            expect(page.locator("#practice-game .moves li")).to_have_count(idx * 2, timeout=15000)
+
         page.locator("#resign-practice").tap()
         page.locator("#confirm-end-game").tap()
-        expect(page.locator("#local-verdict")).to_contain_text("Resignation")
+        expect(page.locator("#local-verdict")).to_contain_text("Resignation", timeout=10000)
         expect(page.locator("#review-game")).to_be_visible()
         page.locator("#local-verdict").scroll_into_view_if_needed()
         capture("result")
         print(width, "offline game completed")
+
         identity = page.locator("#practice-game").get_attribute("data-game-id")
         page.locator("#review-game").tap()
         review = page.locator("#local-review")
         expect(review).to_have_attribute("data-game-id", identity)
         expect(review.locator("#review-status")).to_have_text("Ready to review")
-        review.get_by_role("button", name="Run review").tap()
+        review.get_by_role("button", name="Start Review").tap()
         expect(review.locator("#review-status")).to_have_text("Review complete", timeout=60000)
         review.scroll_into_view_if_needed()
         capture("review")
-        page.locator("nav a[href='#library']").tap()
+
+        page.locator("nav a[href='#games']").tap()
         expect(page.locator("#library")).to_be_focused()
         capture("archive")
-        page.locator("#tools-toggle").tap()
-        capture("navigation")
-        page.locator("#more-tools a[href='#analysis']").tap()
+
+        if page.locator("#tools-toggle").is_visible():
+            page.locator("#tools-toggle").tap()
+            capture("navigation")
+            page.locator("#more-tools a[href='#analysis']").tap()
+        else:
+            page.locator("nav a[href='#analysis']").tap()
+            capture("navigation")
+
         expect(page.locator("#analysis")).to_be_focused()
+        page.locator("#play").tap()
+        expect(page.locator("#search-status")).to_have_text("Analysis complete", timeout=15000)
         capture("analysis")
-        page.locator(".settings-link").tap()
+
+        page.locator("a[href='#settings']:visible").first.tap()
         expect(page.locator("#settings")).to_be_visible()
         capture("settings")
         print(width, "matching review completed, archive, navigation, analysis and settings")

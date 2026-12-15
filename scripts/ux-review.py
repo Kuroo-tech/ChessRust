@@ -29,7 +29,7 @@ with sync_playwright() as runner, ui.serve(Path(sys.argv[1]).resolve()) as origi
     expect(library.locator("#library-transfer-status")).to_contain_text("Bản xem trước sẵn sàng")
     library.get_by_role("button", name="Xác nhận nhập").click()
     expect(library.locator("#library-transfer-status")).to_have_text("Đã ghi dữ liệu nhập")
-    library.get_by_role("link", name=ui.re.compile(r"Tiêu chuẩn.*20 nước")).click()
+    library.locator(".library-list a[href^='#review/']").first.click()
     review = page.locator("#local-review")
     expect(review.locator("#review-status")).to_have_text("Sẵn sàng phân tích")
     status = review.locator("#review-status")
@@ -38,26 +38,29 @@ with sync_playwright() as runner, ui.serve(Path(sys.argv[1]).resolve()) as origi
         review.get_by_role("button", name=name, exact=True).click()
 
     def cancel(button):
+        if button == "Phân tích lại từ đầu":
+            tech = review.locator("details.review-technical:has(#review-profile)")
+            if tech.get_attribute("open") is None:
+                tech.locator("> summary").click()
         review.get_by_role("button", name=button, exact=True).evaluate("b => b.click()")
         page.wait_for_function("""() => {
             const b = [...document.querySelectorAll('#local-review button')]
-                .find(b => b.textContent === 'Hủy phân tích');
-            if (b.disabled) return false;
+                .find(b => b.textContent === 'Tạm dừng');
+            if (!b || b.disabled) return false;
             b.click(); return true;
         }""")
         expect(status).to_have_text("Đã lưu phân tích một phần", timeout=15000)
         return int(review.locator("#review-coverage").inner_text().split()[0])
 
     for index in range(20):
-        first = cancel("Phân tích lại từ đầu" if index else "Chạy phân tích")
+        first = cancel("Phân tích lại từ đầu" if index else "Bắt đầu xem lại")
         start = perf_counter()
         resumed = cancel("Tiếp tục phân tích")
         assert first < resumed < 20
         print(index+1, first, resumed, round((perf_counter()-start)*1000, 1), "ms to saved partial")
     press("Tiếp tục phân tích")
     expect(status).to_have_text("Phân tích hoàn tất", timeout=30000)
-    press("Nước sau")
-    expect(review.locator(".move-note")).to_contain_text("Mức giảm")
+    expect(review.locator(".review-coach-head")).to_be_visible()
     def snapshot():
         rows = page.evaluate("""async () => {
             const db = await new Promise((resolve, reject) => {
@@ -90,17 +93,20 @@ with sync_playwright() as runner, ui.serve(Path(sys.argv[1]).resolve()) as origi
     press("Nước sau")
     page.wait_for_timeout(1050)
     expect(progress).to_contain_text("PV 0 /")
-    expect(review.locator("#review-evidence h4")).to_contain_text("Đen")
+    expect(review.locator(".review-coach-head")).to_contain_text("Đen")
     expect(review.locator(".review-graph .current")).to_have_count(1)
-    review.locator("#review-evidence summary").click()
-    evidence = review.locator("#review-evidence details").inner_text()
+    review.locator("#review-evidence details.review-technical summary").click()
+    evidence = review.locator("#review-evidence details.review-technical").inner_text()
     assert not any(token in evidence for token in ("Exact", "None", "Upper", "Lower", "EngineReported")), evidence
     review.locator("#review-evidence").screenshot(path=out/"vi.png")
     review.locator(".review-graph circle").first.click()
-    expect(review.locator("#review-evidence h4")).to_contain_text("Trắng")
+    expect(review.locator(".review-coach-head")).to_contain_text("Trắng")
     expect(review.get_by_label("Nước đã lưu")).to_have_value("1")
     assert original == snapshot()
     press("Chạy biến")
+    tech = review.locator("details.review-technical:has(#review-profile)")
+    if tech.get_attribute("open") is None:
+        tech.locator("> summary").click()
     profile = review.locator("#review-profile")
     profile.select_option("deep")
     expect(status).to_have_text("Sẵn sàng phân tích")

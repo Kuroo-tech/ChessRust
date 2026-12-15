@@ -1,36 +1,19 @@
-# Development qualification
+# Qualification and test matrix
 
-Baseline 824c737. Server 9cb291c. Player experience accd0a7. This is a scoped development change. Older task reports describe their original source only. [Evidence and recordings](../../evidence/product-transformation/report.md).
+Baseline commit: `54254dc` (building on server `9cb291c` and prior pass `accd0a7`). Rebuild qualification evidence is recorded in [evidence/product-transformation/rebuild/report.md](../../evidence/product-transformation/rebuild/report.md) and [result.json](../../evidence/product-transformation/rebuild/result.json). Historical evidence in `evidence/product-transformation/` and `evidence/task_*/` remains untouched.
 
-## What changed
+## 1. Platform qualification matrix
 
-| Area | Baseline | Tested change |
-|---|---|---|
-| Ratings | One account score, one ledger revision | Server-derived human pools, per-pool peak and results, private history, game-linked corrections. AI reservations are rejected. |
-| Play | Disabled online control, numeric target and plain roster | Accountless game setup, difficulty filtering, style labels, computer and shared-board actions, first-session puzzles |
-| Completion | Side-based result and two actions | Player-relative result for computer games, termination, rematch, new game, archive and Review |
-| Review | Debug-formatted result, engine internals and a possible busy worker | Readable outcome, expandable diagnostics, bounded worker retry and jumps to the three largest confidently classified mistakes or blunders |
-| Training | First puzzle required a reviewed game | Three original mate-in-one positions with hints, legal retries and alternate mate acceptance. Separate FSRS cards and grades remain intact. |
+| Environment / Target | Status | What Was Executed & Observed | Remaining Limits / NOT RUN |
+|---|---|---|---|
+| **Windows host (Rust workspace)** | **PASS** | `tools/check_spec.py` (7 schemas, 30 tasks, 120 IDs, 189 fixtures), `git diff --check`, `cargo fmt --check`, `cargo check --workspace --all-targets --locked`, `cargo clippy --workspace --all-targets --locked -- -D warnings`, `cargo test --workspace --locked`, `cargo test -p chess-store --features native --locked`, WASM `check` & `clippy -D warnings`, `task9-wire.py`, `task10-wire.py` | 1 annotated native `disk_full` test ignored on Windows (`#[ignore]`, Linux tmpfs harness) |
+| **Tauri v2 Native Shell (Windows)** | **PASS (Build & Unit)** | `cargo fmt`, `cargo check --locked`, `cargo clippy --locked -- -D warnings`, `cargo test --lib --locked` (`only_bundled_routes`) with `frontendDist` pointed at production `target/web-ci-dist` | Interactive native installer packaging & GUI click-through **NOT RUN** |
+| **Web / Chromium 160 (Windows)** | **PASS** | `trunk build --release --locked`, `task1-bundles.mjs`, `task1-purity.py` (131 probes), `principal-browser.py`, `task21-browser.py`, `milestone-browser.py board` (`task17`), `milestone-browser.py arena` (`task18`), `task20-browser.py`, `verify_legacy_idb.py`, `product-perf.py` (10 pairs), `product-browser.py` (`1440` + `390` WebM journeys), `product-qualify.py` (12 viewports x 10 routes, Dark & Light, EN & VI, 200% zoom, reduced motion, keyboard & Escape focus, 8-ply captures, 36-ply Review, branched Analysis) | Physical high-DPI multi-monitor & real pointer pen hardware **NOT RUN** |
+| **PWA (Service Worker & Installed App)** | **PASS** | `package-pwa.py`, `task27-browser.py installed` (`en-US` & `vi-VN` cold offline standalone launch), `task27-browser.py` (COOP/COEP `credentialless`/`require-corp`/compat, lost-module fail-closed, update deferral/activation/rollback, Offline Study/Explorer/Review/Trainer, 0/60 frame drops) | Real browser UI install prompt on physical mobile OS **NOT RUN** |
+| **Linux Desktop / GTK / WebKitGTK** | **NOT RUN** | Not executed on Windows host (relying on portable Rust checks + CI runner) | Local interactive Linux & ENOSPC tmpfs test **NOT RUN** on this host |
+| **Android (Physical / Emulator)** | **NOT RUN** | Android SDK/emulator not exercised locally; responsive touch emulated at 320–430px in Chromium | Physical touch, haptics hardware, Android WebView & safe-area cutouts **NOT RUN** |
+| **Staging Server / PostgreSQL 17 Online** | **NOT RUN (Rebuild Scope)** | `chess-server` & independent Elo pools preserved intact and unit-tested; server code not altered in rebuild | Live multi-client matchmaking, friend invites, Daily scheduler & staging DB ops (`PT-07..PT-11`) **NOT RUN** |
 
-## Verification matrix
+## 2. Offline-only & honest scope notice
 
-| Environment | Result and limit |
-|---|---|
-| Windows host | Workspace checks, tests, Clippy and formatting passed. Native redb and Tauri compile, Clippy and unit checks passed. No installer or interactive native acceptance in this run. |
-| Chromium 160 on Windows | Release WASM. Layout checks at 320, 360, 390, 768, 1024, 1440 and 844×390. Light and dark, emulated touch, keyboard, move and annotation gestures, premoves, clocks, profile, recovery and offline review exercised. Physical touch, high DPI, zoom and all large-monitor combinations remain open. |
-| PWA | Registered Chromium app launched offline in English and Vietnamese. Cache integrity, interruptions, activation and rollback tested with disposable origins. |
-| PostgreSQL 16.16 | Disposable loopback TLS/WSS. Account auth, two-human settlement, flags, ledger isolation, signatures, faults, corrections, backup and restore passed. Test reservations used server tooling. No deployed public queue or production clients. |
-| Linux and Android | Local interactive Linux desktop and physical Android tests not run. CI compile checks alone cannot qualify devices. |
-| External service | No staging credentials or public deployment used. Internet matchmaking, live friend invites, Daily settlement, verified public leaderboards and abuse operations remain unqualified. |
-
-## Measurements
-
-Eight alternating clean contexts per build in Chromium. The quiet rerun measured median navigation to worker-ready at 226.5 → 195.5 ms. A concurrent run reversed the direction (203 → 226.5 ms), so no startup speedup is claimed. Library click to two frames measured 28.7 → 29.4 ms and e4 input to two frames 27.4 → 27.05 ms. The paint checkpoint is a proxy. The packaged app had 0 of 60 frame intervals above 25 ms and offline restart p50/p95 of 211/277 ms.
-
-Main renderer task time increased from 136.41 to 158.47 ms. Used JS heap at readiness increased from 3,067,732 to 4,684,610 bytes. Explicit collection reduced this difference to 2,324,300 versus 2,551,478 bytes retained. Both runs showed increased task time and retained heap. Profile initial view allocation before adding more home content. These measurements exclude process RSS and native overhead.
-
-UI WASM raw 3,814,821 → 3,845,909 bytes and Brotli 797,284 → 806,209 bytes. Combined WASM Brotli 1,065,835 → 1,074,733 bytes remains within budget. Retained scalar/HCE, no dependency changes or claims of improved engine strength.
-
-## Further qualification
-
-Keep the product in development. A dedicated Home, a real two-client queue, invitation rooms, Daily lifecycle, eligible standings, expanded profile and archive, full learning catalog and integrated editor still require work. No fabricated capabilities or visual score. Product owner usability review, staging and device validation remain open. No new network provider, external art, service credentials or application runtime. The existing rsa lockfile alert remains open. The server dependency query found no active path and the GitHub security workflow checked reachability.
+All product previews validated in Chromium `160` represent an **offline-first local chess product** (`Offline Play`, `Local Two Players`, `Guided Game Review`, `Analysis`, `Puzzles`, `Studies`, `Games Archive`, `Profile`, `Settings`). `Play Online` and `Play a Friend` buttons remain visibly disabled (`Offline build`), official ratings are never altered by local or AI play, and unsupported classifications (`Brilliant`, `Great Move`, `Miss`, `WDL`, `MultiPV`, `NNUE`) remain disabled.

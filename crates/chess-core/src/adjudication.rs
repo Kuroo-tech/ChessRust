@@ -141,11 +141,30 @@ pub(crate) fn mate_possibility(
         if next.is_empty() {
             break;
         }
-        let mut candidates: Vec<_> = next.into_iter().collect();
-        candidates.sort_by_cached_key(|(_, board)| Reverse(mate_priority(&board.board, attacker)));
+        let mut candidates: Vec<_> = next
+            .into_iter()
+            .map(|(key, board)| (Reverse(mate_priority(&board.board, attacker)), key, board))
+            .collect();
+        let mut gap = 1usize;
+        while gap < candidates.len() / 3 {
+            gap = gap * 3 + 1;
+        }
+        while gap >= 1 {
+            for i in gap..candidates.len() {
+                let mut j = i;
+                while j >= gap
+                    && (candidates[j - gap].0, candidates[j - gap].1)
+                        > (candidates[j].0, candidates[j].1)
+                {
+                    candidates.swap(j - gap, j);
+                    j -= gap;
+                }
+            }
+            gap /= 3;
+        }
         candidates.truncate(WIDTH);
-        visited.extend(candidates.iter().map(|(key, _)| *key));
-        frontier = candidates.into_iter().map(|(_, board)| board).collect();
+        visited.extend(candidates.iter().map(|(_, key, _)| *key));
+        frontier = candidates.into_iter().map(|(_, _, board)| board).collect();
     }
     MatePossibility::Uncertain
 }

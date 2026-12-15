@@ -304,7 +304,8 @@ pub(crate) fn parse<T: serde::de::DeserializeOwned + Serialize>(bytes: &[u8]) ->
     }
     let value: T = serde_json::from_slice(bytes).map_err(|_| StorageError::Invalid)?;
     let input = serde_json::from_slice(bytes).map_err(|_| StorageError::Invalid)?;
-    let output = serde_json::to_value(&value).map_err(|_| StorageError::Invalid)?;
+    let encoded = serde_json::to_vec(&value).map_err(|_| StorageError::Invalid)?;
+    let output = serde_json::from_slice(&encoded).map_err(|_| StorageError::Invalid)?;
     if !same_shape(&input, &output) {
         return Err(StorageError::Invalid);
     }

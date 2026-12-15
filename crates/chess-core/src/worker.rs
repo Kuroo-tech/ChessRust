@@ -367,7 +367,8 @@ impl Message {
         if text.len() > MESSAGE_BYTES {
             return Err((None, Fault::TooLarge));
         }
-        let raw: Envelope<'_> = serde_json::from_str(text).map_err(|_| (None, Fault::Envelope))?;
+        let raw: Envelope<'_> =
+            serde_json::from_slice(text.as_bytes()).map_err(|_| (None, Fault::Envelope))?;
         let identity = Identity {
             request_id: raw.request_id,
             game_id: raw.game_id,
@@ -380,15 +381,15 @@ impl Message {
         if raw.protocol_version != u64::from(VERSION) {
             return Err((Some(identity), Fault::Version));
         }
-        let payload = raw.payload.get();
+        let payload = raw.payload.get().as_bytes();
         let body = match raw.kind.as_str() {
-            "search" => serde_json::from_str(payload).map(Body::Search),
-            "bot_turn" => serde_json::from_str(payload).map(Body::BotTurn),
-            "bot_decision" => serde_json::from_str(payload).map(Body::BotDecision),
-            "cancel" => serde_json::from_str(payload).map(Body::Cancel),
-            "progress" => serde_json::from_str(payload).map(Body::Progress),
-            "result" => serde_json::from_str(payload).map(Body::Result),
-            "error" => serde_json::from_str(payload).map(Body::Error),
+            "search" => serde_json::from_slice(payload).map(Body::Search),
+            "bot_turn" => serde_json::from_slice(payload).map(Body::BotTurn),
+            "bot_decision" => serde_json::from_slice(payload).map(Body::BotDecision),
+            "cancel" => serde_json::from_slice(payload).map(Body::Cancel),
+            "progress" => serde_json::from_slice(payload).map(Body::Progress),
+            "result" => serde_json::from_slice(payload).map(Body::Result),
+            "error" => serde_json::from_slice(payload).map(Body::Error),
             _ => return Err((Some(identity), Fault::Payload)),
         };
         match body {

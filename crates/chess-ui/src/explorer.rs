@@ -12,6 +12,7 @@ use wasm_bindgen::JsValue;
 use crate::{
     board::{self, Access, Controls, Frame},
     settings::Settings,
+    ui::page_header,
 };
 
 #[derive(Clone, Copy)]
@@ -263,9 +264,21 @@ pub(crate) fn view() -> impl IntoView {
     let settings = expect_context::<Settings>();
     let lang = crate::settings::display_language();
     view! {
-        <section id="explorer" class="panel">
-            <div class="actions"><a href="#study">{lang.label("Studies", "Bài học")}</a></div>
-            <h2>{lang.label("Opening Explorer", "Khai cuộc")}</h2>
+        <section id="explorer" class="workspace-page" aria-labelledby="explorer-heading">
+            {page_header(
+                "explorer-heading",
+                lang.label("Opening Explorer", "Khai cuộc").into(),
+                lang.label(
+                    "Inspect move frequencies across your local games and verified simulated matches.",
+                    "Xem thống kê các nước đi từ ván cục bộ và kho ván mô phỏng đã xác minh.",
+                ).into(),
+                view! {
+                    <div class="segmented" role="navigation" aria-label=lang.label("Learn workspaces", "Không gian học")>
+                        <a class="seg-btn" href="#study">{lang.label("Studies", "Bài học")}</a>
+                        <a class="seg-btn" aria-current="page" href="#explorer">{lang.label("Opening Explorer", "Khai cuộc")}</a>
+                    </div>
+                }.into_any(),
+            )}
             <div class="workspace">
                 <div class="board-column">
                     {board::interactive_board(
@@ -273,17 +286,17 @@ pub(crate) fn view() -> impl IntoView {
                         board::facing(Color::White, settings),
                         Controls { access, interaction, play, premove: false, save: None, suggestions: None },
                     )}
-                    <div class="actions">
+                    <div class="button-row">
                         {board::flip_button(settings)}
-                        <button disabled=move || { revision.get(); prefix.with_value(Vec::is_empty) } on:click=move |_| {
+                        <button type="button" class="btn-secondary btn-sm" disabled=move || { revision.get(); prefix.with_value(Vec::is_empty) } on:click=move |_| {
                             let mut parent = None;
                             prefix.update_value(|line| parent = line.pop());
                             if let Some(parent) = parent { refresh(parent); }
                         }>{lang.label("Previous position", "Thế cờ trước")}</button>
-                        <button on:click=move |_| reset(initial.get_untracked())>{lang.label("Reset position", "Đặt lại thế cờ")}</button>
+                        <button type="button" class="btn-ghost btn-sm" on:click=move |_| reset(initial.get_untracked())>{lang.label("Reset position", "Đặt lại thế cờ")}</button>
                     </div>
                 </div>
-                <div class="side-panel panel">
+                <div class="side-panel card">
                     <form class="study-form" on:submit=move |event| {
                         event.prevent_default();
                         let id = index_input.get_untracked().parse::<u16>().ok()
@@ -291,45 +304,49 @@ pub(crate) fn view() -> impl IntoView {
                         invalid_index.set(id.is_none());
                         if let Some(id) = id { reset(Start::Chess960(id)); }
                     }>
-                        <button type="button" on:click=move |_| { invalid_index.set(false); reset(Start::Standard); }>{lang.label("Standard start", "Thế cờ tiêu chuẩn")}</button>
-                        <label for="explorer-start">{lang.label("Chess960 start number (0–959)", "Số thế cờ Chess960 (0–959)")}</label>
-                        <input id="explorer-start" type="number" min="0" max="959" required prop:value=index_input
-                            on:input=move |event| index_input.set(event_target_value(&event))/>
-                        <button>{lang.label("Open Chess960 start", "Mở thế cờ Chess960")}</button>
-                        <p role="status">{move || invalid_index.get().then_some(lang.label("Enter a Chess960 start from 0 through 959.", "Nhập mã Chess960 từ 0 đến 959."))}</p>
+                        <div class="button-row">
+                            <button type="button" class="btn-secondary btn-sm" on:click=move |_| { invalid_index.set(false); reset(Start::Standard); }>{lang.label("Standard start", "Thế cờ tiêu chuẩn")}</button>
+                            <button class="btn-secondary btn-sm">{lang.label("Open Chess960 start", "Mở thế cờ Chess960")}</button>
+                        </div>
+                        <label class="field" for="explorer-start">{lang.label("Chess960 start number (0–959)", "Số thế cờ Chess960 (0–959)")}
+                            <input id="explorer-start" type="number" min="0" max="959" required prop:value=index_input
+                                on:input=move |event| index_input.set(event_target_value(&event))/>
+                        </label>
+                        <p role="status" class="muted">{move || invalid_index.get().then_some(lang.label("Enter a Chess960 start from 0 through 959.", "Nhập mã Chess960 từ 0 đến 959."))}</p>
                     </form>
-                    <p>{move || match initial.get() {
+                    <span class="badge badge-neutral">{move || match initial.get() {
                         Start::Standard => lang.label("Standard starting position", "Thế cờ tiêu chuẩn ban đầu").to_owned(),
                         Start::Chess960(id) => format!("{} {}", lang.label("Chess960 start", "Thế cờ Chess960 số"), id.get()),
-                    }}</p>
-                    <label for="explorer-source">{lang.label("Game source", "Nguồn ván cờ")}</label>
-                    <select id="explorer-source" on:change=move |event| {
-                        filter.set(match event_target_value(&event).as_str() {
-                            "ai" => Filter::Only(Source::PersonalAi),
-                            "hotseat" => Filter::Only(Source::Hotseat),
-                            "private" => Filter::Only(Source::Private),
-                            "imported" => Filter::Only(Source::Imported),
-                            "simulated" => Filter::Only(Source::Simulated),
-                            "official" => Filter::Only(Source::Official),
-                            _ => Filter::Personal,
-                        });
-                        after.set(None);
-                    }>
-                        <option value="">{lang.label("Personal games", "Ván cá nhân")}</option>
-                        <option value="ai">{lang.label("Personal AI games", "Ván tập AI cá nhân")}</option>
-                        <option value="hotseat">{lang.label("Local two-player games", "Ván hai người tại chỗ")}</option>
-                        <option value="private">{lang.label("Private games", "Ván riêng tư")}</option>
-                        <option value="imported">{lang.label("Imported PGN", "PGN đã nhập")}</option>
-                        <option value="simulated">{lang.label("Verified simulated AI corpus", "Kho ván AI mô phỏng đã xác minh")}</option>
-                        <option value="official">{lang.label("Official history", "Lịch sử chính thức")}</option>
-                    </select>
-                    <p role="status">{move || format!("{} · {} {} · {} v{VERSION}",
+                    }}</span>
+                    <label class="field" for="explorer-source">{lang.label("Game source", "Nguồn ván cờ")}
+                        <select id="explorer-source" on:change=move |event| {
+                            filter.set(match event_target_value(&event).as_str() {
+                                "ai" => Filter::Only(Source::PersonalAi),
+                                "hotseat" => Filter::Only(Source::Hotseat),
+                                "private" => Filter::Only(Source::Private),
+                                "imported" => Filter::Only(Source::Imported),
+                                "simulated" => Filter::Only(Source::Simulated),
+                                "official" => Filter::Only(Source::Official),
+                                _ => Filter::Personal,
+                            });
+                            after.set(None);
+                        }>
+                            <option value="">{lang.label("Personal games", "Ván cá nhân")}</option>
+                            <option value="ai">{lang.label("Personal AI games", "Ván tập AI cá nhân")}</option>
+                            <option value="hotseat">{lang.label("Local two-player games", "Ván hai người tại chỗ")}</option>
+                            <option value="private">{lang.label("Private games", "Ván riêng tư")}</option>
+                            <option value="imported">{lang.label("Imported PGN", "PGN đã nhập")}</option>
+                            <option value="simulated">{lang.label("Verified simulated AI corpus", "Kho ván AI mô phỏng đã xác minh")}</option>
+                            <option value="official">{lang.label("Official history", "Lịch sử chính thức")}</option>
+                        </select>
+                    </label>
+                    <p role="status" class="muted">{move || format!("{} · {} {} · {} v{VERSION}",
                         build.status.get(), build.checked.get(),
                         lang.label("source records checked", "bản ghi nguồn đã kiểm tra"),
                         lang.label("Index", "Chỉ mục"))}</p>
-                    <div class="actions">
-                        <button disabled=build.busy on:click=move |_| { after.set(None); build.rebuild(); }>{lang.label("Rebuild local index", "Lập lại chỉ mục cục bộ")}</button>
-                        <button disabled=move || !build.busy.get() on:click=move |_| build.cancel()>{lang.label("Cancel rebuild", "Hủy lập chỉ mục")}</button>
+                    <div class="button-row">
+                        <button type="button" class="btn-primary btn-sm" disabled=build.busy on:click=move |_| { after.set(None); build.rebuild(); }>{lang.label("Rebuild local index", "Lập lại chỉ mục cục bộ")}</button>
+                        <button type="button" class="btn-ghost btn-sm" disabled=move || !build.busy.get() on:click=move |_| build.cancel()>{lang.label("Cancel rebuild", "Hủy lập chỉ mục")}</button>
                     </div>
                     {move || build.ready.get().then(|| {
                         let displayed_revision = revision.get();
@@ -340,11 +357,11 @@ pub(crate) fn view() -> impl IntoView {
                             let mv = pos.parse_uci(&uci).ok()?;
                             let san = pos.san(mv).ok()?;
                             Some(view! {
-                                <li>
-                                    <button on:click=move |_| {
+                                <li class="library-row">
+                                    <button type="button" class="btn-secondary btn-sm" on:click=move |_| {
                                         if displayed_revision == revision.get_untracked() { move_to(mv); }
                                     }>{san}</button>
-                                    <span>{format!("{} {} · {} {} · {} {} · {} {} · {} {} · {} {}",
+                                    <span class="muted">{format!("{} {} · {} {} · {} {} · {} {} · {} {} · {} {}",
                                         count.total(), lang.label("games", "ván"),
                                         lang.label("White wins", "Trắng thắng"), count.white,
                                         lang.label("Draws", "Hòa"), count.draw,
@@ -368,21 +385,23 @@ pub(crate) fn view() -> impl IntoView {
                                 "Mẫu nhỏ. Đây là số liệu thống kê lịch sử.",
                             ))}
                             <ul class="library-list">{rows}</ul>
-                            <div class="actions">
+                            <div class="button-row">
                                 {move || after.with(Option::is_some).then(|| view! {
-                                    <button on:click=move |_| after.set(None)>{lang.label("First moves", "Các nước đầu")}</button>
+                                    <button type="button" class="btn-secondary btn-sm" on:click=move |_| after.set(None)>{lang.label("First moves", "Các nước đầu")}</button>
                                 })}
                                 {next.map(|next| view! {
-                                    <button on:click=move |_| after.set(Some(next.clone()))>{lang.label("Next moves", "Các nước tiếp theo")}</button>
+                                    <button type="button" class="btn-secondary btn-sm" on:click=move |_| after.set(Some(next.clone()))>{lang.label("Next moves", "Các nước tiếp theo")}</button>
                                 })}
                             </div>
                         }
                     })}
-                    <h3>{lang.label("World Explorer", "Khám phá Thế giới")}</h3>
-                    <p>{lang.label(
-                        "Unavailable. No compatible licensed dataset or qualified opt-in provider is configured. Opening Explorer uses local games and the verified simulated corpus.",
-                        "Chưa khả dụng. Chưa cấu hình bộ dữ liệu có bản quyền hoặc nhà cung cấp tham gia đạt chuẩn. Khai cuộc dùng ván cục bộ và kho ván mô phỏng đã xác minh.",
-                    )}</p>
+                    <section class="review-technical">
+                        <h4>{lang.label("World Explorer", "Khám phá Thế giới")}</h4>
+                        <p class="muted">{lang.label(
+                            "Unavailable. No compatible licensed dataset or qualified opt-in provider is configured. Opening Explorer uses local games and the verified simulated corpus.",
+                            "Chưa khả dụng. Chưa cấu hình bộ dữ liệu có bản quyền hoặc nhà cung cấp tham gia đạt chuẩn. Khai cuộc dùng ván cục bộ và kho ván mô phỏng đã xác minh.",
+                        )}</p>
+                    </section>
                 </div>
             </div>
         </section>

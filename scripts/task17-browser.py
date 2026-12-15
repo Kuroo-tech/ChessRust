@@ -30,10 +30,22 @@ def fen(page):
     return page.locator("#position").input_value()
 
 
+def open_drawer(scope, selector):
+    details = scope.locator(selector)
+    expect(details.first).to_be_visible()
+    if details.first.get_attribute("open") is None:
+        details.first.locator(":scope > summary").click()
+
+
 def setup(page, url):
     page.goto(url)
     expect(page.locator("#worker")).to_have_text("compat")
-    page.locator("#analysis .board").scroll_into_view_if_needed()
+    if "#" not in url:
+        page.evaluate("location.hash = 'analysis'")
+    if page.locator("#analysis").count():
+        open_drawer(page.locator("#analysis"), ".analysis-tools-details")
+        open_drawer(page.locator("#analysis"), ".board-tools-drawer")
+        page.locator("#analysis .board").scroll_into_view_if_needed()
 
 
 def drag(page, start, end, button="left", release=True):
@@ -199,6 +211,7 @@ def touch(browser, url):
     slide()
     expect_piece(page, "e4", "White Pawn")
     page.locator("#position").fill(START)
+    open_drawer(page.locator("#analysis"), ".board-tools-drawer")
     page.locator(ANALYSIS).get_by_role("combobox", name="Board tool").select_option("arrow")
     slide()
     expect(board.locator("[data-mark-from=e2][data-mark-to=e4]")).to_have_count(1)
@@ -211,9 +224,14 @@ def touch(browser, url):
 
 
 def premove(page):
-    page.locator("#opponent-time").select_option("2")
-    page.get_by_role("button", name="Porcelain Reef", exact=True).click()
+    page.evaluate("location.hash = 'play'")
+    play = page.locator("#play-workspace")
+    play.get_by_role("button", name="Blitz", exact=True).click()
+    play.get_by_role("button", name="Porcelain Reef").click()
     page.locator("#challenge-bot").click()
+    expect(page.locator(PRACTICE)).to_be_visible(timeout=15000)
+    open_drawer(page.locator(PRACTICE), ".board-tools-drawer")
+    open_drawer(page.locator(PRACTICE), "details.game-advanced")
     expect(page.locator("#practice-move")).to_be_visible()
     scope = page.locator(PRACTICE)
     scope.get_by_role("checkbox", name="Enable premove").check()
@@ -246,15 +264,19 @@ def premove(page):
 
 
 def saved_study(context, page):
+    page.evaluate("location.hash = 'profile'")
     page.locator("#toggle-history").click()
     page.locator("#simulated-games a").first.click()
     scope = page.locator(REPLAY)
     expect(scope).to_be_visible()
+    open_drawer(scope, ".board-tools-drawer")
     root_url = page.url
     start_square = cell(page, "a3", REPLAY)
     start_square.click(button="right")
     expect(scope.locator("[data-mark-from=a3]")).to_have_count(1)
     page.reload()
+    expect(scope).to_be_visible()
+    open_drawer(scope, ".board-tools-drawer")
     expect(scope.locator("[data-mark-from=a3]")).to_have_count(0)
     start_square.click(button="right")
     requests = []
@@ -271,6 +293,8 @@ def saved_study(context, page):
     page.remove_listener("request", check)
     context.set_offline(False)
     setup(page, root_url)
+    expect(scope).to_be_visible()
+    open_drawer(scope, ".board-tools-drawer")
     expect(scope.locator("[data-mark-from=a3]")).to_have_count(1)
     scope.get_by_role("button", name="Clear marks").click()
     scope.get_by_role("button", name="Save study annotations").click()

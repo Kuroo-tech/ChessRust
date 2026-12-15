@@ -9,7 +9,7 @@ publish.workspace = true
 workspace = true
 
 [features]
-web = ["dep:rexie", "dep:wasm-bindgen", "dep:web-sys", "dep:js-sys", "dep:wasm-bindgen-futures"]
+web = ["dep:wasm-bindgen", "dep:web-sys", "dep:js-sys", "dep:wasm-bindgen-futures"]
 native = ["dep:redb"]
 
 [dependencies]
@@ -24,7 +24,6 @@ ed25519-dalek.workspace = true
 time = { workspace = true, features = ["parsing"] }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
-rexie = { version = "=0.6.2", optional = true }
 wasm-bindgen = { workspace = true, optional = true }
 wasm-bindgen-futures = { version = "0.4", optional = true }
 js-sys = { workspace = true, optional = true }

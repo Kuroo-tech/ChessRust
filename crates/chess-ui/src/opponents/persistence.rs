@@ -213,10 +213,7 @@ impl Arena {
             return Ok(false);
         }
         if restored.is_none() {
-            window()
-                .location()
-                .set_hash(&format!("review/{id}"))
-                .map_err(|_| StorageError::Unavailable)?;
+            self.router.go(&format!("review/{id}"));
         }
         self.writes.update_value(VecDeque::clear);
         self.save_error.set(None);
@@ -244,7 +241,7 @@ impl Arena {
         });
     }
 
-    fn recover(self, id: String) {
+    pub(crate) fn recover(self, id: String) {
         if self.temporary.get_untracked()
             && !window()
                 .confirm_with_message(
@@ -302,25 +299,49 @@ pub(super) fn recovery_list(arena: Arena, displayed_game: Memo<Option<GameId>>) 
         {move || arena.recovery.with(|page| {
             let page = page.as_ref()?;
             let current = displayed_game.get().map(game_id);
-            let records = page.records.iter().filter(|row| Some(&row.id) != current.as_ref())
-                .map(|row| {
+            let rows: Vec<_> = page.records.iter().filter(|row| Some(&row.id) != current.as_ref())
+                .filter_map(|row| {
                     let id = row.id.clone();
-                    let Data::ActiveGame(game) = &row.data else { return ().into_any() };
-                    let label = format!("{} {} · {} · {} {}",
-                        lang.label("Recover", "Khôi phục"),
+                    let Data::ActiveGame(game) = &row.data else { return None; };
+                    let opponent = game.practice.as_ref().map_or(
+                        lang.label("Local two players", "Hai người tại chỗ"),
+                        |p| p.opponent.handle(),
+                    );
+                    let meta = format!(
+                        "{} · {} · {}",
                         lang.variant(game.variant),
-                        game.practice.as_ref().map_or(lang.label("Local two players", "Hai người tại chỗ"), |p| p.opponent.handle()),
-                        game.moves.len(),
-                        lang.label("plies", "nước"));
-                    view! {
-                        <li><button data-recover-id=row.id.clone() disabled=move || !arena.ready_for_game()
-                            on:click=move |_| arena.recover(id.clone())>{label}</button></li>
-                    }.into_any()
-                }).collect_view();
+                        crate::ui::format_time_control(game.time_control, lang),
+                        crate::ui::format_move_count(game.moves.len(), lang),
+                    );
+                    Some(view! {
+                        <li class="recovery-row">
+                            <div class="recovery-meta">
+                                <strong>{opponent.to_owned()}</strong>
+                                <small class="muted">{meta}</small>
+                            </div>
+                            <button type="button" class="btn-secondary btn-sm" data-recover-id=row.id.clone()
+                                disabled=move || !arena.ready_for_game()
+                                on:click=move |_| arena.recover(id.clone())>
+                                {lang.label("Resume", "Tiếp tục")}
+                            </button>
+                        </li>
+                    })
+                }).collect();
+            if rows.is_empty() && page.next.is_none() {
+                return None;
+            }
             let next = page.next.clone();
             Some(view! {
-                <ul class="recovery-games">{records}</ul>
-                {next.map(|next| view! { <button on:click=move |_| arena.load_recovery(Some(next.clone()))>{lang.label("More recoverable games", "Thêm ván khôi phục")}</button> })}
+                <div class="card recovery-card">
+                    <h4>{lang.label("Paused games on this device", "Ván tạm dừng trên thiết bị")}</h4>
+                    <ul class="recovery-games">{rows}</ul>
+                    {next.map(|next| view! {
+                        <button type="button" class="btn-ghost btn-sm"
+                            on:click=move |_| arena.load_recovery(Some(next.clone()))>
+                            {lang.label("More recoverable games", "Thêm ván khôi phục")}
+                        </button>
+                    })}
+                </div>
             })
         })}
     }

@@ -1,0 +1,285 @@
+{
+    "spec_id":  "chessrust",
+    "baseline_commit":  "54254dc",
+    "slices_completed":  [
+                             "PT-01",
+                             "PT-02",
+                             "PT-03",
+                             "PT-04",
+                             "PT-05",
+                             "PT-06",
+                             "PT-06A",
+                             "PT-06B"
+                         ],
+    "slices_not_started":  [
+                               "PT-07",
+                               "PT-08",
+                               "PT-09",
+                               "PT-10",
+                               "PT-11"
+                           ],
+    "environment":  {
+                        "os":  "Windows",
+                        "chromium":  "160.0.8195.19",
+                        "trunk":  "0.22.2",
+                        "node":  "v26.15.0"
+                    },
+    "bundles_final":  {
+                          "chess_ui_wasm_raw":  4014708,
+                          "chess_ui_wasm_brotli":  862291,
+                          "chess_ui_wasm_brotli_cap":  870400,
+                          "compat_worker_wasm_raw":  6432661,
+                          "compat_worker_wasm_brotli":  263821,
+                          "combined_wasm_brotli":  1126112,
+                          "ui_js_raw":  67273,
+                          "css_raw":  50559
+                      },
+    "performance_paired_10runs":  {
+                                      "before":  {
+                                                     "median":  {
+                                                                    "cold_ready_ms":  188.0,
+                                                                    "warm_ready_ms":  109.0,
+                                                                    "main_task_ms":  80.37,
+                                                                    "retained_js_bytes":  2553112.0,
+                                                                    "js_heap_bytes":  6490770.0,
+                                                                    "nav_two_frames_ms":  28.75,
+                                                                    "board_two_frames_ms":  27.05
+                                                                },
+                                                     "p95":  {
+                                                                 "cold_ready_ms":  250.0,
+                                                                 "warm_ready_ms":  125.0,
+                                                                 "main_task_ms":  90.98,
+                                                                 "retained_js_bytes":  2555424,
+                                                                 "js_heap_bytes":  7949580,
+                                                                 "nav_two_frames_ms":  30.8,
+                                                                 "board_two_frames_ms":  28
+                                                             }
+                                                 },
+                                      "after":  {
+                                                    "median":  {
+                                                                   "cold_ready_ms":  172.0,
+                                                                   "warm_ready_ms":  78.0,
+                                                                   "main_task_ms":  43.01,
+                                                                   "retained_js_bytes":  2090008.0,
+                                                                   "js_heap_bytes":  4536752.0,
+                                                                   "nav_two_frames_ms":  29.15,
+                                                                   "board_two_frames_ms":  27.15
+                                                               },
+                                                    "p95":  {
+                                                                "cold_ready_ms":  235.0,
+                                                                "warm_ready_ms":  94.0,
+                                                                "main_task_ms":  55.99,
+                                                                "retained_js_bytes":  2092632,
+                                                                "js_heap_bytes":  4592692,
+                                                                "nav_two_frames_ms":  31.9,
+                                                                "board_two_frames_ms":  31.4
+                                                            }
+                                                }
+                                  },
+    "responsive_a11y_summary":  {
+                                    "viewport_route_checks":  120,
+                                    "themes_locales_checks":  2,
+                                    "zoom_200":  {
+                                                     "viewport":  "720x450@2x",
+                                                     "routes_checked":  10,
+                                                     "overflow":  false
+                                                 },
+                                    "keyboard_and_focus":  {
+                                                               "mobile_more_sheet_escape_restores_focus":  true,
+                                                               "keyboard_move_and_resign_cancel":  true
+                                                           },
+                                    "review_36_ply":  {
+                                                          "plies":  36,
+                                                          "key_moments":  3,
+                                                          "accuracy_visible":  true,
+                                                          "eval_graph_visible":  true,
+                                                          "retry_triggered":  true
+                                                      },
+                                    "midgame_captures":  {
+                                                             "plies":  8,
+                                                             "verdict_visible":  true
+                                                         },
+                                    "analysis_branching":  {
+                                                               "variation_branch_created":  true,
+                                                               "engine_status":  "Analysis complete"
+                                                           }
+                                },
+    "not_run":  [
+                    "Linux host interactive desktop / WebKitGTK",
+                    "Linux tmpfs ENOSPC disk_full ignored native test",
+                    "Android emulator and physical touch / haptics hardware",
+                    "Staging PostgreSQL 17 online queue / friends / Daily / leaderboards (PT-07..PT-11)"
+                ],
+    "artifacts":  [
+                      {
+                          "path":  "evidence/product-transformation/rebuild/logs/a11y-responsive.json",
+                          "bytes":  18813,
+                          "sha256":  "0db455eccea1e3985d111edf4485800802e6a8cb449a194fee832b3d0fe58de5"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/logs/perf-paired.json",
+                          "bytes":  7216,
+                          "sha256":  "35a3fdec8da8b5e0862f6eac2cd5baa57c2599db8079a4dd7260aef0d16d6854"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/recordings/journey-1440.webm",
+                          "bytes":  1283880,
+                          "sha256":  "cee71dd7a4260392a6b428e1d9a8b5f26d904e80eb44121a36560cf228a1e25c"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/recordings/journey-390.webm",
+                          "bytes":  627481,
+                          "sha256":  "e5d67d70e6b35d7cf2b4ca1a9803faf9ea1c0bd58550210dce34674ffc9afefe"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/report.md",
+                          "bytes":  5853,
+                          "sha256":  "d57ebb2300286d19d67353c8ce0087cdc3601120fccb7028abdbb0a8ddcbc2db"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/screenshots/analysis-1440.png",
+                          "bytes":  96550,
+                          "sha256":  "59d37a1260cc863542de5b8a5dd3bc4382bd07f386479c0c32cac0e6071d8f9b"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/screenshots/analysis-390.png",
+                          "bytes":  45578,
+                          "sha256":  "63d47a80e3407938effc2fba682af66500c7d8b8a4813a5dd3b2a3efffbbca86"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/screenshots/analysis-branched-1440.png",
+                          "bytes":  109418,
+                          "sha256":  "3d4da05ea1aa1f8601b54018212cf45b9e878605a5ec3c7b51c8397e023c9dad"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/screenshots/game-1440.png",
+                          "bytes":  97985,
+                          "sha256":  "98d7cc0518183b2f0ff3684d314255b986061f7ef7656bf2ef589a067af7e6d7"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/screenshots/game-390.png",
+                          "bytes":  38219,
+                          "sha256":  "5d58add2a02418c3af87172f6b8457578236c2934a48bebf6cd4c338dcc7a8c5"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/screenshots/games-1440.png",
+                          "bytes":  49782,
+                          "sha256":  "f93cdab767cdcee3664b526d0adf5ab329203b6099f8d7720b5e7763d744075a"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/screenshots/games-390.png",
+                          "bytes":  32673,
+                          "sha256":  "48d8397a051b5c2fe0ce53f4950f55e37ce16b47c29b4711a07410ddde6aa95b"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/screenshots/home-1440.png",
+                          "bytes":  76899,
+                          "sha256":  "3ca3d0720b0bbd548b8e6b6ac00365490affbc48eda2d8997de74c98b35edb44"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/screenshots/home-390.png",
+                          "bytes":  45520,
+                          "sha256":  "5335d864bc039bdcdb3f5612c3bdddb01a8dbe36800b686d2f9e276b33db3f3b"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/screenshots/home-light-1440.png",
+                          "bytes":  77178,
+                          "sha256":  "66d2a1cae647f6a7333589935069f2b44d1f987fdb5e45194e239d6991825236"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/screenshots/home-vi-1440.png",
+                          "bytes":  80242,
+                          "sha256":  "4a8ed7c388cb4060772533f85b7f404c283c9959e9d15519e14738a17a76ca4d"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/screenshots/midgame-1440.png",
+                          "bytes":  103054,
+                          "sha256":  "390408dd8bd51949cbb279935ace0c631af67510522afdf1fa499be91b1dd36a"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/screenshots/midgame-390.png",
+                          "bytes":  49339,
+                          "sha256":  "b46e0c700aaa5b8652fa14eac4572554218fe2a1de22d0dd8136334313de2a34"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/screenshots/navigation-390.png",
+                          "bytes":  45565,
+                          "sha256":  "13bea50ec251cf0e73f19448c73192753411c20d9ac424fbe51d6f08d0f06603"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/screenshots/play-computer-1440.png",
+                          "bytes":  185913,
+                          "sha256":  "c7aa290b9f4b27b8898eb31a39b954f92961bf3d73b4c68ae1f8f3c87c9b8c1a"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/screenshots/play-computer-390.png",
+                          "bytes":  51080,
+                          "sha256":  "b323908bf9160065880856291cd17de9163ec5a0e74fd98ed9b3469f4292d763"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/screenshots/play-local-1440.png",
+                          "bytes":  51992,
+                          "sha256":  "5460fff69078c1bd35640a85270a99def2c2ddf0831d1688f7142179ba3fbc66"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/screenshots/profile-1440.png",
+                          "bytes":  36269,
+                          "sha256":  "8208fdde5398ed73ded690c38bf1c9bfaf5fc67bafc8f53b9afcc160da4558f7"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/screenshots/puzzles-1440.png",
+                          "bytes":  55627,
+                          "sha256":  "dc518db8e12e39c790eeacd611da432f7d76b9226d8043973865f64dcf6f364b"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/screenshots/puzzles-390.png",
+                          "bytes":  30954,
+                          "sha256":  "c983920ffa5467a7c9cded775ad25b27aaa850d73c7cd39bc0eb04312702abf3"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/screenshots/result-1440.png",
+                          "bytes":  100394,
+                          "sha256":  "cbad673519b4430f70ca3b9b4901cd5ee9b46b2e8a04d79c4a7d2b1fe6af7749"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/screenshots/result-390.png",
+                          "bytes":  39466,
+                          "sha256":  "0a2decd3a66b485f0d2e10d5d7386098f013cde9e479184f8a9847af77015675"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/screenshots/review-1440.png",
+                          "bytes":  113386,
+                          "sha256":  "5f2b7be358ed3e99bf8c45449dda7cd463815d8196a0a87d8ed436171c3320f8"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/screenshots/review-390.png",
+                          "bytes":  32039,
+                          "sha256":  "2193dd292d1fc2255f3c991246a22771a31def487b012842560ddb72242ce37e"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/screenshots/review-guided-1440.png",
+                          "bytes":  126307,
+                          "sha256":  "8a4caa3baf88972728fdd17872e7db058261057d22e436078e45b8eba2b8ac1f"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/screenshots/review-guided-390.png",
+                          "bytes":  47232,
+                          "sha256":  "1d753110362ab5a7d33c462f844fc5cc4a1c4aaf51981e7a9f35479576efdc88"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/screenshots/review-summary-1440.png",
+                          "bytes":  116866,
+                          "sha256":  "57c11c09e4dab8edaec7d63ffa44af133feb7a8703127e8f6d9359f07081bd8b"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/screenshots/settings-1440.png",
+                          "bytes":  60297,
+                          "sha256":  "4f4fd0107cad71b70b65291cbce5e3309a290b99d78b84acb90bf9060893c18d"
+                      },
+                      {
+                          "path":  "evidence/product-transformation/rebuild/screenshots/settings-390.png",
+                          "bytes":  31199,
+                          "sha256":  "524acb2ff618cfe52b58c28a0c8166218a455f950c8861533448266e47e6e9d1"
+                      }
+                  ]
+}

@@ -13,12 +13,13 @@ use chess_store::{
     web::{local_game, local_page},
 };
 use chess_ui::interaction::{BoardInteraction, ContextKey, Mode, MoveRequest};
-use leptos::{prelude::*, task::spawn_local};
+use leptos::{either::Either, prelude::*, task::spawn_local};
 use std::collections::{BTreeMap, BTreeSet};
 
 use crate::{
     board::{self, Access, Controls, Frame},
     settings::Settings,
+    ui,
 };
 
 pub(crate) fn hex(bytes: &[u8]) -> String {
@@ -350,43 +351,69 @@ pub(crate) fn view(initial: Option<String>) -> impl IntoView {
         })
     });
     view! {
-        <section class="panel" id="trainer">
-            <h3>{lang.label("Puzzle practice", "Luyện tập cá nhân")}</h3>
-            <button on:click=move |_| {let _ = window().location().set_hash("train/mate");}>{lang.label("Mate in one", "Chiếu hết trong một nước")}</button>
-            <p aria-live="polite" id="trainer-status">{trainer.status}</p>
-            <p>{lang.label(
-                "Practice is unrated. Grade a puzzle to schedule your next review.",
-                "Luyện tập không tính Elo. Chỉ khi bạn chọn đánh giá mới cập nhật lịch FSRS.",
-            )}</p>
-            <button disabled=trainer.loading on:click=move |_| trainer.refresh(lang.label("Trainer reloaded", "Đã tải lại trình luyện tập"))>{lang.label("Reload trainer", "Tải lại")}</button>
-            <label><input type="checkbox" on:change=move |event| ahead.set(event_target_checked(&event)) />{lang.label(" Review ahead", " Ôn trước hạn")}</label>
-            {move || (!trainer.loading.get() && trainer.catalog.with(|c| c.as_ref().is_some_and(|c| c.puzzles.is_empty()))).then(|| view! {
-                <p><a href="#library">{lang.label("Open Library","Mở Thư viện")}</a>{lang.label(" and review a finished game. Choose a move and save a puzzle to create your first card.", " và xem lại một ván đã kết thúc. Chọn nước đi rồi lưu bài tập để tạo thẻ đầu tiên.")}</p>
-            })}
+        <section class="workspace-page" id="trainer">
+            {ui::page_header_plain(
+                "trainer-title",
+                lang.label("Puzzles", "Bài tập cờ"),
+                lang.label(
+                    "Unrated tactical training from your reviewed games and FSRS spaced repetition.",
+                    "Luyện chiến thuật không tính Elo từ các ván đã xem và lịch ôn tập FSRS.",
+                ),
+            )}
+            <div class="segmented" role="group" aria-label=lang.label("Puzzle modes", "Chế độ bài tập")>
+                <button type="button" class="seg-btn active" aria-pressed="true">
+                    {lang.label("Personal queue", "Hàng đợi cá nhân")}
+                </button>
+                <button type="button" class="seg-btn" on:click=move |_| { let _ = window().location().set_hash("train/mate"); }>
+                    {lang.label("Mate in one", "Chiếu hết trong một nước")}
+                </button>
+            </div>
+            <div class="card trainer-header-card">
+                <div class="trainer-toolbar">
+                    <button type="button" class="btn-secondary btn-sm" disabled=trainer.loading
+                        on:click=move |_| trainer.refresh(lang.label("Trainer reloaded", "Đã tải lại trình luyện tập"))>
+                        {lang.label("Reload trainer", "Tải lại")}
+                    </button>
+                    <label class="setting-check">
+                        <input type="checkbox" on:change=move |event| ahead.set(event_target_checked(&event)) />
+                        {lang.label("Review ahead", "Ôn trước hạn")}
+                    </label>
+                    <span class="badge" aria-live="polite" id="trainer-status">{trainer.status}</span>
+                </div>
+                <p class="helper-note">{lang.label(
+                    "Practice is unrated. Grade a puzzle to schedule your next review.",
+                    "Luyện tập không tính Elo. Chỉ khi bạn chọn đánh giá mới cập nhật lịch FSRS.",
+                )}</p>
+                {move || (!trainer.loading.get() && trainer.catalog.with(|c| c.as_ref().is_some_and(|c| c.puzzles.is_empty()))).then(|| view! {
+                    <p class="empty-library"><a href="#library">{lang.label("Open Library","Mở Thư viện")}</a>{lang.label(" and review a finished game. Choose a move and save a puzzle to create your first card.", " và xem lại một ván đã kết thúc. Chọn nước đi rồi lưu bài tập để tạo thẻ đầu tiên.")}</p>
+                })}
+            </div>
             {move || queue().map(|queue| {
                 let sections = [
                     (lang.label("Due", "Đến hạn"), queue.due, ReviewSource::Scheduled),
-                    (lang.label("New", "Mới"), queue.new, ReviewSource::Scheduled),
+                    (lang.label("New", "Thẻ mới"), queue.new, ReviewSource::Scheduled),
                     (lang.label("Ahead", "Ôn trước"), queue.ahead, ReviewSource::Manual),
                 ];
                 view! {
-                    <p id="trainer-queue-counts">{format!("{} {} · {} {}",
+                    <p class="helper-note" id="trainer-queue-counts">{format!("{} {} · {} {}",
                         lang.label("Due today", "Đến hạn hôm nay"), queue.counts.due_today,
                         lang.label("New available", "Thẻ mới sẵn có"), queue.counts.new_available)}</p>
                     <div class="trainer-queues">
                         {sections.into_iter().map(|(label, ids, source)| {
                             let empty = ids.is_empty();
                             view! {
-                                <section><h4>{label}</h4>
-                                {empty.then_some(lang.label("No cards in this queue", "Không có thẻ trong hàng đợi này"))}
-                                <ul>{ids.into_iter().map(|id| {
-                                    let puzzle = trainer.catalog.with(|catalog| catalog.as_ref()?.puzzles.get(&id).cloned());
-                                    let name = puzzle.map_or_else(
-                                        || lang.label("Practice puzzle", "Bài tập luyện").into(),
-                                        |puzzle| format!("{} · {} {}", lang.variant(puzzle.variant), lang.label("Ply", "Nước thứ"), puzzle.ply + 1),
-                                    );
-                                    view! { <li><button on:click=move |_| trainer.card.set(Some((id, source)))>{name}</button></li> }
-                                }).collect_view()}</ul></section>
+                                <section class="card">
+                                    <h4>{label}</h4>
+                                    {empty.then(|| view! { <p class="helper-note">{lang.label("No cards in this queue", "Không có thẻ trong hàng đợi này")}</p> })}
+                                    <ul class="trainer-card-list">{ids.into_iter().map(|id| {
+                                        let puzzle = trainer.catalog.with(|catalog| catalog.as_ref()?.puzzles.get(&id).cloned());
+                                        let name = puzzle.map_or_else(
+                                            || lang.label("Practice puzzle", "Bài tập luyện").into(),
+                                            |puzzle| format!("{} · {} {}", lang.variant(puzzle.variant), lang.label("Ply", "Nước thứ"), puzzle.ply + 1),
+                                        );
+                                        view! { <li><button type="button" class="btn-ghost btn-sm" on:click=move |_| trainer.card.set(Some((id, source)))>{name}</button></li> }
+                                    }).collect_view()}</ul>
+                                </section>
                             }
                         }).collect_view()}
                     </div>
@@ -419,7 +446,9 @@ fn puzzle_view(trainer: Trainer, puzzle: Puzzle, source: ReviewSource) -> impl I
         ))
     })();
     let Some((position, solutions, attempt)) = setup else {
-        return view! { <p role="status">{lang.label("Puzzle data is unavailable", "Dữ liệu bài tập không khả dụng")}</p> }.into_any();
+        return Either::Left(
+            view! { <p role="status">{lang.label("Puzzle data is unavailable", "Dữ liệu bài tập không khả dụng")}</p> },
+        );
     };
     let first = solutions[0];
     let side = position.side_to_move();
@@ -510,7 +539,7 @@ fn puzzle_view(trainer: Trainer, puzzle: Puzzle, source: ReviewSource) -> impl I
         }
     });
     let last = move || trainer.catalog.with(|data| data.as_ref()?.latest(id));
-    view! {
+    Either::Right(view! {
         <article class="workspace task20-workspace">
             <div class="board-column">
                 {board::interactive_board(frame, board::facing(side, settings), Controls {
@@ -518,28 +547,31 @@ fn puzzle_view(trainer: Trainer, puzzle: Puzzle, source: ReviewSource) -> impl I
                     save: None, suggestions: None,
                 })}
             </div>
-            <div class="panel">
-                <h4>{lang.label("Find a verified best move", "Tìm nước đi tốt nhất đã xác minh")}</h4>
-                <a href=format!("#review/{}", puzzle.game_id)>{format!("{} · {} {}", lang.label("Source game", "Ván gốc"), lang.label("Ply", "Nước thứ"), puzzle.ply + 1)}</a>
-                <p class="grade-help">{move || result.get().map(|_| lang.label(
+            <div class="side-panel card">
+                <div class="review-coach-head">
+                    <h4>{lang.label("Find a verified best move", "Tìm nước đi tốt nhất đã xác minh")}</h4>
+                    <span class="badge">{lang.label("Unrated", "Không tính Elo")}</span>
+                </div>
+                <a class="btn-ghost btn-sm" href=format!("#review/{}", puzzle.game_id)>{format!("{} · {} {}", lang.label("Source game", "Ván gốc"), lang.label("Ply", "Nước thứ"), puzzle.ply + 1)}</a>
+                <p class="grade-help helper-note">{move || result.get().map(|_| lang.label(
                     "Choose one available grade. Due times are previews until saved.",
                     "Chọn một mức đánh giá khả dụng. Thời hạn là dự kiến cho đến khi lưu.",
                 ))}</p>
-                <p id="trainer-feedback" role="status">{message}</p>
+                <div class="review-coach-card"><p id="trainer-feedback" role="status">{message}</p></div>
                 <div class="actions">
-                    <button disabled=move || result.get().is_some() on:click=move |_| {
+                    <button type="button" class="btn-secondary btn-sm" disabled=move || result.get().is_some() on:click=move |_| {
                         attempt.update_value(|attempt| { if let Some(attempt) = attempt { attempt.use_hint(); } });
                         message.set(hint.clone());
                     }>{lang.label("Hint", "Gợi ý")}</button>
-                    <button disabled=move || result.get().is_some() on:click=move |_| {
+                    <button type="button" class="btn-secondary btn-sm" disabled=move || result.get().is_some() on:click=move |_| {
                         attempt.update_value(|attempt| { if let Some(attempt) = attempt { attempt.use_hint(); } });
                         message.set(format!("{} {answer}", lang.label("One verified answer is", "Một đáp án đã xác minh là")));
                         if let Ok(position) = placed.get_untracked().after(first) { placed.set(position); }
                         finish();
                     }>{lang.label("Reveal answer", "Xem đáp án")}</button>
-                    <button disabled=move || !wrong.get() || result.get().is_some()
+                    <button type="button" class="btn-secondary btn-sm" disabled=move || !wrong.get() || result.get().is_some()
                         on:click=move |_| finish()>{lang.label("End attempt", "Kết thúc lượt")}</button>
-                    <button disabled=trainer.loading on:click=move |_| {
+                    <button type="button" class="btn-primary btn-sm" disabled=trainer.loading on:click=move |_| {
                         trainer.attempt_version.update(|version| *version += 1);
                     }>{lang.label("Practice again", "Luyện lại")}</button>
                 </div>
@@ -564,7 +596,7 @@ fn puzzle_view(trainer: Trainer, puzzle: Puzzle, source: ReviewSource) -> impl I
                         let allow = preview.is_some();
                         view! {
                             <div class="grade">
-                                <button disabled=move || !allow || trainer.loading.get()
+                                <button type="button" class="btn-secondary btn-sm" disabled=move || !allow || trainer.loading.get()
                                     on:click=move |_| trainer.commit(id, Action::Grade(result, grade))>{grade_label}</button>
                                 <span>{preview.map_or_else(
                                     || lang.label("Unavailable for this attempt", "Không khả dụng cho lượt này").into(),
@@ -574,12 +606,12 @@ fn puzzle_view(trainer: Trainer, puzzle: Puzzle, source: ReviewSource) -> impl I
                         }
                     }).collect_view()
                 })}
-                <button disabled=move || trainer.loading.get() || last().is_none() on:click=move |_| {
+                <button type="button" class="btn-ghost btn-sm" disabled=move || trainer.loading.get() || last().is_none() on:click=move |_| {
                     if let Some(target) = last() { trainer.commit(id, Action::Undo(target)); }
                 }>{lang.label("Undo latest grade", "Hoàn tác đánh giá gần nhất")}</button>
             </div>
         </article>
-    }.into_any()
+    })
 }
 
 /// Original, unrated exercises. Accept every legal mate, including alternate solutions.
@@ -611,8 +643,21 @@ pub(crate) fn mates() -> impl IntoView {
     let index = RwSignal::new(0usize);
     let settings = expect_context::<Settings>();
     view! {
-        <section id="trainer">
-            <h3>{lang.label("Mate in one","Chiếu hết trong một nước")}</h3>
+        <section class="workspace-page" id="trainer">
+            {ui::page_header_plain(
+                "mate-title",
+                lang.label("Mate in one", "Chiếu hết trong một nước"),
+                lang.label(
+                    "Original unrated exercises. Play any legal checkmate, including alternate solutions.",
+                    "Bài tập gốc không tính Elo. Mọi nước chiếu hết hợp lệ đều được chấp nhận.",
+                ),
+            )}
+            <div class="segmented" role="group" aria-label=lang.label("Puzzle modes", "Chế độ bài tập")>
+                <a class="seg-btn" href="#train">{lang.label("Personal training", "Luyện tập cá nhân")}</a>
+                <button type="button" class="seg-btn active" aria-pressed="true">
+                    {lang.label("Mate in one", "Chiếu hết trong một nước")}
+                </button>
+            </div>
             {move || {
                 let n=index.get();
                 let (fen,tip)=problems[n];
@@ -640,17 +685,22 @@ pub(crate) fn mates() -> impl IntoView {
                         <div class="board-column">{board::interactive_board(frame,board::facing(chess_core::Color::White,settings),Controls{
                             access,interaction:RwSignal::new(BoardInteraction::default()),play,premove:false,save:None,suggestions:None,
                         })}</div>
-                        <div class="panel">
-                            <h4>{format!("{} / {} · {}",n+1,problems.len(),lang.label("White to move","Trắng đi"))}</h4>
-                            <p id="mate-feedback" role="status">{feedback}</p>
-                            <p>{move || solved.get().then_some(tip)}</p>
+                        <div class="side-panel card">
+                            <div class="review-coach-head">
+                                <h4>{format!("{} / {} · {}",n+1,problems.len(),lang.label("White to move","Trắng đi"))}</h4>
+                                <span class="badge">{lang.label("Unrated", "Không tính Elo")}</span>
+                            </div>
+                            <div class="review-coach-card">
+                                <p class="helper-note">{lang.label("Find the checkmating move on the board.", "Tìm nước chiếu hết trên bàn cờ.")}</p>
+                                <p id="mate-feedback" role="status">{feedback}</p>
+                                {move || solved.get().then(|| view! { <p class="helper-note">{tip}</p> })}
+                            </div>
                             <div class="actions">
-                                <button disabled=solved on:click=move |_|feedback.set(tip)>{lang.label("Hint","Gợi ý")}</button>
-                                <button id="next-mate" disabled=move ||!solved.get() on:click=move |_|index.set((n+1)%problems.len())>
+                                <button type="button" class="btn-secondary" disabled=solved on:click=move |_|feedback.set(tip)>{lang.label("Hint","Gợi ý")}</button>
+                                <button type="button" class="btn-primary" id="next-mate" disabled=move ||!solved.get() on:click=move |_|index.set((n+1)%problems.len())>
                                     {if n+1==problems.len(){lang.label("Play again","Chơi lại")}else{lang.label("Next puzzle","Bài tiếp theo")}}
                                 </button>
                             </div>
-                            <a href="#train">{lang.label("Personal training","Luyện tập cá nhân")}</a>
                         </div>
                     </article>
                 })

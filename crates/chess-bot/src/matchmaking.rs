@@ -223,7 +223,13 @@ fn eligible_bots(
             anchor,
         });
     }
-    eligible.sort_unstable_by_key(|entry| entry.id);
+    for i in 1..eligible.len() {
+        let mut j = i;
+        while j > 0 && eligible[j - 1].id > eligible[j].id {
+            eligible.swap(j - 1, j);
+            j -= 1;
+        }
+    }
     if eligible.windows(2).any(|pair| pair[0].id == pair[1].id) {
         return Err(AiMatchError::DuplicateBot);
     }

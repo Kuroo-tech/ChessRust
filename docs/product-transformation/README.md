@@ -1,10 +1,17 @@
 # ChessRust product transformation
 
-Development work against 824c737. The [numbered contracts](../../docs.md) govern behavior. Historical receipts and evidence retain their original meaning. This change invalidates prior qualification for affected rating, server, training and navigation paths. No prior task is promoted by this report.
+Baseline commit `54254dc` (`HEAD` before rebuild; server rating pools at `9cb291c`, initial transformation pass at `accd0a7`). The [numbered contracts](../../docs.md) govern behavior. Historical receipts and prior evidence in [evidence/product-transformation](../../evidence/product-transformation/report.md) retain their original meaning; rebuild qualification artifacts live in [evidence/product-transformation/rebuild](../../evidence/product-transformation/rebuild/report.md).
 
-- [Reference study and repository audit](research.md)
-- [Player journeys and dependencies](product-architecture.md)
+## Documentation index
+
+- [Reference study and gap matrix](research.md)
+- [Product architecture](product-architecture.md)
+- [Visual design system](design-system.md)
+- [Interaction design](interaction-design.md)
+- [Implementation roadmap (PT-01 to PT-11)](implementation-roadmap.md)
 - [Rating and migration runbook](migration-strategy.md)
-- [Qualification](qualification.md)
+- [Performance engineering](performance.md)
+- [Qualification and test matrix](qualification.md)
+- [Agent handover](handover.md)
 
-Current scope covers competitive settlement, account reads, practice selection and introductory puzzles. The online product still needs a working queue and client. Do not deploy from this preview.
+Current completed scope covers slices **PT-01 through PT-06B**: design system, responsive app shell and router, dedicated Home, Computer & Local Two Players setups, board-first gameplay workspace, end-of-game panel, guided Game Review, Analysis board, supporting workspaces consistency, performance recovery, and responsive/accessibility qualification. Remaining slices **PT-07 through PT-11** (online client auth, human matchmaking queue & friends, verified standings, expanded puzzle catalog, Daily chess lifecycle) remain planned and are not marked complete.

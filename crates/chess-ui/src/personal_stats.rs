@@ -59,11 +59,13 @@ pub(super) fn view(
     let (filters, expanded) = section;
     view! {
         <section id="personal-statistics" aria-labelledby="personal-statistics-heading">
-            <h3 id="personal-statistics-heading">{lang.label("Personal statistics", "Thống kê cá nhân")}</h3>
-            <button hidden=move || !route.get().is_empty() aria-expanded=move || expanded.get().to_string()
-                on:click=move |_| expanded.update(|open| *open = !*open)>
-                {move || if expanded.get() { lang.label("Hide personal games", "Ẩn ván cá nhân") } else { lang.label("Browse personal games", "Xem ván cá nhân") }}
-            </button>
+            <div class="section-head">
+                <h3 id="personal-statistics-heading">{lang.label("Personal statistics", "Thống kê cá nhân")}</h3>
+                <button type="button" class="btn-secondary btn-sm" hidden=move || !route.get().is_empty() aria-expanded=move || expanded.get().to_string()
+                    on:click=move |_| expanded.update(|open| *open = !*open)>
+                    {move || if expanded.get() { lang.label("Hide personal games", "Ẩn ván cá nhân") } else { lang.label("Browse personal games", "Xem ván cá nhân") }}
+                </button>
+            </div>
             {move || {
                 let slug = route.get();
                 let bot = BotProfile::by_slug(slug);
@@ -114,6 +116,12 @@ pub(super) fn view(
                             lang.label("games with moves", "ván có nước đi"),
                         ));
                     view! {
+                        <div class="stats-summary">
+                            <div class="stat-pill"><strong>{total.games()}</strong><span>{lang.label("Games", "Số ván")}</span></div>
+                            <div class="stat-pill"><strong>{total.wins}</strong><span>{lang.label("Wins", "Thắng")}</span></div>
+                            <div class="stat-pill"><strong>{total.draws}</strong><span>{lang.label("Draws", "Hòa")}</span></div>
+                            <div class="stat-pill"><strong>{total.losses}</strong><span>{lang.label("Losses", "Thua")}</span></div>
+                        </div>
                         <h4>{lang.label("Practice", "Luyện tập")}</h4>
                         <div class="history-filters">
                             <label>{lang.label("Personal game variant ", "Biến thể ván cá nhân ")}
@@ -140,7 +148,7 @@ pub(super) fn view(
                                 </select>
                             </label>
                         </div>
-                        <p class="sample-source">{lang.label(
+                        <p class="sample-source helper-note">{lang.label(
                             "Completed AI practice games matching these filters. Simulated games and imports are excluded.",
                             "Các ván đấu tập AI hoàn chỉnh khớp bộ lọc này. Không tính ván mô phỏng và ván nhập.",
                         )}</p>
@@ -148,37 +156,41 @@ pub(super) fn view(
                         <ul class="practice-breakdown">{breakdown.into_iter().map(|((variant, time, color), stats)| view! {
                             <li>{format!("{variant} · {time} · {color} · {}", describe(stats, lang))}</li>
                         }).collect_view()}</ul>
-                        {first.map(|first| view! { <p>{first}</p> })}
-                        <p>{lang.label("Weaknesses require classified review data.", "Điểm yếu cần dữ liệu phân tích đã phân loại.")}</p>
-                        <ul id="personal-games">{rows.into_iter().map(|game| {
+                        {first.map(|first| view! { <p class="helper-note">{first}</p> })}
+                        <p class="helper-note">{lang.label("Weaknesses require classified review data.", "Điểm yếu cần dữ liệu phân tích đã phân loại.")}</p>
+                        <ul id="personal-games" class="library-list">{rows.into_iter().map(|game| {
                             let id = crate::local_game::game_id(game.id);
                             let target = format!("#practice/{id}/0");
                             let href = target.clone();
                             let anchor = format!("personal-{id}");
                             view! {
-                                <li><a id=anchor.clone() href=href on:click=move |event| {
-                                    focus(anchor.clone());
-                                    navigate(event, target.clone(), false);
-                                }>{format!("{} · {} · {} · {} · {} {}",
-                                    lang.label("Replay", "Xem lại"),
-                                    lang.variant(game.variant),
-                                    time_label(game.time),
-                                    result_label(game.result),
-                                    lang.label("You played", "Bạn cầm"),
-                                    lang.color(game.human))}</a>
-                                {BotProfile::by_id(game.bot).map(|opponent| view! {
-                                    <button on:click=move |_| open(opponent.slug)>{opponent.handle}</button>
-                                })}</li>
+                                <li class="library-row">
+                                    <a id=anchor.clone() class="library-row-main" href=href on:click=move |event| {
+                                        focus(anchor.clone());
+                                        navigate(event, target.clone(), false);
+                                    }>{format!("{} · {} · {} · {} · {} {}",
+                                        lang.label("Replay", "Xem lại"),
+                                        lang.variant(game.variant),
+                                        time_label(game.time),
+                                        result_label(game.result),
+                                        lang.label("You played", "Bạn cầm"),
+                                        lang.color(game.human))}</a>
+                                    {BotProfile::by_id(game.bot).map(|opponent| view! {
+                                        <button type="button" class="chip-btn" on:click=move |_| open(opponent.slug)>{opponent.handle}</button>
+                                    })}
+                                </li>
                             }
                         }).collect_view()}</ul>
-                        <button disabled={state.personal_page == 0} on:click=move |_| {
-                            update(ListState { personal_page: state.personal_page.saturating_sub(1), ..state });
-                        }>{lang.label("Previous personal games", "Ván cá nhân trước")}</button>
-                        <button disabled={(state.personal_page + 1) * PAGE_SIZE >= seen} on:click=move |_| {
-                            update(ListState { personal_page: state.personal_page + 1, ..state });
-                        }>{lang.label("More personal games", "Thêm ván cá nhân")}</button>
+                        <div class="actions">
+                            <button type="button" class="btn-secondary btn-sm" disabled={state.personal_page == 0} on:click=move |_| {
+                                update(ListState { personal_page: state.personal_page.saturating_sub(1), ..state });
+                            }>{lang.label("Previous personal games", "Ván cá nhân trước")}</button>
+                            <button type="button" class="btn-secondary btn-sm" disabled={(state.personal_page + 1) * PAGE_SIZE >= seen} on:click=move |_| {
+                                update(ListState { personal_page: state.personal_page + 1, ..state });
+                            }>{lang.label("More personal games", "Thêm ván cá nhân")}</button>
+                        </div>
                         <h4>{lang.label("Ranked", "Xếp hạng")}</h4>
-                        <p id="ranked-totals">{lang.label(
+                        <p id="ranked-totals" class="helper-note">{lang.label(
                             "No signed ranked history for a connected account on this device.",
                             "Chưa có lịch sử xếp hạng đã ký cho tài khoản nào trên thiết bị này.",
                         )}</p>

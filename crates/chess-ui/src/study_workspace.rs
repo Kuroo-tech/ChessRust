@@ -5,7 +5,9 @@ use chess_store::{
     records::{Data, Kind, Record, Study},
     web::{local_game, local_page},
 };
-use leptos::{prelude::*, task::spawn_local};
+use leptos::{either::Either, prelude::*, task::spawn_local};
+
+use crate::ui::page_header;
 
 pub(crate) fn route(route: &str, position: Signal<(Variant, String)>) -> AnyView {
     let lang = crate::settings::display_language();
@@ -21,11 +23,21 @@ pub(crate) fn route(route: &str, position: Signal<(Variant, String)>) -> AnyView
         _ => open(tail.to_owned()).into_any(),
     };
     view! {
-        <section id="study" class="panel">
-            <div class="actions">
-                <a href="#study">{lang.label("Studies", "Bài học")}</a>
-                <a href="#explorer">{lang.label("Opening Explorer", "Khai cuộc")}</a>
-            </div>
+        <section id="study" class="workspace-page" aria-labelledby="study-heading">
+            {page_header(
+                "study-heading",
+                lang.label("Learn · Offline Study", "Học · Bài học ngoại tuyến").into(),
+                lang.label(
+                    "Build personal opening repertoires, annotated lines and custom game notebooks.",
+                    "Xây dựng kho khai cuộc cá nhân, các biến chú thích và sổ tay ván cờ.",
+                ).into(),
+                view! {
+                    <div class="segmented" role="navigation" aria-label=lang.label("Learn workspaces", "Không gian học")>
+                        <a class="seg-btn" aria-current="page" href="#study">{lang.label("Studies", "Bài học")}</a>
+                        <a class="seg-btn" href="#explorer">{lang.label("Opening Explorer", "Khai cuộc")}</a>
+                    </div>
+                }.into_any(),
+            )}
             {inner}
         </section>
     }
@@ -201,74 +213,82 @@ fn catalogue(initial: Option<(Variant, String)>, game: Option<String>) -> impl I
     };
     load(None);
     view! {
-        <h2>{lang.label("Offline Study", "Học ngoại tuyến")}</h2>
-        <form class="study-form" on:submit=move |event| {
-            event.prevent_default();
-            if busy.get_untracked() { return; }
-            let pgn = pgn.get_untracked();
-            let source = if let Some(game) = source_game.get_value() {
-                Source::Game(game)
-            } else if pgn.trim().is_empty() {
-                Source::Position(variant.get_untracked(), fen.get_untracked())
-            } else if fen.with_untracked(|fen| !fen.trim().is_empty()) {
-                status.set(lang.label("Choose either a FEN or a PGN.", "Chỉ chọn FEN hoặc PGN."));
-                return;
-            } else {
-                Source::Pgn(pgn)
-            };
-            let title = title.get_untracked();
-            busy.set(true);
-            status.set(lang.label("Saving study", "Đang lưu bài học"));
-            spawn_local(async move {
-                let result = create(title, source).await;
-                if busy.is_disposed() { return; }
-                busy.set(false);
-                match result {
-                    Ok(id) => { let _ = window().location().set_hash(&format!("study/{id}")); }
-                    Err(reason) => status.set(reason),
-                }
-            });
-        }>
-            <h3>{lang.label("Create a study", "Tạo bài học")}</h3>
-            <label for="new-study-title">{lang.label("Title", "Tiêu đề")}</label>
-            <input id="new-study-title" required maxlength="1024" on:input=move |e| title.set(event_target_value(&e))/>
-            {if from_game {
-                view! { <p>{lang.label("Create a study from this archived game.", "Tạo bài học từ ván cờ đã lưu này.")}</p> }.into_any()
-            } else {
-                view! {
-                    <label for="new-study-variant">{lang.label("Variant for a starting position or FEN", "Biến thể cho thế cờ đầu hoặc FEN")}</label>
-                    <select id="new-study-variant" prop:value=move || if variant.get() == Variant::Standard { "standard" } else { "960" }
-                        on:change=move |e| variant.set(if event_target_value(&e) == "960" { Variant::Chess960 } else { Variant::Standard })>
-                        <option value="standard">{lang.label("Standard", "Tiêu chuẩn")}</option><option value="960">"Chess960"</option>
-                    </select>
-                    <p class="tree-mode">{lang.label("Custom positions are unrated. Only legal moves can extend the study.", "Thế cờ tùy chỉnh không tính Elo. Chỉ các nước hợp lệ mới mở rộng được bài học.")}</p>
-                    <label for="new-study-fen">{lang.label("Custom FEN", "FEN tùy chỉnh")}</label>
-                    <input id="new-study-fen" maxlength="256" prop:value=fen on:input=move |e| fen.set(event_target_value(&e))/>
-                    <label for="new-study-pgn">{lang.label("Single-game PGN", "PGN một ván")}</label>
-                    <textarea id="new-study-pgn" maxlength="524288" rows="4" on:input=move |e| pgn.set(event_target_value(&e))></textarea>
-                    <a href="#library">{lang.label("Import multiple games in Library", "Nhập nhiều ván trong Thư viện")}</a>
-                }.into_any()
-            }}
-            <button disabled=busy>{lang.label("Create study", "Tạo bài học")}</button>
-        </form>
-        <h3>{lang.label("Saved studies", "Bài học đã lưu")}</h3>
-        <form class="study-form" on:submit=move |event| { event.prevent_default(); load(None); }>
-            <label for="study-search">{lang.label("Search titles and tags", "Tìm theo tiêu đề và thẻ")}</label>
-            <input id="study-search" type="search" maxlength="128" on:input=move |e| query.set(event_target_value(&e))/>
-            <button disabled=busy>{lang.label("Search", "Tìm kiếm")}</button>
-        </form>
-        <p role="status">{status}</p>
-        <ul class="library-list">
-            {move || rows.get().into_iter().map(|study| view! {
-                <li>
-                    <a href=format!("#study/{}", study.id)>{study.title}</a>
-                    {(!study.tags.is_empty()).then(|| study.tags.join(", "))}
-                </li>
-            }).collect_view()}
-        </ul>
-        {move || (searched.get() && next.with(Option::is_some)).then(|| view! {
-            <button disabled=busy on:click=move |_| load(next.get_untracked())>{lang.label("Next studies", "Bài học tiếp theo")}</button>
-        })}
+        <div class="study-catalogue-grid">
+            <form class="study-form card" on:submit=move |event| {
+                event.prevent_default();
+                if busy.get_untracked() { return; }
+                let pgn = pgn.get_untracked();
+                let source = if let Some(game) = source_game.get_value() {
+                    Source::Game(game)
+                } else if pgn.trim().is_empty() {
+                    Source::Position(variant.get_untracked(), fen.get_untracked())
+                } else if fen.with_untracked(|fen| !fen.trim().is_empty()) {
+                    status.set(lang.label("Choose either a FEN or a PGN.", "Chỉ chọn FEN hoặc PGN."));
+                    return;
+                } else {
+                    Source::Pgn(pgn)
+                };
+                let title = title.get_untracked();
+                busy.set(true);
+                status.set(lang.label("Saving study", "Đang lưu bài học"));
+                spawn_local(async move {
+                    let result = create(title, source).await;
+                    if busy.is_disposed() { return; }
+                    busy.set(false);
+                    match result {
+                        Ok(id) => { let _ = window().location().set_hash(&format!("study/{id}")); }
+                        Err(reason) => status.set(reason),
+                    }
+                });
+            }>
+                <h3>{lang.label("Create a study", "Tạo bài học")}</h3>
+                <label class="field" for="new-study-title">{lang.label("Title", "Tiêu đề")}
+                    <input id="new-study-title" required maxlength="1024" on:input=move |e| title.set(event_target_value(&e))/>
+                </label>
+                {if from_game {
+                    Either::Left(view! { <p class="muted">{lang.label("Create a study from this archived game.", "Tạo bài học từ ván cờ đã lưu này.")}</p> })
+                } else {
+                    Either::Right(view! {
+                        <label class="field" for="new-study-variant">{lang.label("Variant for a starting position or FEN", "Biến thể cho thế cờ đầu hoặc FEN")}
+                            <select id="new-study-variant" prop:value=move || if variant.get() == Variant::Standard { "standard" } else { "960" }
+                                on:change=move |e| variant.set(if event_target_value(&e) == "960" { Variant::Chess960 } else { Variant::Standard })>
+                                <option value="standard">{lang.label("Standard", "Tiêu chuẩn")}</option><option value="960">"Chess960"</option>
+                            </select>
+                        </label>
+                        <p class="tree-mode">{lang.label("Custom positions are unrated. Only legal moves can extend the study.", "Thế cờ tùy chỉnh không tính Elo. Chỉ các nước hợp lệ mới mở rộng được bài học.")}</p>
+                        <label class="field" for="new-study-fen">{lang.label("Custom FEN", "FEN tùy chỉnh")}
+                            <input id="new-study-fen" maxlength="256" prop:value=fen on:input=move |e| fen.set(event_target_value(&e))/>
+                        </label>
+                        <label class="field" for="new-study-pgn">{lang.label("Single-game PGN", "PGN một ván")}
+                            <textarea id="new-study-pgn" maxlength="524288" rows="4" on:input=move |e| pgn.set(event_target_value(&e))></textarea>
+                        </label>
+                        <a class="btn-ghost btn-sm" href="#library">{lang.label("Import multiple games in Library", "Nhập nhiều ván trong Thư viện")}</a>
+                    })
+                }}
+                <button class="btn-primary" disabled=busy>{lang.label("Create study", "Tạo bài học")}</button>
+            </form>
+            <div class="card study-saved-card">
+                <h3>{lang.label("Saved studies", "Bài học đã lưu")}</h3>
+                <form class="study-form" on:submit=move |event| { event.prevent_default(); load(None); }>
+                    <label class="field" for="study-search">{lang.label("Search titles and tags", "Tìm theo tiêu đề và thẻ")}
+                        <input id="study-search" type="search" maxlength="128" on:input=move |e| query.set(event_target_value(&e))/>
+                    </label>
+                    <button class="btn-secondary btn-sm" disabled=busy>{lang.label("Search", "Tìm kiếm")}</button>
+                </form>
+                <p role="status" class="muted">{status}</p>
+                <ul class="library-list">
+                    {move || rows.get().into_iter().map(|study| view! {
+                        <li class="library-row">
+                            <a class="library-row-main" href=format!("#study/{}", study.id)>{study.title}</a>
+                            {(!study.tags.is_empty()).then(|| view! { <span class="badge badge-muted">{study.tags.join(", ")}</span> })}
+                        </li>
+                    }).collect_view()}
+                </ul>
+                {move || (searched.get() && next.with(Option::is_some)).then(|| view! {
+                    <button type="button" class="btn-secondary btn-sm" disabled=busy on:click=move |_| load(next.get_untracked())>{lang.label("Next studies", "Bài học tiếp theo")}</button>
+                })}
+            </div>
+        </div>
     }
 }
 
@@ -353,10 +373,9 @@ fn opened(revision: u64, study: Study, game: RecordedGame) -> impl IntoView {
     let status = RwSignal::new("");
     let confirm_delete = RwSignal::new(false);
     view! {
-        <h2>{lang.label("Offline Study", "Học ngoại tuyến")}</h2>
         <div class="workspace task20-workspace">
             {crate::study::named(game, tree_id)}
-            <div class="side-panel panel">
+            <div class="side-panel card">
                 <form class="study-form" on:submit=move |event| {
                     event.prevent_default();
                     if busy.get_untracked() { return; }
@@ -391,49 +410,56 @@ fn opened(revision: u64, study: Study, game: RecordedGame) -> impl IntoView {
                         }
                     });
                 }>
-                    <label for="study-title">{lang.label("Study title", "Tiêu đề bài học")}</label>
-                    <input id="study-title" required maxlength="1024" prop:value=title on:input=move |e| title.set(event_target_value(&e))/>
-                    <label for="study-tags">{lang.label("Tags, separated by commas", "Thẻ, phân cách bằng dấu phẩy")}</label>
-                    <input id="study-tags" maxlength="4128" prop:value=tags on:input=move |e| tags.set(event_target_value(&e))/>
-                    <label for="study-notes">{lang.label("Study notes", "Ghi chú bài học")}</label>
-                    <textarea id="study-notes" rows="6" maxlength="262144" prop:value=notes on:input=move |e| notes.set(event_target_value(&e))></textarea>
-                    <button disabled=busy>{lang.label("Save study details", "Lưu chi tiết bài học")}</button>
+                    <label class="field" for="study-title">{lang.label("Study title", "Tiêu đề bài học")}
+                        <input id="study-title" required maxlength="1024" prop:value=title on:input=move |e| title.set(event_target_value(&e))/>
+                    </label>
+                    <label class="field" for="study-tags">{lang.label("Tags, separated by commas", "Thẻ, phân cách bằng dấu phẩy")}
+                        <input id="study-tags" maxlength="4128" prop:value=tags on:input=move |e| tags.set(event_target_value(&e))/>
+                    </label>
+                    <label class="field" for="study-notes">{lang.label("Study notes", "Ghi chú bài học")}
+                        <textarea id="study-notes" rows="5" maxlength="262144" prop:value=notes on:input=move |e| notes.set(event_target_value(&e))></textarea>
+                    </label>
+                    <button class="btn-primary btn-sm" disabled=busy>{lang.label("Save study details", "Lưu chi tiết bài học")}</button>
                 </form>
-                <p role="status">{status}</p>
-                <button on:click=move |_| {
-                    let result = original.with_value(|game| {
-                        if let Some(bytes) = game.original_pgn() {
-                            let text = std::str::from_utf8(bytes).map_err(|_| ())?;
-                            crate::library::download("original.pgn", text).map_err(|_| ())
-                        } else {
-                            let text = game.export_canonical_pgn().map_err(|_| ())?;
-                            crate::library::download("archive.pgn", &text).map_err(|_| ())
-                        }
-                    });
-                    if result.is_err() { status.set(lang.label("Could not export the archived game.", "Không thể xuất ván đã lưu.")); }
-                }>{if original.with_value(|game| game.original_pgn().is_some()) { lang.label("Export original PGN", "Xuất PGN gốc") } else { lang.label("Export archive PGN", "Xuất PGN lưu trữ") }}</button>
-                <div class="actions">
-                    <button disabled=busy on:click=move |_| confirm_delete.set(true)>{lang.label("Delete study", "Xóa bài học")}</button>
-                    {move || confirm_delete.get().then(|| view! {
-                        <p>{lang.label("Delete the study and its variations? The archived game will be kept.", "Xóa bài học và các biến? Ván đã lưu vẫn được giữ lại.")}</p>
-                        <button disabled=busy on:click=move |_| {
-                            if busy.get_untracked() { return; }
-                            let (revision, study) = stored.get_value();
-                            busy.set(true);
-                            spawn_local(async move {
-                                let result = local_game(Request::DeleteStudy { id: study.id, expected_revision: revision }).await;
-                                if busy.is_disposed() { return; }
-                                busy.set(false);
-                                if result.is_ok() {
-                                    let _ = window().location().set_hash("study");
-                                } else {
-                                    status.set(lang.label("Could not delete the study. Reload before trying again.", "Không thể xóa bài học. Hãy tải lại trước khi thử tiếp."));
-                                }
-                            });
-                        }>{lang.label("Confirm delete study", "Xác nhận xóa bài học")}</button>
-                        <button disabled=busy on:click=move |_| confirm_delete.set(false)>{lang.label("Keep study", "Giữ bài học")}</button>
-                    })}
+                <p role="status" class="muted">{status}</p>
+                <div class="button-row">
+                    <button type="button" class="btn-secondary btn-sm" on:click=move |_| {
+                        let result = original.with_value(|game| {
+                            if let Some(bytes) = game.original_pgn() {
+                                let text = std::str::from_utf8(bytes).map_err(|_| ())?;
+                                crate::library::download("original.pgn", text).map_err(|_| ())
+                            } else {
+                                let text = game.export_canonical_pgn().map_err(|_| ())?;
+                                crate::library::download("archive.pgn", &text).map_err(|_| ())
+                            }
+                        });
+                        if result.is_err() { status.set(lang.label("Could not export the archived game.", "Không thể xuất ván đã lưu.")); }
+                    }>{if original.with_value(|game| game.original_pgn().is_some()) { lang.label("Export original PGN", "Xuất PGN gốc") } else { lang.label("Export archive PGN", "Xuất PGN lưu trữ") }}</button>
+                    <button type="button" class="btn-ghost btn-sm" disabled=busy on:click=move |_| confirm_delete.set(true)>{lang.label("Delete study", "Xóa bài học")}</button>
                 </div>
+                {move || confirm_delete.get().then(|| view! {
+                    <div class="confirm-bar">
+                        <p>{lang.label("Delete the study and its variations? The archived game will be kept.", "Xóa bài học và các biến? Ván đã lưu vẫn được giữ lại.")}</p>
+                        <div class="button-row">
+                            <button type="button" class="btn-destructive btn-sm" disabled=busy on:click=move |_| {
+                                if busy.get_untracked() { return; }
+                                let (revision, study) = stored.get_value();
+                                busy.set(true);
+                                spawn_local(async move {
+                                    let result = local_game(Request::DeleteStudy { id: study.id, expected_revision: revision }).await;
+                                    if busy.is_disposed() { return; }
+                                    busy.set(false);
+                                    if result.is_ok() {
+                                        let _ = window().location().set_hash("study");
+                                    } else {
+                                        status.set(lang.label("Could not delete the study. Reload before trying again.", "Không thể xóa bài học. Hãy tải lại trước khi thử tiếp."));
+                                    }
+                                });
+                            }>{lang.label("Confirm delete study", "Xác nhận xóa bài học")}</button>
+                            <button type="button" class="btn-ghost btn-sm" disabled=busy on:click=move |_| confirm_delete.set(false)>{lang.label("Keep study", "Giữ bài học")}</button>
+                        </div>
+                    </div>
+                })}
             </div>
         </div>
     }

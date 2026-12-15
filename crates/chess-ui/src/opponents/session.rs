@@ -19,7 +19,7 @@ use crate::{
 };
 
 impl Arena {
-    pub(super) fn request(self, choice: StartChoice) {
+    pub(crate) fn request(self, choice: StartChoice) {
         if self.temporary.get_untracked()
             && !window()
                 .confirm_with_message(
@@ -215,14 +215,26 @@ impl Arena {
         if revision.is_none() {
             self.enqueue_save(time_now());
         }
+        self.router.go("game");
     }
 
     pub(super) fn tick(self) {
         let now = time_now();
-        self.now.set(now);
-        if self
-            .pending
-            .with_untracked(|pending| pending.as_ref().is_some_and(|p| p.ready(now)))
+        let has_pending = self.pending.with_untracked(Option::is_some);
+        let clock = self.game.with_untracked(|game| {
+            game.as_ref().and_then(|game| {
+                (game.board.status() == GameStatus::Ongoing)
+                    .then(|| game.board.clock_view(now).ok().flatten())
+                    .flatten()
+            })
+        });
+        if has_pending || clock.as_ref().is_some_and(|c| c.active_side.is_some()) {
+            self.now.set(now);
+        }
+        if has_pending
+            && self
+                .pending
+                .with_untracked(|pending| pending.as_ref().is_some_and(|p| p.ready(now)))
         {
             if let Some(Ok(game)) = self
                 .pending
@@ -243,10 +255,6 @@ impl Arena {
         {
             return;
         }
-        let clock = self.game.with_untracked(|game| {
-            game.as_ref()
-                .and_then(|game| game.board.clock_view(now).ok().flatten())
-        });
         if let Some(clock) = clock
             && let Some(side) = clock.active_side
         {

@@ -22,7 +22,9 @@ def read_game(page):
 
 def seed_game(page, locale="en-US"):
     saved = {"en-US": "Saved on this device", "vi-VN": "Đã lưu trên thiết bị này"}
+    page.evaluate("location.hash = 'play/local'")
     page.locator("#start-hotseat").click()
+    page.locator("#practice-game .game-advanced summary").click()
     expect(page.locator("#local-save-status")).to_have_text(saved[locale])
     page.locator("#practice-move").select_option("e2e4")
     expect(page.locator("#local-save-status")).to_have_text(saved[locale])

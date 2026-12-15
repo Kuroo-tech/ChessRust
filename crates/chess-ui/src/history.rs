@@ -291,11 +291,13 @@ pub fn view(
         }}
         {personal_stats::view(route, profiles, (filters, personal_expanded), update, focus, profile, move_link)}
         <section aria-labelledby="history-title">
-            <h3 id="history-title">{lang.label("Simulated AI history", "Lịch sử AI mô phỏng")}</h3>
-            <button id="toggle-history" aria-expanded=move || expanded.get().to_string()
-                on:click=move |_| expanded.update(|shown| *shown = !*shown)>
-                {move || if expanded.get() { lang.label("Hide simulated history", "Ẩn lịch sử mô phỏng") } else { lang.label("Browse simulated history", "Xem lịch sử mô phỏng") }}
-            </button>
+            <div class="section-head">
+                <h3 id="history-title">{lang.label("Simulated AI history", "Lịch sử AI mô phỏng")}</h3>
+                <button type="button" id="toggle-history" class="btn-secondary btn-sm" aria-expanded=move || expanded.get().to_string()
+                    on:click=move |_| expanded.update(|shown| *shown = !*shown)>
+                    {move || if expanded.get() { lang.label("Hide simulated history", "Ẩn lịch sử mô phỏng") } else { lang.label("Browse simulated history", "Xem lịch sử mô phỏng") }}
+                </button>
+            </div>
             {move || {
                 if !expanded.get() {
                     return ().into_any();
@@ -320,19 +322,21 @@ pub fn view(
                 let total = corpus.count(bot, selected);
                 let current = state.page;
                 view! {
-                    <label>{lang.label("History variant ", "Biến thể lịch sử ")}
-                        <select id="history-variant" prop:value=match selected {
-                            Some(Variant::Standard) => "standard", Some(Variant::Chess960) => "960", None => "",
-                        } on:change=move |event| {
-                            let variant = match event_target_value(&event).as_str() {
-                                "standard" => Some(Variant::Standard), "960" => Some(Variant::Chess960), _ => None,
-                            };
-                            update(ListState { variant, page: 0, personal_page: 0, ..state });
-                        }>
-                            <option value="">{lang.label("Both variants", "Cả hai biến thể")}</option><option value="standard">{lang.label("Standard", "Tiêu chuẩn")}</option><option value="960">"Chess960"</option>
-                        </select>
-                    </label>
-                    <p id="simulated-count">{if let Some(id) = bot {
+                    <div class="history-filters">
+                        <label>{lang.label("History variant ", "Biến thể lịch sử ")}
+                            <select id="history-variant" prop:value=match selected {
+                                Some(Variant::Standard) => "standard", Some(Variant::Chess960) => "960", None => "",
+                            } on:change=move |event| {
+                                let variant = match event_target_value(&event).as_str() {
+                                    "standard" => Some(Variant::Standard), "960" => Some(Variant::Chess960), _ => None,
+                                };
+                                update(ListState { variant, page: 0, personal_page: 0, ..state });
+                            }>
+                                <option value="">{lang.label("Both variants", "Cả hai biến thể")}</option><option value="standard">{lang.label("Standard", "Tiêu chuẩn")}</option><option value="960">"Chess960"</option>
+                            </select>
+                        </label>
+                    </div>
+                    <p id="simulated-count" class="helper-note">{if let Some(id) = bot {
                         let stats = corpus.totals(id, selected);
                         format!("{total} {} · {} {} · {} {} · {} {}",
                             lang.label("simulated games", "ván mô phỏng"),
@@ -340,12 +344,12 @@ pub fn view(
                             stats.draws, lang.label("draws", "hòa"),
                             stats.losses, lang.label("losses", "thua"))
                     } else { format!("{total} {}", lang.label("simulated games", "ván mô phỏng")) }}</p>
-                    <ul id="simulated-games">{corpus.page(bot, selected, current).into_iter().map(|game| {
+                    <ul id="simulated-games" class="library-list">{corpus.page(bot, selected, current).into_iter().map(|game| {
                         let link = replay_link(corpus.version(), &game.id, 0);
                         let anchor = format!("corpus-{}", game.id);
                         let target = link.clone();
                         view! {
-                            <li><a id=anchor.clone() href=link on:click=move |event| {
+                            <li class="library-row"><a id=anchor.clone() class="library-row-main" href=link on:click=move |event| {
                                 focus(anchor.clone());
                                 move_link(event, target.clone(), false);
                             }>{format!("{} · {} · {} · {}",
@@ -354,12 +358,14 @@ pub fn view(
                                 result_label(game.outcome.result),
                                 lang.label("Untimed", "Không đồng hồ"))}</a>
                             <span class="game-participants">{game.bots.into_iter().filter_map(BotProfile::by_id).map(|bot| view! {
-                                <button on:click=move |_| profile(bot.slug)>{bot.handle}</button>
+                                <button type="button" class="chip-btn" on:click=move |_| profile(bot.slug)>{bot.handle}</button>
                             }).collect_view()}</span></li>
                         }
                     }).collect_view()}</ul>
-                    <button disabled={current == 0} on:click=move |_| update(ListState { page: current - 1, ..state })>{lang.label("Previous games", "Các ván trước")}</button>
-                    <button disabled={(current + 1) * PAGE_SIZE >= total} on:click=move |_| update(ListState { page: current + 1, ..state })>{lang.label("More games", "Thêm ván")}</button>
+                    <div class="actions">
+                        <button type="button" class="btn-secondary btn-sm" disabled={current == 0} on:click=move |_| update(ListState { page: current - 1, ..state })>{lang.label("Previous games", "Các ván trước")}</button>
+                        <button type="button" class="btn-secondary btn-sm" disabled={(current + 1) * PAGE_SIZE >= total} on:click=move |_| update(ListState { page: current + 1, ..state })>{lang.label("More games", "Thêm ván")}</button>
+                    </div>
                 }.into_any()
             }}
         </section>
@@ -558,8 +564,8 @@ fn replay(
     .collect_view();
     let time = personal_stats::time_label(dto.time_control);
     view! {
-        <article id=dom_id>
-            <a href=back.0 on:click=move |event| link(event, back.0.into(), false)>{back.1}</a>
+        <article id=dom_id class="workspace-page">
+            <a class="btn-ghost btn-sm" href=back.0 on:click=move |event| link(event, back.0.into(), false)>{back.1}</a>
             <div class="workspace">
                 <div class="board-column">
                     {move || player(!facing.get())}
@@ -567,19 +573,19 @@ fn replay(
                     <p role="status">{save_status}</p>
                     {move || player(facing.get())}
                 </div>
-                <div class="side-panel panel">
+                <div class="side-panel card">
             <h4>{label}</h4>
-            <button type="button" class="flip-board" aria-pressed=move || flipped.get().to_string()
+            <button type="button" class="flip-board btn-secondary btn-sm" aria-pressed=move || flipped.get().to_string()
                 on:click=move |_| {
                     flipped.update(|flip| *flip = !*flip);
                     navigation.update_value(|cache| {
                         cache.remember(ViewKey::Replay(key.clone()), |entry| entry.flipped = flipped.get_untracked());
                     });
                 }>{lang.label("Flip board", "Lật bàn cờ")}</button>
-            <p>{format!("{} · {time} · {} · {:?}", lang.variant(dto.variant), result_label(dto.outcome.result), dto.outcome.reason)}</p>
+            <p class="helper-note">{format!("{} · {time} · {} · {:?}", lang.variant(dto.variant), result_label(dto.outcome.result), dto.outcome.reason)}</p>
             <p id=ply_id>{format!("{} {ply} {} {total}", lang.label("Ply", "Nước thứ"), lang.label("of", "trên"))}</p>
             <div class="replay-steps">{steps}</div>
-            {pgn.map(|pgn| view! { <details><summary>{lang.label("Canonical PGN", "PGN chuẩn")}</summary><pre>{pgn}</pre></details> })}
+            {pgn.map(|pgn| view! { <details class="review-technical"><summary>{lang.label("Canonical PGN", "PGN chuẩn")}</summary><pre>{pgn}</pre></details> })}
                 </div>
             </div>
         </article>

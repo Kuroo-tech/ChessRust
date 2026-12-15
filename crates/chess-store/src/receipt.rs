@@ -186,7 +186,9 @@ pub(crate) fn is_hash(value: &str) -> bool {
 
 impl Receipt {
     pub fn signing_bytes(&self) -> Result<Vec<u8>> {
-        let mut value = serde_json::to_value(self).map_err(|_| StorageError::Invalid)?;
+        let encoded = serde_json::to_vec(self).map_err(|_| StorageError::Invalid)?;
+        let mut value: serde_json::Value =
+            serde_json::from_slice(&encoded).map_err(|_| StorageError::Invalid)?;
         value
             .as_object_mut()
             .ok_or(StorageError::Invalid)?
@@ -339,7 +341,10 @@ impl Receipt {
 }
 
 pub(crate) fn jcs(value: &impl Serialize) -> Result<Vec<u8>> {
-    jcs_value(&serde_json::to_value(value).map_err(|_| StorageError::Invalid)?)
+    let encoded = serde_json::to_vec(value).map_err(|_| StorageError::Invalid)?;
+    let parsed: serde_json::Value =
+        serde_json::from_slice(&encoded).map_err(|_| StorageError::Invalid)?;
+    jcs_value(&parsed)
 }
 
 fn jcs_value(value: &serde_json::Value) -> Result<Vec<u8>> {
@@ -358,9 +363,26 @@ fn jcs_value(value: &serde_json::Value) -> Result<Vec<u8>> {
             }
             Value::Object(items) => {
                 let mut pairs: Vec<_> = items.iter().collect();
-                pairs.sort_unstable_by(|(left, _), (right, _)| {
-                    left.encode_utf16().cmp(right.encode_utf16())
-                });
+                let mut gap = 1usize;
+                while gap < pairs.len() / 3 {
+                    gap = gap * 3 + 1;
+                }
+                while gap >= 1 {
+                    for i in gap..pairs.len() {
+                        let mut j = i;
+                        while j >= gap
+                            && pairs[j - gap]
+                                .0
+                                .encode_utf16()
+                                .cmp(pairs[j].0.encode_utf16())
+                                .is_gt()
+                        {
+                            pairs.swap(j - gap, j);
+                            j -= gap;
+                        }
+                    }
+                    gap /= 3;
+                }
                 out.push(b'{');
                 for (index, (key, item)) in pairs.into_iter().enumerate() {
                     if index != 0 {

@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | `index.html` | Owned HTML and Trunk asset declarations, web and native bundle | Loads the two local modules. Has no gameplay, state, storage, parser or network business logic |
 | Trunk/wasm-bindgen | Generated `chess-ui-*.js`, `compat-worker.js` and `compat-worker_loader.js` (Task 1 fixtures used the `task1-worker` name) | Local runtime bindings and worker loader only. Artifact manifest and actual Chromium check verify what is shipped and requested |
-| Browser APIs | Leptos CSR, `web-sys`, `js-sys`, Rexie and IDB | Rust code owns UI and messages, persistence decisions and value checking. Browser implements platform DOM, Worker and IndexedDB services. No Node runtime shipped |
+| Browser APIs | Leptos CSR, `web-sys`, `js-sys`, and IDB | Rust code owns UI and messages, persistence decisions and value checking. Browser implements platform DOM, Worker and IndexedDB services. No Node runtime shipped |
 | `src-tauri/` | Tauri v2 code generation, locally generated checkerboard icon, system WebViews, GTK/WebKitGTK, WebView2 and Android lifecycle bindings | Shell capability is limited to one Rust command on the local main window and a fixed app-private redb record. Shell graphs are inventoried, SDK and device verification recorded independently |
 | Axum/Rustls | Server-only transport. `axum-server` opts into the ring provider explicitly. `ring` includes C/assembly and build code, metadata and target dependencies in the server profiles | Loopback HTTPS/WSS transport only. No application signing, chess, storage orchestration or domain crypto exception. No AWS-LC/OpenSSL provider in the Rust server graph |
 | PostgreSQL/SQLx | PostgreSQL 17 is external infrastructure. Rust SQLx PostgreSQL driver and declarative SQL in a test | Disposable loopback DB with temporary table and transaction boundaries. No client DB or product SQL logic in the browser |
@@ -107,7 +107,7 @@ seed are outside the client artifacts.
 
 ### Main consolidation & cleanup updates
 
-- Removed dead Task 1 `chess_store::web::probe()` while retaining `rexie` (`0.6.2`) for `legacy_practice` IndexedDB migration; `chess_store::native::write_probe`/`read_probe` remain test/example-scoped (`native`).
+- Removed dead Task 1 `chess_store::web::probe()` and replaced `rexie` (`0.6.2`) in `legacy_practice` with direct `web-sys` IndexedDB bindings (removing `rexie` from `chess-store` and `Cargo.lock`); `chess_store::native::write_probe`/`read_probe` remain test/example-scoped (`native`).
 - Removed unused `sha2` from `chess-bot` and made `chess-bot` optional on `chess-ui` (`web` feature).
 - Modularized `crates/chess-ui/src/opponents.rs` into `crates/chess-ui/src/opponents/{mod,session,persistence,game_view,roster}.rs` without altering runtime JS/WASM boundaries.
 - Removed unreferenced `src-tauri/icons/icon.png` while preserving bundled `icons/128x128.png` and `icons/icon.ico` referenced by `src-tauri/tauri.conf.json`.

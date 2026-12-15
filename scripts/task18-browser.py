@@ -4,6 +4,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os
 from pathlib import Path
+import re
 from runpy import run_path
 import sys
 from threading import Thread
@@ -171,7 +172,30 @@ def game_id(page):
     return value
 
 
+def open_advanced(page):
+    adv = page.locator("#practice-game details.game-advanced")
+    expect(adv).to_be_visible()
+    if adv.first.get_attribute("open") is None:
+        adv.first.locator("summary").click()
+
+
+def open_setup(page, local=True, time=None, variant=None, color=None):
+    page.evaluate(f"location.hash = '{'play/local' if local else 'play'}'")
+    scope = page.locator("#local-play-workspace" if local else "#play-workspace")
+    expect(scope).to_be_visible()
+    if variant is not None:
+        label = "Chess960" if variant == "960" else "Standard"
+        scope.get_by_role("button", name=label, exact=True).click()
+    if color is not None:
+        scope.get_by_role("button", name=color.title(), exact=True).click()
+    if time == "0":
+        scope.get_by_role("button", name="Bullet", exact=True).click()
+    elif time == "2":
+        scope.get_by_role("button", name="Blitz", exact=True).click()
+
+
 def save_done(page):
+    open_advanced(page)
     expect(page.locator("#local-save-status")).to_have_text("Saved on this device")
 
 
@@ -185,6 +209,7 @@ def saved_game(page, match_id):
 
 
 def legal_move(page, uci=None):
+    open_advanced(page)
     control = page.locator("#practice-move")
     expect(control).to_be_visible()
     if uci is None:
@@ -202,8 +227,8 @@ def open_review(page, match_id):
     expect(page.locator("#review-game")).to_have_attribute("href", f"#review/{match_id}")
     page.locator("#review-game").click()
     expect(page.locator("#local-review")).to_have_attribute("data-game-id", match_id)
-    expect(page.locator("#local-review")).to_contain_text("plies")
-    page.locator("#local-review").get_by_role("link", name="Return to Play").click()
+    expect(page.locator("#local-review")).to_contain_text(re.compile(r"\b\d+ moves?"))
+    page.evaluate("location.hash = 'game'")
 
 
 def hotseat(browser, url):
@@ -215,7 +240,7 @@ def hotseat(browser, url):
     initial_assets = egress()
     context.set_offline(True)
     assert page.evaluate("audit.audio.length") == 0
-    page.locator("#opponent-time").select_option("2")
+    open_setup(page, local=True, time="2")
     page.locator("#start-hotseat").click()
     expect(page.locator("#player-clock")).to_have_class("clock active-clock")
     match_id = game_id(page)
@@ -244,15 +269,19 @@ def hotseat(browser, url):
     page.locator("#return-live").click()
     expect(page.locator(f"{BOARD} [data-square=f3] [data-piece]")).to_have_attribute("data-piece", "White Pawn")
     expect(page.locator("#abort-game")).to_have_count(0)
-    page.locator("#play").click()
-    page.locator("#review").click()
+    page.evaluate("location.hash = 'analysis'")
+    page.locator("#analysis #play").click()
+    page.locator("#analysis #practice").click()
+    expect(page.locator("#search-status")).to_have_text("Stopped")
     assert page.evaluate("audit.searches") == 0
-    page.evaluate("location.hash = '#review/' + document.querySelector('#practice-game').dataset.gameId")
+    page.evaluate("location.hash = 'review/' + '" + match_id + "'")
     expect(page.locator("#local-review")).to_contain_text("Finish the active game")
+    page.evaluate("location.hash = 'game'")
     legal_move(page, "g2g4")
     page.evaluate("audit.failFinalize = true")
     legal_move(page, "d8h4")
-    expect(page.locator("#local-verdict")).to_contain_text("Black wins · Checkmate")
+    expect(page.locator("#local-verdict")).to_contain_text("Black won")
+    expect(page.locator("#local-verdict")).to_contain_text("Checkmate")
     expect(page.locator("#retry-save")).to_be_visible()
     rows = page.evaluate(DB)
     assert f"record/active_game/{match_id}" in rows and f"record/game/{match_id}" not in rows
@@ -269,7 +298,7 @@ def hotseat(browser, url):
     audio = page.evaluate("audit.audio")
     assert audio[0][0] == "created" and audio[0][2]
     assert page.evaluate("audit.vibrations.length") == 0
-    page.locator("#game-audio summary").click()
+    page.evaluate("location.hash = 'settings'")
     page.get_by_role("checkbox", name="Mute game sounds").check()
     page.get_by_role("slider", name="Volume").press("Home")
     before_audio = page.evaluate("audit.audio.length")
@@ -277,7 +306,7 @@ def hotseat(browser, url):
     vibration_available = vibration.is_enabled()
     if vibration_available:
         vibration.check()
-    page.locator("#opponent-variant").select_option("960")
+    open_setup(page, local=True, variant="960")
     page.locator("#start-hotseat").click()
     expect(page.locator(GAME)).not_to_have_attribute("data-game-id", match_id)
     second = game_id(page)
@@ -289,7 +318,8 @@ def hotseat(browser, url):
     legal_move(page)
     page.locator("#offer-draw").click()
     page.locator("#accept-draw").click()
-    expect(page.locator("#local-verdict")).to_contain_text("Draw · Agreed draw")
+    expect(page.locator("#local-verdict")).to_contain_text("Draw")
+    expect(page.locator("#local-verdict")).to_contain_text("Agreed draw")
     save_done(page)
     data = saved_game(page, second)
     assert data["variant"] == "Chess960" and data["indexed_start"] is not None
@@ -301,7 +331,7 @@ def hotseat(browser, url):
     expect(page.locator(GAME)).not_to_have_attribute("data-game-id", second)
     third = game_id(page)
     assert third not in (match_id, second)
-    finish(page, "#abort-game", "Unscored · Aborted")
+    finish(page, "#abort-game", "Aborted")
     save_done(page)
     saved_game(page, third)
     assert egress() == initial_assets
@@ -321,9 +351,7 @@ def practice(browser, url, variant, color):
     context, egress = monitored(browser, url, width=768)
     page = context.new_page()
     open_game(page, url)
-    page.locator("#opponent-variant").select_option(variant)
-    page.locator("#opponent-color").select_option(color)
-    page.locator("#opponent-time").select_option("2")
+    open_setup(page, local=False, time="2", variant=variant, color=color)
     initial_assets = egress()
     context.set_offline(True)
     intro = page.evaluate("""() => new Promise(resolve => {
@@ -339,9 +367,11 @@ def practice(browser, url, variant, color):
         observer.observe(document.body, {childList: true, subtree: true});
         document.querySelector('#find-opponent').click();
     })""")
-    assert "1200" in intro and "AI" in intro, intro
+    assert "vs" in intro, intro
     expect(page.locator(GAME)).to_have_count(0)
     page.locator("#find-opponent").click()
+    expect(page.locator(GAME)).to_be_visible(timeout=10_000)
+    open_advanced(page)
     expect(page.locator("#practice-move")).to_be_visible(timeout=10_000)
     match_id = game_id(page)
     expect(page.locator(GAME + " .player-strip").filter(has_text="You")).to_have_attribute("data-color", color.title())
@@ -380,12 +410,13 @@ def recovery(browser, url):
     context, egress = monitored(browser, url)
     first, other = context.new_page(), context.new_page()
     open_game(first, url)
-    first.locator("#opponent-time").select_option("2")
+    open_setup(first, local=True, time="2")
     first.locator("#start-hotseat").click()
     legal_move(first, "e2e4")
     save_done(first)
     match_id = game_id(first)
     open_game(other, url)
+    open_setup(other, local=True)
     context.set_offline(True)
     original_clock = first.locator("#opponent-clock")
     before_background = original_clock.inner_text()
@@ -423,12 +454,13 @@ def recovery(browser, url):
     other.reload()
     expect(other.locator("#worker")).to_have_text("compat")
     context.set_offline(True)
+    open_setup(other, local=True)
     other.locator(f"[data-recover-id='{match_id}']").click()
     expect(other.locator("#resume-game")).to_be_visible()
     expect(other.locator(MOVES)).to_have_count(2)
     assert other.locator(".active-clock").count() == 0
     other.locator("#resume-game").click()
-    finish(other, "#resign-practice", "Black wins")
+    finish(other, "#resign-practice", "Black won")
     save_done(other)
     assert len(saved_game(other, match_id)["moves"]) == 2
     open_review(other, match_id)
@@ -443,7 +475,7 @@ def actual_flag(browser, url):
     open_game(page, url)
     initial_assets = egress()
     context.set_offline(True)
-    page.locator("#opponent-time").select_option("0")
+    open_setup(page, local=True, time="0")
     start = monotonic()
     page.locator("#start-hotseat").click()
     match_id = game_id(page)
@@ -453,7 +485,8 @@ def actual_flag(browser, url):
     seconds = monotonic() - start
     assert seconds >= 60, seconds
     page.locator(GAME).get_by_role("button", name="Exit Zen").click()
-    expect(page.locator("#local-verdict")).to_contain_text("Black wins · Flag")
+    expect(page.locator("#local-verdict")).to_contain_text("Black won")
+    expect(page.locator("#local-verdict")).to_contain_text("Time expired")
     save_done(page)
     assert saved_game(page, match_id)["moves"] == []
     assert egress() == initial_assets
@@ -466,17 +499,19 @@ def degrade(browser, missing):
         context, egress = monitored(browser, url)
         page = context.new_page()
         page.goto(url)
+        page.evaluate("location.hash = 'analysis'")
         expect(page.locator("#search-status")).to_contain_text("Worker failed")
-        page.locator("#opponent-color").select_option("black")
+        open_setup(page, local=False, color="black")
         page.locator("#find-opponent").click()
         expect(page.locator("#arena-status")).to_contain_text("AI worker unavailable", timeout=10_000)
         expect(page.locator(MOVES)).to_have_count(0)
         finish(page, "#abort-game", "Aborted")
         save_done(page)
         context.set_offline(True)
+        open_setup(page, local=True)
         page.locator("#start-hotseat").click()
         legal_move(page, "e2e4")
-        finish(page, "#resign-practice", "White wins")
+        finish(page, "#resign-practice", "White won")
         save_done(page)
         egress()
         print(f"18-C/D: real failure loading {missing}; explicit failure and working hotseat fallback.")

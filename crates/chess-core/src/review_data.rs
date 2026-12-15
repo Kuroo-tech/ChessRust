@@ -522,17 +522,20 @@ pub mod browser_job {
     }
 
     pub fn encode(value: &impl Serialize) -> Option<String> {
-        let mut frame = PREFIX.as_bytes().to_vec();
-        serde_json::to_writer(&mut frame, value).ok()?;
-        (frame.len() <= MAX_BYTES)
-            .then(|| String::from_utf8(frame).ok())
-            .flatten()
+        let encoded = serde_json::to_vec(value).ok()?;
+        if PREFIX.len() + encoded.len() > MAX_BYTES {
+            return None;
+        }
+        let mut frame = String::with_capacity(PREFIX.len() + encoded.len());
+        frame.push_str(PREFIX);
+        frame.push_str(std::str::from_utf8(&encoded).ok()?);
+        Some(frame)
     }
 
     pub fn decode<T: serde::de::DeserializeOwned>(value: &str) -> Option<T> {
         if value.len() > MAX_BYTES {
             return None;
         }
-        serde_json::from_str(value.strip_prefix(PREFIX)?).ok()
+        serde_json::from_slice(value.strip_prefix(PREFIX)?.as_bytes()).ok()
     }
 }

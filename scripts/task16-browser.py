@@ -41,10 +41,14 @@ HEALTH = """() => {
 def new_game(page, url):
     page.goto(url)
     expect(page.locator("#worker")).to_have_text("compat")
-    page.locator("#opponent-time").select_option("2")
-    page.get_by_role("button", name="Porcelain Reef", exact=True).click()
-    page.locator("#challenge-bot").click()
-    expect(page.locator("#practice-move")).to_be_visible()
+    page.evaluate("location.hash = 'play'")
+    play = page.locator("#play-workspace")
+    expect(play).to_be_visible()
+    blitz = "Chớp" if page.evaluate("navigator.language.toLowerCase().startsWith('vi')") else "Blitz"
+    play.get_by_role("button", name=blitz, exact=True).click()
+    play.get_by_role("button", name="Porcelain Reef").click()
+    play.locator("#challenge-bot").click()
+    expect(page.locator(GAME)).to_be_visible(timeout=15000)
     expect(page.locator(f"{GAME} .player-strip")).to_have_count(2)
 
 
@@ -94,7 +98,7 @@ def contrast(page):
 
 
 def settings(page):
-    page.get_by_role("link", name="Settings", exact=True).click()
+    page.locator("a[href='#settings']:visible").first.click()
     expect(page.locator("#settings")).to_have_attribute("open", "")
 
 
@@ -125,6 +129,8 @@ def layout_matrix(browser, url, output):
         menu(page, "Board palette", palette)
         menu(page, "Piece set", set_name)
         print(f"{theme}/{palette} minimum text / nontext contrast", contrast(page))
+        page.evaluate("location.hash = 'game'")
+        expect(page.locator(GAME)).to_be_visible()
         for width in WIDTHS:
             height = 900 if width < 720 else 1000
             page.set_viewport_size({"width": width, "height": height})
@@ -138,6 +144,9 @@ def layout_matrix(browser, url, output):
             box = element.bounding_box()
             assert box and box["y"] >= 0 and box["y"] + box["height"] <= 375, box
         screenshot(page, output / f"landscape-{theme}.png")
+        settings(page)
+    page.evaluate("location.hash = 'game'")
+    expect(page.locator(GAME)).to_be_visible()
 
     page.set_viewport_size({"width": 390, "height": 844})
     page.locator(GAME).evaluate("(el) => el.scrollIntoView({block:'start'})")
@@ -166,18 +175,7 @@ def layout_matrix(browser, url, output):
     page.keyboard.press("Escape")
     expect(board.locator("[aria-selected=true]")).to_have_count(0)
 
-    # Settings persist on same-origin reload. The FEN input keeps normal key behavior.
-    page.locator("#position").focus()
-    page.keyboard.press("End")
-    page.keyboard.press("f")
-    expect(board.locator("[data-slot='0']")).to_have_attribute("data-square", "h1")
-    page.locator("#position").fill("k7/8/8/8/8/8/r7/K7 w - - 0 1")
-    expect(page.locator("#analysis [data-square=a1]")).to_have_accessible_name("a1: White King, in check")
-    expect(page.locator("#analysis .in-check")).to_have_count(1)
-    page.locator("#position").fill("invalid")
-    expect(page.get_by_text("Enter a valid FEN for this variant.")).to_be_visible()
-    settings(page)
-    page.get_by_label("Coordinates", exact=True).uncheck()
+    # Finish live game checks including offline flip, then test editable FEN in Analysis and persistent settings.
     origin_requests = len(requests)
     context.set_offline(True)
     page.locator(GAME).get_by_role("button", name="Flip board").click()
@@ -186,10 +184,25 @@ def layout_matrix(browser, url, output):
     assert snapshot(page) == initial
     assert len(requests) == origin_requests
     context.set_offline(False)
+
+    page.evaluate("location.hash = 'analysis'")
+    expect(page.locator("#analysis")).to_be_visible()
+    page.locator("#position").focus()
+    page.keyboard.press("End")
+    page.keyboard.press("f")
+    expect(page.locator("#analysis [role=grid] [data-slot='0']")).to_have_attribute("data-square", "a8")
+    page.locator("#position").fill("k7/8/8/8/8/8/r7/K7 w - - 0 1")
+    expect(page.locator("#analysis [data-square=a1]")).to_have_accessible_name("a1: White King, in check")
+    expect(page.locator("#analysis .in-check")).to_have_count(1)
+    page.locator("#position").fill("invalid")
+    expect(page.get_by_text("Enter a valid FEN for this variant.")).to_be_visible()
+    settings(page)
+    page.get_by_label("Coordinates", exact=True).uncheck()
     expect(page.locator("#settings [role=status]")).to_have_text("")
     page.reload()
     expect(page.locator(".app")).to_have_attribute("data-theme", "dark")
     expect(page.locator(".app")).to_have_attribute("data-palette", "clay")
+    page.evaluate("location.hash = 'analysis'")
     expect(page.locator("#analysis .rank").first).to_have_text("")
     settings(page)
     expect(page.get_by_role("combobox", name="Piece set")).to_have_value("Geometric")
@@ -225,6 +238,7 @@ def touch_and_pen(browser, url, output, interactive_input):
     else:
         expect(target.locator("..")).to_have_attribute("aria-selected", "true")
         assert snapshot(page)["e2"] == "White Pawn"
+        page.locator(f"{GAME} .game-advanced summary").click()
         page.locator("#practice-move").select_option("e2e4")
     expect(board.locator("[data-square=e4] [data-piece]")).to_have_attribute("data-piece", "White Pawn")
     expect(board.locator(".travel").first).to_have_css("animation-duration", "0s")

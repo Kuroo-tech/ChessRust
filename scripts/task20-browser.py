@@ -73,8 +73,14 @@ def move(board, start, end):
     board.locator(f'[data-square="{end}"]').first.click()
 
 
+def open_drawer(scope, selector):
+    details = scope.locator(selector)
+    if details.count() and details.first.get_attribute("open") is None:
+        details.first.locator(":scope > summary").click()
+
+
 def open_review(page, library, label):
-    library.get_by_role("link", name=re.compile(label)).click()
+    library.locator(".library-list li").filter(has_text=re.compile(label)).first.locator("a.library-row-main[href^='#review/']").click()
     review = page.locator("#local-review")
     expect(review.locator("#review-status")).to_have_text("Ready to review")
     return review
@@ -123,31 +129,32 @@ def workflow(page, context, origin, output, requests, reopen=reload_loopback):
     for name, fixture in [("standard.pgn", STANDARD), ("960.pgn", CASTLE), ("mate.pgn", MATE)]:
         import_pgn(library, name, fixture, True)
 
-    library.get_by_label("Variant", exact=True).select_option("960")
+    library.get_by_role("combobox", name="Variant", exact=True).select_option("960")
     expect(library.locator(".library-list li")).to_have_count(1)
     expect(library.locator(".library-list li")).to_contain_text("Chess960")
     chess960_href = library.get_by_role("link", name=re.compile("Chess960")).get_attribute("href")
-    library.get_by_label("Variant", exact=True).select_option("")
+    library.get_by_role("combobox", name="Variant", exact=True).select_option("")
     expect(library.locator(".library-list li")).to_have_count(3)
-    review = open_review(page, library, r"Standard.*20 plies")
+    review = open_review(page, library, r"Standard.*10 moves")
     standard = page.url
-    review.get_by_role("button", name="Run review").click()
-    review.get_by_role("button", name="Cancel review").click()
+    review.get_by_role("button", name="Start Review").click()
+    review.get_by_role("button", name="Pause").click()
     expect(review.locator("#review-status")).to_have_text("Partial review saved", timeout=20_000)
-    count = int(review.locator("#review-coverage").text_content().split()[0])
+    count = int(review.locator("progress").get_attribute("value"))
     assert 0 < count < 20, count
     reopen(page, context)
-    expect(review.locator("#review-coverage")).to_have_text(f"{count} / 20 plies processed")
+    expect(review.locator("progress")).to_have_attribute("value", str(count))
     offline_requests = len(requests)
     review_started = perf_counter()
-    review.get_by_role("button", name="Resume review").click()
+    review.get_by_role("button", name="Resume Review").click()
     expect(review.locator("#review-status")).to_have_text("Review complete", timeout=60_000)
-    expect(review.locator("#review-coverage")).to_have_text("20 / 20 plies processed")
+    expect(review.locator("progress")).to_have_attribute("value", "20")
     print(f"Quick resumed from {count}/20. Resume to completion {(perf_counter() - review_started) * 1000:.0f} ms.")
     expect(review.locator("#review-accuracy")).to_contain_text("Black")
+    expect(review.locator("#review-evidence")).to_contain_text("Ply 1")
     review.get_by_role("button", name="Next ply").focus()
     page.keyboard.press("Enter")
-    expect(review.locator("#review-evidence")).to_contain_text("Ply 1")
+    expect(review.locator("#review-evidence")).to_contain_text("Ply 2")
     expect(review.get_by_role("img", name="Played evaluations")).to_be_visible()
     review.get_by_role("button", name="Next PV move").click()
     review.get_by_role("button", name="Previous PV move").click()
@@ -160,6 +167,11 @@ def workflow(page, context, origin, output, requests, reopen=reload_loopback):
 
     review.get_by_role("button", name="Start", exact=True).click()
     board = review.locator("#study-tree")
+    explore = board.get_by_role("button", name="Explore from this position")
+    if explore.is_enabled():
+        explore.click()
+    open_drawer(board, ".review-study-drawer")
+    open_drawer(board, ".board-tools-drawer")
     move(board, "d2", "d4")
     expect(board.locator("#study-node")).to_have_text("d4")
     board.get_by_label("Node comment").fill("Task 20 study comment")
@@ -177,6 +189,7 @@ def workflow(page, context, origin, output, requests, reopen=reload_loopback):
 
     assert len(requests) == offline_requests
     reopen(page, context)
+    open_drawer(board, ".review-study-drawer")
     expect(board.locator("#study-node")).to_have_text("d4")
     expect(board.get_by_label("Node comment")).to_have_value("Task 20 study comment")
     expect(board.locator("svg.annotations > *")).not_to_have_count(0)
@@ -188,44 +201,50 @@ def workflow(page, context, origin, output, requests, reopen=reload_loopback):
     expect(board.locator("#study-node")).to_have_text("d4")
 
     navigate(page, "library", "#library")
-    original = library.locator(".library-list li").filter(has_text="20 plies")
+    original = library.locator(".library-list li").filter(has_text="10 moves")
     with page.expect_download() as raw:
         original.get_by_role("button", name="Export PGN").click()
     assert Path(raw.value.path()).read_bytes().strip() == STANDARD.strip()
     # Switch away before the in-flight frame from a separate profile can render.
-    original.get_by_role("link").click()
+    original.locator("a[href^='#review/']").first.click()
     expect(review.locator("#review-status")).to_have_text("Review complete")
+    open_drawer(review, "details.review-technical:has(#review-profile)")
     review.locator("#review-profile").select_option("deep")
     expect(review.locator("#review-status")).to_have_text("Ready to review")
-    review.get_by_role("button", name="Run review").click()
+    review.get_by_role("button", name="Start Review").click()
     navigate(page, chess960_href, "#local-review")
     expect(review).to_have_attribute("data-game-id", chess960_href.split("/")[-1])
     expect(review.locator("#review-status")).to_have_text("Ready to review")
     chess960 = page.url
     assert chess960 != standard
+    open_drawer(review, "details.review-technical:has(#review-profile)")
     review.locator("#review-profile").select_option("deep")
     expect(review.locator("#review-status")).to_have_text("Ready to review")
-    review.get_by_role("button", name="Run review").click()
+    review.get_by_role("button", name="Start Review").click()
     expect(review.locator("#review-status")).to_have_text("Review complete", timeout=30_000)
     review.get_by_role("button", name="Final ply").click()
     expect(review.locator("#review-evidence")).to_contain_text("Ply 1")
+    open_drawer(review, ".review-study-drawer")
     expect(review.get_by_label("Archived move").locator("option").last).to_have_text("1. O-O")
 
     navigate(page, "library", "#library")
-    review = open_review(page, library, r"Standard.*1 plies")
+    review = open_review(page, library, r"Standard.*1 move")
+    open_drawer(review, "details.review-technical:has(#review-profile)")
     review.locator("#review-profile").select_option("standard")
     expect(review.locator("#review-status")).to_have_text("Ready to review")
-    review.get_by_role("button", name="Run review").click()
+    review.get_by_role("button", name="Start Review").click()
     expect(review.locator("#review-status")).to_have_text("Review complete", timeout=30_000)
+    review.get_by_role("button", name="Start", exact=True).click()
     review.get_by_role("button", name="Next ply").click()
     expect(review.locator("#review-evidence")).to_contain_text("Blunder")
     review.get_by_role("button", name="Start", exact=True).click()
     review.locator(".review-moments button").filter(has_text="Blunder").click()
     expect(review.locator("#review-evidence")).to_contain_text("Ply 1")
-    expect(review.locator(".review-technical")).not_to_have_attribute("open", "")
+    expect(review.locator("#review-evidence details.review-technical")).not_to_have_attribute("open", "")
+    open_drawer(review.locator("#review-evidence"), "details.review-technical")
     expect(review.locator("#review-evidence")).to_contain_text("Mate")
     expect(review.locator("#review-evidence")).to_contain_text("Cp")
-    review.get_by_role("button", name="Save puzzle from this ply").click()
+    review.get_by_role("button", name="Save puzzle").click()
     expect(review.locator("#review-status")).to_have_text("Puzzle saved in Library")
     navigate(page, "library", "#library")
     library.get_by_role("button", name="Puzzles", exact=True).click()
@@ -311,7 +330,7 @@ def main():
             expect(library.locator("#library-transfer-status")).to_contain_text("Preview ready")
             library.get_by_role("button", name="Confirm import").click()
             expect(library.locator("#library-transfer-status")).to_have_text("Import committed")
-            expect(library.get_by_role("link", name=re.compile("Imported PGN"))).to_have_count(3)
+            expect(library.locator(".library-list a.library-row-main[href^='#review/']")).to_have_count(3)
             assert sum("fsrs_event" in key for key in records(restored)) == 5
             assert len(requests) == offline_requests
         assert all(

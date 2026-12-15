@@ -1,6 +1,8 @@
 //! Shared ChessRust client.
 
 #[cfg(all(feature = "web", target_arch = "wasm32"))]
+mod analysis;
+#[cfg(all(feature = "web", target_arch = "wasm32"))]
 mod audio;
 #[cfg(all(feature = "web", target_arch = "wasm32"))]
 mod board;
@@ -13,6 +15,8 @@ mod game_lease;
 #[cfg(all(feature = "web", target_arch = "wasm32"))]
 mod history;
 #[cfg(all(feature = "web", target_arch = "wasm32"))]
+mod home;
+#[cfg(all(feature = "web", target_arch = "wasm32"))]
 mod library;
 #[cfg(all(feature = "web", target_arch = "wasm32"))]
 mod local_game;
@@ -20,6 +24,8 @@ mod local_game;
 mod local_review;
 #[cfg(all(feature = "web", target_arch = "wasm32"))]
 mod opponents;
+#[cfg(all(feature = "web", target_arch = "wasm32"))]
+mod router;
 #[cfg(all(feature = "web", target_arch = "wasm32"))]
 mod settings;
 #[cfg(all(feature = "web", target_arch = "wasm32"))]
@@ -30,6 +36,8 @@ mod study_marks;
 mod study_workspace;
 #[cfg(all(feature = "web", target_arch = "wasm32"))]
 mod trainer;
+#[cfg(all(feature = "web", target_arch = "wasm32"))]
+mod ui;
 #[cfg(any(test, all(feature = "web", target_arch = "wasm32")))]
 mod update;
 #[cfg(all(feature = "web", target_arch = "wasm32"))]

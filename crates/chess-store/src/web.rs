@@ -1,8 +1,7 @@
-use std::{cell::Cell, rc::Rc};
+use std::{cell::Cell, future::Future, pin::Pin, rc::Rc};
 
 use chess_core::universe::{OpponentProfiles, PROFILE_KEY};
 use js_sys::{Array, Function, Object, Promise, Reflect};
-use rexie::{ObjectStore, Rexie, TransactionMode};
 use wasm_bindgen::{JsCast, JsValue, closure::Closure};
 use wasm_bindgen_futures::JsFuture;
 use web_sys::{
@@ -29,21 +28,27 @@ enum Transport {
 }
 
 impl Transport {
-    async fn open() -> StoreResult<Self> {
-        match native_ipc() {
-            Some((bridge, invoke)) => Ok(Self::Native(bridge, invoke)),
-            None => Ok(Self::Browser(Repository::new(
-                IndexedDb::open().await?,
-                ReceiptTrust::default(),
-            ))),
-        }
+    #[inline(never)]
+    fn open() -> Pin<Box<dyn Future<Output = StoreResult<Self>>>> {
+        Box::pin(async move {
+            match native_ipc() {
+                Some((bridge, invoke)) => Ok(Self::Native(bridge, invoke)),
+                None => Ok(Self::Browser(Repository::new(
+                    IndexedDb::open().await?,
+                    ReceiptTrust::default(),
+                ))),
+            }
+        })
     }
 
-    async fn send(&self, request: Request) -> StoreResult<Response> {
-        match self {
-            Self::Native(bridge, invoke) => native_repository(bridge, invoke, request).await,
-            Self::Browser(repo) => dispatch(repo, request).await,
-        }
+    #[inline(never)]
+    fn send(&self, request: Request) -> Pin<Box<dyn Future<Output = StoreResult<Response>> + '_>> {
+        Box::pin(async move {
+            match self {
+                Self::Native(bridge, invoke) => native_repository(bridge, invoke, request).await,
+                Self::Browser(repo) => dispatch(repo, request).await,
+            }
+        })
     }
 }
 
@@ -82,33 +87,63 @@ pub async fn profiles(
     )?)
 }
 
+#[inline(never)]
 async fn legacy_practice() -> StoreResult<Option<chess_core::universe::PracticeHistory>> {
-    let database = Rexie::builder("chessrust-task1")
-        .version(1)
-        .add_object_store(ObjectStore::new(STORE))
-        .build()
-        .await
+    let window = web_sys::window().ok_or(StorageError::Unavailable)?;
+    let factory = window
+        .indexed_db()
+        .map_err(|_| StorageError::Unavailable)?
+        .ok_or(StorageError::Unavailable)?;
+    let open = factory
+        .open_with_u32("chessrust-task1", 1)
         .map_err(|_| StorageError::Unavailable)?;
-    let result = async {
-        let txn = database.transaction(&[STORE], TransactionMode::ReadOnly)?;
-        let value = txn
-            .store(STORE)?
-            .get(JsValue::from_str(PROFILE_KEY))
-            .await?;
-        txn.done().await?;
-        Ok::<_, rexie::Error>(value)
+    let pending = open.clone();
+    let upgrade = Closure::<dyn FnMut(Event)>::new(move |_| {
+        let result = pending
+            .result()
+            .and_then(|value| value.dyn_into::<IdbDatabase>())
+            .and_then(|database| database.create_object_store(STORE));
+        if result.is_err()
+            && let Some(txn) = pending.transaction()
+        {
+            let _ = txn.abort();
+        }
+    });
+    open.set_onupgradeneeded(Some(upgrade.as_ref().unchecked_ref()));
+    let result = PendingRequest::new(open.clone().unchecked_into())
+        .result()
+        .await;
+    open.set_onupgradeneeded(None);
+    let database: IdbDatabase = result
+        .and_then(JsValue::dyn_into)
+        .map_err(|_| StorageError::Unavailable)?;
+    let value = async {
+        let txn = database
+            .transaction_with_str_and_mode(STORE, IdbTransactionMode::Readonly)
+            .map_err(|_| StorageError::Unavailable)?;
+        let store = txn
+            .object_store(STORE)
+            .map_err(|_| StorageError::Unavailable)?;
+        let req = store
+            .get(&JsValue::from_str(PROFILE_KEY))
+            .map_err(|_| StorageError::Unavailable)?;
+        let value = PendingRequest::new(req)
+            .result()
+            .await
+            .map_err(|_| StorageError::Unavailable)?;
+        Ok::<_, StorageError>(value)
     }
     .await;
     database.close();
-    let value = result.map_err(|_| StorageError::Unavailable)?;
-    value
-        .map(|value| {
-            let json = value.as_string().ok_or(StorageError::Invalid)?;
-            OpponentProfiles::decode(&json)
-                .and_then(|profiles| profiles.practice_history())
-                .map_err(|_| StorageError::Invalid)
-        })
-        .transpose()
+    let value = value?;
+    if value.is_undefined() || value.is_null() {
+        return Ok(None);
+    }
+    let json = value.as_string().ok_or(StorageError::Invalid)?;
+    OpponentProfiles::decode(&json)
+        .and_then(|profiles| profiles.practice_history())
+        .map(Some)
+        .map_err(|_| StorageError::Invalid)
 }
 
 fn native_ipc() -> Option<(JsValue, Function)> {
@@ -147,6 +182,7 @@ async fn native_invoke(
         })
 }
 
+#[inline(never)]
 async fn native_repository(
     bridge: &JsValue,
     invoke: &Function,
@@ -164,7 +200,7 @@ async fn native_repository(
         .await?
         .as_string()
         .ok_or(StorageError::Invalid)?;
-    serde_json::from_str(&encoded).map_err(|_| StorageError::Invalid)
+    serde_json::from_slice(encoded.as_bytes()).map_err(|_| StorageError::Invalid)
 }
 
 pub async fn load_study_tree(id: &str) -> StoreResult<Option<Record>> {
@@ -727,6 +763,7 @@ pub async fn import_local(
     }
 }
 
-async fn local_game_request(request: Request) -> StoreResult<Response> {
-    Transport::open().await?.send(request).await
+#[inline(never)]
+fn local_game_request(request: Request) -> Pin<Box<dyn Future<Output = StoreResult<Response>>>> {
+    Box::pin(async move { Transport::open().await?.send(request).await })
 }

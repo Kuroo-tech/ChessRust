@@ -881,7 +881,7 @@ fn add_record(writes: &mut Writes, record: &Record) -> Result<()> {
 }
 
 fn decode<T: serde::de::DeserializeOwned>(value: &str) -> Result<T> {
-    serde_json::from_str(value).map_err(|_| StorageError::Invalid)
+    serde_json::from_slice(value.as_bytes()).map_err(|_| StorageError::Invalid)
 }
 
 pub(crate) fn compare_generation(current: Option<&str>, expected: u64) -> Result<String> {

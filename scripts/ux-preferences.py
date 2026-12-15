@@ -15,6 +15,8 @@ def luminance(rgb):
 
 
 def contrast(page):
+    page.evaluate("location.hash = 'play'")
+    expect(page.locator("#find-opponent")).to_be_visible()
     pairs = page.evaluate("""() => {
       const read = (selector, prop) => getComputedStyle(document.querySelector(selector))[prop];
       const surface = read('.app-header','backgroundColor');
@@ -22,8 +24,8 @@ def contrast(page):
         link: [read('nav a','color'),surface],
         word: [read('h1 span','color'),surface],
         action: [read('#find-opponent','color'),read('#find-opponent','backgroundColor')],
-        field: [read('#opponent-time','color'),read('#opponent-time','backgroundColor')],
-        border: [read('#opponent-time','borderTopColor'),surface],
+        field: [read('#play-workspace .seg-btn','color'),read('#play-workspace .seg-btn','backgroundColor')],
+        border: [read('#play-workspace .seg-btn','borderTopColor'),surface],
         focus: [read('nav a','outlineColor'),surface]
       };
       const probe = document.createElement('span');
@@ -49,14 +51,13 @@ with sync_playwright() as pw, ui.serve(sys.argv[1]) as url:
         page.goto(url)
         expect(page.locator("#worker")).to_have_text("compat")
         page.keyboard.press("Tab")
-        expect(page.locator("nav a").first).to_be_focused()
+        expect(page.locator("header a:visible").first).to_be_focused()
         contrast(page)
         ui.new_game(page, url)
         game = page.locator(ui.GAME)
         initial = ui.snapshot(page)
         identity = game.get_attribute("data-game-id")
-        settings_label = "Cài đặt" if locale == "vi-VN" else "Settings"
-        page.get_by_role("link", name=settings_label, exact=True).click()
+        page.locator("a[href='#settings']:visible").first.click()
         expect(page.locator("#settings")).to_have_attribute("open","")
         page.evaluate("""() => {
           const put = IDBObjectStore.prototype.put;
@@ -80,12 +81,13 @@ with sync_playwright() as pw, ui.serve(sys.argv[1]) as url:
         next_theme = ("Sáng" if scheme == "dark" else "Tối") if locale == "vi-VN" else ("Light" if scheme == "dark" else "Dark")
         page.locator("#settings").get_by_role("combobox", name=theme_label, exact=True).select_option(label=next_theme)
         page.set_viewport_size({"width": 844, "height": 390})
+        page.evaluate("location.hash = 'game'")
         expect(game).to_have_attribute("data-game-id", identity)
         assert ui.snapshot(page) == initial
+        page.locator("a[href='#settings']:visible").first.click()
         expect(page.locator("#settings [role=status]")).to_have_text("")
         page.reload()
         expect(page.locator(".app")).to_have_attribute("data-palette","clay")
-        page.get_by_role("link", name=settings_label, exact=True).click()
         expect(page.locator("#settings")).to_have_attribute("open","")
         page.get_by_text(reset,exact=True).click()
         page.locator("#settings details button").click()

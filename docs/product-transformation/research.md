@@ -25,3 +25,16 @@ The sources below are public product help and release notes. Mobile comparisons 
 Keep the chess-core reducer and clocks, chess-bot scalar/HCE worker, chess-store IndexedDB/redb, chess-connect boundaries, server auth and receipt signer, and the Tauri local-only bridge. The six workspace crates and excluded native shell remain separate. No runtime dependency or asset source changes. Existing study, review and library code provides useful components. Hash navigation plus opponent pathname routing complicates return and focus. A public match queue and verified opt-in leaderboard cannot be inferred from actor tests.
 
 The old §4 account row, unique ledger revision, immutable signed v1 receipts, AI pin paths and Tasks 5, 10, 22–26, 28 and 30 require distinct treatment. Reserve human games only. Preserve historical events. Retire the pilot dependency from human matchmaking. Keep prior evidence and the archived branch outside the implementation.
+
+## Rebuild inspection & gap closure against `54254dc`
+
+Before modifying UI code, live browser visual inspection of baseline `54254dc` (`before/` + `after/` captures) and Chess.com/Lichess public conventions established the core product gaps closed in the rebuild:
+
+| Area | Baseline `54254dc` Limitation | Rebuilt Behavior (`PT-01..PT-06B`) |
+|---|---|---|
+| Information Architecture & Startup | Long document flow rendering Play, Library, Analysis & Settings together; `158 ms`+ task time regression | Dedicated **Home** (`#home`) + 8 player-intent destinations; lazy route-mounted workspaces (`-46.5%` main-thread task CPU) |
+| Visual Hierarchy | Exposed `<select>`/`checkbox` forms, bare borders, engineering labels (`Play search`, `Win(Black)`, `1 plies`) | Tokenized Dark & Light themes, Rust-orange CTA hierarchy, segmented controls, tabular clocks, human-readable labels |
+| Play & Computer Selection | Bot grid mixed into setup controls with numeric target exposure | Mode switcher (`Play Computer` vs `Local Two Players`), Difficulty + Style segmented chips, 24 personality SVG emblems & bios, explicit unavailable online status |
+| Gameplay Workspace | Controls pushed below fold, single-column move dump | Board-first 3-column desktop grid, opposed `.player-strip` cards + captures/material diff, Flip/Zen toolbar, two-column `.notation-grid`, collapsed advanced drawer |
+| End-of-game & Review | Inline text verdict; Review focused on `N/M plies processed` table | Prominent result card (`You won/lost/Draw`, termination, Unrated label, primary `Review game` CTA); Accuracy cards, classification counts, clickable SVG eval graph, Key Moments, plain-language Coach Card, PV playback & `Retry this move` |
+| Analysis | Mixed search diagnostics (`Play search`, `Review search`) | Evaluation bar, `Analyze`/`Deep analysis`/`Suggest move`/`Stop`, PV preview, branching variation chips, Study export, collapsible `Position & FEN` and `Engine diagnostics` |

@@ -31,16 +31,37 @@ def sample(browser, url):
         }, true);
     }""")
     times = []
-    for selector in ["nav a[href='#library']", "nav a[href='#opponents']", "#start-hotseat",
-                     "#practice-game button[data-square=e2]", "#practice-game button[data-square=e4]"]:
+    if page.locator("nav a[href='#library']").count() > 0:
+        steps = [
+            "nav a[href='#library']",
+            "nav a[href='#opponents']",
+            "#start-hotseat",
+            "#practice-game button[data-square=e2]",
+            "#practice-game button[data-square=e4]",
+        ]
+    else:
+        steps = [
+            "nav a[href='#games']",
+            "nav a[href='#play']",
+            "#play-workspace .play-mode-bar button:has-text('Local Two Players')",
+            "#start-hotseat",
+            "#practice-game button[data-square=e2]",
+            "#practice-game button[data-square=e4]",
+        ]
+    for selector in steps:
         page.locator(selector).click()
         page.wait_for_function("inputTimes.length > " + str(len(times)))
         times.append(page.evaluate("inputTimes.at(-1)"))
     expect(page.locator("#practice-game .moves li").first).to_have_text("e4")
     context.close()
-    return {"ready_ms": ready, "main_task_ms": 1000 * metrics["TaskDuration"],
-            "retained_js_bytes": retained, "js_heap_bytes": metrics["JSHeapUsedSize"], "library_two_frames_ms": times[0],
-            "board_two_frames_ms": times[-1]}
+    return {
+        "ready_ms": ready,
+        "main_task_ms": 1000 * metrics["TaskDuration"],
+        "retained_js_bytes": retained,
+        "js_heap_bytes": metrics["JSHeapUsedSize"],
+        "library_two_frames_ms": times[0],
+        "board_two_frames_ms": times[-1],
+    }
 
 
 with sync_playwright() as runner, serve(sys.argv[1]) as before, serve(sys.argv[2]) as after:

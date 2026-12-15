@@ -48,41 +48,54 @@ pub(crate) fn glyph(piece: Piece) -> &'static str {
     }
 }
 
-// Original vector silhouettes in 48-unit coordinates. Both sets use the same optical baseline.
-fn silhouette(piece: Piece, geometric: bool) -> &'static str {
+// Original Staunton-inspired & geometric vector silhouettes in 48-unit coordinates.
+fn silhouette(piece: Piece, geometric: bool) -> (&'static str, &'static str) {
     match (piece, geometric) {
-        (Piece::Pawn, false) => "M24 7a7 7 0 0 1 4 13l2 9 5 6v5H13v-5l5-6 2-9a7 7 0 0 1 4-13Z",
-        (Piece::Knight, false) => {
-            "M11 39v-5l13-13-4-2-7 6-5-4L16 9l7-1 3-5 4 6c7 2 10 8 10 16v14Z M20 13h2"
-        }
-        (Piece::Bishop, false) => {
-            "M12 39v-5l6-5v-4c-8-4-6-12 4-21 11 6 15 16 8 21v4l6 5v5Z M20 18l7-7 M17 29h14"
-        }
-        (Piece::Rook, false) => {
-            "M10 39v-5l5-5V19l-4-4V7h6v5h4V7h6v5h4V7h6v8l-4 4v10l5 5v5Z M15 19h18"
-        }
-        (Piece::Queen, false) => {
-            "M9 12a3 3 0 1 1 4 3l6 8 3-13a3 3 0 1 1 4 0l3 13 6-8a3 3 0 1 1 4-2l-6 18 3 4v5H12v-5l3-4Z M15 31h18"
-        }
-        (Piece::King, false) => {
-            "M12 39v-5l5-4-5-7c-6-13 5-16 12-8 7-8 18-5 12 8l-5 7 5 4v5Z M24 15V4 M19 8h10 M17 30h14"
-        }
-        (Piece::Pawn, true) => "M24 7l8 7-4 8 2 8 7 7v3H11v-3l7-7 2-8-4-8Z M18 30h12",
-        (Piece::Knight, true) => {
-            "M9 40v-7l14-13-7 3-7-4 5-9 9-1 3-5 11 8 3 9v19Z M18 14h3 M12 34h25"
-        }
-        (Piece::Bishop, true) => {
-            "M24 4l11 13-3 8-5 3 10 8v4H11v-4l10-8-5-3-3-8Z M21 20l8-9 M17 34h14"
-        }
-        (Piece::Rook, true) => {
-            "M8 40v-6l6-5V19l-4-4V7h8v5h12V7h8v8l-4 4v10l6 5v6Z M14 19h20 M14 29h20"
-        }
-        (Piece::Queen, true) => {
-            "M7 10l11 9 6-15 6 15 11-9-7 21 4 5v4H10v-4l4-5Z M14 31h20 M21 25h6"
-        }
-        (Piece::King, true) => {
-            "M21 4h6v5h5v6h-5v4l9-5 4 6-9 11 7 5v4H10v-4l7-5-9-11 4-6 9 5v-4h-5V9h5Z M17 31h14"
-        }
+        (Piece::Pawn, false) => (
+            "M24 7.5a6.5 6.5 0 0 1 4.2 11.4c1.2.9 1.8 2 1.3 3.1h-11c-.5-1.1.1-2.2 1.3-3.1A6.5 6.5 0 0 1 24 7.5Zm-3.6 14.5h7.2c.3 4.6 1.8 8.3 4.9 11.2l1.5 1.5V40H14v-5.3l1.5-1.5c3.1-2.9 4.6-6.6 4.9-11.2Z",
+            "M18.5 22h11 M16 35h16",
+        ),
+        (Piece::Knight, false) => (
+            "M13 40v-4.5l3-2.5c.8-4.2 3.2-6.6 6-8.4l-4.2 1.8c-1.8.8-3.8.4-5-1.2l-1.5-2c-.7-1-.4-2.4.6-3.1l7.2-5.4 1.6-4.7 2.2-2.5 2.5 3.1 2.8-2.6 1.5 4.2c5.4 2.5 8.3 8.1 8.3 15.8V33l2 2.5V40H13Z",
+            "M18.5 15.5c1.1-.8 2.2-.8 3.1 0 M14.2 21.8l1.6-.6 M29 14c3.2 3.4 4.8 8.4 4.8 14.5 M15 35.5h18",
+        ),
+        (Piece::Bishop, false) => (
+            "M24 5a2.6 2.6 0 1 1 0 5.2A2.6 2.6 0 0 1 24 5Zm0 5.6c6.4 3.5 9.6 9.1 7 15.4l-1.6 2.2c.6 1.4 1.7 2.8 3.6 4.5l2 2V40H13v-5.3l2-2c1.9-1.7 3-3.1 3.6-4.5L17 26c-2.6-6.3.6-11.9 7-15.4Z",
+            "M24 15.5v6 M21 18.5h6 M18 28h12 M15 35.5h18",
+        ),
+        (Piece::Rook, false) => (
+            "M12 8h5.2v4h4.2V8h5.2v4h4.2V8H36v8.2l-3 2.8v12.5l3.5 3.5V40H11.5v-5l3.5-3.5V19l-3-2.8V8Z",
+            "M15 19h18 M15 31.5h18 M13.5 35.5h21",
+        ),
+        (Piece::Queen, false) => (
+            "M8 14a2.4 2.4 0 1 1 4.4 1.3l4.6 7.7 2.6-10.5a2.4 2.4 0 1 1 4.8 0 2.4 2.4 0 1 1 4.8 0L31 23l4.6-7.7A2.4 2.4 0 1 1 40 14l-5.2 15.5c.4 1.8 1.4 3.3 2.7 4.7V40H10.5v-5.8c1.3-1.4 2.3-2.9 2.7-4.7L8 14Z",
+            "M14.5 29.5h19 M15.5 33h17 M12.5 36.5h23",
+        ),
+        (Piece::King, false) => (
+            "M22.5 4h3v3.5H29v3h-3.5v3.2c3.2-1.8 7.6-1.7 10.6 1.4 3.4 3.5 2.4 9.5-1.6 13.7l2.5 5.4V40H11v-5.8l2.5-5.4c-4-4.2-5-10.2-1.6-13.7 3-3.1 7.4-3.2 10.6-1.4V10.5H19v-3h3.5V4Z",
+            "M24 14.5v15 M16 29.5c5-1.8 11-1.8 16 0 M14 33h20 M13 36.5h22",
+        ),
+        (Piece::Pawn, true) => ("M24 7l8 7-4 8 2 8 7 7v3H11v-3l7-7 2-8-4-8Z", "M18 30h12"),
+        (Piece::Knight, true) => (
+            "M9 40v-7l14-13-7 3-7-4 5-9 9-1 3-5 11 8 3 9v19Z",
+            "M18 14h3 M12 34h25",
+        ),
+        (Piece::Bishop, true) => (
+            "M24 4l11 13-3 8-5 3 10 8v4H11v-4l10-8-5-3-3-8Z",
+            "M21 20l8-9 M17 34h14",
+        ),
+        (Piece::Rook, true) => (
+            "M8 40v-6l6-5V19l-4-4V7h8v5h12V7h8v8l-4 4v10l6 5v6Z",
+            "M14 19h20 M14 29h20",
+        ),
+        (Piece::Queen, true) => (
+            "M7 10l11 9 6-15 6 15 11-9-7 21 4 5v4H10v-4l4-5Z",
+            "M14 31h20 M21 25h6",
+        ),
+        (Piece::King, true) => (
+            "M21 4h6v5h5v6h-5v4l9-5 4 6-9 11 7 5v4H10v-4l7-5-9-11 4-6 9 5v-4h-5V9h5Z",
+            "M17 31h14",
+        ),
     }
 }
 
@@ -90,7 +103,8 @@ fn vector(color: Color, piece: Piece, settings: Settings) -> impl IntoView {
     view! {
         <svg class="piece" class:white-piece=color == Color::White
             viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-            <path d=move || silhouette(piece, settings.geometric()) />
+            <path class="piece-body" d=move || silhouette(piece, settings.geometric()).0 />
+            <path class="piece-detail" d=move || silhouette(piece, settings.geometric()).1 />
         </svg>
     }
 }
@@ -530,67 +544,70 @@ pub(crate) fn interactive_board(
                 </dialog>
             }
         })}
-        <div class="board-tools">
-            <label>{language.label("Board tool", "Công cụ bàn cờ")}
-                <select on:change=move |event| {
-                    end_gesture();
-                    let tool = match event_target_value(&event).as_str() {
-                        "arrow" => DrawTool::Arrow, "square" => DrawTool::Square, _ => DrawTool::Move,
-                    };
-                    state.update(|input| input.set_tool(tool));
-                }>
-                    <option value="move">{language.label("Move", "Đi quân")}</option>
-                    <option value="arrow">{language.label("Draw arrow", "Vẽ mũi tên")}</option>
-                    <option value="square">{language.label("Mark square", "Đánh dấu ô")}</option>
-                </select>
-            </label>
-            <label>{language.label("Mark color", "Màu đánh dấu")}
-                <select on:change=move |event| {
-                    let name = event_target_value(&event);
-                    if let Some(ink) = Ink::ALL.into_iter().find(|ink| ink.label() == name) {
-                        state.update(|input| input.set_ink(ink));
-                    }
-                }>
-                    {Ink::ALL.into_iter().map(|ink| {
-                        let label = ink_label(ink, language);
-                        view! { <option value=ink.label()>{label}</option> }
-                    }).collect_view()}
-                </select>
-            </label>
-            <button type="button" disabled=move || state.with(|input| input.marks().is_empty())
-                on:click=move |_| state.update(BoardInteraction::clear_marks)>{language.label("Clear marks", "Xóa dấu")}</button>
-            <label><input type="checkbox" on:change=move |event| {
-                state.update(|input| input.set_retain_marks(event_target_checked(&event)));
-            }/>{language.label("Keep marks after a move", "Giữ dấu sau nước đi")}</label>
-            {controls.save.map(|save| view! {
-                <button type="button" on:click=move |_| save.run(state.with_untracked(|input| input.marks().to_vec()))>
-                    {language.label("Save study annotations", "Lưu chú thích học")}
-                </button>
-            })}
-            {controls.premove.then(|| view! {
-                <label><input type="checkbox" on:change=move |event| {
-                    state.update(|input| input.set_premove_enabled(event_target_checked(&event)));
-                }/>{language.label("Enable premove", "Bật đi trước")}</label>
-                <button type="button" disabled=move || state.with(|input| input.queued_squares().is_none())
-                    on:click=move |_| state.update(BoardInteraction::cancel_premove)>{language.label("Cancel premove", "Hủy đi trước")}</button>
-            })}
-            {move || controls.access.get().is_some_and(|a| a.mode != Mode::Inspect).then(|| view! {
-                <label lang=language.code()><input type="checkbox" prop:checked=auto_queen
-                    on:change=move |event| auto_queen.set(event_target_checked(&event))/>
-                    {language.label("Auto-queen on this board", "Tự phong hậu trên bàn này")}
+        <details class="board-tools-drawer">
+            <summary>{language.label("Board tools & annotations", "Công cụ & chú thích bàn cờ")}</summary>
+            <div class="board-tools">
+                <label>{language.label("Board tool", "Công cụ bàn cờ")}
+                    <select on:change=move |event| {
+                        end_gesture();
+                        let tool = match event_target_value(&event).as_str() {
+                            "arrow" => DrawTool::Arrow, "square" => DrawTool::Square, _ => DrawTool::Move,
+                        };
+                        state.update(|input| input.set_tool(tool));
+                    }>
+                        <option value="move">{language.label("Move", "Đi quân")}</option>
+                        <option value="arrow">{language.label("Draw arrow", "Vẽ mũi tên")}</option>
+                        <option value="square">{language.label("Mark square", "Đánh dấu ô")}</option>
+                    </select>
                 </label>
-                {move || auto_queen.get().then(|| view! {
-                    <span class="muted" lang=language.code()>{language.label(
-                        "Hold Shift or turn off auto-queen to choose a piece.",
-                        "Giữ Shift hoặc tắt tự phong hậu để chọn quân.")}</span>
+                <label>{language.label("Mark color", "Màu đánh dấu")}
+                    <select on:change=move |event| {
+                        let name = event_target_value(&event);
+                        if let Some(ink) = Ink::ALL.into_iter().find(|ink| ink.label() == name) {
+                            state.update(|input| input.set_ink(ink));
+                        }
+                    }>
+                        {Ink::ALL.into_iter().map(|ink| {
+                            let label = ink_label(ink, language);
+                            view! { <option value=ink.label()>{label}</option> }
+                        }).collect_view()}
+                    </select>
+                </label>
+                <button type="button" disabled=move || state.with(|input| input.marks().is_empty())
+                    on:click=move |_| state.update(BoardInteraction::clear_marks)>{language.label("Clear marks", "Xóa dấu")}</button>
+                <label class="tool-toggle"><input type="checkbox" on:change=move |event| {
+                    state.update(|input| input.set_retain_marks(event_target_checked(&event)));
+                }/>{language.label("Keep marks after a move", "Giữ dấu sau nước đi")}</label>
+                {controls.save.map(|save| view! {
+                    <button type="button" on:click=move |_| save.run(state.with_untracked(|input| input.marks().to_vec()))>
+                        {language.label("Save study annotations", "Lưu chú thích học")}
+                    </button>
                 })}
-            })}
-            <details><summary>{language.label("Drawing controls", "Hướng dẫn vẽ")}</summary>
-                <p>{language.label(
-                    "Right-click marks a square. Right-drag or Alt-drag draws an arrow. Shift uses gold, Ctrl uses blue and Shift+Ctrl uses red. To draw by touch or keyboard, choose a Board tool. Select the same mark again to erase it.",
-                    "Nhấn chuột phải để đánh dấu ô. Kéo chuột phải hoặc Alt+kéo để vẽ mũi tên. Shift dùng màu vàng, Ctrl dùng màu xanh lam và Shift+Ctrl dùng màu đỏ. Trên cảm ứng hoặc bàn phím, chọn Công cụ bàn cờ. Chọn lại dấu cũ để xóa.",
-                )}</p>
-            </details>
+                {controls.premove.then(|| view! {
+                    <label class="tool-toggle"><input type="checkbox" on:change=move |event| {
+                        state.update(|input| input.set_premove_enabled(event_target_checked(&event)));
+                    }/>{language.label("Enable premove", "Bật đi trước")}</label>
+                    <button type="button" disabled=move || state.with(|input| input.queued_squares().is_none())
+                        on:click=move |_| state.update(BoardInteraction::cancel_premove)>{language.label("Cancel premove", "Hủy đi trước")}</button>
+                })}
+                {move || controls.access.get().is_some_and(|a| a.mode != Mode::Inspect).then(|| view! {
+                    <label class="tool-toggle" lang=language.code()><input type="checkbox" prop:checked=auto_queen
+                        on:change=move |event| auto_queen.set(event_target_checked(&event))/>
+                        {language.label("Auto-queen on this board", "Tự phong hậu trên bàn này")}
+                    </label>
+                    {move || auto_queen.get().then(|| view! {
+                        <span class="muted" lang=language.code()>{language.label(
+                            "Hold Shift or turn off auto-queen to choose a piece.",
+                            "Giữ Shift hoặc tắt tự phong hậu để chọn quân.")}</span>
+                    })}
+                })}
+                <details><summary>{language.label("Drawing controls", "Hướng dẫn vẽ")}</summary>
+                    <p>{language.label(
+                        "Right-click marks a square. Right-drag or Alt-drag draws an arrow. Shift uses gold, Ctrl uses blue and Shift+Ctrl uses red. To draw by touch or keyboard, choose a Board tool. Select the same mark again to erase it.",
+                        "Nhấn chuột phải để đánh dấu ô. Kéo chuột phải hoặc Alt+kéo để vẽ mũi tên. Shift dùng màu vàng, Ctrl dùng màu xanh lam và Shift+Ctrl dùng màu đỏ. Trên cảm ứng hoặc bàn phím, chọn Công cụ bàn cờ. Chọn lại dấu cũ để xóa.",
+                    )}</p>
+                </details>
+            </div>
             <ul class="sr-only" aria-label=language.label("Board annotations", "Chú thích bàn cờ")>
                 {move || state.with(|input| input.marks().iter().map(|mark| {
                     let color_label = ink_label(mark.ink, language);
@@ -602,8 +619,8 @@ pub(crate) fn interactive_board(
                     view! { <li>{text}</li> }
                 }).collect_view())}
             </ul>
-        </div>
-        <span class:sr-only=move || state.with(BoardInteraction::feedback) == Feedback::None
+        </details>
+        <span class="board-live-status" class:sr-only=move || state.with(BoardInteraction::feedback) == Feedback::None
             role="status">{move || state.with(|input| {
             match input.feedback() {
                 Feedback::None => input.selected().map(|square| format!("{square} {}", language.label("selected", "đã chọn"))),
@@ -783,7 +800,11 @@ pub(crate) fn strip(
             } else {
                 -m.difference
             };
-            format!("{diff:+}")
+            if diff > 0 {
+                format!("+{diff}")
+            } else {
+                String::new()
+            }
         })
     };
     let captures = move || {

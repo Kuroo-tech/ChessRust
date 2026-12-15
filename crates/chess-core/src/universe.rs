@@ -518,7 +518,8 @@ impl OpponentProfiles {
         if text.len() > PROFILE_BYTES {
             return Err(ProfileError::Capacity);
         }
-        let mut profiles: Self = serde_json::from_str(text).map_err(|_| ProfileError::Invalid)?;
+        let mut profiles: Self =
+            serde_json::from_slice(text.as_bytes()).map_err(|_| ProfileError::Invalid)?;
         if profiles.version != PROFILE_VERSION
             || profiles
                 .favorites
@@ -606,13 +607,20 @@ impl OpponentProfiles {
 
     pub fn rivals(&self) -> Vec<BotId> {
         let mut rivals: Vec<_> = self.indexes.iter().collect();
-        rivals.sort_by_key(|(id, rival)| {
+        let key = |&(id, rival): &(&BotId, &Rival)| {
             (
                 std::cmp::Reverse(rival.standard.games() + rival.chess960.games()),
                 std::cmp::Reverse(rival.last),
-                **id,
+                *id,
             )
-        });
+        };
+        for i in 1..rivals.len() {
+            let mut j = i;
+            while j > 0 && key(&rivals[j - 1]) > key(&rivals[j]) {
+                rivals.swap(j - 1, j);
+                j -= 1;
+            }
+        }
         rivals.into_iter().map(|(&id, _)| id).collect()
     }
 
@@ -694,7 +702,7 @@ impl OpponentProfiles {
             .encounters
             .iter()
             .map(|encounter| {
-                let game: GameRecordDto = serde_json::from_str(&encounter.record_json)
+                let game: GameRecordDto = serde_json::from_slice(encounter.record_json.as_bytes())
                     .map_err(|_| ProfileError::Invalid)?;
                 Ok(PracticeRecord {
                     opponent: encounter.opponent.clone(),
