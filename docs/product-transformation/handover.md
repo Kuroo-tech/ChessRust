@@ -1,35 +1,58 @@
 # Agent handover
 
-## 1. Current checkpoint
+## 1. Current checkpoint & commit inventory
 
 - **Branch**: `main` (single-branch workflow enforced throughout; zero auxiliary branches created)
 - **Baseline commit**: `54254dc` (`HEAD` prior to rebuild)
-- **Completed slices**: **PT-01 through PT-06B**
-- **Previous evidence preserved**: `evidence/product-transformation/{before,after,logs,report.md,result.json}` left untouched; rebuild artifacts stored under `evidence/product-transformation/rebuild/`.
+- **Implementation commit**: [`70f6bd1`](https://github.com/Kuroo-tech/ChessRust/commit/70f6bd13bec7c0e873ae6e7e61f44e3f3da8f5c470660e9a743d481adb39d2d9) (`Rebuild ChessRust product experience (PT-01 to PT-06B)`)
+- **Completed slices**: **PT-01 through PT-06B** (plus subsequent documentation sync commit on `main`)
+- **Evidence**: Prior baseline preserved intact under `evidence/product-transformation/{before,after,logs,report.md,result.json}`; rebuild artifacts live under [evidence/product-transformation/rebuild](../../evidence/product-transformation/rebuild/report.md) (`result.json`, `screenshots/`, `recordings/`, `logs/`).
 
-## 2. Architecture & changed modules
+## 2. UI/UX improvements & changed modules
 
 | Area | Files Modified / Added | Summary of Changes |
 |---|---|---|
-| Design System & Styles | `assets/opponents.css`, `crates/chess-ui/src/ui.rs` | Complete Dark & Light surface/color/typography tokens, sage/clay palettes, `>= 44px` touch hierarchy, original inline SVG icon set & 24 stylized bot emblems, clock/notation/eval/result primitives |
-| Shell, Router & Home | `crates/chess-ui/src/{web.rs,router.rs,home.rs,main.rs}` | Persistent 216px desktop sidebar + mobile top/bottom bar & `popover="auto"` More sheet with Escape focus restore; dedicated Home workspace; `Router::sync` equality guard preventing double remounts |
+| Design System & Styles | `assets/opponents.css`, `crates/chess-ui/src/ui.rs` | Complete Dark & Light surface/color/typography tokens, sage/clay palettes, `>= 44px` touch hierarchy, compact landscape `@media (max-height: 480px)` layout, original inline SVG icon set & 24 stylized bot emblems, clock/notation/eval/result primitives |
+| Shell, Router & Home | `crates/chess-ui/src/{web.rs,router.rs,home.rs,main.rs}` | Persistent 216px desktop sidebar + mobile top/bottom bar & `popover="auto"` More sheet with Escape focus restore; dedicated Home workspace; `Router::sync` equality guard & scroll-to-top focus handoff |
 | Play & Active Gameplay | `crates/chess-ui/src/opponents/{mod,roster,game_view,persistence,session}.rs`, `board.rs` | Separated `Play Computer` (difficulty & style pills, bot details panel, favorites/rivals) and `Local Two Players`; board-first 3-column gameplay with opposed `.player-strip` cards, captures, material diff, two-column `.notation-grid`, Zen toolbar, contextual alerts, polished result panel |
-| Guided Game Review & Analysis | `crates/chess-ui/src/{local_review.rs,study.rs,analysis.rs}` | Interactive eval graph, accuracy & distribution summary, Key Moments, plain-language Coach Card, PV playback & `Retry this move`, Study cursor preservation on reload; clean `Analysis` board with vertical eval bar, variation chips & collapsed diagnostics |
+| Guided Game Review & Analysis | `crates/chess-ui/src/{local_review.rs,study.rs,analysis.rs}` | Interactive eval graph, accuracy & distribution summary, visible `#review-coverage`, Key Moments, plain-language Coach Card, PV playback & `Retry this move`, Study cursor preservation on reload; clean `Analysis` board with vertical eval bar, variation chips & collapsed diagnostics |
 | Supporting Workspaces | `library.rs`, `trainer.rs`, `study_workspace.rs`, `explorer.rs`, `personal_stats.rs`, `history.rs`, `settings.rs` | Applied unified `.workspace-page`, segmented controls, card hierarchy, human-readable game labels, and visible World Explorer unavailability notice |
-| WASM Budget & IndexedDB Storage | `crates/chess-store/{Cargo.toml,src/*.rs}`, `Cargo.lock`, `crates/chess-core/src/*.rs`, `crates/chess-bot/src/matchmaking.rs`, `docs/purity-exceptions.md` | Replaced `rexie`/`idb` in `legacy_practice()` with direct `web_sys::IdbDatabase` requests; boxed internal storage futures; trimmed `core::slice::sort` & JSON monomorphizations (`chess-ui` `862,291 B` Brotli under `870,400 B` cap) |
+| WASM Budget & IndexedDB Storage | `crates/chess-store/{Cargo.toml,src/*.rs}`, `Cargo.lock`, `crates/chess-core/src/*.rs`, `crates/chess-bot/src/matchmaking.rs`, `docs/purity-exceptions.md` | Replaced `rexie`/`idb` in `legacy_practice()` with direct `web_sys::IdbDatabase` requests (`PendingRequest`); boxed internal storage futures; trimmed `core::slice::sort` & JSON monomorphizations (`chess-ui` `862,291 B` Brotli under `870,400 B` cap) |
 | Test Suites & Tooling | `scripts/{product-browser.py,product-perf.py,product-qualify.py,principal-browser.py,game_fixture.py,task9-browser.py,task16-browser.py,task17-browser.py,task18-browser.py,task20-browser.py,task27-browser.py,ux-*.py}` | Updated selectors for rebuilt player-intent routes/drawers while preserving all functional, clock, legality, storage, audio & security checks |
 
-## 3. Obsolete UI retired
+## 3. Before-and-after screenshots & interaction recordings
 
-- Replaced legacy multi-section single-page document flow (`Opponents` + `Library` + `Analysis` + `Settings` stacked simultaneously).
-- Removed raw `<select>` difficulty filter, exposed `Play search`/`Review search`/`AI practice move` labels, exposed `Win(Black)`/`N plies` debug formatting on list rows, and always-open drawing/keyboard boilerplate above primary gameplay controls.
+- **Before baselines**: `evidence/product-transformation/before/{play-1440,game-1440,result-1440,review-1440,analysis-1440,archive-1440,settings-1440,play-390,game-390,...}.png` and `journey-1440.webm` / `journey-390.webm`.
+- **After rebuild screenshots**: `evidence/product-transformation/rebuild/screenshots/` (`home-1440.png`, `home-light-1440.png`, `home-vi-1440.png`, `home-390.png`, `play-computer-1440.png`, `play-computer-390.png`, `play-local-1440.png`, `game-1440.png`, `game-390.png`, `midgame-1440.png`, `midgame-390.png`, `result-1440.png`, `result-390.png`, `review-1440.png`, `review-guided-1440.png`, `review-guided-390.png`, `review-summary-1440.png`, `analysis-1440.png`, `analysis-branched-1440.png`, `games-1440.png`, `games-390.png`, `puzzles-1440.png`, `puzzles-390.png`, `profile-1440.png`, `settings-1440.png`, `settings-390.png`, `navigation-390.png`).
+- **Desktop & mobile recordings**: [journey-1440.webm](../../evidence/product-transformation/rebuild/recordings/journey-1440.webm) (`1,283,880 B`) and [journey-390.webm](../../evidence/product-transformation/rebuild/recordings/journey-390.webm) (`627,481 B`).
 
-## 4. Remaining defects, blockers & unavailable targets
+## 4. Preserved capabilities & storage integrity (`rexie` -> `web_sys`)
 
-1. **Online product features (`PT-07..PT-11`) not implemented**: Live auth login/session, online matchmaking queue, friend invite rooms, verified competitive leaderboards, expanded puzzle bank, and Daily chess lifecycle await dedicated slices.
-2. **Unavailable platform tests on Windows host**: Native Linux tmpfs `disk_full` check, interactive Linux desktop WebKitGTK, and physical Android / high-DPI touch device testing were **NOT RUN** locally.
-3. **Standalone `ux-*.py` scripts**: Helper UX scripts in `scripts/ux-*.py` were inspected in diff; full matrix qualification relies on `principal-browser.py`, `task20-browser.py`, `task21-browser.py`, `milestone-browser.py` (`board`, `arena`), `task27-browser.py` (`installed` + full), `product-browser.py`, `product-perf.py`, and `product-qualify.py`.
+- Preserved canonical `chess-core` rules (Standard + Chess960 castling, en passant, promotions, typed draw claims, FEN/PGN, Variation Tree), `chess_ui::interaction::BoardInteraction`, FSRS-6 scheduling, 24 deterministic AI personalities, unrated practice separation, offline PWA isolation/rollback safety, Rust purity (`task1-purity.py`: 131 probes), and server PostgreSQL pool-separated Elo authority (`9cb291c`).
+- Verified `chess-store` IndexedDB integrity after removing `rexie` (`0.6.2`) / `idb` (`0.6.5`): `verify_legacy_idb.py` seeded legacy `"chessrust-task1"` (`opponent-profiles-v1`), confirmed clean migration into `"chess_rust_db"`, deletion of `"chessrust-task1"`, and persistence across offline reload; `chess-store --features native` tests passed on Windows and Linux (`redb` `disk_full` on CI).
 
-## 5. Next eligible slice
+## 5. Paired performance & canonical qualification
 
-**`PT-07` — Rust connectivity client and authentication**, followed by **`PT-08` — Human matchmaking, friend invitations and reconnect**, building against the preserved `chess-server` independent pool authority (`9cb291c`).
+- **Paired Chromium 160 (`scripts/product-perf.py`, 10 alternating runs `54254dc` -> rebuild)**: Main-thread task CPU `80.37 ms` -> `43.01 ms` (`-46.5%`); retained JS heap `2,553,112 B` -> `2,090,008 B` (`-18.1%`); peak JS heap `6,490,770 B` -> `4,536,752 B` (`-30.1%`); cold startup `188.00 ms` -> `172.00 ms` (`-8.5%`); warm reload `109.00 ms` -> `78.00 ms` (`-28.4%`); `chess-ui` WASM Brotli `862,291 B` (`<= 870,400 B`), `compat-worker` `263,821 B`, combined `1,126,112 B`.
+- **Canonical 30-task mapping & CI (`70f6bd1`)**: Covers UI/client slices mapped across Tasks **1–21, 27, 29** (with server **22–23** preserved intact) and leaves Tasks **24, 25, 26, 28, 30** open; see [qualification.md](qualification.md) for the task-by-task table. All 5 GitHub Actions workflows passed on `70f6bd1`: `CI` (`49611231799`), `Web & PWA` (`49611231727`), `Server & PostgreSQL` (`49611231877`), `Native CI Checks` (`49611231740`), `Security & Supply Chain` (`49611231666`). Plus verified on `70f6bd1` Windows host: `tools/check_spec.py` (1731 links, 189 fixtures), `brand.py --check` (`34 files verified`), `ux-icons.py target/web-ci/site`, and `verify_legacy_idb.py`.
+
+## 6. External recovery snapshot & SHA-256 checksums
+
+- **Location**: `C:\Projects\chessrust-recovery-2026-12-16\` (verified via isolated `git bundle verify`, clone, patch apply, and zip extraction matching all 38 pre-commit files byte-for-byte).
+- **`SHA256SUMS.txt`**:
+  - `chessrust-all-refs.bundle` (`41,175,543 B`): `333f273a393c3d2e8e6b19ec6b3052094e09b339963ed11eb9be2e9cc7d4e604`
+  - `working-tree-unstaged.patch` (`511,778 B`): `455eb8d157de5b7dcc14aeecaa15fae6a2e6f5187503386c13f157c8cbd72b59`
+  - `working-tree-staged.patch` (`0 B`): `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
+  - `working-tree-files.zip` (`212,753 B`): `c8c3f2b1a232f196be36103103f07089b83faaaa2add0e5e3dfc9309f958e430`
+  - `file-inventory.txt` (`1,868 B`): `4f66b16841373bf2ce6bfdab8a91abefc408d6c54e90f7a8a7353f372a5ec993`
+  - `RECOVERY.md` (`1,071 B`): `de1b9cf4047cc13b8509496bbb33559aa84086cf9e06d4e4bb26ce271eb03848`
+
+## 7. Remaining defects, blockers & unavailable targets
+
+1. **Online product features (`PT-07..PT-11`, canonical Tasks 24–26, 28, 30) not implemented**: Live auth login/session UI, online matchmaking queue, friend invite rooms, verified competitive leaderboards, expanded puzzle bank, Daily chess lifecycle, and staging cross-network release qualification await dedicated slices.
+2. **Unavailable platform tests on Windows host**: Native Linux tmpfs `disk_full` test (`#[ignore]` on Windows, executed in Ubuntu CI), interactive Linux desktop WebKitGTK, and physical Android / high-DPI touch device testing remain **NOT RUN** interactively on hardware.
+3. **Helper script & upstream advisory notes**: `scripts/ux-screens.py` expects `"ChessRust"` accessible name on `<h1>` while Chromium computes `"Chess Rust"` across `<h1>"Chess"<span>"Rust"</span></h1>`; existing upstream lockfile advisories (`RUSTSEC-2026-0620`, `RUSTSEC-2026-0459`, `RUSTSEC-2023-0071`) remain tracked via `.github/workflows/security.yml`.
+
+## 8. Next eligible engineering task
+
+**`PT-07` — Rust connectivity client and authentication** (canonical **Task 24** preparation / client auth wiring), followed by **`PT-08` — Human matchmaking, friend invitations and reconnect**, building against the preserved `chess-server` independent pool authority (`9cb291c`).

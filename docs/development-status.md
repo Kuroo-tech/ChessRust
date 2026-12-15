@@ -43,7 +43,7 @@ All canonical rules, product features, security boundaries, and fixes remain int
 
 ### Architecture Retained Without Unnecessary Rewrite
 
-- 6 workspace crates (`chess-core`, `chess-bot`, `chess-store`, `chess-connect`, `chess-ui`, `chess-server`), thin `src-tauri` v2 shell, [pwa/sw.js](../pwa/sw.js), `rexie` `legacy_practice` IndexedDB migration path, Task 1 probe/feature flags kept for existing CI/scripts (`pgn-spike`, `task1-worker`, `postgres-spike`), and platform targets (Web/PWA, Windows, Linux, Android; no Apple support).
+- 6 workspace crates (`chess-core`, `chess-bot`, `chess-store`, `chess-connect`, `chess-ui`, `chess-server`), thin `src-tauri` v2 shell, [pwa/sw.js](../pwa/sw.js), `legacy_practice` IndexedDB migration path (originally `rexie` at `89102c8`, later migrated to direct `web_sys::IdbDatabase` in `70f6bd1`), Task 1 probe/feature flags kept for existing CI/scripts (`pgn-spike`, `task1-worker`, `postgres-spike`), and platform targets (Web/PWA, Windows, Linux, Android; no Apple support).
 
 ## 5. Before vs. After Measurements
 
@@ -115,9 +115,9 @@ C:\Projects\chessrust-venv\Scripts\python.exe -c "import zipfile; zipfile.ZipFil
 
 ## 9. Current verification and owner testing
 
-**Source** [4512292](https://github.com/Kuroo-tech/ChessRust/commit/451229227c88652d45f6d96a9d0d780cad6d1a0c74edd1d8719985c28cf63541) was pushed to `origin/main`. Only `main` remains. New commits carry owner-authorized DCO sign-offs. No historical attestations, releases, signing keys or deployments were added.
+**Source** [`70f6bd1`](https://github.com/Kuroo-tech/ChessRust/commit/70f6bd13bec7c0e873ae6e7e61f44e3f3da8f5c470660e9a743d481adb39d2d9) pushed to `origin/main` completes the offline **Product Experience Rebuild (`PT-01`–`PT-06B`)**, replacing the earlier preview baseline (`54254dc`). Prior sections 1–8 preserve the `2026-12-14` repository consolidation record, and `evidence/product-transformation/{before,after,...}` retains earlier transformation artifacts while rebuild evidence lives under [evidence/product-transformation/rebuild](../evidence/product-transformation/rebuild/report.md) (index at [docs/product-transformation](product-transformation/README.md)). Only `main` exists on local and `origin`. New commits carry owner-authorized DCO sign-offs; no release tags, signing keys, or public deployments were created.
 
-All five push workflows passed for this source. [CI](https://github.com/Kuroo-tech/ChessRust/actions/runs/49227547212) ran the Linux disk-full test, [Server](https://github.com/Kuroo-tech/ChessRust/actions/runs/49227547208) ran the new rollback regression, and [Native](https://github.com/Kuroo-tech/ChessRust/actions/runs/49227547245), [Web & PWA](https://github.com/Kuroo-tech/ChessRust/actions/runs/49227547300) and [Security](https://github.com/Kuroo-tech/ChessRust/actions/runs/49227547199) passed their respective gates. See [main history](https://github.com/Kuroo-tech/ChessRust/commits/main/) for the subsequent status-only commit.
+All five push workflows passed on `70f6bd1`: [CI](https://github.com/Kuroo-tech/ChessRust/actions/runs/49611231799) (`success`), [Web & PWA](https://github.com/Kuroo-tech/ChessRust/actions/runs/49611231727) (`success`), [Server & PostgreSQL](https://github.com/Kuroo-tech/ChessRust/actions/runs/49611231877) (`success`), [Native CI Checks](https://github.com/Kuroo-tech/ChessRust/actions/runs/49611231740) (`success`, Windows & Ubuntu `src-tauri` + Windows `chess-store`), and [Security & Supply Chain](https://github.com/Kuroo-tech/ChessRust/actions/runs/49611231666) (`success`). Pre-commit recovery snapshot is verified at `C:\Projects\chessrust-recovery-2026-12-16\` (exact SHA-256 inventory and open online tasks **24, 25, 26, 28, 30** / `PT-07`–`PT-11` recorded in [handover.md](product-transformation/handover.md)). Note: earlier local-machine preview notes from `4512292` follow below for historical context.
 
 ### Try the preview
 
