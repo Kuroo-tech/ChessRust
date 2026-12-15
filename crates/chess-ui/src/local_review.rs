@@ -104,6 +104,10 @@ impl Run {
     }
 
     fn step(self) {
+        self.dispatch(20);
+    }
+
+    fn dispatch(self, retries: u8) {
         if self.running.is_disposed()
             || !self.running.get_untracked()
             || self.active.get_untracked()
@@ -185,6 +189,29 @@ impl Run {
             })
         });
         if !dispatched {
+            // A just-finished computer game can still own the worker while its
+            // last search drains. Retry only jobs the worker never accepted.
+            if retries > 0 && self.worker.with_value(Option::is_some) {
+                self.status
+                    .set(lang.label("Preparing review…", "Đang chuẩn bị phân tích…"));
+                leptos::leptos_dom::helpers::set_timeout(
+                    move || {
+                        if self.running.is_disposed() {
+                            return;
+                        }
+                        if !self.running.get_untracked() || self.active.get_untracked() {
+                            self.running.set(false);
+                            self.busy.set(false);
+                            self.status
+                                .set(lang.label("Review paused", "Đã tạm dừng phân tích"));
+                            return;
+                        }
+                        self.dispatch(retries - 1);
+                    },
+                    std::time::Duration::from_millis(100),
+                );
+                return;
+            }
             self.busy.set(false);
             self.running.set(false);
             self.status.set(lang.label(
@@ -267,7 +294,7 @@ pub(super) fn view(
                 let study = current.as_ref().map(|_| format!("#study/from/{id}"));
                 view! {
                     <section id="local-review" class="panel" data-game-id=id>
-                        <h3>{lang.label("Review selected game", "Phân tích ván đã chọn")}</h3>
+                        <h3>{lang.label("Game Review", "Xem lại ván cờ")}</h3>
                         {current.map_or_else(
                             || view! { <p role="status">{label}</p> }.into_any(),
                             |game| review(game, worker, active).into_any(),
@@ -290,13 +317,13 @@ fn review(
     let lang = crate::settings::display_language();
     let size = game.dto().moves.len();
     let finished = game.dto().outcome.result != chess_core::GameResult::Unfinished;
-    let summary = format!(
-        "{} · {:?} · {} {}",
-        lang.variant(game.dto().variant),
-        game.dto().outcome.result,
-        size,
-        lang.label("plies", "nước"),
-    );
+    let outcome = match game.dto().outcome.result {
+        chess_core::GameResult::Win(Color::White) => lang.label("White won", "Trắng thắng"),
+        chess_core::GameResult::Win(Color::Black) => lang.label("Black won", "Đen thắng"),
+        chess_core::GameResult::Draw => lang.label("Draw", "Hòa"),
+        chess_core::GameResult::Unfinished => lang.label("Unfinished", "Chưa kết thúc"),
+    };
+    let summary = format!("{} · {outcome}", lang.variant(game.dto().variant));
     let run = Run {
         worker,
         active,
@@ -369,28 +396,21 @@ fn review(
                 on:click=move |_| { run.running.set(true); run.status.set(lang.label("Review in progress", "Đang phân tích")); run.step(); }>
                 {move || if run.progress.with(Option::is_some) { lang.label("Resume review", "Tiếp tục phân tích") } else { lang.label("Run review", "Chạy phân tích") }}
             </button>
-            <button disabled=move || !finished || size == 0 || run.running.get() || run.busy.get()
+            <button hidden=move || run.revision.with_value(Option::is_none) && run.progress.with(Option::is_none) disabled=move || !finished || size == 0 || run.running.get() || run.busy.get()
                 || run.revision.with_value(Option::is_none) on:click=move |_| {
                     run.progress.set(None);
                     run.running.set(true);
                     run.status.set(lang.label("Review in progress", "Đang phân tích"));
                     run.step();
                 }>{lang.label("Start fresh review", "Phân tích lại từ đầu")}</button>
-            <button disabled=move || !run.running.get() on:click=move |_| {
+            <button hidden=move || !run.running.get() disabled=move || !run.running.get() on:click=move |_| {
                 run.running.set(false);
                 run.status.set(lang.label("Cancelling after current ply", "Đang hủy sau nước hiện tại"));
             }>{lang.label("Cancel review", "Hủy phân tích")}</button>
+            <details class="review-technical"><summary>{lang.label("Review details", "Chi tiết phân tích")}</summary>
             <button disabled=move || run.running.get() || run.busy.get() on:click=move |_| run.load()>
                 {lang.label("Reload checkpoint", "Tải lại điểm kiểm tra")}
             </button>
-        </div>
-        <p id="review-status" role="status">{run.status}</p>
-        <progress aria-label=lang.label("Reviewed plies", "Số nước đã phân tích") max=size.max(1) value=move || run.progress.with(|state|
-            state.as_ref().map_or(0, |state| state.reports.len())) />
-        <p id="review-coverage">{move || run.progress.with(|state| {
-            let count = state.as_ref().map_or(0, |state| state.reports.len());
-            format!("{count} / {size} {}", lang.label("plies processed", "nước đã xử lý"))
-        })}</p>
         <p>{move || run.progress.with(|state| state.as_ref().map(|state| {
             let key = &state.key;
             format!("{} · {} · WinModel v{} · ≤ {} {}, {} {}, {} ms {}",
@@ -399,7 +419,16 @@ fn review(
                 lang.label("depth", "độ sâu"), key.limits.depth,
                 key.limits.wall_ms, lang.label("per ply", "mỗi nước"))
         }))}</p>
-        <p id="review-accuracy">{move || run.progress.with(|state| {
+            </details>
+        </div>
+        <p id="review-status" role="status">{run.status}</p>
+        <progress aria-label=lang.label("Reviewed plies", "Số nước đã phân tích") max=size.max(1) value=move || run.progress.with(|state|
+            state.as_ref().map_or(0, |state| state.reports.len())) />
+        <p id="review-coverage">{move || run.progress.with(|state| {
+            let count = state.as_ref().map_or(0, |state| state.reports.len());
+            format!("{count} / {size} {}", lang.label("plies processed", "nước đã xử lý"))
+        })}</p>
+        <p id="review-accuracy" hidden=move || run.progress.with(Option::is_none)>{move || run.progress.with(|state| {
             state
                 .as_ref()
                 .filter(|state| state.reports.len() <= state.total && state.total <= chess_core::MAX_GAME_NODES)
@@ -412,10 +441,31 @@ fn review(
                     format!("{} · {} · {}", lang.label("ChessRust Accuracy", "Độ chính xác ChessRust"), side(Color::White), side(Color::Black))
                 })
         })}</p>
+        {move || run.progress.with(|state| {
+            let state=state.as_ref()?;
+            if state.reports.len()!=size {return None;}
+            let mut moments=state.reports.iter().filter_map(|report| match report.assessment {
+                Assessment::Confident{class:MoveClass::Mistake | MoveClass::Blunder,loss}=>Some((report,loss)),
+                _=>None,
+            }).collect::<Vec<_>>();
+            if moments.is_empty(){return None;}
+            moments.sort_by(|a,b|b.1.total_cmp(&a.1));
+            Some(view! {
+                <div class="review-moments">
+                    <h4>{lang.label("Key moments","Bước ngoặt")}</h4>
+                    {moments.into_iter().take(3).map(|(report,_)|{
+                        let index=report.ply;
+                        let (class,_)=describe(report.assessment);
+                        let text=format!("{} · {} {} · {class}",lang.color(report.mover),lang.label("Ply","Nước"),index);
+                        view!{<button on:click=move |_|ply.set(index) aria-pressed=move ||(ply.get()==index).to_string()>{text}</button>}
+                    }).collect_view()}
+                </div>
+            })
+        })}
         <div class="workspace task20-workspace">
             {crate::study::view(run.game, ply, arrows, principal_variation)}
             <div class="side-panel panel">
-                <h4>{lang.label("Evaluation by ply", "Đánh giá theo từng nước")}</h4>
+                <h4>{lang.label("How the game changed", "Diễn biến ván cờ")}</h4>
                 <p>{lang.label(
                     "White above the center line. Outlined points mark engine-reported mate. Gaps indicate unavailable evidence.",
                     "Trắng nằm trên đường giữa. Điểm viền rỗng là chiếu hết. Khoảng trống là chưa đủ dữ liệu.",

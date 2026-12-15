@@ -237,9 +237,9 @@ pub fn mount() {
                     <p role="status">{move || frame.with(|f| f.is_none().then_some(lang.label("Enter a valid FEN for this variant.", "Nhập FEN hợp lệ cho biến thể này.")))}</p>
                 </div>
                 <div class="side-panel panel analysis-controls">
-                <dl class="system-status">
+                <details><summary>{lang.label("Diagnostics","Chẩn đoán")}</summary><dl class="system-status">
                     <dt>{lang.label("Engine worker", "Luồng máy cờ")}</dt><dd id="worker">{worker_state}</dd>
-                </dl>
+                </dl></details>
                 {board::flip_button(settings)}
                 <label for="variant">{lang.label("Variant", "Biến thể")}</label>
                 <select id="variant" on:change=move |event| {
@@ -361,6 +361,7 @@ fn navigation() -> impl IntoView {
             }
             let target = match destination() {
                 "train" => "trainer",
+                "opponents" if route == "#opponents-heading" => "opponents-heading",
                 "study" if document().get_element_by_id("explorer").is_some() => "explorer",
                 "library" if document().get_element_by_id("local-review").is_some() => {
                     "local-review"

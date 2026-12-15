@@ -9,7 +9,7 @@ out = Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
 with sync_playwright() as runner, ui.serve(sys.argv[1]) as url:
     browser = runner.chromium.launch()
-    for locale, label, reason in [("en-US", "Online play", "Offline preview"), ("vi-VN", "Chơi trực tuyến", "ngoại tuyến")]:
+    for locale, label in [("en-US", "Online play"), ("vi-VN", "Chơi trực tuyến")]:
         page = browser.new_page(locale=locale)
         page.goto(url)
         expect(page.locator("#worker")).to_have_text("compat")
@@ -19,16 +19,14 @@ with sync_playwright() as runner, ui.serve(sys.argv[1]) as url:
         page.context.set_offline(True)
         setup = page.locator(".practice-setup")
         online = setup.get_by_role("button", name=label, exact=True)
-        expect(online).to_be_disabled()
-        expect(online).to_have_attribute("aria-describedby", "online-reason")
-        expect(page.locator("#online-reason")).to_contain_text(reason)
+        expect(online).to_have_count(0)
+        expect(setup.locator(".puzzle-link")).to_have_attribute("href", "#train/mate")
         expect(setup.locator("#find-opponent")).to_be_enabled()
         for width in (320, 1440):
             page.set_viewport_size({"width":width,"height":820})
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             setup.screenshot(path=out/f"availability-{locale}-{width}.png")
         print(locale, setup.aria_snapshot())
-        online.evaluate("button => button.click()")
         expect(page.locator("#practice-game")).to_have_count(0)
         expect(page.locator("#match-intro")).to_have_count(0)
         setup.locator("#start-hotseat").click()

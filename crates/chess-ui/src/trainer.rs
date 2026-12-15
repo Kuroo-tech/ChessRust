@@ -351,10 +351,11 @@ pub(crate) fn view(initial: Option<String>) -> impl IntoView {
     });
     view! {
         <section class="panel" id="trainer">
-            <h3>{lang.label("Personal trainer", "Luyện tập cá nhân")}</h3>
+            <h3>{lang.label("Puzzle practice", "Luyện tập cá nhân")}</h3>
+            <button on:click=move |_| {let _ = window().location().set_hash("train/mate");}>{lang.label("Mate in one", "Chiếu hết trong một nước")}</button>
             <p aria-live="polite" id="trainer-status">{trainer.status}</p>
             <p>{lang.label(
-                "Practice is unrated. Only an explicit grade updates your FSRS schedule.",
+                "Practice is unrated. Grade a puzzle to schedule your next review.",
                 "Luyện tập không tính Elo. Chỉ khi bạn chọn đánh giá mới cập nhật lịch FSRS.",
             )}</p>
             <button disabled=trainer.loading on:click=move |_| trainer.refresh(lang.label("Trainer reloaded", "Đã tải lại trình luyện tập"))>{lang.label("Reload trainer", "Tải lại")}</button>
@@ -579,4 +580,81 @@ fn puzzle_view(trainer: Trainer, puzzle: Puzzle, source: ReviewSource) -> impl I
             </div>
         </article>
     }.into_any()
+}
+
+/// Original, unrated exercises. Accept every legal mate, including alternate solutions.
+pub(crate) fn mates() -> impl IntoView {
+    let lang = crate::settings::display_language();
+    let problems = [
+        (
+            "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+            lang.label(
+                "The pawns block every escape. Bring the rook to the back rank.",
+                "Các tốt chặn đường thoát. Đưa xe lên hàng cuối.",
+            ),
+        ),
+        (
+            "7k/8/5K2/8/8/8/8/6Q1 w - - 0 1",
+            lang.label(
+                "Use the king to protect the queen beside the corner.",
+                "Dùng vua bảo vệ hậu cạnh góc bàn.",
+            ),
+        ),
+        (
+            "6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1",
+            lang.label(
+                "Black is boxed in. Jump over the defenders with your knight.",
+                "Vua đen bị vây kín. Dùng mã nhảy qua hàng phòng thủ.",
+            ),
+        ),
+    ];
+    let index = RwSignal::new(0usize);
+    let settings = expect_context::<Settings>();
+    view! {
+        <section id="trainer">
+            <h3>{lang.label("Mate in one","Chiếu hết trong một nước")}</h3>
+            {move || {
+                let n=index.get();
+                let (fen,tip)=problems[n];
+                let start=Position::from_fen(fen).ok()?;
+                let placed=RwSignal::new(start.clone());
+                let solved=RwSignal::new(false);
+                let feedback=RwSignal::new("");
+                let key=ContextKey{game:chess_core::GameId(1),revision:Revision(n as u64),variant:chess_core::Variant::Standard};
+                let access=Signal::derive(move || Some(Access{key,mode:Mode::Analysis,available:!solved.get()}));
+                let frame=Signal::derive(move ||Some(Frame{position:placed.get(),transition:None,inspect_targets:true}));
+                let play=Callback::new(move |request:MoveRequest|{
+                    if request.key!=key || solved.get_untracked(){return;}
+                    if let Ok(next)=start.after(request.mv){
+                        if next.in_check() && next.legal_moves().is_empty(){
+                            placed.set(next);
+                            solved.set(true);
+                            feedback.set(lang.label("Checkmate!","Chiếu hết!"));
+                        }else{
+                            feedback.set(lang.label("Black can escape. Try another move.","Đen vẫn có đường thoát. Thử lại nhé."));
+                        }
+                    }
+                });
+                Some(view!{
+                    <article class="workspace task20-workspace">
+                        <div class="board-column">{board::interactive_board(frame,board::facing(chess_core::Color::White,settings),Controls{
+                            access,interaction:RwSignal::new(BoardInteraction::default()),play,premove:false,save:None,suggestions:None,
+                        })}</div>
+                        <div class="panel">
+                            <h4>{format!("{} / {} · {}",n+1,problems.len(),lang.label("White to move","Trắng đi"))}</h4>
+                            <p id="mate-feedback" role="status">{feedback}</p>
+                            <p>{move || solved.get().then_some(tip)}</p>
+                            <div class="actions">
+                                <button disabled=solved on:click=move |_|feedback.set(tip)>{lang.label("Hint","Gợi ý")}</button>
+                                <button id="next-mate" disabled=move ||!solved.get() on:click=move |_|index.set((n+1)%problems.len())>
+                                    {if n+1==problems.len(){lang.label("Play again","Chơi lại")}else{lang.label("Next puzzle","Bài tiếp theo")}}
+                                </button>
+                            </div>
+                            <a href="#train">{lang.label("Personal training","Luyện tập cá nhân")}</a>
+                        </div>
+                    </article>
+                })
+            }}
+        </section>
+    }
 }

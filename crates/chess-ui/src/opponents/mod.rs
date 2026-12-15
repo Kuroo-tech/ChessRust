@@ -322,13 +322,13 @@ pub fn view(
             <p role="status" class="panel"><a href="#opponents">{lang.label("Temporary game · Download before leaving. Import later in Library.", "Ván tạm · Tải bản sao trước khi thoát. Nhập lại trong Thư viện.")}</a></p>
         })}
         <section id="opponents" aria-labelledby="opponents-heading">
-            <h2 id="opponents-heading">{lang.label("Offline play", "Chơi ngoại tuyến")}</h2>
+            <h2 id="opponents-heading">{lang.label("Play chess", "Chơi cờ")}</h2>
             <div class="practice-setup panel">
                 <p><strong>{lang.label("Unrated", "Không tính Elo")}</strong>" "{lang.label(
-                    "Offline games never change Elo. AI practice target 1200.",
-                    "Ván ngoại tuyến không bao giờ đổi Elo. Mức tập AI mục tiêu 1200.",
+                    "Play offline against a computer or share this board with a friend.",
+                    "Chơi ngoại tuyến với máy hoặc cùng bạn bè trên một bàn cờ.",
                 )}</p>
-                <label for="opponent-variant">{lang.label("Practice variant", "Biến thể")}</label>
+                <label for="opponent-variant">{lang.label("Variant", "Biến thể")}</label>
                 <select id="opponent-variant" on:change=move |event| {
                     arena.variant.set(if event_target_value(&event) == "960" { Variant::Chess960 } else { Variant::Standard });
                 }>
@@ -357,14 +357,11 @@ pub fn view(
                     <option value="black">{lang.label("Black", "Đen")}</option>
                     <option value="random">{lang.label("Random", "Ngẫu nhiên")}</option>
                 </select>
-                <button id="find-opponent" disabled=move || !arena.ready_for_game() on:click=move |_| arena.request(StartChoice::Find)>{lang.label("Find practice AI", "Tìm AI đấu tập")}</button>
-                <button id="start-hotseat" disabled=move || !arena.ready_for_game() on:click=move |_| arena.request(StartChoice::Hotseat)>{lang.label("Local two players", "Hai người tại chỗ")}</button>
-                <div class="online-availability">
-                    <button disabled aria-describedby="online-reason">{lang.label("Online play", "Chơi trực tuyến")}</button>
-                    <span id="online-reason">{lang.label(
-                        "Offline preview. Online matches and official Elo are unavailable.",
-                        "Bản xem trước ngoại tuyến chưa hỗ trợ đấu trực tuyến và Elo chính thức.")}</span>
-                </div>
+                <button id="find-opponent" disabled=move || !arena.ready_for_game() on:click=move |_| arena.request(StartChoice::Find)>{lang.label("Play computer", "Chơi với máy")}</button>
+                <button id="start-hotseat" disabled=move || !arena.ready_for_game() on:click=move |_| arena.request(StartChoice::Hotseat)>{lang.label("Two players", "Hai người")}</button>
+                <a class="puzzle-link" href="#train/mate">{lang.label("Solve a puzzle", "Giải bài tập")}
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+                </a>
                 <button id="cancel-opponent" disabled=move || arena.pending.with(Option::is_none) on:click=move |_| {
                     if arena.pending.try_update(Option::take).flatten().is_some() {
                         arena.active.set(false);

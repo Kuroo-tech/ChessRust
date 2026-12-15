@@ -209,6 +209,10 @@ fn game_actions(arena: Arena, game: &LocalGame) -> impl IntoView + use<> {
         let result = match outcome.result {
             GameResult::Unfinished => lang.label("Unscored", "Không tính điểm").into(),
             GameResult::Draw => lang.label("Draw", "Hòa").into(),
+            GameResult::Win(winner) if human == Some(winner) => {
+                lang.label("You won", "Bạn thắng").into()
+            }
+            GameResult::Win(_) if human.is_some() => lang.label("You lost", "Bạn thua").into(),
             GameResult::Win(winner) => {
                 format!("{} {}", lang.color(winner), lang.label("wins", "thắng"))
             }
@@ -325,12 +329,16 @@ fn game_actions(arena: Arena, game: &LocalGame) -> impl IntoView + use<> {
             </div>
         })}
         {verdict.map(|verdict| view! {
+            <section class="game-result">
             <p id="local-verdict" role="status">{verdict}" · "{lang.label("Unrated", "Không tính Elo")}</p>
             <button id="rematch-bot" disabled=move || !arena.ready_for_game()
                 on:click=move |_| arena.request(StartChoice::Rematch)>
-                {if human.is_some() { lang.label("Rematch AI", "Đấu lại AI") } else { lang.label("Rematch", "Đấu lại") }}
+                {lang.label("Rematch", "Đấu lại")}
             </button>
             {move || (!arena.temporary.get() && arena.ready_for_game()).then(|| view! { <a id="review-game" href=review.clone()>{lang.label("Review game", "Xem lại ván")}</a> })}
+            <a href="#opponents-heading">{lang.label("New game","Ván mới")}</a>
+            <a href="#library">{lang.label("Game archive","Kho ván cờ")}</a>
+            </section>
         })}
         <h4>{lang.label("Move history", "Biên bản nước đi")}</h4>
         {move || arena.cursor.get().map(|_| view! {

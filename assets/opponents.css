@@ -235,7 +235,7 @@ summary { align-content: center; font-weight: 650; }
   gap: var(--s2) var(--s3);
   align-items: center;
 }
-.practice-setup button, .practice-setup > p { grid-column: 1 / -1; }
+.practice-setup button, .practice-setup > .puzzle-link, .practice-setup > p { grid-column: 1 / -1; }
 .practice-setup strong {
   display: inline-block;
   margin-inline-end: var(--s2);
@@ -453,7 +453,7 @@ summary { align-content: center; font-weight: 650; }
   .practice-setup { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .practice-setup label:not(:first-child) { margin: 0; grid-row: 2; }
   .practice-setup select { grid-row: 3; }
-  .practice-setup button { grid-column: auto; margin-block-start: var(--s2); }
+  .practice-setup button, .practice-setup > .puzzle-link { grid-column: auto; margin-block-start: var(--s2); }
   .panel { padding: var(--s4); }
 }
 @media (min-width: 720px) {
@@ -721,16 +721,6 @@ main [tabindex="-1"]:is(section, details) { scroll-margin-block: var(--s3); }
 #opponents > :is(#arena-status, #local-save-status, #retry-save) { order: -2; }
 #opponents > #local-save-status { color: var(--muted); font-size: var(--small); margin-block-end: var(--s3); }
 #local-save-status:empty { display: none; }
-.online-availability {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--s2);
-  color: var(--muted);
-  font-size: var(--small);
-}
-.online-availability span { flex: 1 1 12rem; }
 #cancel-opponent:disabled { display: none; }
 .practice-setup { padding: clamp(.75rem, 2vw, 1.5rem); }
 .practice-setup > p { color: var(--muted); font-size: var(--small); }
@@ -776,3 +766,67 @@ main [tabindex="-1"]:is(section, details) { scroll-margin-block: var(--s3); }
   .header-inner nav { order: 3; flex-basis: 100%; justify-content: space-between; }
   .header-inner nav svg { display: none; }
 }
+
+/* Play and opponent selection */
+.puzzle-link, .opponent-heading, .roster-pages {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  flex-wrap: wrap;
+}
+.puzzle-link {
+  min-height: var(--touch);
+  color: var(--accent);
+  font-weight: 650;
+  justify-content: center;
+  align-self: end;
+  border-radius: var(--radius);
+  background: var(--clock);
+  text-decoration: none;
+}
+.puzzle-link:hover { text-decoration: underline; }
+.opponent-heading { justify-content: space-between; margin-top: var(--s5); }
+.opponent-heading h3 { margin: 0; }
+.opponent-heading select { width: auto; }
+#bot-roster { grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)); }
+#bot-roster button { font-weight: 650; border-radius: var(--radius); gap: var(--s3); }
+#bot-roster small { display: block; font-size: var(--small); color: var(--muted); font-weight: 400; }
+#bot-roster button:hover { background: var(--clock); color: var(--text); }
+.roster-pages { margin-bottom: var(--s5); }
+
+.game-result {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--s2);
+  text-align: center;
+  padding-block: var(--s3);
+}
+.game-result a { display: grid; place-content: center; min-height: var(--touch); }
+#local-verdict { grid-column: 1 / -1; font-size: 1.125rem; font-weight: 650; line-height: 1.4; }
+.game-result #review-game { background: var(--accent); color: var(--accent-text); border-radius: var(--radius); font-weight: 650; text-decoration: none; }
+#practice-game .player-info { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s2); align-items: center; }
+#practice-game .player-info .identity { grid-column: 1 / -1; }
+#practice-game .material { justify-self: start; flex-wrap: wrap; }
+@media (max-width: 480px) {
+  #practice-game .player-info { grid-template-columns: minmax(0, 1fr); }
+  #practice-game .player-meta { font-size: .75rem; }
+}
+
+@media (min-width: 1280px) {
+  #bot-roster { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+#trainer:has(#mate-feedback) .board-tools { display: none; }
+#trainer:has(#mate-feedback) .actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+#trainer:has(#mate-feedback) .panel { padding: var(--s4); }
+#mate-feedback { min-height: 1.5em; }
+#next-mate:enabled { background: var(--accent); color: var(--accent-text); }
+#practice-game:has(.game-result) .side-panel { display: flex; flex-direction: column; gap: var(--s2); }
+#practice-game .game-result { order: -1; }
+
+#local-review progress { width: 100%; height: .65rem; accent-color: var(--accent); }
+#review-accuracy { margin-block: var(--s3); font-weight: 600; }
+.review-moments { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; margin-block: var(--s4); }
+.review-moments h4 { margin: 0; }
+.review-moments button[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); }
+.review-technical { color: var(--muted); font-size: var(--small); }

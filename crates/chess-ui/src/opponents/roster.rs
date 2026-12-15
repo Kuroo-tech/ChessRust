@@ -1,7 +1,7 @@
 use std::collections::BTreeSet;
 
 use chess_core::{
-    BotId, RealtimePreset, Variant,
+    BotId,
     universe::{BotProfile, OpponentProfiles, ROSTER},
 };
 use leptos::prelude::*;
@@ -10,19 +10,35 @@ use super::{Arena, PAGE_SIZE, StartChoice, avatar};
 
 pub(super) fn view(arena: Arena, page: RwSignal<usize>) -> impl IntoView {
     let lang = crate::settings::display_language();
+    let level = RwSignal::new(String::new());
     move || {
         match arena.route.get() {
-        "" => view! {
-            <h3>{lang.label("Bot Universe", "Vũ trụ AI")}</h3>
+        "" => {
+            let selected = level.get();
+            let bots: Vec<_> = ROSTER.iter().filter(|b|selected.is_empty() || b.difficulty()==selected).collect();
+            let count = bots.len();
+            view! {
+            <div class="opponent-heading">
+                <h3>{lang.label("Choose your opponent", "Chọn đối thủ")}</h3>
+                <select id="bot-level" aria-label=lang.label("Practice difficulty","Độ khó") prop:value=selected
+                    on:change=move |ev| {page.set(0);level.set(event_target_value(&ev));}>
+                    <option value="">{lang.label("All levels","Mọi mức")}</option>
+                    <option value="Moderate">{lang.label("Moderate","Vừa")}</option>
+                    <option value="Challenging">{lang.label("Challenging","Khó")}</option>
+                </select>
+            </div>
             <ul id="bot-roster">
-                {ROSTER.iter().skip(page.get() * PAGE_SIZE).take(PAGE_SIZE).map(|bot| view! {
-                    <li><button on:click=move |_| arena.open(bot.slug)>
-                        <img src=avatar(bot) alt="" width="36" height="36"/>{bot.handle}
+                {bots.into_iter().skip(page.get() * PAGE_SIZE).take(PAGE_SIZE).map(|bot| view! {
+                    <li><button aria-label=bot.handle aria-description=bot.style.label() on:click=move |_| arena.open(bot.slug)>
+                        <img src=avatar(bot) alt="" width="44" height="44"/>
+                        <span>{bot.handle}<small>{bot.style.label()}</small></span>
                     </button></li>
                 }).collect_view()}
             </ul>
+            <div class="roster-pages">
             <button disabled=move || page.get() == 0 on:click=move |_| page.update(|p| *p -= 1)>{lang.label("Previous opponents", "Đối thủ trước")}</button>
-            <button disabled={move || (page.get() + 1) * PAGE_SIZE >= ROSTER.len()} on:click=move |_| page.update(|p| *p += 1)>{lang.label("More opponents", "Thêm đối thủ")}</button>
+            <button disabled={move || (page.get() + 1) * PAGE_SIZE >= count} on:click=move |_| page.update(|p| *p += 1)>{lang.label("More opponents", "Thêm đối thủ")}</button>
+            </div>
             {move || arena.profiles.with(|profiles| {
                 let rivals = profiles.as_ref().map(OpponentProfiles::rivals).unwrap_or_default();
                 (!rivals.is_empty()).then(|| view! {
@@ -41,7 +57,7 @@ pub(super) fn view(arena: Arena, page: RwSignal<usize>) -> impl IntoView {
                     </div>
                 }.into_any()
             })}
-        }.into_any(),
+        }.into_any() },
         slug => view! {
             <button on:click=move |_| arena.open("")>{lang.label("All opponents", "Tất cả đối thủ")}</button>
             {BotProfile::by_slug(slug).map_or_else(
@@ -71,13 +87,6 @@ fn profile(arena: Arena, bot: &'static BotProfile) -> impl IntoView {
             <img src=avatar(bot) alt="" width="88" height="88"/>
             <h3>{bot.handle}</h3>
             <p>{lang.label("Fictional AI · Estimated practice difficulty ", "AI hư cấu · Độ khó tập ước tính ")}{bot.difficulty()}</p>
-            <p>{if RealtimePreset::ALL.into_iter().any(|time| {
-                [Variant::Standard, Variant::Chess960].into_iter().any(|variant| bot.qualified_anchor(variant, time).is_some())
-            }) {
-                lang.label("Qualified anchor for supported ranked configurations", "Mốc chuẩn đủ điều kiện cho các cấu hình xếp hạng được hỗ trợ")
-            } else {
-                lang.label("No qualified ranked anchor", "Chưa có mốc chuẩn xếp hạng")
-            }}</p>
             <p>{bot.style.label()}" · "{bot.description}</p>
             <p>{lang.label("Configured repertoire: ", "Khai cuộc cấu hình: ")}{bot.repertoire}</p>
             <p>{lang.label("Standard and Chess960 · Untimed, Bullet, Blitz and Rapid", "Cờ tiêu chuẩn và Chess960 · Không đồng hồ, Siêu chớp, Chớp và Nhanh")}</p>

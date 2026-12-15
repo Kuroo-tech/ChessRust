@@ -64,6 +64,9 @@ pub(crate) fn routes(active: RwSignal<bool>, position: Signal<(Variant, String)>
                     .into_any(),
                 );
             }
+            if initial.as_deref() == Some("mate") {
+                return Some(crate::trainer::mates().into_any());
+            }
             Some(crate::trainer::view(initial).into_any())
         })
     }
