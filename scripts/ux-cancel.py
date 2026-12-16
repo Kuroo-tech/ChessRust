@@ -13,7 +13,7 @@ with sync_playwright() as runner, serve(sys.argv[1]) as origin:
     for i in range(3):
         page = browser.new_page(viewport={"width": 320, "height": 820}, reduced_motion="reduce")
         page.add_init_script(engine.PROXY)
-        page.goto(origin)
+        page.goto(origin + "#analysis")
         expect(page.locator("#worker")).to_have_text("compat")
         page.context.set_offline(True)
         values = engine.cancel_samples(page, 30)

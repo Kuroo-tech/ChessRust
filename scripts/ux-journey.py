@@ -16,9 +16,12 @@ with sync_playwright() as runner, fixture.serve(sys.argv[1]) as origin:
         page.goto(origin)
         expect(page.locator("#worker")).to_have_text("compat")
         page.context.set_offline(True)
-        for name, dest in [("Library", "library"), ("Train", "trainer"), ("Study", "study")]:
+        for name, dest in [("Games", "library"), ("Puzzles", "trainer"), ("Learn", "study")]:
+            if name == "Learn" and page.locator("#tools-toggle").is_visible():
+                page.locator("#tools-toggle").tap()
+                name = "Learn · Studies"
             start = monotonic()
-            page.locator("nav").get_by_role("link", name=name, exact=True).tap()
+            page.get_by_role("link", name=name, exact=True).tap()
             section = page.locator("#" + dest)
             expect(section).to_be_visible()
             page.evaluate("() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")

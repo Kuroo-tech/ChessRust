@@ -26,6 +26,7 @@ with sync_playwright() as runner, import_module("task16-browser").serve(sys.argv
         def capture(name):
             assert not errors, errors
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            page.evaluate("() => Promise.all(document.getAnimations().filter(a => a.playState === 'running' && a.effect.getTiming().iterations === 1).map(a => a.finished.catch(() => {})))")
             page.screenshot(path=out/f"{name}-{width}.png")
 
         expect(page.locator("#home-workspace")).to_be_visible()
@@ -64,6 +65,7 @@ with sync_playwright() as runner, import_module("task16-browser").serve(sys.argv
 
         page.locator("#challenge-bot").tap()
         expect(page.locator("#practice-game [role=grid]")).to_be_visible(timeout=15000)
+        expect(page.locator("#practice-game .board")).to_be_in_viewport(ratio=0.999)
         capture("game")
 
         # Play a short multi-ply opening against the computer (d2-d4 is always legal after any Black ply 1 reply)
@@ -76,8 +78,9 @@ with sync_playwright() as runner, import_module("task16-browser").serve(sys.argv
         page.locator("#confirm-end-game").tap()
         expect(page.locator("#local-verdict")).to_contain_text("Resignation", timeout=10000)
         expect(page.locator("#review-game")).to_be_visible()
+        capture("result-initial")
         page.locator("#local-verdict").scroll_into_view_if_needed()
-        capture("result")
+        capture("result-scrolled")
         print(width, "offline game completed")
 
         identity = page.locator("#practice-game").get_attribute("data-game-id")
@@ -87,8 +90,10 @@ with sync_playwright() as runner, import_module("task16-browser").serve(sys.argv
         expect(review.locator("#review-status")).to_have_text("Ready to review")
         review.get_by_role("button", name="Start Review").tap()
         expect(review.locator("#review-status")).to_have_text("Review complete", timeout=60000)
-        review.scroll_into_view_if_needed()
-        capture("review")
+        capture("review-initial")
+        review.get_by_role("button", name="Guided review").click()
+        expect(review.locator("#review-evidence")).to_be_visible()
+        capture("review-guided")
 
         page.locator("nav a[href='#games']").tap()
         expect(page.locator("#library")).to_be_focused()

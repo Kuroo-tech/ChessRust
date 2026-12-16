@@ -72,7 +72,7 @@ struct ListState {
 }
 
 #[derive(Default)]
-struct Navigation {
+pub(crate) struct Navigation {
     states: VecDeque<(ViewKey, ViewState)>,
 }
 
@@ -131,6 +131,7 @@ fn visit(fragment: &str, replace: bool, current: RwSignal<String>) {
 }
 
 pub fn view(
+    navigation: StoredValue<Navigation>,
     route: RwSignal<&'static str>,
     profiles: RwSignal<Option<OpponentProfiles>>,
     open: impl Fn(&'static str) + Copy + Send + Sync + 'static,
@@ -145,7 +146,6 @@ pub fn view(
     let expanded = RwSignal::new(fragment.with_untracked(|s| s.starts_with("#simulated")));
     let personal_expanded = RwSignal::new(false);
     let filters = RwSignal::new(ListState::default());
-    let navigation = StoredValue::new(Navigation::default());
     let focus = move |id| {
         navigation.update_value(|cache| {
             cache.remember(ViewKey::Profile(route.get_untracked()), |state| {

@@ -482,17 +482,39 @@ fn review(
         })
     });
 
-    let next_key_moment = move |_| {
+    let guided = RwSignal::new(false);
+    let panel = NodeRef::<leptos::html::Div>::new();
+    let select_moment = move |index| {
+        guided.set(true);
+        ply.set(index);
+        if let Some(panel) = panel.get_untracked() {
+            panel.set_scroll_top(0);
+        }
+        if let Some(board) = document().get_element_by_id("study-tree")
+            && board.get_bounding_client_rect().top() < 0.0
+        {
+            board.scroll_into_view_with_bool(true);
+        }
+    };
+    let step_moment = move |forward: bool| {
         let cur = ply.get_untracked();
         let moments = key_moment_list.get_untracked();
-        let target = moments
-            .iter()
-            .map(|(p, _, _, _)| *p)
-            .filter(|&p| p > cur)
-            .min()
-            .or_else(|| moments.iter().map(|(p, _, _, _)| *p).min());
+        let positions = moments.iter().map(|m| m.0);
+        let target = if forward {
+            positions
+                .clone()
+                .filter(|&p| p > cur)
+                .min()
+                .or_else(|| positions.min())
+        } else {
+            positions
+                .clone()
+                .filter(|&p| p < cur)
+                .max()
+                .or_else(|| positions.max())
+        };
         if let Some(target) = target {
-            ply.set(target);
+            select_moment(target);
         }
     };
 
@@ -523,7 +545,7 @@ fn review(
         <div class="workspace task20-workspace">
             {crate::study::view(run.game, ply, arrows, principal_variation, current_eval, retry, retry_result)}
 
-            <div class="side-panel card">
+            <div class="side-panel card review-panel" node_ref=panel class:guided=move || guided.get() && ply.get() != 0>
                 <div class="review-header">
                     <div>
                         <span class="badge badge-neutral" id="review-status" role="status">{run.status}</span>
@@ -555,9 +577,29 @@ fn review(
                                 lang.label("Start Review", "Bắt đầu xem lại")
                             }}
                         </button>
+                        <button type="button" class="btn-ghost btn-sm"
+                            hidden=move || !finished || run.progress.with(Option::is_none)
+                            on:click=move |_| {
+                                if guided.get_untracked() && ply.get_untracked() > 0 {
+                                    guided.set(false);
+                                } else {
+                                    select_moment(ply.get_untracked().max(1));
+                                }
+                            }>
+                            {move || if guided.get() && ply.get() > 0 {
+                                lang.label("Summary", "Tổng kết")
+                            } else { lang.label("Guided review", "Xem từng nước") }}
+                        </button>
                         <button type="button" class="btn-secondary btn-sm"
+                            aria-label=lang.label("Previous key moment", "Bước ngoặt trước")
+                            title=lang.label("Previous key moment", "Bước ngoặt trước")
                             hidden=move || key_moment_list.with(Vec::is_empty)
-                            on:click=next_key_moment>
+                            on:click=move |_| step_moment(false)>
+                            {icon(ICON_ARROW_RIGHT, 14)}
+                        </button>
+                        <button type="button" class="btn-primary btn-sm"
+                            hidden=move || key_moment_list.with(Vec::is_empty)
+                            on:click=move |_| step_moment(true)>
                             {icon(ICON_ARROW_RIGHT, 14)}
                             {lang.label("Next key moment", "Bước ngoặt tiếp")}
                         </button>
@@ -576,9 +618,11 @@ fn review(
                 <progress aria-label=lang.label("Reviewed plies", "Số nước đã phân tích") max=size.max(1)
                     value=move || run.progress.with(|state| state.as_ref().map_or(0, |s| s.reports.len())) />
 
+                {coach_card(run, report, ply_infos, retry, retry_result)}
+
                 {accuracy_and_distribution(run, &white_name, &black_name)}
 
-                {move || run.progress.with(|state| state.as_ref().map(|state| graph(state, ply)))}
+                {move || run.progress.with(|state| state.as_ref().map(|state| graph(state, ply, Callback::new(select_moment))))}
 
                 {move || {
                     let moments = key_moment_list.get();
@@ -599,7 +643,7 @@ fn review(
                                     <button type="button" class="chip-btn"
                                         aria-label=aria
                                         aria-pressed=move || if ply.get() == index { "true" } else { "false" }
-                                        on:click=move |_| ply.set(index)>
+                                        on:click=move |_| select_moment(index)>
                                         <span class=dot_cls aria-hidden="true"></span>
                                         {text}
                                     </button>
@@ -608,8 +652,6 @@ fn review(
                         </div>
                     })
                 }}
-
-                {coach_card(run, report, ply_infos, retry, retry_result)}
 
                 <div class="notation-panel">
                     {notation_grid(
@@ -639,7 +681,7 @@ fn review(
                             })
                         }),
                         lang.label("No moves recorded.", "Chưa có nước đi."),
-                        Callback::new(move |p| ply.set(p)),
+                        Callback::new(select_moment),
                     )}
                 </div>
 
@@ -912,7 +954,7 @@ fn coach_card(
 
     view! {
         <article id="review-evidence" class="review-coach-card" hidden=move || coach.with(Option::is_none)>
-            <div class="review-coach-head">
+            <div class="review-coach-head" aria-live="polite">
                 <strong>{move || coach.with(|c| c.as_ref().map_or_else(String::new, |c| c.move_heading.clone()))}</strong>
                 <span class=move || coach.with(|c| c.as_ref().map_or_else(|| "badge".into(), |c| c.badge_cls.clone()))>
                     {move || coach.with(|c| c.as_ref().map_or("", |c| c.class_name))}
@@ -966,6 +1008,10 @@ fn coach_card(
                             save_puzzles(run, ply);
                         }
                     }
+                    hidden=move || coach.with(|c| c.as_ref().is_none_or(|c| {
+                        run.progress.with(|state| !state.as_ref().is_some_and(|s|
+                            s.puzzles.iter().any(|p| p.provenance.iter().any(|source| source.ply == c.ply))))
+                    }))
                     disabled=move || run.busy.get()>
                     {icon(ICON_STAR, 14)}
                     {lang.label("Save puzzle", "Lưu bài tập")}
@@ -1082,8 +1128,8 @@ fn describe(assessment: Assessment) -> (&'static str, &'static str) {
             MoveClass::Blunder => (
                 lang.label("Blunder", "Sai lầm nghiêm trọng"),
                 lang.label(
-                    "Drops material or loses decisive control.",
-                    "Mất quân hoặc mất thế trận nghiêm trọng.",
+                    "A large drop in the evaluation.",
+                    "Điểm đánh giá giảm mạnh.",
                 ),
             ),
         },
@@ -1113,61 +1159,38 @@ fn coach_explanation(
                 )
             )
         }
-        (
-            Assessment::Confident {
-                class: MoveClass::Accurate,
-                ..
-            },
-            Some(best),
-        ) if best != played_san => {
-            format!(
-                "{played_san} {} ({best} {}).",
-                lang.label("keeps the position balanced", "giữ thế cân bằng"),
-                lang.label("was marginally sharper", "sắc bén hơn một chút")
-            )
-        }
-        (
-            Assessment::Confident {
-                class: MoveClass::Inaccuracy,
-                ..
-            },
-            Some(best),
-        ) => {
-            format!(
-                "{played_san} {} {best} {}.",
-                lang.label("is slightly imprecise;", "hơi thiếu chính xác;"),
-                lang.label("kept better control", "giữ thế chủ động tốt hơn")
-            )
-        }
-        (
-            Assessment::Confident {
-                class: MoveClass::Mistake,
-                ..
-            },
-            Some(best),
-        ) => {
-            format!(
-                "{played_san} {} {best} {}.",
-                lang.label("gives ground;", "làm mất ưu thế;"),
-                lang.label("was significantly stronger", "mạnh hơn đáng kể")
-            )
-        }
-        (
-            Assessment::Confident {
-                class: MoveClass::Blunder,
-                ..
-            },
-            Some(best),
-        ) => {
-            format!(
-                "{played_san} {} {best} {}.",
-                lang.label("is a serious mistake;", "là sai lầm nghiêm trọng;"),
-                lang.label("was needed here", "là nước bắt buộc tại đây")
-            )
+        (Assessment::Confident { .. }, Some(best)) if best != played_san => {
+            let comparison =
+                report
+                    .played
+                    .as_ref()
+                    .zip(report.best.as_ref())
+                    .filter(|(played, best)| {
+                        played.bound == ScoreBound::Exact
+                            && best.bound == ScoreBound::Exact
+                            && matches!(
+                                (played.white_score, best.white_score),
+                                (Eval::Cp(_), Eval::Cp(_))
+                            )
+                    });
+            if let Some((played, alternative)) = comparison {
+                let played_score = crate::ui::eval_short_label(Some(played.white_score));
+                let alternative_score = crate::ui::eval_short_label(Some(alternative.white_score));
+                format!(
+                    "{} · {played_san} {played_score} / {best} {alternative_score}",
+                    lang.label("Evaluation for White", "Đánh giá cho Trắng")
+                )
+            } else {
+                format!(
+                    "{} {best} {} {played_san}.",
+                    lang.label("The engine prefers", "Máy ưu tiên"),
+                    lang.label("over", "hơn")
+                )
+            }
         }
         (Assessment::Unknown(_), _) => {
             format!(
-                "{}: {fallback}.",
+                "{} · {fallback}.",
                 lang.label("Insufficient evidence", "Chưa đủ dữ liệu")
             )
         }
@@ -1198,7 +1221,11 @@ fn score(value: Eval, lang: crate::settings::DisplayLanguage) -> String {
     }
 }
 
-fn graph(state: &Checkpoint, ply: RwSignal<usize>) -> impl IntoView + use<> {
+fn graph(
+    state: &Checkpoint,
+    ply: RwSignal<usize>,
+    select: Callback<usize>,
+) -> impl IntoView + use<> {
     let lang = crate::settings::display_language();
     let total = state.total.max(1);
     let stride = total.div_ceil(512);
@@ -1237,7 +1264,7 @@ fn graph(state: &Checkpoint, ply: RwSignal<usize>) -> impl IntoView + use<> {
                 <circle cx=x cy=y r="3"
                     class:current=move || ply.get() == index
                     class:mate=matches!(white_score, Eval::Mate { .. })
-                    on:click=move |_| ply.set(index)>
+                    on:click=move |_| select.run(index)>
                     <title>{format!("{} {index}: {}", lang.label("Ply", "Nước thứ"), score(white_score, lang))}</title>
                 </circle>
             }

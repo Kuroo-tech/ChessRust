@@ -19,10 +19,14 @@ def sample(browser, url):
     page.goto(url)
     expect(page.locator("#worker")).to_have_text("compat")
     ready = (monotonic() - start) * 1000
-    context.set_offline(True)
     metrics = {item["name"]: item["value"] for item in session.send("Performance.getMetrics")["metrics"]}
     session.send("HeapProfiler.collectGarbage")
     retained = session.send("Runtime.getHeapUsage")["usedSize"]
+    start = monotonic()
+    page.reload()
+    expect(page.locator("#worker")).to_have_text("compat")
+    warm = (monotonic() - start) * 1000
+    context.set_offline(True)
     page.evaluate("""() => {
         window.inputTimes = [];
         document.addEventListener("click", e => {
@@ -56,6 +60,7 @@ def sample(browser, url):
     context.close()
     return {
         "ready_ms": ready,
+        "warm_reload_ms": warm,
         "main_task_ms": 1000 * metrics["TaskDuration"],
         "retained_js_bytes": retained,
         "js_heap_bytes": metrics["JSHeapUsedSize"],

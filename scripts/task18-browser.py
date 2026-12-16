@@ -270,9 +270,10 @@ def hotseat(browser, url):
     expect(page.locator(f"{BOARD} [data-square=f3] [data-piece]")).to_have_attribute("data-piece", "White Pawn")
     expect(page.locator("#abort-game")).to_have_count(0)
     page.evaluate("location.hash = 'analysis'")
-    page.locator("#analysis #play").click()
-    page.locator("#analysis #practice").click()
-    expect(page.locator("#search-status")).to_have_text("Stopped")
+    expect(page.get_by_text("Finish the active game before using Analysis.")).to_be_visible()
+    expect(page.locator("#analysis, #search-result, #play, #practice")).to_have_count(0)
+    page.get_by_role("button", name="Return to active game").click()
+    expect(page.locator(GAME)).to_have_attribute("data-game-id", match_id)
     assert page.evaluate("audit.searches") == 0
     page.evaluate("location.hash = 'review/' + '" + match_id + "'")
     expect(page.locator("#local-review")).to_contain_text("Finish the active game")
@@ -480,7 +481,10 @@ def actual_flag(browser, url):
     page.locator("#start-hotseat").click()
     match_id = game_id(page)
     page.locator(GAME).get_by_role("button", name="Zen mode").click()
-    expect(page.locator("#player-clock")).to_have_text("0:00.0", timeout=65_000)
+    expect(page.locator(".clock-state.urgent").first).to_be_visible(timeout=60_000)
+    expect(page.locator("#player-clock")).to_be_in_viewport(ratio=0.999)
+    page.screenshot(path=CAPTURES/"critical.png")
+    expect(page.locator("#player-clock")).to_have_text("0:00.0", timeout=15_000)
     expect(page.locator("#player-clock")).to_have_class("clock")
     seconds = monotonic() - start
     assert seconds >= 60, seconds

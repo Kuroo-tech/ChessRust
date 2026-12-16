@@ -91,15 +91,12 @@ pub(crate) fn view(arena: Arena, router: Router) -> impl IntoView {
         <section id="home-workspace" class="workspace-page home-page" aria-labelledby="home-title">
             {page_header(
                 "home-title",
-                lang.label("Welcome to ChessRust", "Chào mừng đến ChessRust").into(),
-                lang.label(
-                    "Offline-first chess · Local computer practice, puzzles, review and analysis",
-                    "Cờ vua ưu tiên ngoại tuyến · Đấu tập máy, bài tập, xem lại và phân tích",
-                ).into(),
+                lang.label("Play chess", "Chơi cờ").into(),
+                String::new(),
                 view! {
                     <span class="badge badge-neutral">
                         {icon(ICON_CLOCK, 14)}
-                        {lang.label("Offline Practice Ready", "Sẵn sàng ngoại tuyến")}
+                        {lang.label("Offline practice", "Đấu tập ngoại tuyến")}
                     </span>
                 }.into_any(),
             )}
@@ -166,7 +163,7 @@ pub(crate) fn view(arena: Arena, router: Router) -> impl IntoView {
                         "home-solve-puzzle",
                         "#train/mate",
                         lang.label("Solve puzzles", "Giải bài tập"),
-                        Some(("home-fsrs-queue", "#train", lang.label("FSRS Queue", "Hàng đợi FSRS"))),
+                        Some(("home-fsrs-queue", "#train", lang.label("Resume training", "Ôn tập"))),
                     ),
                     (
                         false,
@@ -224,15 +221,9 @@ pub(crate) fn view(arena: Arena, router: Router) -> impl IntoView {
                         Some(Ok(page)) if page.records.is_empty() => view! {
                             <div class="empty-state">
                                 <p class="muted">{lang.label(
-                                    "No completed games on this device yet. Play an AI match or solve a starter puzzle.",
-                                    "Chưa có ván hoàn tất nào trên thiết bị này. Hãy đấu tập với AI hoặc giải bài tập mở đầu.",
+                                    "Your finished games will appear here for review.",
+                                    "Các ván đã hoàn tất sẽ hiện ở đây để bạn xem lại.",
                                 )}</p>
-                                <div class="button-row">
-                                    <button type="button" class="btn-primary btn-sm" on:click=move |_| router.go("play")>
-                                        {lang.label("Start a game", "Bắt đầu ván mới")}
-                                    </button>
-                                    <a class="btn-secondary btn-sm" href="#train/mate">{lang.label("Try a puzzle", "Thử bài tập")}</a>
-                                </div>
                             </div>
                         }.into_any(),
                         Some(Ok(page)) => {

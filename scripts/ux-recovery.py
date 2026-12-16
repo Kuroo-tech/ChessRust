@@ -72,7 +72,7 @@ with sync_playwright() as runner, ui.serve(Path(sys.argv[1]).resolve()) as origi
         expect(trainer.locator(".grade").filter(has=page.get_by_role("button", name="Good", exact=True))).to_contain_text("Due ")
         if not i:
             trainer.locator(".grade").first.scroll_into_view_if_needed()
-            trainer.locator(".workspace > .panel").screenshot(path=out/"grade.png")
+            trainer.locator(".workspace > .side-panel").screenshot(path=out/"grade.png")
         grade.evaluate("button => { button.click(); button.click() }")
         expect(trainer.locator("#trainer-status")).to_have_text("Grade saved")
         assert events() == 6 + i*2

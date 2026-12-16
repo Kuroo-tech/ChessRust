@@ -186,6 +186,11 @@ def layout_matrix(browser, url, output):
     context.set_offline(False)
 
     page.evaluate("location.hash = 'analysis'")
+    page.get_by_role("button", name="Return to active game").click()
+    expect(page.locator(GAME)).to_have_attribute("data-game-id", game_id)
+    page.locator("#resign-practice").click()
+    page.locator("#confirm-end-game").click()
+    page.evaluate("location.hash = 'analysis'")
     expect(page.locator("#analysis")).to_be_visible()
     page.locator("#position").focus()
     page.keyboard.press("End")
@@ -381,9 +386,17 @@ def metrics(browser, url):
     def read_metrics():
         return {row["name"]: row["value"] for row in cdp.send("Performance.getMetrics")["metrics"]}
     startups, cpu, heap, input_paint = [], [], [], []
+    last_origin = None
     for _ in range(30):
-        page.goto(url)
+        # Navigating to the same fragment can reuse the previous document and paint.
+        if last_origin is None:
+            page.goto(url)
+        else:
+            page.reload()
         page.wait_for_function("window.boardPaintProxy !== undefined")
+        origin = page.evaluate("performance.timeOrigin")
+        assert origin != last_origin
+        last_origin = origin
         startups.append(page.evaluate("window.boardPaintProxy"))
         current = read_metrics()
         heap.append(current["JSHeapUsedSize"])
@@ -440,6 +453,6 @@ if __name__ == "__main__":
         layout_matrix(browser, url, output)
         touch_and_pen(browser, url, output, interactive_input="--interactive-input" in sys.argv)
         transitions(browser, fixtures, output)
-        metrics(browser, url)
+        metrics(browser, url + "#analysis")
         browser.close()
         zoom(playwright, url, output)

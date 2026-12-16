@@ -765,7 +765,7 @@ pub(crate) fn view(
                                     <span id="search-status" aria-live="polite">{state.status}</span>
                                 </span>
                             </div>
-                            <output id="search-result" class="analysis-output">{state.result}</output>
+                            <output id="search-result" class="analysis-output" aria-label=lang.label("Engine move", "Nước máy đề xuất")>{state.result}</output>
                         </div>
 
                         <div class="button-row">
@@ -846,7 +846,7 @@ pub(crate) fn view(
                                 <div class="analysis-tools-body">
                                     <span class="muted">{lang.label("Variations", "Nhánh biến")}</span>
                                     {branches.into_iter().map(|group| view! {
-                                        <div class="chip-row">
+                                        <div class="chip-row variation-row" role="group" aria-label=lang.label("Variation choices", "Chọn nhánh biến")>
                                             <span class="muted">{group.ply_label}</span>
                                             {group.choices.into_iter().map(|(id, san, selected)| view! {
                                                 <button type="button" class="chip-btn"

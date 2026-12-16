@@ -11,6 +11,48 @@ use crate::{
     ui::{ICON_PLAY, ICON_STAR, bot_style_class, format_time_control, icon, style_label},
 };
 
+pub(super) fn difficulty(bot: &BotProfile) -> &'static str {
+    let lang = display_language();
+    if bot.difficulty() == "Moderate" {
+        lang.label("Moderate", "Vừa")
+    } else {
+        lang.label("Challenging", "Khó")
+    }
+}
+
+pub(super) fn description(bot: &BotProfile) -> &'static str {
+    display_language().label(
+        bot.description,
+        match bot.slug {
+            "cinder-kite" => "Thích đẩy tốt gây sức ép và tìm cơ hội phản công.",
+            "ember-pike" => "Tìm cột mở để tấn công và cơ hội chiếu vua.",
+            "flint-moth" => "Tiến tốt để tăng sức ép.",
+            "copper-comet" => "Ưu tiên giành thế chủ động khi có nhiều lựa chọn.",
+            "slate-shell" => "Chú trọng che chắn cho vua và đáp trả an toàn.",
+            "moss-lantern" => "Thích củng cố phần sân nhà trước.",
+            "porcelain-reef" => "Âm thầm gia cố các điểm yếu.",
+            "basalt-heron" => "Tìm cách giảm những mối đe dọa trước mắt.",
+            "quartz-jackal" => "Ưa bắt quân và phong cấp.",
+            "silver-vesper" => "Tìm đòn đe dọa trực tiếp trong thế cờ mở.",
+            "ochre-latch" => "Ưu tiên nước ép buộc khi các lựa chọn ngang nhau.",
+            "teal-kestrel" => "Tìm cách phá kế hoạch của đối thủ.",
+            "juniper-loom" => "Kiểm soát trung tâm và từng bước cải thiện thế cờ.",
+            "velvet-rook" => "Tìm ô tốt hơn cho quân mình trước khi mở thế cờ.",
+            "ivory-tern" => "Kiên nhẫn điều quân qua trung tâm.",
+            "saffron-cairn" => "Tăng sức ép bằng cách sắp xếp lại quân.",
+            "umber-dune" => "Thích đổi quân và đưa vua vào cuộc ở tàn cuộc.",
+            "glacier-fern" => "Tìm cách dùng vua hiệu quả khi còn ít quân.",
+            "granite-quill" => "Thiên về đổi quân khi các lựa chọn ngang nhau.",
+            "indigo-ford" => "Thích đổi bớt quân để chuyển hóa ưu thế.",
+            "prism-nettle" => "Thử đi quân ở cột biên khi thế cờ cho phép.",
+            "orbit-wren" => "Thử các cách khai cuộc từ hai cánh.",
+            "opal-thimble" => "Tìm đường đi hiệu quả ngoài trung tâm.",
+            "marble-finch" => "Kết hợp lối chơi quen thuộc với thử nghiệm ở hai cánh.",
+            _ => bot.description,
+        },
+    )
+}
+
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum LevelFilter {
     All,
@@ -53,7 +95,7 @@ pub(super) fn browser(arena: Arena) -> impl IntoView {
     ];
 
     view! {
-        <div class="card roster-browser">
+        <div class="card roster-browser" id="opponent-list" tabindex="-1">
             <div class="roster-toolbar">
                 <div class="segmented" role="group" aria-label=lang.label("Difficulty filter", "Lọc theo độ khó")>
                     {[
@@ -115,11 +157,7 @@ pub(super) fn browser(arena: Arena) -> impl IntoView {
                         {bots.into_iter().map(|bot| {
                             let is_fav = favorites.contains(&bot.id);
                             let selected = active_slug == bot.slug;
-                            let diff = if bot.difficulty() == "Moderate" {
-                                lang.label("Moderate", "Vừa")
-                            } else {
-                                lang.label("Challenging", "Khó")
-                            };
+                            let diff = difficulty(bot);
                             view! {
                                 <li>
                                     <button type="button"
@@ -127,7 +165,7 @@ pub(super) fn browser(arena: Arena) -> impl IntoView {
                                         class:selected=selected
                                         aria-pressed=selected.to_string()
                                         aria-label=bot.handle
-                                        aria-description=bot.style.label()
+                                        aria-description=style_label(bot.style, lang)
                                         on:click=move |_| arena.open(bot.slug)>
                                         <span class=format!("bot-avatar-frame {}", bot_style_class(bot.style))>
                                             <img src=avatar(bot) alt="" width="48" height="48"/>
@@ -183,11 +221,7 @@ pub(super) fn setup_panel(arena: Arena) -> impl IntoView {
                     });
                 }
                 let bot = BotProfile::by_slug(slug).unwrap_or(&ROSTER[0]);
-                let diff = if bot.difficulty() == "Moderate" {
-                    lang.label("Moderate", "Vừa")
-                } else {
-                    lang.label("Challenging", "Khó")
-                };
+                let diff = difficulty(bot);
                 Either::Right(view! {
                     <article id="bot-profile" class="bot-hero">
                         <div class="bot-hero-top">
@@ -203,8 +237,9 @@ pub(super) fn setup_panel(arena: Arena) -> impl IntoView {
                                 </div>
                             </div>
                         </div>
-                        <p class="bot-hero-desc">{bot.description}</p>
-                        <div class="bot-hero-facts">
+                        <p class="bot-hero-desc">{description(bot)}</p>
+                        <details class="bot-hero-facts">
+                            <summary>{lang.label("Repertoire & history", "Khai cuộc & lịch sử")}</summary>
                             <span>{lang.label("Repertoire:", "Khai cuộc:")}" "<strong>{bot.repertoire}</strong></span>
                             <span id="personal-history" class="muted">{move || arena.profiles.with(|profiles| {
                                 let variant = arena.variant.get();
@@ -223,8 +258,17 @@ pub(super) fn setup_panel(arena: Arena) -> impl IntoView {
                                 }
                             })}</span>
                             <small id="profile-corpus-totals" class="muted">{crate::history::corpus_totals(bot.id)}</small>
-                        </div>
+                        </details>
                         <div class="bot-hero-actions">
+                            <button type="button" class="btn-secondary btn-sm change-opponent" on:click=move |_| {
+                                if let Some(list) = document().get_element_by_id("opponent-list") {
+                                    use wasm_bindgen::JsCast;
+                                    if let Some(el) = list.dyn_ref::<web_sys::HtmlElement>() {
+                                        let _ = el.focus();
+                                        el.scroll_into_view_with_bool(true);
+                                    }
+                                }
+                            }>{lang.label("Change opponent", "Đổi đối thủ")}</button>
                             <button type="button" id="favorite-bot" class="btn-ghost btn-sm"
                                 disabled=move || arena.favorite_writing.get() || arena.profiles.with(Option::is_none)
                                 on:click=move |_| arena.mark_opponent(bot.id, false)>

@@ -1,5 +1,5 @@
 """Comprehensive PT-06B & PT-05/06 qualification suite:
-- 12 responsive viewports x routes (Dark + Light, en-US + vi-VN, reduced motion, 200% zoom)
+- 15 responsive viewports x routes (Dark + Light, en-US + vi-VN, reduced motion, 2x DPR)
 - Keyboard-only navigation & dialog Escape/focus restoration
 - Realistic 36-ply (18-move) tactical Game Review workflow (summary, eval graph sync, PV, retry)
 - Multi-move midgame with captures & clocks
@@ -8,6 +8,7 @@
 from importlib import import_module
 from pathlib import Path
 import json
+import re
 import sys
 
 from playwright.sync_api import expect, sync_playwright
@@ -22,12 +23,15 @@ logs.mkdir(parents=True, exist_ok=True)
 
 VIEWPORTS = [
     (320, 640),
+    (360, 740),
     (360, 780),
     (390, 844),
     (430, 932),
     (768, 1024),
     (1024, 768),
+    (1280, 720),
     (1280, 800),
+    (1366, 768),
     (1440, 900),
     (1920, 1080),
     (2560, 1440),
@@ -66,14 +70,14 @@ def run_responsive_and_a11y(browser, url):
         "chromium": browser.version,
         "viewport_matrix": [],
         "themes_and_locales": [],
-        "zoom_200": {},
+        "dpr_2": {},
         "keyboard_and_focus": {},
         "review_36_ply": {},
         "midgame_captures": {},
         "analysis_branching": {},
     }
 
-    # 1. 12-viewport overflow & zero-error audit across routes (Dark, en-US, reduced motion)
+    # 1. 15-viewport overflow & zero-error audit across routes (Dark, en-US, reduced motion)
     ctx = browser.new_context(
         viewport={"width": 1440, "height": 900},
         locale="en-US",
@@ -96,6 +100,9 @@ def run_responsive_and_a11y(browser, url):
                 "() => ({scrollWidth: document.documentElement.scrollWidth, innerWidth: window.innerWidth})"
             )
             assert overflow["scrollWidth"] <= overflow["innerWidth"], (w, h, route, overflow)
+            if w in (390, 1440):
+                page.evaluate("() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
+                page.screenshot(path=shots / f"{route.replace('/', '-')}-initial-{w}.png")
             report["viewport_matrix"].append({
                 "width": w,
                 "height": h,
@@ -130,6 +137,8 @@ def run_responsive_and_a11y(browser, url):
             expect(p.locator(selector)).to_be_visible(timeout=10000)
             ov = p.evaluate("() => document.documentElement.scrollWidth <= window.innerWidth")
             assert ov, (locale, scheme, route)
+            if locale == "vi-VN":
+                p.screenshot(path=shots / f"{route.replace('/', '-')}-vi-{scheme}.png")
         p.evaluate("location.hash = 'home'")
         expect(p.locator("#home-workspace")).to_be_visible()
         p.screenshot(path=shots / shot_name)
@@ -142,7 +151,7 @@ def run_responsive_and_a11y(browser, url):
         assert not c_errors, c_errors
         c.close()
 
-    # 3. 200% Zoom (720x450 logical at 2x DPR = 1440x900 @ 200% zoom equivalent)
+    # 3. High density emulation only. ux-layout.py separately uses chrome.tabs.setZoom.
     c_zoom = browser.new_context(
         viewport={"width": 720, "height": 450},
         device_scale_factor=2,
@@ -157,7 +166,7 @@ def run_responsive_and_a11y(browser, url):
         expect(pz.locator(selector)).to_be_visible(timeout=10000)
         ov = pz.evaluate("() => ({s: document.documentElement.scrollWidth, w: window.innerWidth})")
         assert ov["s"] <= ov["w"], ("zoom200", route, ov)
-    report["zoom_200"] = {"viewport": "720x450@2x", "routes_checked": len(ROUTES), "overflow": False}
+    report["dpr_2"] = {"viewport": "720x450@2x", "routes_checked": len(ROUTES), "overflow": False}
     c_zoom.close()
 
     # 4. Keyboard-only navigation + mobile sheet Escape/focus + resign confirm Escape/cancel
@@ -236,6 +245,7 @@ def run_responsive_and_a11y(browser, url):
     review.get_by_role("button", name="Start Review").click()
     expect(review.locator("#review-status")).to_have_text("Review complete", timeout=90000)
     expect(review.locator("#review-accuracy")).to_be_visible()
+    expect(review.get_by_role("button", name="Guided review")).to_be_visible()
 
     # Summary screenshot (at Start ply=0 so full accuracy & summary chart are shown cleanly)
     review.get_by_role("button", name="Start", exact=True).click()
@@ -248,6 +258,19 @@ def run_responsive_and_a11y(browser, url):
     assert moment_count >= 1, "Expected at least one key moment in 36-ply tactical game"
     moments.first.click()
     expect(review.locator("#review-evidence")).to_be_visible()
+    expect(review.locator(".review-panel")).to_have_class(re.compile(r"\bguided\b"))
+    coach = review.locator(".review-coach-head")
+    heading = coach.inner_text()
+    expect(coach).to_be_in_viewport()
+    if moment_count > 1:
+        review.get_by_role("button", name="Next key moment").click()
+        assert coach.inner_text() != heading
+        review.get_by_role("button", name="Previous key moment").click()
+        assert coach.inner_text() == heading
+    review.get_by_role("button", name="Summary", exact=True).click()
+    expect(review.locator("#review-accuracy")).to_be_in_viewport()
+    review.get_by_role("button", name="Guided review").click()
+    assert coach.inner_text() == heading
     pr.screenshot(path=shots / "review-guided-1440.png")
 
     # Verify PV step playback & Retry button
@@ -261,11 +284,15 @@ def run_responsive_and_a11y(browser, url):
     retry_tested = False
     if retry_btn.is_visible() and retry_btn.is_enabled():
         retry_btn.click()
+        expect(review.locator(".review-retry-banner")).to_be_visible()
+        expect(review.locator(".move-note")).to_be_hidden()
         retry_tested = True
 
     pr.set_viewport_size({"width": 390, "height": 844})
     pr.wait_for_timeout(80)
     assert pr.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    expect(coach).to_be_in_viewport()
+    expect(review.locator(".board")).to_be_in_viewport(ratio=0.999)
     pr.screenshot(path=shots / "review-guided-390.png")
     pr.set_viewport_size({"width": 1440, "height": 900})
 
@@ -290,7 +317,19 @@ def run_responsive_and_a11y(browser, url):
         analysis.locator(f"button[data-square={b}]").click()
     pr.locator("#play").click()
     expect(pr.locator("#search-status")).to_have_text("Analysis complete", timeout=15000)
+    choices = analysis.locator(".variation-row")
+    expect(choices.locator("button")).to_have_count(2)
     pr.screenshot(path=shots / "analysis-branched-1440.png")
+    for san, square in [("e5", "e5"), ("c5", "c5")]:
+        choices.get_by_role("button", name=san, exact=True).click()
+        expect(analysis.locator(f"[data-square={square}] [data-piece]")).to_have_attribute("data-piece", "Black Pawn")
+        expect(analysis.locator("#search-result")).to_have_text("")
+    pr.evaluate("location.hash = 'home'")
+    expect(pr.locator("#home-workspace")).to_be_visible()
+    pr.go_back()
+    expect(choices.get_by_role("button", name="c5")).to_have_attribute("aria-pressed", "true")
+    pr.locator("#play").click()
+    expect(pr.locator("#search-status")).to_have_text("Analysis complete", timeout=15000)
     report["analysis_branching"] = {
         "variation_branch_created": True,
         "engine_status": pr.locator("#search-status").inner_text(),
@@ -303,7 +342,7 @@ def run_responsive_and_a11y(browser, url):
     print("Qualification completed:", json.dumps({
         "viewports_checked": len(report["viewport_matrix"]),
         "themes_and_locales": len(report["themes_and_locales"]),
-        "zoom_200": report["zoom_200"],
+        "dpr_2": report["dpr_2"],
         "keyboard_and_focus": report["keyboard_and_focus"],
         "review_36_ply": report["review_36_ply"],
         "midgame_captures": report["midgame_captures"],

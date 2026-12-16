@@ -218,6 +218,9 @@ def board(executable):
     checks = runpy.run_path("scripts/task17-browser.py")
     with sync_playwright() as runner, launch(runner, executable) as page:
         page.set_viewport_size({"width": 1440, "height": 900})
+        page.evaluate("location.hash = 'analysis'")
+        expect(page.locator("#analysis .board")).to_be_visible()
+        checks["open_drawer"](page.locator("#analysis"), ".board-tools-drawer")
         checks["gestures"](page)
         checks["annotations"](page, page.context.new_cdp_session(page))
 
@@ -245,6 +248,50 @@ def picker(executable, automated=False):
         print("Playwright chooser" if automated else "System picker", "backup preview ready, no commit requested")
 
 
+def journey(executable):
+    with sync_playwright() as runner, launch(runner, executable) as page:
+        page.locator("#home-play-local").click()
+        page.locator("#start-hotseat").click()
+        game = page.locator("#practice-game")
+        expect(game.locator(".clock")).to_have_count(2)
+        for square in ("e2", "e4", "d7", "d5", "e4", "d5"):
+            game.locator(f"[data-square={square}]").click()
+        expect(game.locator(".moves li")).to_have_count(3)
+        cdp = page.context.new_cdp_session(page)
+        win = cdp.send("Browser.getWindowForTarget")["windowId"]
+        for width, height in ((1280, 720), (900, 900)):
+            cdp.send(
+                "Browser.setWindowBounds",
+                {"windowId": win, "bounds": {"width": width, "height": height}},
+            )
+            page.wait_for_function(
+                "([w,h]) => Math.abs(innerWidth-w) <= 2 && Math.abs(innerHeight-h) <= 2",
+                arg=[width, height],
+            )
+            expect(game.locator(".board")).to_be_in_viewport(ratio=0.999)
+            for clock in game.locator(".clock").all():
+                expect(clock).to_be_in_viewport(ratio=0.999)
+            print(
+                "window bounds",
+                cdp.send("Browser.getWindowBounds", {"windowId": win}),
+                page.evaluate("[innerWidth,innerHeight]"),
+            )
+        for width, height in ((1280, 720), (768, 1024), (390, 844)):
+            page.set_viewport_size(dict(width=width, height=height))
+            expect(game.locator(".board")).to_be_in_viewport(ratio=0.999)
+            for clock in game.locator(".clock").all():
+                expect(clock).to_be_in_viewport(ratio=0.999)
+            page.screenshot(path=f"target/windows-{width}.png")
+        game.locator("#resign-practice").click()
+        game.locator("#confirm-end-game").click()
+        ident = game.get_attribute("data-game-id")
+        game.locator("#review-game").click()
+        expect(page.locator("#local-review")).to_have_attribute("data-game-id", ident)
+        page.get_by_role("button", name="Start Review").click()
+        expect(page.locator("#review-status")).to_have_text("Review complete", timeout=45000)
+        print("Windows WebView2 local game, captures, resizing viewport, redb review passed")
+
+
 def cold(executable):
     samples = []
     with sync_playwright() as runner:
@@ -258,6 +305,6 @@ def cold(executable):
 
 if __name__ == "__main__":
     suite = {"grade": grade, "portable": portable, "recover": recover, "play": run,
-             "premove": premove, "board": board, "cold": cold, "picker": picker,
+             "premove": premove, "board": board, "journey": journey, "cold": cold, "picker": picker,
              "chooser": lambda path: picker(path, automated=True)}
     suite[sys.argv[2] if len(sys.argv) > 2 else "play"](Path(sys.argv[1]).resolve(strict=True))

@@ -17,6 +17,8 @@ pub fn mount() {
     mount_to_body(|| {
         let settings = Settings::mount();
         let router = Router::mount();
+        // Profile is unmounted while a player card is open. Keep the bounded replay cache.
+        let history = StoredValue::new(crate::history::Navigation::default());
         let lang = display_language();
         let worker_state = RwSignal::new("starting");
         let elapsed = RwSignal::new(0.0);
@@ -130,6 +132,12 @@ pub fn mount() {
                                 })
                             }
                         }
+                        Route::Analysis if arena_active.get() => active_game_guard(
+                            arena, lang.label(
+                                "Finish the active game before using Analysis.",
+                                "Hãy hoàn tất ván đang chơi trước khi phân tích.",
+                            ),
+                        ).into_any(),
                         Route::Analysis => analysis::view(analysis, arena_active, settings).into_any(),
                         Route::Games => crate::library::view().into_any(),
                         Route::Review(_) => crate::local_review::view(
@@ -138,7 +146,7 @@ pub fn mount() {
                             arena.saving,
                             arena.save_error,
                         ).into_any(),
-                        Route::Profile => profile_workspace(arena, router).into_any(),
+                        Route::Profile => profile_workspace(arena, router, history).into_any(),
                         Route::Settings => settings_workspace(settings, arena.audio).into_any(),
                     }}
                     {arena.comparison_dialog()}
@@ -169,7 +177,11 @@ fn active_game_guard(arena: Arena, msg: &'static str) -> impl IntoView {
     }
 }
 
-fn profile_workspace(arena: Arena, router: Router) -> impl IntoView {
+fn profile_workspace(
+    arena: Arena,
+    router: Router,
+    history: StoredValue<crate::history::Navigation>,
+) -> impl IntoView {
     let lang = display_language();
     let bot_slug = RwSignal::new("");
     view! {
@@ -183,7 +195,7 @@ fn profile_workspace(arena: Arena, router: Router) -> impl IntoView {
                 ),
             )}
             <div class="card">
-                {crate::history::view(bot_slug, arena.profiles, move |slug| router.open_bot(slug))}
+                {crate::history::view(history, bot_slug, arena.profiles, move |slug| router.open_bot(slug))}
             </div>
         </section>
     }
@@ -328,7 +340,7 @@ fn navigation(router: Router, arena: Arena, settings: Settings) -> impl IntoView
                         event.prevent_default();
                         router.go("home");
                     }>
-                        <h1>"Chess"<span>"Rust"</span></h1>
+                        <h1 aria-label="ChessRust">"Chess"<span>"Rust"</span></h1>
                     </a>
                     <div class="mobile-header-actions">
                         {move || (arena.has_live_game() && !matches!(router.route.get(), Route::Game)).then(|| view! {

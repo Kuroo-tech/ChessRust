@@ -3,7 +3,6 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-import re
 import sys
 from threading import Thread
 from urllib.parse import urlsplit
@@ -22,7 +21,7 @@ class AppHandler(SimpleHTTPRequestHandler):
 
 
 def explore(page, context, origin, requests, screenshots):
-    page.goto(origin)
+    page.goto(origin + "/#profile")
     expect(page.locator("#worker")).to_have_text("compat", timeout=20_000)
     page.locator("#toggle-history").focus()
     start_requests = len(requests)
@@ -38,8 +37,11 @@ def explore(page, context, origin, requests, screenshots):
     a = games.first.locator(".game-participants button").first.inner_text()
     games.first.get_by_role("button", name=a, exact=True).click()
     expect(page.locator("#bot-profile h3")).to_have_text(a)
-    expect(page.locator("#simulated-count")).to_contain_text("simulated games")
+    page.locator(".bot-hero-facts summary").click()
+    expect(page.locator("#profile-corpus-totals")).to_contain_text("Simulated AI corpus")
+    page.evaluate("location.hash='personal-statistics'")
     expect(page.locator("#practice-totals")).to_have_text("0 games · 0 wins · 0 draws · 0 losses")
+    page.locator("#toggle-history").click()
     games.first.get_by_role("link").click()
     replay = page.locator("#simulated-replay")
     expect(replay).to_be_visible()
@@ -59,6 +61,8 @@ def explore(page, context, origin, requests, screenshots):
     expect(page.locator("#simulated-ply")).to_contain_text("Ply 1 of")
     page.go_forward()
     expect(page.locator("#bot-profile h3")).to_have_text(name_b)
+    page.evaluate("location.hash='simulated'")
+    expect(games).to_have_count(20)
     for game in games.all():
         names = game.locator(".game-participants button").all_inner_texts()
         if a not in names:
@@ -71,10 +75,10 @@ def explore(page, context, origin, requests, screenshots):
     expect(page.locator("#bot-profile h3")).to_have_text(c)
     profile_url = page.url
     page.locator("#favorite-bot").click()
-    expect(page.locator("#favorite-bot")).to_have_text("Remove favorite")
+    expect(page.locator("#favorite-bot")).to_have_text("Favorited")
     page.locator("#rival-bot").click()
-    expect(page.locator("#rival-bot")).to_have_text("Unmark rival")
-    page.locator("#opponent-time").select_option("0")
+    expect(page.locator("#rival-bot")).to_have_text("Rival marked")
+    page.get_by_role("button", name="Bullet", exact=True).click()
     page.locator("#challenge-bot").click()
     game = page.locator("#practice-game")
     expect(game).to_be_visible()
@@ -100,6 +104,7 @@ def explore(page, context, origin, requests, screenshots):
     page.locator("#resign-practice").click()
     page.locator("#confirm-end-game").click()
     expect(page.locator("#local-save-status")).to_have_text("Saved on this device")
+    page.evaluate("location.hash='personal-statistics'")
     expect(page.locator("#practice-totals")).to_have_text("1 games · 0 wins · 0 draws · 1 losses")
     expect(page.locator(".practice-breakdown")).to_contain_text("Standard · 1+0 · White")
     expect(page.locator("#ranked-totals")).to_contain_text("No signed ranked history")
@@ -134,20 +139,34 @@ def explore(page, context, origin, requests, screenshots):
     assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
     page.screenshot(path=str(screenshots / "mobile-personal-replay.png"))
     page.go_forward()
+    page.evaluate("location.hash='personal-statistics'")
+    expect(page.locator("#personal-games")).to_be_visible()
     before = page.evaluate("history.length")
     page.locator("#personal-games").get_by_role("button", name=c, exact=True).click()
-    assert page.url == profile_url and page.evaluate("history.length") == before
+    expect(page).to_have_url(profile_url)
+    assert page.evaluate("history.length") == before + 1
+    page.locator("#personal-history").wait_for(state="attached")
 
     page.set_viewport_size({"width": 1024, "height": 800})
-    page.locator("#opponent-variant").select_option("960")
-    page.locator("#opponent-time").select_option("")
+    page.get_by_role("button", name="Chess960", exact=True).click()
+    page.get_by_role("button", name="Untimed", exact=True).click()
+    ids = set()
+    page.locator("#challenge-bot").click()
     for number in range(2, 22):
-        previous = game.get_attribute("data-game-id")
-        page.locator("#challenge-bot").click()
-        expect(game).not_to_have_attribute("data-game-id", previous)
+        expect(game).to_be_visible()
+        ident = game.get_attribute("data-game-id")
+        assert ident and ident not in ids
+        ids.add(ident)
         page.locator("#resign-practice").click()
         page.locator("#confirm-end-game").click()
-        expect(page.locator("#practice-totals")).to_contain_text(f"{number} games")
+        expect(page.locator("#local-save-status")).to_have_text("Saved on this device")
+        if number < 21:
+            page.go_back()
+            expect(page).to_have_url(profile_url)
+            page.locator("#challenge-bot").click()
+            expect(game).not_to_have_attribute("data-game-id", ident)
+    page.evaluate("location.hash='personal-statistics'")
+    expect(page.locator("#practice-totals")).to_contain_text("21 games")
     expect(page.locator("#personal-games li")).to_have_count(20)
     page.get_by_role("button", name="More personal games").click()
     expect(page.locator("#personal-games li")).to_have_count(1)
@@ -162,8 +181,9 @@ def explore(page, context, origin, requests, screenshots):
     context.set_offline(False)
     page.goto(personal_url)
     expect(page.locator("#personal-ply")).to_contain_text("Ply 1 of")
-    expect(page.locator("#favorite-bot")).to_have_text("Remove favorite")
-    expect(page.locator("#rival-bot")).to_have_text("Unmark rival")
+    page.goto(profile_url)
+    expect(page.locator("#favorite-bot")).to_have_text("Favorited")
+    expect(page.locator("#rival-bot")).to_have_text("Rival marked")
     page.goto(origin + "/#" + urlsplit(personal_url).fragment)
     expect(page.locator("#personal-ply")).to_contain_text("Ply 1 of")
     page.locator("#personal-replay").get_by_role("link", name="Back to personal games").click()
@@ -206,10 +226,11 @@ def main():
             page.on("pageerror", lambda error: errors.append(str(error)))
             explore(page, context, origin, requests, screenshots)
             assert errors == [], errors
+            assets = {"/" + file.name for file in dist.iterdir() if file.is_file() and file.suffix in {".css", ".js", ".wasm"}}
             assert all(url.startswith(origin + "/") and (
                 urlsplit(url).path in {"/", "/index.html"}
                 or urlsplit(url).path.startswith("/opponents/")
-                or re.fullmatch(r"/[^/]+\.(css|js|wasm)", urlsplit(url).path)
+                or urlsplit(url).path in assets
             ) for url in requests), requests
             browser.close()
     finally:

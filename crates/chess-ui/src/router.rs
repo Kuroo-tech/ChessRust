@@ -125,7 +125,8 @@ impl Route {
     pub(crate) fn focus_target(&self) -> &'static str {
         match self {
             Self::Home => "home-workspace",
-            Self::Play | Self::BotProfile(_) => "play-workspace",
+            Self::Play => "play-workspace",
+            Self::BotProfile(_) => "bot-profile",
             Self::PlayLocal => "local-play-workspace",
             Self::Game => "practice-game",
             Self::Puzzles { .. } => "trainer",
@@ -246,13 +247,13 @@ impl Router {
         } else {
             String::new()
         });
+        focus_workspace(parsed.focus_target());
         self.route.set(parsed);
     }
 }
 
 pub(crate) fn focus_workspace(target: &'static str) {
     leptos::leptos_dom::helpers::request_animation_frame(move || {
-        window().scroll_to_with_x_and_y(0.0, 0.0);
         if let Some(el) = document().get_element_by_id(target) {
             if el.matches(":focus-within").unwrap_or(false) {
                 return;
@@ -262,5 +263,7 @@ pub(crate) fn focus_workspace(target: &'static str) {
                 let _ = html.focus();
             }
         }
+        // Focus can scroll tall workspaces to their midpoint. Anchor after the handoff.
+        window().scroll_to_with_x_and_y(0.0, 0.0);
     });
 }

@@ -94,6 +94,8 @@ pub(super) fn view(arena: Arena, id: GameId, human: Option<Color>) -> impl IntoV
         })
     })
     .into();
+    // The panel is rebuilt on each ply. Keep the keyboard disclosure for this game.
+    let advanced = StoredValue::new(false);
     let clock = Memo::new(move |_| {
         let now = arena.now.get();
         arena.game.with(|g| {
@@ -153,7 +155,7 @@ pub(super) fn view(arena: Arena, id: GameId, human: Option<Color>) -> impl IntoV
                     })}
                 </div>
                 <div class="side-panel card game-panel">
-                    {move || arena.game.with(|game| game.as_ref().map(|game| game_panel(arena, game, settings)))}
+                    {move || arena.game.with(|game| game.as_ref().map(|game| game_panel(arena, game, settings, advanced)))}
                 </div>
             </div>
         </article>
@@ -191,10 +193,10 @@ fn quick_sheet(arena: Arena, color: Color) -> impl IntoView + use<> {
                         <img src=avatar(bot) width="44" height="44" alt=""/>
                         <div>
                             <strong>{bot.handle}</strong>
-                            <small class="muted">{format!("{} · {}", lang.label("Fictional AI", "AI hư cấu"), bot.difficulty())}</small>
+                            <small class="muted">{format!("{} · {}", lang.label("Fictional AI", "AI hư cấu"), super::roster::difficulty(bot))}</small>
                         </div>
                     </div>
-                    <p class="muted">{bot.description}</p>
+                    <p class="muted">{super::roster::description(bot)}</p>
                 }),
             )}
         </aside>
@@ -208,7 +210,12 @@ fn browse(arena: Arena, cursor: Option<usize>) {
     arena.cursor.set(cursor);
 }
 
-fn game_panel(arena: Arena, game: &LocalGame, settings: Settings) -> impl IntoView + use<> {
+fn game_panel(
+    arena: Arena,
+    game: &LocalGame,
+    settings: Settings,
+    advanced: StoredValue<bool>,
+) -> impl IntoView + use<> {
     let board = &game.board;
     let human = game.human();
     let side = board.position().side_to_move();
@@ -308,7 +315,7 @@ fn game_panel(arena: Arena, game: &LocalGame, settings: Settings) -> impl IntoVi
                             lang.label("New game", "Ván mới"),
                             None,
                             Signal::derive(|| false),
-                            Callback::new(move |()| arena.router.go("play")),
+                            Callback::new(move |()| arena.router.go(if human.is_some() { "play" } else { "play/local" })),
                         )}
                         {action_button(
                             None,
@@ -492,7 +499,13 @@ fn game_panel(arena: Arena, game: &LocalGame, settings: Settings) -> impl IntoVi
             </div>
         })}
 
-        <details class="game-advanced">
+        <details class="game-advanced" prop:open=move || arena.save_error.get().is_some() || advanced.get_value()
+            on:toggle=move |event| {
+                let element = event_target::<web_sys::HtmlElement>(&event);
+                if element.is_connected() {
+                    advanced.set_value(element.has_attribute("open"));
+                }
+            }>
             <summary>{lang.label("Accessibility, keyboard & save details", "Trợ năng, phím tắt & lưu trữ")}</summary>
             <div class="game-advanced-body">
                 {save_banner(arena)}

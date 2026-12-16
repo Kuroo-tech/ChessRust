@@ -13,7 +13,7 @@ with sync_playwright() as runner, ui.serve(sys.argv[1]) as url:
     with ui.transition_server(Path(sys.argv[2])) as fixture:
         ui.transitions(browser, fixture, dest)
     page = browser.new_page(viewport={"width": 390, "height": 844})
-    page.goto(url)
+    page.goto(url + "#analysis")
     page.locator("#analysis [data-square=e2]").click()
     page.locator("#analysis .board").screenshot(path=dest/"selected.png")
     page.locator("#position").fill("7k/P7/8/8/8/8/8/7K w - - 0 1")
@@ -21,5 +21,5 @@ with sync_playwright() as runner, ui.serve(sys.argv[1]) as url:
         page.locator(f"#analysis [data-square={square}]").click()
     page.screenshot(path=dest/"promotion.png")
     page.close()
-    ui.metrics(browser,url)
+    ui.metrics(browser, url + '#analysis')
     browser.close()

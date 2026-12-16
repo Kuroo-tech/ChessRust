@@ -228,7 +228,7 @@ pub(crate) fn eval_short_label(eval: Option<Eval>) -> String {
 
 pub(crate) fn eval_bar(white_pct: Signal<f64>, label: Signal<String>) -> impl IntoView {
     view! {
-        <div class="eval-bar" aria-hidden="true">
+        <div class="eval-bar" role="img" aria-label=move || format!("{} {}", crate::settings::display_language().label("Evaluation for White", "Đánh giá cho Trắng"), label.get())>
             <div class="eval-fill" style:height=move || format!("{:.1}%", white_pct.get())></div>
             <span class="eval-readout">{label}</span>
         </div>
@@ -353,8 +353,25 @@ pub(crate) fn notation_grid(
         }
     };
 
+    // Keep the current move visible without scrolling the board or its ancestors.
+    let list = NodeRef::<leptos::html::Div>::new();
+    Effect::new(move |_| {
+        moves.track();
+        leptos::leptos_dom::helpers::request_animation_frame(move || {
+            let Some(list) = list.try_get_untracked().flatten() else {
+                return;
+            };
+            if let Ok(Some(current)) = list.query_selector(".active-move") {
+                let viewport = list.get_bounding_client_rect();
+                let row = current.get_bounding_client_rect();
+                let delta = (row.top() - viewport.top()).min(0.0)
+                    + (row.bottom() - viewport.bottom()).max(0.0);
+                list.set_scroll_top(list.scroll_top() + delta.round() as i32);
+            }
+        });
+    });
     view! {
-        <div class="local-moves">
+        <div class="local-moves" node_ref=list>
             {move || {
                 let items = moves.get();
                 if items.is_empty() {

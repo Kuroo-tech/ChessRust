@@ -15,7 +15,7 @@ with sync_playwright() as pw, fixture.serve(sys.argv[1]) as url:
     page.goto(url)
     expect(page.locator("#worker")).to_have_text("compat")
     expect(page.locator("h1")).to_have_accessible_name("ChessRust")
-    print(page.locator("header").aria_snapshot())
+    print(page.get_by_role("banner").aria_snapshot())
     for theme in ("light", "dark"):
         page.emulate_media(color_scheme=theme)
         for w, h in [(320,640),(360,740),(390,844),(768,1024),(1024,768),(1440,900),(844,390)]:

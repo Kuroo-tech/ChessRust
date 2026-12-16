@@ -95,6 +95,8 @@ jobs:
           set -euo pipefail
           PY="$RUNNER_TEMP/chessrust-web/bin/python"
           "$PY" -B scripts/task1-purity.py --dist target/web-ci-dist
+          "$PY" -B -u scripts/product-geometry.py target/web-ci-dist target/web-ci-geometry
+          "$PY" -B -u scripts/product-qualify.py target/web-ci-dist target/web-ci-product
           "$PY" -B -u scripts/principal-browser.py target/web-ci-dist target/web-ci-principal
           "$PY" -B -u scripts/task21-browser.py target/web-ci-dist target/web-ci-study
           "$PY" -B -u scripts/milestone-browser.py arena target/web-ci-dist target/web-ci-arena
