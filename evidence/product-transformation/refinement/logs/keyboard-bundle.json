@@ -1,0 +1,123 @@
+{
+  "node": "v26.15.0",
+  "full": {
+    "files": [
+      {
+        "name": "app-bf52b68c1105221c13f4.png",
+        "sha256": "bf52b68c1105221c13f4b9b58d1e79c45cbabdd4ed689b05b4167bebf2ff1dfa",
+        "raw": 3072,
+        "gzip": 2886,
+        "brotli": 2858
+      },
+      {
+        "name": "app-ddcdb695870c889aa801.png",
+        "sha256": "ddcdb695870c889aa801857a0a7103c06e4de5be76423c0067dad17b4266079e",
+        "raw": 8435,
+        "gzip": 7387,
+        "brotli": 7349
+      },
+      {
+        "name": "chess-ui-2a621a97c30189d7_bg.wasm",
+        "sha256": "573a4627771121335c001a3c1e8cebfe9f4c7e62c18e79c0bd5c2d652932eb3f",
+        "raw": 4029789,
+        "gzip": 1189438,
+        "brotli": 864988,
+        "imports": [
+          "./chess-ui_bg.js"
+        ]
+      },
+      {
+        "name": "chess-ui-8eda87cd7c8b3a81.js",
+        "sha256": "a7b5a30cfc6771cebcdb393f55b0c51a66a14e0b2164bd28149d547bc69e58bb",
+        "raw": 67785,
+        "gzip": 11185,
+        "brotli": 9515
+      },
+      {
+        "name": "chessrust-acac1e6e350fa9b24899.webmanifest",
+        "sha256": "acac1e6e350fa9b2489926de12f65f805ed6d59b9a2ad9383b95a66b74eac23e",
+        "raw": 608,
+        "gzip": 272,
+        "brotli": 237
+      },
+      {
+        "name": "compat-worker-744796fc968c350cb3fa.wasm",
+        "sha256": "744796fc968c350cb3face0036d2f7fbdb984f87dd3f672ca8c38c0d6e30bbd0",
+        "raw": 6432661,
+        "gzip": 617225,
+        "brotli": 263821,
+        "imports": [
+          "./compat-worker_bg.js"
+        ]
+      },
+      {
+        "name": "compat-worker-83ce4a743ebc37e0b5bf.js",
+        "sha256": "83ce4a743ebc37e0b5bf468e72d6fd3b8ec31ed6b3cf7d6070237f4333960af1",
+        "raw": 12151,
+        "gzip": 3277,
+        "brotli": 2913
+      },
+      {
+        "name": "compat-worker-loader-4d3fd7c22afd0c36310c.js",
+        "sha256": "4d3fd7c22afd0c36310c6bfaa8564cc106f93127adba436d42669f5c2a9b4273",
+        "raw": 71,
+        "gzip": 87,
+        "brotli": 65
+      },
+      {
+        "name": "index.html",
+        "sha256": "7bde88a1b9bd8750a3bd517b8afa0dc26db023011ac0a19d587163754355527e",
+        "raw": 1779,
+        "gzip": 1211,
+        "brotli": 1042
+      },
+      {
+        "name": "maskable-4995d2ebba16d4d71f02.png",
+        "sha256": "4995d2ebba16d4d71f0223901c4cd236f7dad90076a0e89c5676e12bc8725539",
+        "raw": 7558,
+        "gzip": 6270,
+        "brotli": 6229
+      },
+      {
+        "name": "maskable-51ea4241cba336c373ed.png",
+        "sha256": "51ea4241cba336c373ed8d847a68bf6a0ae570124fea39c43f47eef5034641f7",
+        "raw": 2707,
+        "gzip": 2462,
+        "brotli": 2430
+      },
+      {
+        "name": "opponents-42cc028abecc4aa7.css",
+        "sha256": "e7697a33164519a22c1c3b2087f59dd4427ce004ad8a0143f75dd7f09ea97163",
+        "raw": 62941,
+        "gzip": 12917,
+        "brotli": 11121
+      },
+      {
+        "name": "start-a0205bb1710062db217c.js",
+        "sha256": "a0205bb1710062db217c0a2f9618fa474ad54b780013e0f15365443b1d91c89e",
+        "raw": 264,
+        "gzip": 219,
+        "brotli": 194
+      },
+      {
+        "name": "sw.js",
+        "sha256": "a8937b8058513a8164c586ad03f4c9f7c3d0c895e1d3e219964d724b7ac71b85",
+        "raw": 6082,
+        "gzip": 2508,
+        "brotli": 2089
+      }
+    ],
+    "wasm": {
+      "raw": 10462450,
+      "gzip": 1806663,
+      "brotli": 1128809
+    },
+    "install": {
+      "raw": 10635903,
+      "gzip": 1857344,
+      "brotli": 1174851
+    }
+  },
+  "ablation": null,
+  "pgnDelta": null
+}

@@ -882,6 +882,11 @@
       "sha256": "d3ee03c1fbf6b406af0599f8352a30fe32d30b249861f5824926844faa1e2945"
     },
     {
+      "path": "evidence/product-transformation/refinement/after/windows-keyboard.png",
+      "bytes": 99652,
+      "sha256": "33cd7e53284b15d54271cd47cb768b8c04ada27018e47a25534e4a9bbdd843b6"
+    },
+    {
       "path": "evidence/product-transformation/refinement/before/analysis-branched-1440.png",
       "bytes": 109447,
       "sha256": "1e0d41be200fad87933315b0e1bab06e3186c2705a7842ff7138b2ac23bc52af"
@@ -1302,6 +1307,21 @@
       "sha256": "304c4f01d1e15fc214938e01fcc66e2efc93ae0ce548715b4594083fdf753116"
     },
     {
+      "path": "evidence/product-transformation/refinement/logs/keyboard-bundle.json",
+      "bytes": 3488,
+      "sha256": "ac4ee6c61cc0d3acce711167da72afbca63ea225a766c10956c80ec46cfd17eb"
+    },
+    {
+      "path": "evidence/product-transformation/refinement/logs/keyboard-impact.json",
+      "bytes": 20951,
+      "sha256": "74ee3106c6045730d4b6c447002a54716ffdc145d9f31d64c0f7403ff0fbb797"
+    },
+    {
+      "path": "evidence/product-transformation/refinement/logs/keyboard.txt",
+      "bytes": 23744,
+      "sha256": "5554ddf6a7c50a03b9dcaaa85549869b678cc09a505a918eb89049ba7602eec0"
+    },
+    {
       "path": "evidence/product-transformation/refinement/logs/performance.txt",
       "bytes": 20350,
       "sha256": "4095f89585b12e84c8ed7ce2e8768bec6d6b600ddeccf389e352f4f1de7a817e"
@@ -1318,18 +1338,215 @@
     },
     {
       "path": "evidence/product-transformation/refinement/recordings/journey-1440.webm",
-      "bytes": 1378753,
-      "sha256": "dc46040a68209fcdc9abf65bc3952c7c96524177a6806b4a96b4bd8e16432ffa"
+      "bytes": 1189793,
+      "sha256": "6b3e06886bd36bb81e3d7f44e1e96414601885845744a4ea765f2ea704f5668d"
     },
     {
       "path": "evidence/product-transformation/refinement/recordings/journey-390.webm",
-      "bytes": 1108052,
-      "sha256": "a1c5fa6aeadff28c77cad3574764e4d4dbad4c70e2b326ab12e202cd1ba15d09"
+      "bytes": 1155812,
+      "sha256": "b04b94cc052249b1b7ccffbd21ad1bb8d0d2b4a3d8195d3af4ab33f60ca3783d"
     },
     {
       "path": "evidence/product-transformation/refinement/report.md",
-      "bytes": 12901,
-      "sha256": "809c88f4b92e443aa7f5db86db1c6b63dabf86700cbbfb6776f3c38485def1ad"
+      "bytes": 14894,
+      "sha256": "f095a656358aa170edbe3523aa2a5a1921daddbeb4bc2fd085492bd571c875e5"
     }
-  ]
+  ],
+  "follow_up": {
+    "prior_push": "81b9cd1ea6abbb4e045b2de68ff3b3411db1c0b98bee11129cec1e193dd497a7",
+    "failed_run": 49719689992,
+    "reason": "Delayed toggle lost after immediate move",
+    "control_exit": 1,
+    "control_build": "target/rc-dist",
+    "commands": {
+      "patchdiff": {
+        "exit": 0,
+        "elapsed": "0s",
+        "command": "git diff --check"
+      },
+      "patchfmt": {
+        "exit": 0,
+        "elapsed": "1s",
+        "command": "cargo fmt --all -- --check"
+      },
+      "patchcheck": {
+        "exit": 0,
+        "elapsed": "0s",
+        "command": "cargo check --workspace --all-targets --locked"
+      },
+      "patchlint": {
+        "exit": 0,
+        "elapsed": "1s",
+        "command": "cargo clippy --workspace --all-targets --locked -- -D warnings"
+      },
+      "patchweb": {
+        "exit": 0,
+        "elapsed": "0s",
+        "command": "cargo check -p chess-ui --features web --target wasm32-unknown-unknown --locked"
+      },
+      "patchwasm": {
+        "exit": 0,
+        "elapsed": "0s",
+        "command": "cargo check -p chess-core -p chess-bot -p chess-store -p chess-connect -p chess-ui --target wasm32-unknown-unknown --locked"
+      },
+      "patchuilint": {
+        "exit": 0,
+        "elapsed": "2s",
+        "command": "cargo clippy -p chess-ui --features web --target wasm32-unknown-unknown --locked -- -D warnings"
+      },
+      "patchtest": {
+        "exit": 0,
+        "elapsed": "11s",
+        "command": "cargo test --workspace --locked"
+      },
+      "patchspec": {
+        "exit": 0,
+        "elapsed": "2s",
+        "command": "python tools/check_spec.py"
+      },
+      "patchbuild": {
+        "exit": 0,
+        "elapsed": "118s",
+        "command": "trunk build --release --locked --dist target/patch-dist"
+      },
+      "patchpack": {
+        "exit": 0,
+        "elapsed": "0s",
+        "command": "python -B scripts/package-pwa.py target/patch-dist target/patch/site"
+      },
+      "patchprincipal": {
+        "exit": 0,
+        "elapsed": "28s",
+        "command": "python -B -u scripts/principal-browser.py target/patch-dist target/patchprincipal"
+      },
+      "patchboard": {
+        "exit": 0,
+        "elapsed": "12s",
+        "command": "python -B -u scripts/milestone-browser.py board target/patch-dist target/patchboard"
+      },
+      "patchsize": {
+        "exit": 0,
+        "elapsed": "20s",
+        "command": "node scripts/task1-bundles.mjs target/patch/site"
+      },
+      "patchpurity": {
+        "exit": 0,
+        "elapsed": "0s",
+        "command": "python -B scripts/task1-purity.py --dist target/patch-dist"
+      },
+      "patchgeo": {
+        "exit": 0,
+        "elapsed": "10s",
+        "command": "python -B -u scripts/product-geometry.py target/patch-dist target/patchgeo"
+      },
+      "patchinstall": {
+        "exit": 0,
+        "elapsed": "15s",
+        "command": "python -B -u scripts/task27-browser.py target/patch/site installed"
+      },
+      "patchqual": {
+        "exit": 0,
+        "elapsed": "18s",
+        "command": "python -B -u scripts/product-qualify.py target/patch-dist target/patchqual"
+      },
+      "patchbrowser": {
+        "exit": 0,
+        "elapsed": "19s",
+        "command": "python -B -u scripts/product-browser.py target/patch-dist target/patchbrowser"
+      },
+      "patchlayout": {
+        "exit": 0,
+        "elapsed": "15s",
+        "command": "python -B -u scripts/ux-layout.py target/patch-dist target/patchlayout"
+      },
+      "patcharena": {
+        "exit": 0,
+        "elapsed": "100s",
+        "command": "python -B -u scripts/milestone-browser.py arena target/patch-dist target/patcharena"
+      },
+      "patchnative": {
+        "exit": 0,
+        "elapsed": "173s",
+        "command": "cargo build --manifest-path src-tauri/Cargo.toml -j 3 --target x86_64-pc-windows-msvc --locked --release"
+      },
+      "patchpwa": {
+        "exit": 0,
+        "elapsed": "74s",
+        "command": "python -B -u scripts/task27-browser.py target/patch/site"
+      },
+      "patchlimits": {
+        "exit": 0,
+        "elapsed": "0s",
+        "command": "python -B scripts/ux-qualify.py target/patch/site target/patchpwa.log target/patchsize.log"
+      },
+      "patchwindows": {
+        "exit": 0,
+        "elapsed": "6s",
+        "command": "python -B -u scripts/task29-windows.py src-tauri/target/x86_64-pc-windows-msvc/release/chessrust-native.exe journey"
+      },
+      "patchtouch": {
+        "exit": 0,
+        "elapsed": "4s",
+        "command": "python -B -u scripts/task29-windows.py src-tauri/target/x86_64-pc-windows-msvc/release/chessrust-native.exe board"
+      },
+      "patchperf": {
+        "exit": 0,
+        "elapsed": "16s",
+        "command": "python -B -u scripts/product-perf.py target/before target/patch-dist"
+      },
+      "patchimpact": {
+        "exit": 0,
+        "elapsed": "2s",
+        "command": "python -B scripts/product-impact.py 0b44d2f target/patchimpact.json"
+      }
+    },
+    "ui": {
+      "name": "chess-ui-2a621a97c30189d7_bg.wasm",
+      "sha256": "573a4627771121335c001a3c1e8cebfe9f4c7e62c18e79c0bd5c2d652932eb3f",
+      "raw": 4029789,
+      "gzip": 1189438,
+      "brotli": 864988,
+      "imports": [
+        "./chess-ui_bg.js"
+      ]
+    },
+    "native_sha256": "df01972eb0e726e454302f0760b1814277157a33965025070169457a5a89142c",
+    "pwa_ms": {
+      "connected": {
+        "p50": 243.53999999910593,
+        "p95": 258.91999999433756
+      },
+      "offline": {
+        "p50": 244.23499999940395,
+        "p95": 267.34999999403954
+      },
+      "paint": {
+        "p50": 33.74499999731779,
+        "p95": 34.14000000059605
+      },
+      "frames": {
+        "p50": 16.664999999999964,
+        "p95": 16.670000000000073
+      },
+      "ack": {
+        "p50": 9.890000000596046,
+        "p95": 53.42499999701977
+      },
+      "terminate": {
+        "p50": 0.13000000268220901,
+        "p95": 0.17999999970197678
+      },
+      "recreate": {
+        "p50": 112.89000000059605,
+        "p95": 193.57000000029802
+      }
+    },
+    "source": {
+      "git_commit": "ca612d8c31293aa0246b8ff262089cccf862583d531ab3b5cdc50f74c2e185fe",
+      "tree_sha256": "9e06710868b3ee8683d82ee463107a53bc010cecd7aea31c7d260a4e4ee09396",
+      "diff_sha256": "a85ebc09df25a9360c2d06134ae9a5a764e7667ac9b5f8515ebae855baf1b57a",
+      "spec_sha256": "5ec15d3d1d629b2c009da1ae2ab5986cabb69a59c2276b162999c8f82324e70f",
+      "scope_sha256": "180b89fb925c4acfe38f5f705f5c264ea6ec47e4a01a71ea991a1ccfba74f8be"
+    }
+  }
 }

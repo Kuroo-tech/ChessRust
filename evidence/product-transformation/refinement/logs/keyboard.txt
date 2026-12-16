@@ -1,0 +1,236 @@
+Post-CI local qualification of the keyboard disclosure fix
+Initial GitHub Actions run 49719689992 failed while selecting e7e5 in the delayed IndexedDB case.
+Local negative control against the previous build
+python -B -u scripts/principal-browser.py target/rc-dist target/oldrace
+Exit 1. Immediately after e4, #practice-move was hidden.
+Windows build used TAURI_CONFIG={"identifier":"dev.chessrust.geometrykey","build":{"frontendDist":"../target/patch-dist"}}.
+0 | 0s | patchdiff | git diff --check
+0 | 1s | patchfmt | cargo fmt --all -- --check
+0 | 0s | patchcheck | cargo check --workspace --all-targets --locked
+0 | 1s | patchlint | cargo clippy --workspace --all-targets --locked -- -D warnings
+0 | 0s | patchweb | cargo check -p chess-ui --features web --target wasm32-unknown-unknown --locked
+0 | 0s | patchwasm | cargo check -p chess-core -p chess-bot -p chess-store -p chess-connect -p chess-ui --target wasm32-unknown-unknown --locked
+0 | 2s | patchuilint | cargo clippy -p chess-ui --features web --target wasm32-unknown-unknown --locked -- -D warnings
+0 | 11s | patchtest | cargo test --workspace --locked
+0 | 2s | patchspec | python tools/check_spec.py
+0 | 118s | patchbuild | trunk build --release --locked --dist target/patch-dist
+0 | 0s | patchpack | python -B scripts/package-pwa.py target/patch-dist target/patch/site
+0 | 28s | patchprincipal | python -B -u scripts/principal-browser.py target/patch-dist target/patchprincipal
+0 | 12s | patchboard | python -B -u scripts/milestone-browser.py board target/patch-dist target/patchboard
+0 | 20s | patchsize | node scripts/task1-bundles.mjs target/patch/site
+0 | 0s | patchpurity | python -B scripts/task1-purity.py --dist target/patch-dist
+0 | 10s | patchgeo | python -B -u scripts/product-geometry.py target/patch-dist target/patchgeo
+0 | 15s | patchinstall | python -B -u scripts/task27-browser.py target/patch/site installed
+0 | 18s | patchqual | python -B -u scripts/product-qualify.py target/patch-dist target/patchqual
+0 | 19s | patchbrowser | python -B -u scripts/product-browser.py target/patch-dist target/patchbrowser
+0 | 15s | patchlayout | python -B -u scripts/ux-layout.py target/patch-dist target/patchlayout
+0 | 100s | patcharena | python -B -u scripts/milestone-browser.py arena target/patch-dist target/patcharena
+0 | 173s | patchnative | cargo build --manifest-path src-tauri/Cargo.toml -j 3 --target x86_64-pc-windows-msvc --locked --release
+0 | 74s | patchpwa | python -B -u scripts/task27-browser.py target/patch/site
+0 | 0s | patchlimits | python -B scripts/ux-qualify.py target/patch/site target/patchpwa.log target/patchsize.log
+0 | 6s | patchwindows | python -B -u scripts/task29-windows.py src-tauri/target/x86_64-pc-windows-msvc/release/chessrust-native.exe journey
+0 | 4s | patchtouch | python -B -u scripts/task29-windows.py src-tauri/target/x86_64-pc-windows-msvc/release/chessrust-native.exe board
+0 | 16s | patchperf | python -B -u scripts/product-perf.py target/before target/patch-dist
+0 | 2s | patchimpact | python -B scripts/product-impact.py 0b44d2f target/patchimpact.json
+
+## patchprincipal
+Immediate keyboard selection persisted through two plies and keyboard toggles
+standard 7 Draw
+Threefold repetition · Unrated
+Isolated legacy claim, export retained original, clean import rejected
+standard 8 Draw
+Threefold repetition · Unrated
+standard 16 Draw
+Fivefold repetition · Unrated
+960 7 Draw
+Threefold repetition · Unrated
+960 8 Draw
+Threefold repetition · Unrated
+960 16 Draw
+Fivefold repetition · Unrated
+Clean import conflict c7c5
+Confirmed recovery retained e5
+Stale finalization, winner changed during confirmation, final reloaded
+Clean import active e2e4
+Clean import final e2e4
+Empty trainer opens Library
+Both transaction completions required for Saved
+Preserved saved game abort
+Preserved saved game capacity
+Preserved saved game permission
+Version 2 refused without fallback
+Temporary AI, permissions restored, across routes, no game/profile writes
+Vietnamese touch claim, 320x640 dark
+
+
+## patcharena
+PASS: 7 Draft 2020-12 schemas; local reference closure; 30 tasks; 120 acceptance IDs; 1774 Markdown links; DAG and independent preview branch; 189 positive/negative structural fixtures.
+This is specification QA only. No Rust implementation, build, signature, runtime or performance has been verified.
+Chromium 160.0.8195.19
+18-A/B/D: Standard mate; Chess960 draw and fresh-ID abort; actual atomic IDB abort/retry; history, no hotseat assistance, gesture audio and cleanup, opt-in vibration available=True, Zen clocks.
+Hotseat sample: input to observed move 128.3 ms, main-thread task CPU 1043.5 ms, JS heap sample 5796544 bytes from Chromium CDP.
+18-A/C: standard practice as white, real worker and timed delay 881.5 ms, stale reply ignored, immutable unrated finish and exact Review.
+18-A/C: standard practice as black, real worker and timed delay 1356.4 ms, stale reply ignored, immutable unrated finish and exact Review.
+18-A/C: 960 practice as white, real worker and timed delay 1384.1 ms, stale reply ignored, immutable unrated finish and exact Review.
+18-A/C: 960 practice as black, real worker and timed delay 1389.1 ms, stale reply ignored, immutable unrated finish and exact Review.
+18-B/C: background freeze charges real elapsed time; two tabs contend and release offline; the same saved ID returns paused after close and reload.
+18-B/D: one-minute real elapsed Chromium flag while in Zen, 60.06s from click.
+18-C/D: real failure loading /compat-worker_loader.js; explicit failure and working hotseat fallback.
+18-C/D: real failure loading /compat-worker_bg.wasm; explicit failure and working hotseat fallback.
+All exercised paths completed with zero unauthorized browser requests.
+
+
+## patchboard
+Chromium 160.0.8195.19
+17-A production mouse click/double-click, captured drag, outside/lost capture/blur/cancel, keyboard, promotion focus, en passant, and three Chess960 castles
+17-B production right mark/arrow, Alt draw, color control, keyboard draw, flip, zoom, toggle, clear
+17-C production timed AI practice queued a mouse move, then played it once after the worker reply
+17-B/D explicit study save, canonical squares bound to the replay node, offline IndexedDB, reload, clear and resave; transient marks disappeared on reload
+17-A/B real Chromium touch taps and CDP touch drag, distinct Draw arrow and Mark square modes
+Board interaction passed with zero requests in disconnected play.
+
+
+## patchqual
+Qualification completed: {"viewports_checked": 150, "themes_and_locales": 2, "dpr_2": {"viewport": "720x450@2x", "routes_checked": 10, "overflow": false}, "keyboard_and_focus": {"mobile_more_sheet_escape_restores_focus": true, "keyboard_move_and_resign_cancel": true}, "review_36_ply": {"plies": 36, "key_moments": 3, "accuracy_visible": true, "eval_graph_visible": true, "retry_triggered": true}, "midgame_captures": {"plies": 8, "verdict_visible": true}, "analysis_branching": {"variation_branch_created": true, "engine_status": "Analysis complete"}}
+
+
+## patchlayout
+light/sage minimum text / nontext contrast (5.29, 3.29)
+320x900 light {"width": 320, "scroll": 320, "board": [308.8125, 308.8125], "geometry": true, "sizing": [], "clipped": []}
+360x900 light {"width": 360, "scroll": 360, "board": [348.8125, 348.8125], "geometry": true, "sizing": [], "clipped": []}
+390x900 light {"width": 390, "scroll": 390, "board": [378.8125, 378.8125], "geometry": true, "sizing": [], "clipped": []}
+768x1000 light {"width": 768, "scroll": 768, "board": [456, 456], "geometry": true, "sizing": [], "clipped": []}
+1024x1000 light {"width": 1024, "scroll": 1024, "board": [519.0625, 519.0625], "geometry": true, "sizing": [], "clipped": []}
+1440x1000 light {"width": 1440, "scroll": 1440, "board": [775.15625, 775.15625], "geometry": true, "sizing": [], "clipped": []}
+667x375 short landscape light {"width": 667, "scroll": 667, "board": [234, 234], "geometry": true, "sizing": [], "clipped": []}
+dark/clay minimum text / nontext contrast (5.36, 3.62)
+320x900 dark {"width": 320, "scroll": 320, "board": [308.8125, 308.8125], "geometry": true, "sizing": [], "clipped": []}
+360x900 dark {"width": 360, "scroll": 360, "board": [348.8125, 348.8125], "geometry": true, "sizing": [], "clipped": []}
+390x900 dark {"width": 390, "scroll": 390, "board": [378.8125, 378.8125], "geometry": true, "sizing": [], "clipped": []}
+768x1000 dark {"width": 768, "scroll": 768, "board": [456, 456], "geometry": true, "sizing": [], "clipped": []}
+1024x1000 dark {"width": 1024, "scroll": 1024, "board": [519.0625, 519.0625], "geometry": true, "sizing": [], "clipped": []}
+1440x1000 dark {"width": 1440, "scroll": 1440, "board": [775.15625, 775.15625], "geometry": true, "sizing": [], "clipped": []}
+667x375 short landscape dark {"width": 667, "scroll": 667, "board": [234, 234], "geometry": true, "sizing": [], "clipped": []}
+Roving focus/AX tree, live selection, canonical flip, editable FEN, persistent preferences, system theme and zero offline requests
+200% Chromium tab zoom {"width": 640, "scroll": 640, "board": [293, 293], "geometry": true, "sizing": [], "clipped": []}
+200% Chromium tab zoom {"width": 640, "scroll": 640, "board": [293, 293], "geometry": true, "sizing": [], "clipped": []}
+Task 16 layout, touch, pen and 200% tab zoom passed
+
+
+## patchbrowser
+160.0.8195.19
+390 navigation to worker ready ms 407
+390 offline game completed
+390 matching review completed, archive, navigation, analysis and settings
+1440 navigation to worker ready ms 265
+1440 offline game completed
+1440 matching review completed, archive, navigation, analysis and settings
+
+
+## patchinstall
+installed require-corp first connected ms 464.570000000298
+Installed 160.0.8195.19 {'badgeCount': 0, 'fileHandlers': []}
+Registered app cold launch without HTTPS listener, worker and database ready 431.97999999672174 ms, standalone media query True
+installed require-corp first connected ms 519.484999999404
+Installed 160.0.8195.19 {'badgeCount': 0, 'fileHandlers': []}
+Registered app cold launch without HTTPS listener, worker and database ready 460.5050000026822 ms, standalone media query True
+
+
+## patchlimits
+Packaged files checked 14
+UI Brotli bytes 835569 -> 864988 limit 870400
+Total WASM Brotli bytes 1106373 -> 1128809 limit 2097152
+offline 30 samples, p95 ms 180.875 -> 267.35 limit 1000
+paint 30 samples, p95 ms 34.59 -> 34.14 limit 100
+ack 30 samples, p95 ms 106.785 -> 53.425 limit 150
+Local security workflow hygiene checks passed. No native or staging claim.
+
+
+## patchperf
+Chromium 160.0.8195.19
+before {"ready_ms": 391.00000000325963, "warm_reload_ms": 188.00000000192085, "main_task_ms": 242.957, "retained_js_bytes": 2094712, "js_heap_bytes": 2258856, "library_two_frames_ms": 25.200000002980232, "board_two_frames_ms": 27.700000002980232}
+after {"ready_ms": 344.0000000045984, "warm_reload_ms": 156.9999999992433, "main_task_ms": 181.175, "retained_js_bytes": 2119860, "js_heap_bytes": 2851280, "library_two_frames_ms": 26.19999999552965, "board_two_frames_ms": 28.80000000447035}
+after {"ready_ms": 266.00000000325963, "warm_reload_ms": 188.00000000192085, "main_task_ms": 179.207, "retained_js_bytes": 2097412, "js_heap_bytes": 2854260, "library_two_frames_ms": 27.400000005960464, "board_two_frames_ms": 30.700000002980232}
+before {"ready_ms": 233.99999999674037, "warm_reload_ms": 93.0000000007567, "main_task_ms": 152.85199999999998, "retained_js_bytes": 2097500, "js_heap_bytes": 2860216, "library_two_frames_ms": 29.299999997019768, "board_two_frames_ms": 36.20000000298023}
+before {"ready_ms": 281.9999999992433, "warm_reload_ms": 171.99999999866122, "main_task_ms": 198.988, "retained_js_bytes": 2094640, "js_heap_bytes": 2806260, "library_two_frames_ms": 29.5, "board_two_frames_ms": 30.400000005960464}
+after {"ready_ms": 233.99999999674037, "warm_reload_ms": 156.00000000267755, "main_task_ms": 150.209, "retained_js_bytes": 2097276, "js_heap_bytes": 2807304, "library_two_frames_ms": 31.30000000447035, "board_two_frames_ms": 29.5}
+after {"ready_ms": 218.99999999732245, "warm_reload_ms": 156.00000000267755, "main_task_ms": 149.428, "retained_js_bytes": 2097348, "js_heap_bytes": 2261036, "library_two_frames_ms": 31.100000001490116, "board_two_frames_ms": 29.5}
+before {"ready_ms": 203.00000000133878, "warm_reload_ms": 140.99999999598367, "main_task_ms": 135.795, "retained_js_bytes": 2097436, "js_heap_bytes": 2859980, "library_two_frames_ms": 31.80000000447035, "board_two_frames_ms": 30.900000005960464}
+before {"ready_ms": 186.99999999807915, "warm_reload_ms": 77.99999999406282, "main_task_ms": 106.546, "retained_js_bytes": 2095108, "js_heap_bytes": 2841144, "library_two_frames_ms": 31.099999994039536, "board_two_frames_ms": 28.5}
+after {"ready_ms": 171.99999999866122, "warm_reload_ms": 78.00000000133878, "main_task_ms": 97.976, "retained_js_bytes": 2097212, "js_heap_bytes": 2808592, "library_two_frames_ms": 31.5, "board_two_frames_ms": 31.100000001490116}
+after {"ready_ms": 171.99999999866122, "warm_reload_ms": 78.00000000133878, "main_task_ms": 99.513, "retained_js_bytes": 2097212, "js_heap_bytes": 2804612, "library_two_frames_ms": 27.899999998509884, "board_two_frames_ms": 30.400000005960464}
+before {"ready_ms": 171.00000000209548, "warm_reload_ms": 93.99999999732245, "main_task_ms": 106.253, "retained_js_bytes": 2098628, "js_heap_bytes": 2828552, "library_two_frames_ms": 28.69999999552965, "board_two_frames_ms": 29.399999998509884}
+before {"ready_ms": 187.9999999946449, "warm_reload_ms": 78.00000000133878, "main_task_ms": 104.774, "retained_js_bytes": 2095108, "js_heap_bytes": 2838340, "library_two_frames_ms": 31.80000000447035, "board_two_frames_ms": 29}
+after {"ready_ms": 172.00000000593718, "warm_reload_ms": 93.99999999732245, "main_task_ms": 106.453, "retained_js_bytes": 2100752, "js_heap_bytes": 2787144, "library_two_frames_ms": 30.700000002980232, "board_two_frames_ms": 30.80000000447035}
+after {"ready_ms": 186.99999999807915, "warm_reload_ms": 94.0000000045984, "main_task_ms": 98.872, "retained_js_bytes": 2097232, "js_heap_bytes": 2813132, "library_two_frames_ms": 31.299999997019768, "board_two_frames_ms": 29.400000005960464}
+before {"ready_ms": 171.99999999866122, "warm_reload_ms": 78.00000000133878, "main_task_ms": 97.357, "retained_js_bytes": 2095088, "js_heap_bytes": 2815904, "library_two_frames_ms": 31.200000002980232, "board_two_frames_ms": 27.399999998509884}
+median before {"ready_ms": 195.5, "warm_reload_ms": 93.5, "main_task_ms": 121.17, "retained_js_bytes": 2095108.0, "js_heap_bytes": 2833446.0, "library_two_frames_ms": 30.3, "board_two_frames_ms": 29.2}
+median after {"ready_ms": 203.0, "warm_reload_ms": 125.0, "main_task_ms": 127.94, "retained_js_bytes": 2097312.0, "js_heap_bytes": 2807948.0, "library_two_frames_ms": 30.9, "board_two_frames_ms": 29.95}
+
+
+## patchwindows
+159.0.4402.55 about:blank
+warning The `integrity` attribute is currently ignored for preload destinations that do not support subresource integrity. See https://crbug.com/981419 for more information
+Ready including harness ms 1593.0
+Removed probe, malformed request and filesystem IPC rejected
+Keyboard move list stayed open through Qxd5 and Nf3
+window bounds {'bounds': {'left': 373, 'top': 420, 'width': 1281, 'height': 720, 'windowState': 'normal'}} [1280, 720]
+window bounds {'bounds': {'left': 559, 'top': 630, 'width': 901, 'height': 901, 'windowState': 'normal'}} [900, 900]
+info Autofocus processing was blocked because a document already has a focused element.
+Windows WebView2 local game, captures, resizing viewport, redb review passed
+Prelaunch proxy verified, WebView TCP attempts outside reserved port: 0, blocked: 0
+
+
+## patchtouch
+159.0.4402.55 about:blank
+warning The `integrity` attribute is currently ignored for preload destinations that do not support subresource integrity. See https://crbug.com/981419 for more information
+Ready including harness ms 937.0
+Removed probe, malformed request and filesystem IPC rejected
+17-A production mouse click/double-click, captured drag, outside/lost capture/blur/cancel, keyboard, promotion focus, en passant, and three Chess960 castles
+17-B production right mark/arrow, Alt draw, color control, keyboard draw, flip, zoom, toggle, clear
+Prelaunch proxy verified, WebView TCP attempts outside reserved port: 0, blocked: 0
+
+
+## patchgeo
+{"locale": "en-US", "theme": "dark", "w": 390, "h": 844, "state": "start", "board": [5.59375, 125, 378.8125, 378.8125], "clipped": [], "scrollY": 0, "width": 390, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 390, "h": 844, "state": "e2e4", "board": [5.59375, 125, 378.8125, 378.8125], "clipped": [], "scrollY": 0, "width": 390, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 390, "h": 844, "state": "d7d5", "board": [5.59375, 125, 378.8125, 378.8125], "clipped": [], "scrollY": 0, "width": 390, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 390, "h": 844, "state": "e4d5", "board": [5.59375, 125, 378.8125, 378.8125], "clipped": [], "scrollY": 0, "width": 390, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 390, "h": 844, "state": "d8d5", "board": [5.59375, 125, 378.8125, 378.8125], "clipped": [], "scrollY": 0, "width": 390, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 320, "h": 640, "state": "capture", "board": [5.59375, 125, 308.8125, 308.8125], "clipped": [], "scrollY": 0, "width": 320, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 360, "h": 740, "state": "capture", "board": [5.59375, 125, 348.8125, 348.8125], "clipped": [], "scrollY": 0, "width": 360, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 390, "h": 844, "state": "capture", "board": [5.59375, 125, 378.8125, 378.8125], "clipped": [], "scrollY": 0, "width": 390, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 430, "h": 932, "state": "capture", "board": [5.59375, 125, 418.8125, 418.8125], "clipped": [], "scrollY": 0, "width": 430, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 640, "h": 320, "state": "capture", "board": [78.65625, 95, 179, 179], "clipped": [], "scrollY": 0, "width": 640, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 844, "h": 390, "state": "capture", "board": [96.703125, 95, 249, 249], "clipped": [], "scrollY": 0, "width": 844, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 768, "h": 1024, "state": "capture", "board": [12, 227.5, 456, 456], "clipped": [], "scrollY": 0, "width": 768, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 1024, "h": 768, "state": "capture", "board": [196.46875, 99.46875, 519.0625, 519.0625], "clipped": [], "scrollY": 0, "width": 1024, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 1280, "h": 720, "state": "capture", "board": [289.40625, 76, 518, 518], "clipped": [], "scrollY": 0, "width": 1280, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 1366, "h": 768, "state": "capture", "board": [302.796875, 76, 566, 566], "clipped": [], "scrollY": 0, "width": 1366, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 1440, "h": 900, "state": "capture", "board": [268.96875, 76, 698, 698], "clipped": [], "scrollY": 0, "width": 1440, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 1920, "h": 1080, "state": "capture", "board": [409, 76, 878, 878], "clipped": [], "scrollY": 0, "width": 1920, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 2560, "h": 1440, "state": "capture", "board": [592, 119, 1152, 1152], "clipped": [], "scrollY": 0, "width": 2560, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 320, "h": 640, "state": "long-name-fixture", "board": [5.59375, 138.75, 308.8125, 308.8125], "clipped": [], "scrollY": 0, "width": 320, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 640, "h": 320, "state": "long-name-fixture", "board": [82.5, 102.6875, 171.3125, 171.3125], "clipped": [], "scrollY": 0, "width": 640, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 1280, "h": 720, "state": "long-name-fixture", "board": [289.40625, 76, 518, 518], "clipped": [], "scrollY": 0, "width": 1280, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 390, "h": 844, "state": "start", "board": [5.59375, 125, 378.8125, 378.8125], "clipped": [], "scrollY": 0, "width": 390, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 390, "h": 844, "state": "e2e4", "board": [5.59375, 125, 378.8125, 378.8125], "clipped": [], "scrollY": 0, "width": 390, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 390, "h": 844, "state": "d7d5", "board": [5.59375, 125, 378.8125, 378.8125], "clipped": [], "scrollY": 0, "width": 390, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 390, "h": 844, "state": "e4d5", "board": [5.59375, 125, 378.8125, 378.8125], "clipped": [], "scrollY": 0, "width": 390, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 390, "h": 844, "state": "d8d5", "board": [5.59375, 125, 378.8125, 378.8125], "clipped": [], "scrollY": 0, "width": 390, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 320, "h": 640, "state": "capture", "board": [5.59375, 125, 308.8125, 308.8125], "clipped": [], "scrollY": 0, "width": 320, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 360, "h": 740, "state": "capture", "board": [5.59375, 125, 348.8125, 348.8125], "clipped": [], "scrollY": 0, "width": 360, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 390, "h": 844, "state": "capture", "board": [5.59375, 125, 378.8125, 378.8125], "clipped": [], "scrollY": 0, "width": 390, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 430, "h": 932, "state": "capture", "board": [5.59375, 125, 418.8125, 418.8125], "clipped": [], "scrollY": 0, "width": 430, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 640, "h": 320, "state": "capture", "board": [78.65625, 95, 179, 179], "clipped": [], "scrollY": 0, "width": 640, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 844, "h": 390, "state": "capture", "board": [96.703125, 95, 249, 249], "clipped": [], "scrollY": 0, "width": 844, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 768, "h": 1024, "state": "capture", "board": [12, 227.5, 456, 456], "clipped": [], "scrollY": 0, "width": 768, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 1024, "h": 768, "state": "capture", "board": [196.46875, 99.46875, 519.0625, 519.0625], "clipped": [], "scrollY": 0, "width": 1024, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 1280, "h": 720, "state": "capture", "board": [289.40625, 76, 518, 518], "clipped": [], "scrollY": 0, "width": 1280, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 1366, "h": 768, "state": "capture", "board": [302.796875, 76, 566, 566], "clipped": [], "scrollY": 0, "width": 1366, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 1440, "h": 900, "state": "capture", "board": [268.96875, 76, 698, 698], "clipped": [], "scrollY": 0, "width": 1440, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 1920, "h": 1080, "state": "capture", "board": [409, 76, 878, 878], "clipped": [], "scrollY": 0, "width": 1920, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 2560, "h": 1440, "state": "capture", "board": [592, 119, 1152, 1152], "clipped": [], "scrollY": 0, "width": 2560, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 320, "h": 640, "state": "long-name-fixture", "board": [5.59375, 138.75, 308.8125, 308.8125], "clipped": [], "scrollY": 0, "width": 320, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 640, "h": 320, "state": "long-name-fixture", "board": [82.5, 102.6875, 171.3125, 171.3125], "clipped": [], "scrollY": 0, "width": 640, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 1280, "h": 720, "state": "long-name-fixture", "board": [289.40625, 76, 518, 518], "clipped": [], "scrollY": 0, "width": 1280, "squares": 64}
