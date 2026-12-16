@@ -296,7 +296,7 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
 name = "chess-bot"
-version = "0.1.0"
+version = "0.0.1"
 dependencies = [
  "chess-core",
  "js-sys",
@@ -307,7 +307,7 @@ dependencies = [
 
 [[package]]
 name = "chess-connect"
-version = "0.1.0"
+version = "0.0.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -318,7 +318,7 @@ dependencies = [
 
 [[package]]
 name = "chess-core"
-version = "0.1.0"
+version = "0.0.1"
 dependencies = [
  "cozy-chess",
  "getrandom 0.2.17",
@@ -332,7 +332,7 @@ dependencies = [
 
 [[package]]
 name = "chess-server"
-version = "0.1.0"
+version = "0.0.1"
 dependencies = [
  "argon2",
  "axum",
@@ -356,7 +356,7 @@ dependencies = [
 
 [[package]]
 name = "chess-store"
-version = "0.1.0"
+version = "0.0.1"
 dependencies = [
  "base64",
  "chess-bot",
@@ -379,14 +379,17 @@ dependencies = [
 
 [[package]]
 name = "chess-ui"
-version = "0.1.0"
+version = "0.0.1"
 dependencies = [
+ "base64",
  "chess-bot",
  "chess-connect",
  "chess-core",
  "chess-store",
  "js-sys",
  "leptos",
+ "serde",
+ "serde_json",
  "wasm-bindgen",
  "web-sys",
 ]

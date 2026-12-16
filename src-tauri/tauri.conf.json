@@ -1,6 +1,6 @@
 {
   "productName": "ChessRust Offline Dev",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "identifier": "dev.chessrust.offline",
   "build": {
     "frontendDist": "../dist"
@@ -29,6 +29,7 @@
       "nsis",
       "appimage"
     ],
+    "android": { "versionCode": 1001 },
     "windows": {
       "webviewInstallMode": {
         "type": "skip"

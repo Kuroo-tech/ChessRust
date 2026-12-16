@@ -207,6 +207,7 @@ pub(super) fn setup_panel(arena: Arena) -> impl IntoView {
     let lang = display_language();
     view! {
         <div class="play-setup-stack">
+            {document().get_element_by_id("online-play").map(|_|view!{<a class="btn-primary" href="/online.html">{lang.label("Play Online","Chơi trực tuyến")}</a>})}
             {move || {
                 let slug = arena.selected_bot.get();
                 if slug == "missing" {

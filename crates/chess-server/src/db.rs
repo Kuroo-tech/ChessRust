@@ -86,6 +86,18 @@ fn migrator() -> Migrator {
                 MigrationType::ReversibleDown,
                 include_str!("../migrations/0003_pools.down.sql"),
             ),
+            migration(
+                4,
+                "human lobby",
+                MigrationType::ReversibleUp,
+                include_str!("../migrations/0004_lobby.up.sql"),
+            ),
+            migration(
+                4,
+                "human lobby",
+                MigrationType::ReversibleDown,
+                include_str!("../migrations/0004_lobby.down.sql"),
+            ),
         ]),
         ..Migrator::DEFAULT
     }
@@ -106,7 +118,7 @@ pub async fn ready(pool: &PgPool) -> Api<()> {
         sqlx::query_scalar("SELECT max(version) FROM public._sqlx_migrations WHERE success")
             .fetch_one(pool)
             .await?;
-    if version != Some(3) {
+    if version != Some(4) {
         return Err(Error::Unavailable);
     }
     let restricted: bool = sqlx::query_scalar(

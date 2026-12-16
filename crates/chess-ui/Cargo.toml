@@ -13,7 +13,13 @@ name = "account"
 path = "src/bin/account.rs"
 required-features = ["account"]
 
+[[bin]]
+name = "multiplayer"
+path = "src/bin/multiplayer.rs"
+required-features = ["multiplayer"]
+
 [features]
+multiplayer = ["dep:leptos","dep:web-sys","dep:chess-connect","dep:chess-store","chess-store/web","dep:serde","dep:serde_json","dep:base64","dep:wasm-bindgen","dep:js-sys"]
 account = ["dep:leptos", "dep:web-sys", "dep:chess-connect"]
 web = ["dep:leptos", "dep:wasm-bindgen", "dep:web-sys", "dep:js-sys", "dep:chess-bot", "dep:chess-store", "chess-store/web"]
 
@@ -21,6 +27,9 @@ web = ["dep:leptos", "dep:wasm-bindgen", "dep:web-sys", "dep:js-sys", "dep:chess
 chess-core.workspace = true
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
+base64 = { workspace = true, optional = true }
+serde = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
 chess-connect = { path = "../chess-connect", optional = true }
 chess-bot = { workspace = true, optional = true }
 chess-store = { workspace = true, optional = true }

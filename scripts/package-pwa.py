@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 import argparse
+import tomllib
 from urllib.parse import urlsplit
 
 MIME = {".html": "text/html", ".css": "text/css", ".js": "text/javascript",
@@ -14,9 +15,12 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def package(dist, output, account=None, origin=None):
+def package(dist, output, account=None, origin=None, multiplayer=None):
+    if multiplayer is not None and account is None:
+        raise ValueError("Multiplayer requires the pinned account client")
     if (account is None) != (origin is None):
         raise ValueError("Specify both account and origin, or neither")
+    version = tomllib.loads(Path("Cargo.toml").read_text())["workspace"]["package"]["version"]
     files = {}
 
     def asset(name, extension, data):
@@ -45,7 +49,7 @@ def package(dist, output, account=None, origin=None):
             icons.append(dict(src=asset(role, "png", data), sizes=f"{size}x{size}",
                               type="image/png", purpose=purpose))
     manifest = asset("chessrust", "webmanifest", json.dumps(dict(id="/", name="ChessRust", short_name="ChessRust",
-        start_url="/", scope="/", display="standalone", theme_color="#111214",
+        version=version, start_url="/", scope="/", display="standalone", theme_color="#111214",
         background_color="#111214", icons=icons)).encode())
     index = (dist / "index.html").read_text()
     module, = re.findall('<script type="module">(.*?)</script>', index, re.S)
@@ -58,20 +62,25 @@ def package(dist, output, account=None, origin=None):
                 or parsed.port == 443):
             raise ValueError("Expected a canonical HTTPS origin")
         pin = f'<meta id="account-origin" content="{origin}">'
+        if multiplayer is not None:
+            pin += '<meta id="online-play" content="enabled">'
         shell = shell.replace("</head>", pin + "</head>")
-        for pattern in ("account-*.js", "account-*.wasm", "account-*.css", "opponents-*.css"):
-            source, = account.glob(pattern)
-            path = "/" + source.name
-            data = source.read_bytes()
-            if pattern.startswith("opponents") and files.get(path) != data:
-                raise ValueError("Account and offline client must share the same design system")
-            files[path] = data
-        page = (account / "index.html").read_text()
-        boot, = re.findall('<script type="module">(.*?)</script>', page, re.S)
-        path = asset("account-start", "js", boot.encode())
-        page = page.replace(f'<script type="module">{boot}</script>',
-                            f'<script type="module" src="{path}"></script>')
-        files["/account.html"] = page.replace("</head>", pin + "</head>").encode()
+        for name, folder, route in [("account", account, "account"), ("multiplayer", multiplayer, "online")]:
+            if folder is None:
+                continue
+            for pattern in (f"{name}-*.js", f"{name}-*.wasm", f"{name}-*.css", "opponents-*.css"):
+                source, = folder.glob(pattern)
+                path = "/" + source.name
+                data = source.read_bytes()
+                if pattern.startswith("opponents") and files.get(path) != data:
+                    raise ValueError("Connected and offline clients must share the same design system")
+                files[path] = data
+            page = (folder / "index.html").read_text()
+            boot, = re.findall('<script type="module">(.*?)</script>', page, re.S)
+            path = asset(name + "-start", "js", boot.encode())
+            page = page.replace(f'<script type="module">{boot}</script>',
+                                f'<script type="module" src="{path}"></script>')
+            files[f"/{route}.html"] = page.replace("</head>", pin + "</head>").encode()
     files["/index.html"] = shell.replace("</head>",
         f'<link rel="manifest" href="{manifest}">'
         f'<meta id="offline-preview" content="{loader}"></head>').encode()
@@ -97,5 +106,6 @@ if __name__ == "__main__":
     parser.add_argument("dist", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--account", type=Path)
+    parser.add_argument("--multiplayer", type=Path)
     parser.add_argument("--origin")
     print(json.dumps(package(**vars(parser.parse_args()))))

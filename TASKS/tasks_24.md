@@ -20,7 +20,7 @@ Structural schemas (Rust semantic validation still mandatory):
 - [task-result.v1.schema.json](../SCHEMAS/task-result.v1.schema.json)
 
 ## 2. Implementation checklist
-- Real authenticated public human queue by same variant/preset/rated status and pool Elo, oldest/closest policy and wait band expansion §4.2, atomic cancel/match reserve, ready/expiry/requeue, no fake users, no bot substitution. Guest casual. Private non-enumerable expiring/revocable invite rooms use same authority and rating. One queue/active lock globally.
+- Real authenticated public human queue by same variant/preset/rated status and pool Elo, oldest/closest policy and wait band expansion §4.2, atomic cancel/match reserve, ready/expiry/requeue, no fake users, no bot substitution. Guest casual. Use the strict lobbyRequest and lobbyReply definitions in the listed v1 schema for HTTPS admission. Private non-enumerable expiring/revocable invite rooms use same authority and rating. One queue/active lock globally.
 - Reject ranked computer requests and incompatible pool overrides before reservation.
 - Eligibility checks shared repeat pair limits, self-match/duplicate sessions, obvious farming/pattern flags, fairness not perfect; no hidden K modifiers. Local load/soak, queue cancel/reconnect races, pool isolation, test fairness caps and unavailable case. No external service load tests.
 - Exercise §10.5: compare idle vs saturated human queue with human match traffic, ingress/actor/commit/ACK p50/p95/p99, deadline overshoot and event-loop lag. Enforce admission, CPU headroom and cancellation; isolate worker only if measured contention warrants it.

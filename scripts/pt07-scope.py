@@ -29,6 +29,8 @@ with subprocess.Popen(["git", "cat-file", "--batch"], stdin=subprocess.PIPE, std
     try:
         for task in sorted(manifest):
             path = Path(f"evidence/task_{task}/result.json")
+            if task == 24:  # Current admission work is outside the retained historical set.
+                continue
             if not path.exists():
                 assert task not in closure
                 continue

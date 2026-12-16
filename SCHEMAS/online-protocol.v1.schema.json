@@ -760,6 +760,250 @@
     }
   ],
   "$defs": {
+    "lobbyRequest": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "status"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "cancel"
+            },
+            "generation": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "required": [
+            "action",
+            "generation"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "queue"
+            },
+            "ranked": {
+              "type": "boolean"
+            },
+            "variant": {
+              "enum": [
+                "Standard",
+                "Chess960"
+              ]
+            },
+            "preset": {
+              "enum": [
+                "Bullet1_0",
+                "Blitz3_0",
+                "Blitz3_2",
+                "Blitz5_0",
+                "Blitz5_3",
+                "Rapid10_0",
+                "Rapid10_5",
+                "Rapid15_10",
+                "Rapid30_0"
+              ]
+            }
+          },
+          "required": [
+            "action",
+            "ranked",
+            "variant",
+            "preset"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "create"
+            },
+            "ranked": {
+              "type": "boolean"
+            },
+            "variant": {
+              "enum": [
+                "Standard",
+                "Chess960"
+              ]
+            },
+            "preset": {
+              "enum": [
+                "Bullet1_0",
+                "Blitz3_0",
+                "Blitz3_2",
+                "Blitz5_0",
+                "Blitz5_3",
+                "Rapid10_0",
+                "Rapid10_5",
+                "Rapid15_10",
+                "Rapid30_0"
+              ]
+            }
+          },
+          "required": [
+            "action",
+            "ranked",
+            "variant",
+            "preset"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "join"
+            },
+            "code": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{43}$"
+            },
+            "ranked": {
+              "type": "boolean"
+            },
+            "variant": {
+              "enum": [
+                "Standard",
+                "Chess960"
+              ]
+            },
+            "preset": {
+              "enum": [
+                "Bullet1_0",
+                "Blitz3_0",
+                "Blitz3_2",
+                "Blitz5_0",
+                "Blitz5_3",
+                "Rapid10_0",
+                "Rapid10_5",
+                "Rapid15_10",
+                "Rapid30_0"
+              ]
+            }
+          },
+          "required": [
+            "action",
+            "code",
+            "ranked",
+            "variant",
+            "preset"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "lobbyReply": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "idle"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "waiting"
+            },
+            "generation": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "private": {
+              "type": "boolean"
+            },
+            "code": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{43}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "ranked": {
+              "type": "boolean"
+            },
+            "variant": {
+              "enum": [
+                "Standard",
+                "Chess960"
+              ]
+            },
+            "preset": {
+              "enum": [
+                "Bullet1_0",
+                "Blitz3_0",
+                "Blitz3_2",
+                "Blitz5_0",
+                "Blitz5_3",
+                "Rapid10_0",
+                "Rapid10_5",
+                "Rapid15_10",
+                "Rapid30_0"
+              ]
+            }
+          },
+          "required": [
+            "state",
+            "generation",
+            "private",
+            "code",
+            "ranked",
+            "variant",
+            "preset"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "game"
+            },
+            "game_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "white": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "state",
+            "game_id",
+            "white"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
     "clock": {
       "type": "object",
       "properties": {

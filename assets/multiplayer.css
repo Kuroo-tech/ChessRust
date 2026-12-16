@@ -1,0 +1,35 @@
+.app.online { display:block; padding:0 max(.5rem,env(safe-area-inset-left)) 1rem; }
+.online header { display:flex; gap:1rem; align-items:center; min-height:3.5rem; max-width:72rem; margin:auto; }
+.online .wordmark { margin-right:auto; font-size:1.25rem; }
+.online .wordmark span {color:var(--accent);}
+.online a {color:inherit; text-decoration:none; font-weight:700;}
+.online main {max-width:76rem; margin:auto;}
+.online h1 {font-size:clamp(1.25rem,2.6vw,1.65rem); line-height:1.2; margin:0;}
+.online p {margin:0;}
+.online .online-notice:not(:empty) {padding:.65rem; margin:0 auto .5rem; background:var(--accent-soft); max-width:66rem; border-radius:var(--radius);}
+.online .workspace {--board-max:min(44rem,max(16rem,calc(100svh - 15rem)));}
+.online .side-panel {min-width:0; overflow-wrap:anywhere;}
+.online-pair,.online-presets {display:grid; grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem; border:0; padding:0;margin:0;min-width:0;}
+.online-presets {grid-template-columns:repeat(3,minmax(0,1fr));}
+.online-presets legend {font-weight:600;font-size:var(--small);padding:0 0 .45rem;}
+.online .btn-secondary[aria-pressed="true"], .online-moves [aria-pressed="true"] {box-shadow:inset 0 0 0 2px var(--accent);background:var(--accent-soft);}
+.online .btn-primary {text-align:center;}
+.online .online-tools {display:flex;gap:.65rem;align-items:start;border-top:1px solid var(--line);padding-top:.5rem;flex-wrap:wrap;}
+.online-moves {display:grid;grid-template-columns:1fr 1fr;max-height:9rem;overflow:auto;gap:.25rem;font-variant-numeric:tabular-nums;}
+.online-moves button:disabled {opacity:1;color:inherit;}
+.online .tool-toggle input {width:auto;}
+.online #online-state[data-live="true"] {color:var(--success);font-weight:650;}
+.online #room-code {font-family:monospace;min-width:0;}
+@media(max-width:719px) {
+ .online header {gap:.5rem;min-height:3rem;font-size:.88rem;}
+ .app.online .game-workspace .workspace:not(:has(#phase)) .board-column {display:none;}
+ .online .game-actions-bar {grid-row:auto!important;}
+ .online .game-panel #phase {font-size:1.18rem;}
+ .online .board-tools-drawer {margin-top:.25rem;}
+}
+
+@media (min-width:720px), (min-width:530px) and (max-height:520px) {
+ .app.online:has(.game-workspace) {display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr);}
+ .online header, .online main {width:100%;margin:0 auto;}
+ .online main {display:flex;flex-direction:column;min-height:0;}
+}

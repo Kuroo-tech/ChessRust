@@ -228,7 +228,12 @@ pub async fn receipt(
 }
 
 async fn resource(app: App, game: &str, headers: &HeaderMap, page: Option<i64>) -> Api<Response> {
-    let id = auth::authenticate(&app, headers).await?.account_id()?;
+    let session = auth::authenticate(&app, headers).await?;
+    let id = if page.is_some() && app.games.is_some() {
+        session.principal
+    } else {
+        session.account_id()?
+    };
     app.limiter.take(format!("read:{id}"), 180)?;
     let game = game_id(game).ok_or(Error::Missing)?;
     let data = match (page, &app.games) {
@@ -380,8 +385,8 @@ async fn connection(mut socket: WebSocket, app: App, session: auth::Session) {
                                 break;
                             }
                         };
-                        let (Some(service), Some(account)) =
-                            (&app.games, session.account_id().ok())
+                        let account = session.principal;
+                        let Some(service) = &app.games
                         else {
                             close(&mut socket, close_code::POLICY, "game commands unavailable").await;
                             break;

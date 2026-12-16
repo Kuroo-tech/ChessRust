@@ -15,3 +15,6 @@ GRANT UPDATE (projection, last_seq, due_ms) ON chess.live_matches TO :"writer";
 GRANT DELETE ON chess.active_ranked_locks TO :"writer";
 REVOKE UPDATE (rating, rated_games, rating_revision) ON chess.accounts FROM :"writer";
 GRANT UPDATE (reservation_guard) ON chess.accounts TO :"writer";
+GRANT SELECT ON chess.valid_tickets TO :"writer";
+GRANT SELECT, INSERT, DELETE ON chess.tickets TO :"writer";
+GRANT SELECT, INSERT, UPDATE (active) ON chess.seats TO :"writer";

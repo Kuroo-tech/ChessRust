@@ -100,6 +100,23 @@ pub struct RandomStart {
     pub accepted_word: u32,
 }
 
+pub fn casual(id: Uuid, index: Option<u16>, preset: RealtimePreset, now: u64) -> Api<ChessGame> {
+    use chess_core::{LiveTimeControl, StartGame, StartPosition};
+    let start = match index {
+        Some(i) => StartPosition::Chess960(Chess960Start::indexed(
+            ScharnaglIndex::new(i).map_err(|_| Error::Invalid)?,
+        )),
+        None => StartPosition::Standard,
+    };
+    ChessGame::start(StartGame::casual(
+        GameId(id.as_u128()),
+        start,
+        Some(LiveTimeControl::Preset(preset)),
+        MonotonicMs(now),
+    ))
+    .map_err(|_| Error::Invalid)
+}
+
 pub fn terms(
     id: Uuid,
     mode: Mode,
@@ -167,6 +184,8 @@ pub fn admit(
 #[serde(deny_unknown_fields)]
 pub struct Projection {
     pub ready: [bool; 2],
+    #[serde(default)]
+    pub ready_by: Option<u64>,
     pub started_ms: Option<u64>,
     pub offer_id: Option<String>,
     pub terminal: Option<Finished>,
@@ -176,6 +195,7 @@ impl Projection {
     pub fn waiting() -> Self {
         Self {
             ready: [false; 2],
+            ready_by: None,
             started_ms: None,
             offer_id: None,
             terminal: None,
@@ -292,28 +312,43 @@ impl Active {
         {
             return Err(Error::Unavailable);
         }
-        let terms = terms(
-            id,
-            settings.mode,
-            reservation.preset,
-            settings.chess960_index,
-            reservation.random_start.as_ref(),
-        )?;
         let mut locks = RankedLocks::default();
-        locks
-            .reserve(admit(
-                terms,
-                reservation.accounts,
-                reservation.anchor.map(AnchorPin::domain),
-                0,
-            )?)
-            .map_err(|_| Error::Unavailable)?;
-        let mut game = locks
-            .start_game(
-                terms.game_id(),
-                MonotonicMs(projection.started_ms.unwrap_or(0)),
-            )
-            .map_err(|_| Error::Unavailable)?;
+        let mut game = if settings.mode == Mode::Casual {
+            if reservation.anchor.is_some()
+                || reservation.accounts.iter().any(Option::is_some)
+                || settings.white.id == settings.black.id
+            {
+                return Err(Error::Unavailable);
+            }
+            casual(
+                id,
+                settings.chess960_index,
+                reservation.preset,
+                projection.started_ms.unwrap_or(0),
+            )?
+        } else {
+            let terms = terms(
+                id,
+                settings.mode,
+                reservation.preset,
+                settings.chess960_index,
+                reservation.random_start.as_ref(),
+            )?;
+            locks
+                .reserve(admit(
+                    terms,
+                    reservation.accounts,
+                    reservation.anchor.map(AnchorPin::domain),
+                    0,
+                )?)
+                .map_err(|_| Error::Unavailable)?;
+            locks
+                .start_game(
+                    terms.game_id(),
+                    MonotonicMs(projection.started_ms.unwrap_or(0)),
+                )
+                .map_err(|_| Error::Unavailable)?
+        };
         if settings.start_fen != game.position().to_string() || settings.variant != game.variant() {
             return Err(Error::Unavailable);
         }
@@ -324,6 +359,13 @@ impl Active {
         ] {
             let account = reservation.accounts[side as usize];
             let expected = match account {
+                None if settings.mode == Mode::Casual
+                    && participant.kind != ParticipantKind::Bot =>
+                {
+                    *Uuid::parse_str(&participant.id)
+                        .map_err(|_| Error::Unavailable)?
+                        .as_bytes()
+                }
                 Some(account) if participant.kind == ParticipantKind::Human => account.id().0,
                 None if participant.kind == ParticipantKind::Bot => {
                     bot = Some(side);
@@ -351,6 +393,16 @@ impl Active {
     }
 
     pub fn member(&self, account: Uuid) -> Api<Color> {
+        if self.reservation.settings.mode == Mode::Casual {
+            let settings = &self.reservation.settings;
+            return if settings.white.id == account.to_string() {
+                Ok(Color::White)
+            } else if settings.black.id == account.to_string() {
+                Ok(Color::Black)
+            } else {
+                Err(Error::Missing)
+            };
+        }
         self.reservation
             .accounts
             .iter()
@@ -394,7 +446,12 @@ impl Active {
     }
 
     pub fn due(&self) -> Option<u64> {
-        self.projection.started_ms?;
+        if self.projection.terminal.is_some() {
+            return None;
+        }
+        if self.projection.started_ms.is_none() {
+            return self.projection.ready_by;
+        }
         let clock = self.game.clock()?;
         clock
             .anchor()?
@@ -444,10 +501,18 @@ impl Active {
             ready: true,
         })];
         if self.projection.ready == [true, true] {
-            self.game = self
-                .locks
-                .start_game(self.game.id(), MonotonicMs(now))
-                .map_err(|_| Error::Unavailable)?;
+            self.game = if self.reservation.settings.mode == Mode::Casual {
+                casual(
+                    self.id,
+                    self.reservation.settings.chess960_index,
+                    self.reservation.preset,
+                    now,
+                )?
+            } else {
+                self.locks
+                    .start_game(self.game.id(), MonotonicMs(now))
+                    .map_err(|_| Error::Unavailable)?
+            };
             self.projection.started_ms = Some(now);
             events.push(Payload::Started(self.started()));
         }
@@ -560,12 +625,14 @@ impl Active {
             let terminal = Finished {
                 result,
                 termination: termination(outcome.reason).into(),
-                rating_status: if matches!(result, Outcome::Unresolved | Outcome::Aborted) {
+                rating_status: if self.reservation.settings.mode == Mode::Casual
+                    || matches!(result, Outcome::Unresolved | Outcome::Aborted)
+                {
                     RatingStatus::Unrated
                 } else {
                     RatingStatus::Rated
                 },
-                receipt_available: true,
+                receipt_available: self.reservation.settings.mode != Mode::Casual,
                 clock: self.clock(),
             };
             self.projection.terminal = Some(terminal.clone());

@@ -26,7 +26,7 @@ impl Client {
     pub fn connect(&self) -> Result<Channel, Error> {
         let url = format!("wss://{}/v1/ws", &self.origin["https://".len()..]);
         WebSocket::new_with_str(&url, "chessrust.v1")
-            .map(Channel)
+            .map(|socket| Channel(socket, None))
             .map_err(|_| Error::Offline)
     }
 
@@ -38,23 +38,69 @@ impl Client {
         code: &str,
         session: Option<&Session>,
     ) -> Result<Option<Session>, Error> {
+        let body = action.body(handle, password, code)?;
+        let csrf = if action.ends_session() {
+            Some(session.ok_or(Error::Denied)?.csrf())
+        } else {
+            None
+        };
+        let text = self
+            .request(action, action.path(), Some(&body), csrf, 1024)
+            .await?;
+        if action.ends_session() {
+            return Ok(None);
+        }
+        Session::decode(action, handle, &text).map(Some)
+    }
+
+    pub async fn lobby(&self, session: &Session, body: &str) -> Result<String, Error> {
+        self.request(
+            Action::Resume,
+            "/v1/lobby",
+            Some(body),
+            Some(session.csrf()),
+            2048,
+        )
+        .await
+    }
+
+    pub async fn read(&self, resource: Resource<'_>) -> Result<String, Error> {
+        let path = match resource {
+            Resource::Key => "/v1/receipt-key".to_owned(),
+            Resource::Receipt(id) => format!("/v1/games/{}/receipt", game(id)?),
+            Resource::Snapshot(id, from) => {
+                format!("/v1/games/{}/snapshot?from_ply={from}", game(id)?)
+            }
+        };
+        self.request(Action::Resume, &path, None, None, 64 * 1024)
+            .await
+    }
+
+    async fn request(
+        &self,
+        action: Action,
+        path: &str,
+        body: Option<&str>,
+        csrf: Option<&str>,
+        limit: usize,
+    ) -> Result<String, Error> {
         let init = RequestInit::new();
-        init.set_method("POST");
+        init.set_method(if body.is_some() { "POST" } else { "GET" });
         init.set_mode(RequestMode::SameOrigin);
         init.set_credentials(RequestCredentials::SameOrigin);
         init.set_cache(RequestCache::NoStore);
         init.set_redirect(RequestRedirect::Error);
         init.set_signal(Some(&AbortSignal::timeout_with_u32(15_000)));
-        init.set_body(&JsValue::from_str(&action.body(handle, password, code)?));
-        let request =
-            Request::new_with_str_and_init(&format!("{}{}", self.origin, action.path()), &init)
-                .map_err(|_| Error::Invalid)?;
+        if let Some(body) = body {
+            init.set_body(&JsValue::from_str(body));
+        }
+        let request = Request::new_with_str_and_init(&format!("{}{}", self.origin, path), &init)
+            .map_err(|_| Error::Invalid)?;
         request
             .headers()
             .set("content-type", "application/json")
             .map_err(|_| Error::Invalid)?;
-        if action.ends_session() {
-            let csrf = session.ok_or(Error::Denied)?.csrf();
+        if let Some(csrf) = csrf {
             request
                 .headers()
                 .set("x-csrf-token", csrf)
@@ -67,7 +113,7 @@ impl Client {
             .map_err(|_| Error::Invalid)?;
         action.status(response.status())?;
         if action.ends_session() {
-            return Ok(None);
+            return Ok(String::new());
         }
         let headers = response.headers();
         let length = headers
@@ -76,7 +122,7 @@ impl Client {
             .flatten()
             .and_then(|n| n.parse::<usize>().ok())
             .ok_or(Error::Invalid)?;
-        if !(1..=1024).contains(&length)
+        if !(1..=limit).contains(&length)
             || headers.get("content-type").ok().flatten().as_deref() != Some("application/json")
             || headers.has("content-encoding").unwrap_or(true)
         {
@@ -90,11 +136,34 @@ impl Client {
         if text.len() != length {
             return Err(Error::Invalid);
         }
-        Session::decode(action, handle, &text).map(Some)
+        Ok(text)
     }
 }
 
-pub struct Channel(WebSocket);
+pub enum Resource<'a> {
+    Key,
+    Receipt(&'a str),
+    Snapshot(&'a str, u32),
+}
+
+fn game(id: &str) -> Result<&str, Error> {
+    if id.len() == 36
+        && id.bytes().enumerate().all(|(i, b)| {
+            if matches!(i, 8 | 13 | 18 | 23) {
+                b == b'-'
+            } else {
+                b.is_ascii_hexdigit()
+            }
+        })
+    {
+        Ok(id)
+    } else {
+        Err(Error::Invalid)
+    }
+}
+
+type Listener = wasm_bindgen::closure::Closure<dyn FnMut(web_sys::MessageEvent)>;
+pub struct Channel(WebSocket, Option<Listener>);
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum State {
@@ -104,6 +173,24 @@ pub enum State {
 }
 
 impl Channel {
+    pub fn listen(&mut self, mut receive: impl FnMut(String) + 'static) {
+        let listener = Listener::new(move |event: web_sys::MessageEvent| {
+            if let Some(text) = event.data().as_string().filter(|s| s.len() <= 65536) {
+                receive(text);
+            }
+        });
+        self.0
+            .set_onmessage(Some(listener.as_ref().unchecked_ref()));
+        self.1 = Some(listener);
+    }
+
+    pub fn send(&self, body: &str) -> Result<(), Error> {
+        if body.len() > 4096 || self.state() != State::Connected || self.0.buffered_amount() > 65536
+        {
+            return Err(Error::Offline);
+        }
+        self.0.send_with_str(body).map_err(|_| Error::Offline)
+    }
     pub fn state(&self) -> State {
         match self.0.ready_state() {
             WebSocket::CONNECTING => State::Connecting,
@@ -115,6 +202,7 @@ impl Channel {
 
 impl Drop for Channel {
     fn drop(&mut self) {
+        self.0.set_onmessage(None);
         let _ = self.0.close();
     }
 }

@@ -72,6 +72,7 @@ pub struct Service {
     origin: Instant,
     epoch: Uuid,
     signer: ReceiptSigner,
+    admission: tokio::sync::Semaphore,
     actors: Mutex<HashMap<Uuid, Weak<Actor>>>,
     _guard: PoolConnection<Postgres>,
 }
@@ -101,10 +102,33 @@ fn decode<T: DeserializeOwned>(value: &str) -> Api<T> {
     serde_json::from_str(value).map_err(|_| Error::Unavailable)
 }
 
+pub mod lobby;
+
 pub async fn reserve(pool: &PgPool, pair: Pair) -> Api<Uuid> {
+    if pair.mode == Mode::Casual {
+        return Err(Error::Invalid);
+    }
+    let mut tx = pool.begin().await?;
+    lobby::serialize(&mut tx).await?;
+    let queued: bool =
+        sqlx::query_scalar("SELECT EXISTS(SELECT FROM chess.tickets WHERE principal IN ($1,$2))")
+            .bind(pair.white)
+            .bind(pair.black)
+            .fetch_one(&mut *tx)
+            .await?;
+    if queued {
+        return Err(Error::Conflict);
+    }
+    let id = reserve_in(&mut tx, pair, None).await?;
+    tx.commit().await?;
+    Ok(id)
+}
+
+async fn reserve_in(tx: &mut PgConnection, pair: Pair, ready_by: Option<u64>) -> Api<Uuid> {
     let mode = match pair.mode {
         Mode::PublicRanked => "public_ranked",
         Mode::FriendRanked => "friend_ranked",
+        Mode::Casual => "casual",
         _ => return Err(Error::Invalid),
     };
     if pair.white == pair.black {
@@ -134,39 +158,70 @@ pub async fn reserve(pool: &PgPool, pair: Pair) -> Api<Uuid> {
             )
         }
     };
-    let terms = match_game::terms(game, pair.mode, pair.preset, index, random_start.as_ref())?;
-    let mut tx = pool.begin().await?;
+
     let ids = [pair.white, pair.black];
     let pool_id = chess_core::RatingPool::classify(
         pair.variant,
         chess_core::RankedTime::Realtime(pair.preset),
     );
-    let accounts = match_rating::lock_accounts(&mut tx, &ids, pool_id.key()).await?;
-    let previous: i64 = sqlx::query_scalar(
-        "SELECT count(*) FROM chess.matches m
+    let (initial, accounts, white, black) = if pair.mode == Mode::Casual {
+        let player = |id: Uuid, handle: Option<String>| Participant {
+            id: id.to_string(),
+            kind: if handle.is_some() {
+                ParticipantKind::Human
+            } else {
+                ParticipantKind::Guest
+            },
+            handle: handle.unwrap_or_else(|| "Guest".to_string()),
+        };
+        let mut handles:std::collections::HashMap<Uuid,String>=sqlx::query_as::<_,(Uuid,String)>("SELECT id,handle FROM chess.accounts WHERE id=ANY($1) AND deleted_at IS NULL ORDER BY id FOR UPDATE")
+            .bind(&ids[..]).fetch_all(&mut *tx).await?.into_iter().collect();
+        (
+            match_game::casual(game, index, pair.preset, 0)?,
+            [None, None],
+            player(pair.white, handles.remove(&pair.white)),
+            player(pair.black, handles.remove(&pair.black)),
+        )
+    } else {
+        let terms = match_game::terms(game, pair.mode, pair.preset, index, random_start.as_ref())?;
+        let accounts = match_rating::lock_accounts(tx, &ids, pool_id.key()).await?;
+        let previous: i64 = sqlx::query_scalar(
+            "SELECT count(*) FROM chess.matches m
          JOIN chess.match_accounts w ON w.game_id=m.id AND w.account_id=$1
          JOIN chess.match_accounts b ON b.game_id=m.id AND b.account_id=$2
          WHERE m.mode IN ('public_ranked', 'friend_ranked', 'friend_correspondence_ranked')
            AND m.created_at > now() - interval '24 hours'",
-    )
-    .bind(pair.white)
-    .bind(pair.black)
-    .fetch_one(&mut *tx)
-    .await?;
-    let (white_name, white) = accounts.get(&pair.white).ok_or(Error::Denied)?;
-    let (black_name, black) = accounts.get(&pair.black).ok_or(Error::Denied)?;
-    let accounts = [Some(*white), Some(*black)];
-    let snapshot = match_game::admit(
-        terms,
-        accounts,
-        None,
-        u16::try_from(previous).unwrap_or(u16::MAX),
-    )?;
-    let mut locks = chess_core::RankedLocks::default();
-    locks.reserve(snapshot).map_err(|_| Error::Invalid)?;
-    let initial = locks
-        .start_game(terms.game_id(), chess_core::MonotonicMs(0))
-        .map_err(|_| Error::Unavailable)?;
+        )
+        .bind(pair.white)
+        .bind(pair.black)
+        .fetch_one(&mut *tx)
+        .await?;
+        let (white_name, white) = accounts.get(&pair.white).ok_or(Error::Denied)?;
+        let (black_name, black) = accounts.get(&pair.black).ok_or(Error::Denied)?;
+        let accounts = [Some(*white), Some(*black)];
+        let snapshot = match_game::admit(
+            terms,
+            accounts,
+            None,
+            u16::try_from(previous).unwrap_or(u16::MAX),
+        )?;
+        let mut locks = chess_core::RankedLocks::default();
+        locks.reserve(snapshot).map_err(|_| Error::Invalid)?;
+        let initial = locks
+            .start_game(terms.game_id(), chess_core::MonotonicMs(0))
+            .map_err(|_| Error::Unavailable)?;
+        let human = |id: Uuid, handle: &String| Participant {
+            id: id.to_string(),
+            kind: ParticipantKind::Human,
+            handle: handle.clone(),
+        };
+        (
+            initial,
+            accounts,
+            human(pair.white, white_name),
+            human(pair.black, black_name),
+        )
+    };
     let reservation = Reservation {
         settings: Match {
             variant: pair.variant,
@@ -175,16 +230,8 @@ pub async fn reserve(pool: &PgPool, pair: Pair) -> Api<Uuid> {
             mode: pair.mode,
             time_control_id: pair.preset.control_id().into(),
             policy_version: pool_id.policy(),
-            white: Participant {
-                id: pair.white.to_string(),
-                kind: ParticipantKind::Human,
-                handle: white_name.clone(),
-            },
-            black: Participant {
-                id: pair.black.to_string(),
-                kind: ParticipantKind::Human,
-                handle: black_name.clone(),
-            },
+            white,
+            black,
         },
         preset: pair.preset,
         random_start,
@@ -197,19 +244,32 @@ pub async fn reserve(pool: &PgPool, pair: Pair) -> Api<Uuid> {
         .execute(&mut *tx)
         .await?;
     sqlx::query(
+        "INSERT INTO chess.seats(game_id,principal,white) VALUES ($1,$2,true),($1,$3,false)",
+    )
+    .bind(game)
+    .bind(pair.white)
+    .bind(pair.black)
+    .execute(&mut *tx)
+    .await?;
+    if pair.mode != Mode::Casual {
+        sqlx::query(
         "INSERT INTO chess.match_accounts SELECT $1, id FROM unnest($2::uuid[]) AS id ORDER BY id",
     )
     .bind(game)
     .bind(&ids[..])
     .execute(&mut *tx)
     .await?;
-    sqlx::query("INSERT INTO chess.active_ranked_locks (game_id, account_id)
+        sqlx::query("INSERT INTO chess.active_ranked_locks (game_id, account_id)
                  SELECT game_id, account_id FROM chess.match_accounts WHERE game_id=$1 ORDER BY account_id")
         .bind(game).execute(&mut *tx).await?;
-    sqlx::query("INSERT INTO chess.live_matches (game_id, reservation, projection) VALUES ($1, $2::jsonb, $3::jsonb)")
-        .bind(game).bind(encode(&reservation)?).bind(encode(&Projection::waiting())?)
-        .execute(&mut *tx).await?;
-    tx.commit().await?;
+    }
+    let projection = Projection {
+        ready_by,
+        ..Projection::waiting()
+    };
+    sqlx::query("INSERT INTO chess.live_matches (game_id, reservation, projection,due_ms) VALUES ($1, $2::jsonb, $3::jsonb,$4)")
+        .bind(game).bind(encode(&reservation)?).bind(encode(&projection)?).bind(ready_by.map(|n|n as i64))
+        .execute(tx).await?;
     Ok(game)
 }
 
@@ -233,6 +293,7 @@ impl Service {
             origin: Instant::now(),
             epoch,
             signer,
+            admission: tokio::sync::Semaphore::new(4),
             actors: Mutex::default(),
             _guard: guard,
         });
@@ -426,6 +487,17 @@ impl Service {
         if !recover && now < due {
             return Ok(());
         }
+        if state.active.projection.started_ms.is_none() {
+            let events = state.active.abort_waiting()?;
+            let frames = state
+                .save(&mut tx, game, None, events, &self.signer)
+                .await?;
+            tx.commit().await?;
+            for frame in frames {
+                let _ = events_tx.send(frame);
+            }
+            return Ok(());
+        }
         let (input, events) = if recover {
             sqlx::query("INSERT INTO chess.match_incidents (game_id, reason) VALUES ($1, 'clock_continuity_lost')")
                 .bind(game).execute(&mut *tx).await?;
@@ -467,6 +539,12 @@ impl Service {
         received: u64,
         events_tx: &Events,
     ) -> Api<Reply> {
+        #[cfg(feature = "lobby-timing")]
+        let (start, queue_ms, moving) = (
+            Instant::now(),
+            self.now().saturating_sub(received),
+            matches!(command.action, Action::Move(_)),
+        );
         let game = command.game;
         let mut tx = self.pool.begin().await?;
         self.fenced(&mut tx).await?;
@@ -523,8 +601,12 @@ impl Service {
             frames.push(state.ack(game, command.id, Disposition::ResyncRequired)?);
         } else {
             let (input, events) = if state.active.due().is_some_and(|due| received >= due) {
-                let (input, events) = state.flag(received)?;
-                (Some(input), events)
+                if state.active.projection.started_ms.is_none() {
+                    (None, state.active.abort_waiting()?)
+                } else {
+                    let (input, events) = state.flag(received)?;
+                    (Some(input), events)
+                }
             } else {
                 match command.action {
                     Action::Ready => (None, state.active.ready(side, received)?),
@@ -549,12 +631,23 @@ impl Service {
             .bind(&hash[..])
             .execute(&mut *tx)
             .await?;
+            #[cfg(feature = "lobby-timing")]
+            let commit = Instant::now();
             tx.commit().await?;
+            #[cfg(feature = "lobby-timing")]
+            let (durable, db) = (start.elapsed().as_micros(), commit.elapsed().as_micros());
             for frame in committed {
                 let _ = events_tx.send(frame.clone());
                 frames.push(frame);
             }
             frames.push(state.ack(game, command.id, Disposition::Applied)?);
+            #[cfg(feature = "lobby-timing")]
+            if moving {
+                eprintln!(
+                    "timing {queue_ms} {durable} {db} {}",
+                    start.elapsed().as_micros()
+                );
+            }
         }
         Ok(Reply { frames, binding })
     }
@@ -565,6 +658,8 @@ async fn check_member(tx: &mut PgConnection, account: Uuid, game: Uuid) -> Api<(
         "SELECT EXISTS (
             SELECT 1 FROM chess.match_accounts m JOIN chess.accounts a ON a.id=m.account_id
             WHERE m.game_id=$1 AND m.account_id=$2 AND a.deleted_at IS NULL
+            UNION ALL SELECT 1 FROM chess.seats s JOIN chess.matches m ON m.id=s.game_id
+            WHERE s.game_id=$1 AND s.principal=$2 AND m.mode='casual'
         )",
     )
     .bind(game)
@@ -675,6 +770,10 @@ impl Checkpoint {
         if terminal {
             let moves = read_moves(tx, game, 0, MAX_JOURNAL).await?;
             self.active.finalize(tx, signer, moves).await?;
+            sqlx::query("UPDATE chess.seats SET active=false WHERE game_id=$1")
+                .bind(game)
+                .execute(&mut *tx)
+                .await?;
             sqlx::query("DELETE FROM chess.active_ranked_locks WHERE game_id=$1")
                 .bind(game)
                 .execute(tx)

@@ -273,6 +273,7 @@ impl Account {
                 State::Connected=>self.label("Connected","Đã kết nối"),
                 State::Disconnected=>self.label("Connection lost · Session unconfirmed","Mất kết nối · Chưa xác nhận phiên"),
             }}</p>
+            {document().get_element_by_id("online-play").map(|_|view!{<a class="btn-primary" href="/online.html">{self.label("Play Online","Chơi trực tuyến")}</a>})}
             <button id="refresh" class="btn-secondary" on:click=move |_|self.request(Action::Resume)>{self.label("Check session","Kiểm tra phiên")}</button>
             <button id="logout" class="btn-primary" on:click=move |_|self.request(Action::Logout)>{self.label("Sign out","Đăng xuất")}</button>
             {(!guest).then(||view!{

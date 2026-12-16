@@ -27,3 +27,7 @@ Advanced assets/worker variants lazy local bundled/cached; offline compat comple
 ### 11.4. Early measurement and development-preview isolation
 
 Task 1 records minimal UI and compat worker release Brotli/gzip/raw sizes, actual browser startup/handshake, target feature graphs and initial headroom against §11.3. It does not invent product startup or search performance. Repeat size at Tasks 9, 15, 16, 20, 27, 29 and 30; investigate growth by dependency/profile, keep optional model/book/variants out of mandatory downloads when not required, and include all mandatory files in total. A size failure requires measured mitigation or a newly authorized §11.3 policy revision. Preserve all Core behavior and prior measurements under their original policies. Task 27 and 29 qualify offline preview only; Task 28 repeats package/PWA tests with online enabled, including active online match update deferral, auth isolation, actual cross-network paths and absence of private response caching. The complete release still requires Task 30.
+
+### Incremental testing artifacts
+
+Apply [§12.5](12-quality-release.md#125-incremental-testing-releases). Application versions and monotonic Android version codes MUST be tracked independently of schema, protocol, engine and storage versions. Use distinct testing identities to avoid downgrading earlier development installations. Keep unsigned and unverified packages distinct from trusted publisher builds. Release assets MUST disclose offline, local HTTPS and native boundaries. Checksums alone do not authenticate publishers.

@@ -32,7 +32,7 @@ fn mime(path: &str) -> Option<&'static str> {
         return None;
     }
     match name {
-        "index.html" | "account.html" => Some("text/html; charset=utf-8"),
+        "index.html" | "account.html" | "online.html" => Some("text/html; charset=utf-8"),
         _ => match name.rsplit_once('.')?.1 {
             "js" => Some("text/javascript"),
             "wasm" => Some("application/wasm"),
@@ -81,6 +81,11 @@ pub fn mount(mut router: Router, root: &Path, origin: &str) -> Option<Router> {
         if !std::str::from_utf8(assets.get(name)?).ok()?.contains(&pin) {
             return None;
         }
+    }
+    if let Some(page) = assets.get("/online.html")
+        && !std::str::from_utf8(page).ok()?.contains(&pin)
+    {
+        return None;
     }
     let csp: Arc<str> = format!(
         "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; \

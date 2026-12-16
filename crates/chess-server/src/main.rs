@@ -115,6 +115,7 @@ fn router(app: App) -> Router {
         .route("/health", get(|| async { StatusCode::NO_CONTENT }))
         .route("/ready", get(readiness))
         .route("/v1/session", post(auth::current))
+        .route("/v1/lobby", post(match_service::lobby::handle))
         .route("/v1/signup", post(auth::signup))
         .route("/v1/login", post(auth::login))
         .route("/v1/recover", post(auth::recover))

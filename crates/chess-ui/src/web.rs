@@ -190,6 +190,7 @@ fn account_link() -> Option<impl IntoView> {
         <section class="card settings-card">
             <h3>{lang.label("ChessRust account", "Tài khoản ChessRust")}</h3>
             <p>{lang.label("Local games stay on this device.", "Ván ngoại tuyến vẫn ở trên thiết bị này.")}</p>
+            {document().get_element_by_id("online-play").map(|_|view!{<a class="btn-primary" href="/online.html">{lang.label("Play Online","Chơi trực tuyến")}</a>})}
             <a href="/account.html" target="_blank" rel="noopener noreferrer">
                 {lang.label("Sign in or manage account ↗", "Đăng nhập hoặc quản lý tài khoản ↗")}
             </a>

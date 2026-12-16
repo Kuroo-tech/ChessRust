@@ -2,6 +2,9 @@ param([ValidateSet('build','install','upgrade','uninstall','play','portable','re
       [string] $Step)
 . "$PSScriptRoot/task27-gates.ps1" -Group init -Task 29
 
+$series = (Get-Content -Raw src-tauri/tauri.conf.json | ConvertFrom-Json).version
+$next = [Version]$series
+$upgrade = "$($next.Major).$($next.Minor).$($next.Build + 1)"
 # Stable across both versions, distinct from an existing developer repository.
 $product = 'ChessRust Qualification'
 $id = 'dev.chessrust.qualification'
@@ -28,7 +31,7 @@ if ($Step -eq 'inspect') {
     exit $LASTEXITCODE
 }
 if ($Step -eq 'build') {
-    foreach ($version in '0.1.0','0.1.1') {
+    foreach ($version in $series,$upgrade) {
         $config = "$run/qualification-$version.json"
         @{ productName = $product; identifier = $id; version = $version } |
             ConvertTo-Json -Compress | Set-Content $config -Encoding utf8NoBOM
@@ -49,7 +52,7 @@ if ($Step -in 'install','upgrade','uninstall') {
         $before = Get-RepositoryHash
         Write-Output "Before $before"
     }
-    $version = if ($Step -eq 'install') { '0.1.0' } else { '0.1.1' }
+    $version = if ($Step -eq 'install') { $series } else { $upgrade }
     $setup = if ($Step -eq 'uninstall') { "$env:LOCALAPPDATA/$product/uninstall.exe" }
              else { "$release/bundle/nsis/${product}_${version}_x64-setup.exe" }
     Write-Output "$Step SHA256 $((Get-FileHash -LiteralPath $setup).Hash)"

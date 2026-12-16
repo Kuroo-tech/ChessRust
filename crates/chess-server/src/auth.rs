@@ -77,14 +77,14 @@ impl Limiter {
     }
 }
 
-fn new_secret_with_hash() -> Api<(String, [u8; 32])> {
+pub(crate) fn new_secret_with_hash() -> Api<(String, [u8; 32])> {
     let raw = random::<32>()?;
     let secret = URL_SAFE_NO_PAD.encode(raw);
     let digest = Sha256::digest(raw).into();
     Ok((secret, digest))
 }
 
-fn hash(secret: &str) -> Option<[u8; 32]> {
+pub(crate) fn hash(secret: &str) -> Option<[u8; 32]> {
     if secret.len() != 43 {
         return None;
     }
@@ -297,7 +297,7 @@ pub async fn live(db: &PgPool, token: &[u8; 32]) -> Api<bool> {
     .await?)
 }
 
-async fn mutate(app: &App, headers: &HeaderMap) -> Api<Session> {
+pub(crate) async fn mutate(app: &App, headers: &HeaderMap) -> Api<Session> {
     app.check_origin(headers)?;
     let session = authenticate(app, headers).await?;
     if session.transport == Transport::Cookie {

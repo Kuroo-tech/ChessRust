@@ -1,0 +1,48 @@
+name: Testing release
+on:
+  push:
+    tags:
+      - 'v0.*.*'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: testing-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  identity:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check exact tag, source, version and completed main workflows
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Refuse replacement and unqualified source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse --show-object-format)" = sha256
+          python3 - <<'PY'
+          import json, os, subprocess, tomllib
+          tag = os.environ["GITHUB_REF_NAME"]
+          assert tag == "v" + tomllib.load(open("Cargo.toml","rb"))["workspace"]["package"]["version"]
+          def gh(*args):
+              return json.loads(subprocess.check_output(["gh", *args]))
+          assert not any(r["tagName"] == tag for r in gh("release","list","--limit","1000","--json","tagName"))
+          rows = gh("run","list","--branch","main","--event","push","--commit",os.environ["GITHUB_SHA"],"--json","workflowName,conclusion,url")
+          for name in ("CI","Web & PWA","Server & PostgreSQL","Native CI Checks","Security & Supply Chain"):
+              row = next(r for r in rows if r["workflowName"] == name)
+              print(row)
+              assert row["conclusion"] == "success"
+          PY
+  candidates:
+    needs: identity
+    uses: ./.github/workflows/web.yml
+    permissions:
+      contents: read

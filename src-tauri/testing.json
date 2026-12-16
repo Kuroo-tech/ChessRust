@@ -1,0 +1,5 @@
+{
+  "productName": "ChessRust Testing",
+  "identifier": "dev.chessrust.testing",
+  "bundle": { "windows": { "allowDowngrades": false } }
+}

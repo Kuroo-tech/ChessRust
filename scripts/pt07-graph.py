@@ -17,6 +17,7 @@ profiles = [(p, t, []) for p in ["chess-server","chess-connect"] for t in native
 profiles.extend([("chess-ui",web,["--features","web"]), ("chess-bot",web,["--features","web-worker"])])
 if "--account" in sys.argv:
     profiles.append(("chess-ui",web,["--features","account"]))
+    profiles.append(("chess-ui",web,["--features","multiplayer"]))
 for t in [*native,"aarch64-linux-android","x86_64-linux-android"]:
     profiles.append(("shell", t, []))
 for name, target, features in profiles:
@@ -30,5 +31,6 @@ for name, target, features in profiles:
         assert {"sqlx-postgres","argon2","rustls","ring"} <= names
     else:
         assert not names & {"sqlx","chess-server","argon2"}
+    print("curve25519-dalek reachable", "curve25519-dalek" in names)
     rows = sorted(set(" ".join(row.split()[:2]) for row in tree.splitlines()))
     print(name,target,features,len(names),"packages, rsa absent",hashlib.sha256("\n".join(rows).encode()).hexdigest())

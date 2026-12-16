@@ -23,3 +23,7 @@ Follow [TASKS/tasks_roadmap.md](TASKS/tasks_roadmap.md) and [TASKS/tasks_manifes
 
 
 The task manifest is the canonical dependency graph. Task numbers are stable IDs, not a compulsory chronological order. The offline-preview branch (Tasks 1–21, 27, 29) and online branch (22–26) converge in Tasks 28 and 30. A preview is development-only, not a full release. See §12.4 for evidence invalidation and milestone gates. The technical schema/protocol versions remain independent of the project name.
+
+## Incremental distribution
+
+The owner-authorized public testing series starts with v0.0.1. Each qualified implementation package concludes with a new SemVer GitHub release from main under [the quality contract](CONTRACTS/12-quality-release.md#125-incremental-testing-releases). See [testing instructions](docs/testing-release.md). A download does not imply a hosted service. No Apple builds.

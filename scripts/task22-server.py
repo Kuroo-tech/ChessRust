@@ -204,7 +204,7 @@ class Client:
 
 
 @contextmanager
-def service(binary, env, listen):
+def service(binary, env, listen, *, timings=None):
     process = subprocess.Popen([binary, "serve"], env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     client = Client(env["CHESSRUST_TLS_CERT"], listen)
     try:
@@ -224,7 +224,14 @@ def service(binary, env, listen):
     finally:
         process.terminate()
         process.wait(timeout=8)
-        output = process.stdout.read() + process.stderr.read()
+        errors = process.stderr.read()
+        if timings is not None:
+            for line in errors.splitlines():
+                fields = line.split()
+                assert len(fields) == 5 and fields[0] == "timing"
+                timings.append(tuple(map(int, fields[1:])))
+            errors = ""
+        output = process.stdout.read() + errors
         assert output.strip() == f"ready:{listen}", "unexpected server log"
 
 
@@ -507,7 +514,7 @@ def main():
             assert sql("SELECT count(*) FROM public._sqlx_migrations", "restored") == "0"
             sql("DROP SCHEMA chess", "restored")
             run(binary, "migrate", env=database("restored"))
-            assert sql("SELECT version FROM public._sqlx_migrations ORDER BY version", "restored") == "1\n2\n3"
+            assert sql("SELECT version FROM public._sqlx_migrations ORDER BY version", "restored") == "1\n2\n3\n4"
             print("Real pg_dump/pg_restore, process restarts, failed migration rollback, revert and reapply")
 
 

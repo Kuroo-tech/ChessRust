@@ -57,12 +57,14 @@ def production():
     assert "chess-connect" in {p[0] for p in account}
     assert not {p[0] for p in account} & {"chess-store", "chess-bot"}
     assert "chess-connect" not in {p[0] for p in ui}
+    multiplayer = graph("Cargo.toml", "wasm32-unknown-unknown", "chess-ui", "multiplayer")
+    assert "chess-connect" in {p[0] for p in multiplayer} and "chess-bot" not in {p[0] for p in multiplayer}
     worker = graph("Cargo.toml", "wasm32-unknown-unknown", "chess-bot", "web-worker")
     server = graph("Cargo.toml", "x86_64-unknown-linux-gnu", "chess-server")
     server |= graph("Cargo.toml", "x86_64-pc-windows-msvc", "chess-server")
-    assert not {p[0] for p in ui | account | worker} & {"chess-server", "sqlx", "sqlx-postgres", "argon2", "redb", "tauri", "ring"}
+    assert not {p[0] for p in ui | account | multiplayer | worker} & {"chess-server", "sqlx", "sqlx-postgres", "argon2", "redb", "tauri", "ring"}
     assert not {p[0] for p in server} & {"leptos", "tauri", "sqlx-sqlite", "libsqlite3-sys", "sqlx-mysql", "rsa", "aws-lc-rs"}
-    return shell | ui | account | worker | server
+    return shell | ui | account | multiplayer | worker | server
 
 
 def in_production(package, reachable):
