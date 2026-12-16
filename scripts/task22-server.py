@@ -228,7 +228,7 @@ def service(binary, env, listen, *, timings=None):
         if timings is not None:
             for line in errors.splitlines():
                 fields = line.split()
-                assert len(fields) == 5 and fields[0] == "timing"
+                assert len(fields) == 6 and fields[0] == "timing"
                 timings.append(tuple(map(int, fields[1:])))
             errors = ""
         output = process.stdout.read() + errors

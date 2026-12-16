@@ -377,7 +377,7 @@ def main():
                     assert len(trace) == len(sample) == 60
                     print("Saturated" if loaded else "Idle")
                     percentiles("WSS request to ACK", sample)
-                    for index, name in enumerate(("Ingress to actor", "Actor to durable", "DB commit", "Actor to ACK")):
+                    for index, name in enumerate(("Ingress to actor", "Actor to durable", "DB commit", "Actor to ACK", "Last timer wake lag")):
                         percentiles(name, [row[index] / (1 if index == 0 else 1000) for row in trace])
                 return
             if not os.getenv("PT08_API_ONLY"):

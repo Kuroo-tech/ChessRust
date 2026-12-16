@@ -1,6 +1,14 @@
 # Agent handover
 
-## Current checkpoint · WASM policy revision on 16 December 2026
+## Current checkpoint · PT-08 on 17 December 2026
+
+Start with the [local qualification](../../evidence/product-transformation/pt08/report.md), [Task 24](../../evidence/task_24/report.md), [testing guide](../testing-release.md) and [release notes](../release-v0.0.1.md). The owner accepted PT-07 and authorized human multiplayer and the v0.0.1 testing series. The reference on main was 0043176. Preserve the established design, independent account and multiplayer modules, offline isolation and Rust authority. Multiplayer reached Warning locally. Keep investigating saturated ACK tails and deadline bursts without changing budgets.
+
+Only local HTTPS/WSS with disposable PostgreSQL and independent Chromium profiles was qualified for connected use. No public service, native online capability, external network, interactive Linux desktop or physical Android qualification. Preserve Windows lifecycle, storage failure, picker and disconnected boot blockers. Retain advisory reviews and refresh the affected §12.4 closure before dependent work.
+
+Follow [§12.5](../../CONTRACTS/12-quality-release.md) for each authorized package. Check the actual [GitHub releases](https://github.com/Kuroo-tech/ChessRust/releases), remote tags and five mandatory runs on the clean main SHA before selecting the next unused SemVer. The tag pipeline rebuilds and stages candidates. Require verified artifacts, bilingual notes, manifest and public download checks before closing the release. All 0.x releases are Pre-releases. Never replace a tag or infer publication from these notes. No PT-09 without separate owner authorization and applicable prerequisite evidence.
+
+## WASM policy revision on 16 December 2026
 
 The owner authorized the [§11.3 budget revision](../../CONTRACTS/11-runtime-distribution.md) after PT-07. Use the [machine-readable limits](../../CONTRACTS/wasm-budgets.json) and [qualification report](../../evidence/product-transformation/wasm-budget/report.md). The reference is 7e98c8f. All current modules and both totals are Healthy. The UI has 444,146 bytes of Brotli headroom with unchanged production artifacts. The previously reported 3,826-byte margin used the former policy.
 

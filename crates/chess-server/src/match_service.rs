@@ -72,6 +72,8 @@ pub struct Service {
     origin: Instant,
     epoch: Uuid,
     signer: ReceiptSigner,
+    #[cfg(feature = "lobby-timing")]
+    wake_lag_us: std::sync::atomic::AtomicU64,
     admission: tokio::sync::Semaphore,
     actors: Mutex<HashMap<Uuid, Weak<Actor>>>,
     _guard: PoolConnection<Postgres>,
@@ -293,6 +295,8 @@ impl Service {
             origin: Instant::now(),
             epoch,
             signer,
+            #[cfg(feature = "lobby-timing")]
+            wake_lag_us: std::sync::atomic::AtomicU64::new(0),
             admission: tokio::sync::Semaphore::new(4),
             actors: Mutex::default(),
             _guard: guard,
@@ -446,7 +450,14 @@ impl Service {
         // can monopolize the first page. The actor rechecks each deadline.
         let mut cursor = None;
         loop {
+            #[cfg(not(feature = "lobby-timing"))]
             timer.tick().await;
+            // Isolated qualification only. Sample the last completed deadline-loop wake.
+            #[cfg(feature = "lobby-timing")]
+            self.wake_lag_us.store(
+                timer.tick().await.elapsed().as_micros() as u64,
+                std::sync::atomic::Ordering::Relaxed,
+            );
             let (until, after, last) =
                 cursor.unwrap_or_else(|| (self.now() as i64, -1, Uuid::nil()));
             let due: Result<Vec<(i64, Uuid)>, _> = sqlx::query_as(
@@ -644,8 +655,9 @@ impl Service {
             #[cfg(feature = "lobby-timing")]
             if moving {
                 eprintln!(
-                    "timing {queue_ms} {durable} {db} {}",
-                    start.elapsed().as_micros()
+                    "timing {queue_ms} {durable} {db} {} {}",
+                    start.elapsed().as_micros(),
+                    self.wake_lag_us.load(std::sync::atomic::Ordering::Relaxed)
                 );
             }
         }
