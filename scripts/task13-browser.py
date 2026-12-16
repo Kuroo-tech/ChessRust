@@ -41,7 +41,7 @@ def main():
     (web / "index.html").write_text(PAGE)
     (web / "worker.js").write_text(WORKER)
     with serve(web) as origin, sync_playwright() as playwright:
-        browser = playwright.chromium.launch(executable_path="/usr/bin/chromium")
+        browser = playwright.chromium.launch(executable_path="/usr/bin/chromium" if Path("/usr/bin/chromium").exists() else None)
         context = browser.new_context()
         page = context.new_page()
         requests, errors, workers = [], [], []

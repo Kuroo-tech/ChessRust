@@ -235,9 +235,9 @@ def matrix(browser, dist):
                 page = context.new_page()
                 requests = set()
                 context.on("request", lambda request: requests.add(request.url))
-                times = startup(page, origin)
+                times = startup(page, origin + "/#analysis")
                 page.locator("#play").click()
-                status(page, "Play complete")
+                status(page, "Analysis complete")
                 assert page.locator("#search-result").text_content()
                 caps = capability(page, 4)
                 assert caps["isolated"] == bool(policy)
@@ -303,7 +303,7 @@ def priority_and_watchdog(browser, origin):
           lab.hold = '';
           lab.deliver.find(record => record.index === 1).deliver();
         }""")
-        status(page, "Play complete")
+        status(page, "Analysis complete")
         assert result.text_content()
 
         # Review must remain queued while an acknowledged Play job owns the link.
@@ -316,7 +316,7 @@ def priority_and_watchdog(browser, origin):
         page.evaluate("lab.deliver[0].deliver()")
         page.wait_for_function("() => lab.deliver.length === 2")
         page.evaluate("lab.deliver[1].deliver(); lab.hold = ''")
-        status(page, "Review complete")
+        status(page, "Deep analysis complete")
 
         # Hold a real result past the active deadline. The UI must fail closed,
         # terminate and then accept a fresh request on a new worker.
@@ -328,7 +328,7 @@ def priority_and_watchdog(browser, origin):
         page.evaluate("lab.workers[1].emit(lab.deliver[0].text); lab.hold = ''")
         assert result.text_content() == ""
         page.locator("#play").click()
-        status(page, "Play complete")
+        status(page, "Analysis complete")
         assert page.evaluate("lab.workers.length === 3")
 
         # Invalidation changes the position before delivering a held result.
@@ -348,12 +348,12 @@ def priority_and_watchdog(browser, origin):
         }""")
         assert result.text_content() == ""
         page.locator("#play").click()
-        status(page, "Play complete")
+        status(page, "Analysis complete")
         assert result.text_content()
 
         context.set_offline(True)
         page.locator("#play").click()
-        status(page, "Play complete")
+        status(page, "Analysis complete")
         assert result.text_content()
         return {"priority": "live Review worker terminated; Play completed",
                 "rejected_same_link_fields_or_payloads": 8, "rejected_prior_transport": True, "request_after_preempt": stale,
@@ -372,7 +372,7 @@ def boot_watchdog(browser, origin):
         assert page.evaluate("lab.workers.length === 1 && Boolean(lab.workers[0].stopped)")
         page.evaluate("lab.hold = ''")
         page.locator("#play").click()
-        status(page, "Play complete")
+        status(page, "Analysis complete")
         return {"timeout_ms": page.evaluate("lab.workers[0].stopped - lab.workers[0].start"),
                 "fresh_worker_after_explicit_retry": True}
 
@@ -447,7 +447,7 @@ def main():
                     )
                     linear_before = live_worker.evaluate(memory_expression)
                     page.locator("#play").click()
-                    status(page, "Play complete")
+                    status(page, "Analysis complete")
                     linear_after = live_worker.evaluate(memory_expression)
         assert not errors, errors
         assert all(url.startswith(origin + "/") for url in requests), requests

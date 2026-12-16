@@ -1,0 +1,533 @@
+{
+  "ptserver": {
+    "command": "cargo build --release --locked -p chess-server",
+    "exit_code": 0,
+    "duration_ms": 70000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptserver"
+  },
+  "pt22": {
+    "command": "python -B -u scripts/task22-server.py target/release/chess-server.exe \"C:/Program Files/PostgreSQL/16/bin\" \"C:/Program Files/Git/usr/bin/openssl.exe\"",
+    "exit_code": 0,
+    "duration_ms": 35000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "pt22"
+  },
+  "ptgraph": {
+    "command": "python -B scripts/task22-graph.py",
+    "exit_code": 0,
+    "duration_ms": 1000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptgraph"
+  },
+  "ptcore": {
+    "command": "cargo test --workspace --locked",
+    "exit_code": 0,
+    "duration_ms": 9000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptcore"
+  },
+  "ptnative": {
+    "command": "cargo test -p chess-store --features native --locked",
+    "exit_code": 0,
+    "duration_ms": 1000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptnative"
+  },
+  "ptassets": {
+    "command": "node scripts/task11-assets.mjs",
+    "exit_code": 0,
+    "duration_ms": 0,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptassets"
+  },
+  "ptcorpus": {
+    "command": "node scripts/task12-assets.mjs",
+    "exit_code": 0,
+    "duration_ms": 1000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptcorpus"
+  },
+  "pttools": {
+    "command": "cargo build -p chess-bot -p chess-core --examples -j 4 --locked",
+    "exit_code": 0,
+    "duration_ms": 17000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "pttools"
+  },
+  "ptwire9": {
+    "command": "python -B scripts/task9-wire.py target/debug/examples/task9_wire.exe",
+    "exit_code": 0,
+    "duration_ms": 2000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptwire9"
+  },
+  "ptwire10": {
+    "command": "python -B scripts/task10-wire.py target/debug/examples/task10_policy.exe",
+    "exit_code": 0,
+    "duration_ms": 1000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptwire10"
+  },
+  "pt23": {
+    "command": "python -B -u scripts/task23-server.py target/release/chess-server.exe \"C:/Program Files/PostgreSQL/16/bin\" \"C:/Program Files/Git/usr/bin/openssl.exe\"",
+    "exit_code": 0,
+    "duration_ms": 74000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "pt23"
+  },
+  "ptwasmexamples": {
+    "command": "cargo build -j 4 -p chess-bot -p chess-core --features chess-bot/web-worker --locked --target wasm32-unknown-unknown --example task2_parity --example task3_parity --example task4_parity --example task5_parity --example task6_scalar --example task13_review --example task14_trainer",
+    "exit_code": 0,
+    "duration_ms": 41000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptwasmexamples"
+  },
+  "ptbind2": {
+    "command": "& %LOCALAPPDATA%/trunkrs/trunk/cache/wasm-bindgen-0.2.130/wasm-bindgen.exe --target web --out-dir target/pt7wasm/2 target/wasm32-unknown-unknown/debug/examples/task2_parity.wasm",
+    "exit_code": 0,
+    "duration_ms": 0,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptbind2"
+  },
+  "ptparity2": {
+    "command": "python -B scripts/task2-parity.py target/debug/examples/task2_parity.exe target/pt7wasm/2",
+    "exit_code": 0,
+    "duration_ms": 1000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptparity2"
+  },
+  "ptref2": {
+    "command": "python -B scripts/task2-reference.py target/debug/examples/task2_parity.exe",
+    "exit_code": 0,
+    "duration_ms": 2000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptref2"
+  },
+  "ptbind3": {
+    "command": "& %LOCALAPPDATA%/trunkrs/trunk/cache/wasm-bindgen-0.2.130/wasm-bindgen.exe --target web --out-dir target/pt7wasm/3 target/wasm32-unknown-unknown/debug/examples/task3_parity.wasm",
+    "exit_code": 0,
+    "duration_ms": 0,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptbind3"
+  },
+  "ptparity3": {
+    "command": "python -B scripts/task3-parity.py target/debug/examples/task3_parity.exe target/pt7wasm/3",
+    "exit_code": 0,
+    "duration_ms": 1000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptparity3"
+  },
+  "ptref3": {
+    "command": "python -B scripts/task3-reference.py target/debug/examples/task3_parity.exe",
+    "exit_code": 0,
+    "duration_ms": 19000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptref3"
+  },
+  "ptbind4": {
+    "command": "& %LOCALAPPDATA%/trunkrs/trunk/cache/wasm-bindgen-0.2.130/wasm-bindgen.exe --target web --out-dir target/pt7wasm/4 target/wasm32-unknown-unknown/debug/examples/task4_parity.wasm",
+    "exit_code": 0,
+    "duration_ms": 0,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptbind4"
+  },
+  "ptparity4": {
+    "command": "python -B scripts/task4-parity.py target/debug/examples/task4_parity.exe target/pt7wasm/4",
+    "exit_code": 0,
+    "duration_ms": 1000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptparity4"
+  },
+  "ptref4": {
+    "command": "python -B scripts/task4-reference.py target/debug/examples/task4_parity.exe",
+    "exit_code": 0,
+    "duration_ms": 1000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptref4"
+  },
+  "ptbind5": {
+    "command": "& %LOCALAPPDATA%/trunkrs/trunk/cache/wasm-bindgen-0.2.130/wasm-bindgen.exe --target web --out-dir target/pt7wasm/5 target/wasm32-unknown-unknown/debug/examples/task5_parity.wasm",
+    "exit_code": 0,
+    "duration_ms": 0,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptbind5"
+  },
+  "ptparity5": {
+    "command": "python -B scripts/task5-parity.py target/debug/examples/task5_parity.exe target/pt7wasm/5",
+    "exit_code": 0,
+    "duration_ms": 1000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptparity5"
+  },
+  "ptref5": {
+    "command": "python -B scripts/task5-reference.py target/debug/examples/task5_parity.exe",
+    "exit_code": 0,
+    "duration_ms": 1000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptref5"
+  },
+  "ptbind6": {
+    "command": "& %LOCALAPPDATA%/trunkrs/trunk/cache/wasm-bindgen-0.2.130/wasm-bindgen.exe --target web --out-dir target/pt7wasm/6 target/wasm32-unknown-unknown/debug/examples/task6_scalar.wasm",
+    "exit_code": 0,
+    "duration_ms": 0,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptbind6"
+  },
+  "ptparity6": {
+    "command": "python -B scripts/task6-browser.py target/debug/examples/task6_scalar.exe target/pt7wasm/6 --samples 0",
+    "exit_code": 0,
+    "duration_ms": 2000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptparity6"
+  },
+  "ptstore": {
+    "command": "cargo run --locked -p chess-store --features native --example task15_repository -- target/pt7-rich.json",
+    "exit_code": 0,
+    "duration_ms": 44000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptstore"
+  },
+  "ptportable": {
+    "command": "python -B scripts/task15-schema-parity.py target/debug/examples/task15_repository.exe target/pt7-rich.json",
+    "exit_code": 0,
+    "duration_ms": 4000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptportable"
+  },
+  "ptdbbuild": {
+    "command": "cargo build --release --locked -p chess-store --example task15_repository --features web --target wasm32-unknown-unknown",
+    "exit_code": 0,
+    "duration_ms": 0,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptdbbuild"
+  },
+  "ptbind15": {
+    "command": "& %LOCALAPPDATA%/trunkrs/trunk/cache/wasm-bindgen-0.2.130/wasm-bindgen.exe --target web --out-dir target/pt7wasm/15 target/wasm32-unknown-unknown/release/examples/task15_repository.wasm",
+    "exit_code": 0,
+    "duration_ms": 0,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptbind15"
+  },
+  "ptdeadline": {
+    "command": "python -B -u scripts/deadline-load.py target/release/chess-server.exe \"C:/Program Files/PostgreSQL/16/bin\" 1",
+    "exit_code": 0,
+    "duration_ms": 69000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptdeadline"
+  },
+  "pttrace13": {
+    "command": "target/debug/examples/task13_review.exe",
+    "exit_code": 0,
+    "duration_ms": 27000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "pttrace13"
+  },
+  "ptwasm": {
+    "command": "cargo check -p chess-core -p chess-bot -p chess-store -p chess-connect -p chess-ui --target wasm32-unknown-unknown --locked",
+    "exit_code": 0,
+    "duration_ms": 0,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptwasm"
+  },
+  "ptbase": {
+    "command": "trunk build --release --locked --dist target/pt7base-dist",
+    "exit_code": 0,
+    "duration_ms": 2000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptbase"
+  },
+  "ptpack": {
+    "command": "python -B scripts/package-pwa.py target/pt7base-dist target/pt7base/site",
+    "exit_code": 0,
+    "duration_ms": 0,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptpack"
+  },
+  "ptrepo": {
+    "command": "python -B -u scripts/task15-browser.py target/pt7wasm/15",
+    "exit_code": 0,
+    "duration_ms": 39000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptrepo"
+  },
+  "ptbytes": {
+    "command": "node scripts/task1-bundles.mjs target/pt7base/site",
+    "exit_code": 0,
+    "duration_ms": 11000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptbytes"
+  },
+  "ptpurity": {
+    "command": "python -B scripts/task1-purity.py --dist target/pt7base-dist",
+    "exit_code": 0,
+    "duration_ms": 0,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptpurity"
+  },
+  "ptstart": {
+    "command": "python -B -u scripts/pt07-startup.py target/pt7base/site",
+    "exit_code": 0,
+    "duration_ms": 28000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptstart"
+  },
+  "ptworker": {
+    "command": "python -B -u scripts/pt07-worker.py target/pt7base-dist target/debug/examples/task9_wire.exe",
+    "exit_code": 0,
+    "duration_ms": 20000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptworker"
+  },
+  "ptstyles": {
+    "command": "python -B -u scripts/task11-platform.py wasm target/debug/examples/task10_policy.exe target/pt7base-dist",
+    "exit_code": 0,
+    "duration_ms": 4000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptstyles"
+  },
+  "ptprofiles": {
+    "command": "python -B -u scripts/task19-browser.py target/pt7base-dist target/ptprofiles",
+    "exit_code": 0,
+    "duration_ms": 26000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptprofiles"
+  },
+  "ptreview": {
+    "command": "python -B -u scripts/task20-browser.py target/pt7base-dist target/ptreview",
+    "exit_code": 0,
+    "duration_ms": 9000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptreview"
+  },
+  "ptcost": {
+    "command": "python -B -u scripts/pt07-cost.py %LOCALAPPDATA%/trunkrs/trunk/cache/wasm-bindgen-0.2.130/wasm-bindgen.exe",
+    "exit_code": 0,
+    "duration_ms": 25000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptcost"
+  },
+  "pt14bind": {
+    "command": "& %LOCALAPPDATA%/trunkrs/trunk/cache/wasm-bindgen-0.2.130/wasm-bindgen.exe --target web --out-dir target/pt7wasm/trainer target/wasm32-unknown-unknown/debug/examples/task14_trainer.wasm",
+    "exit_code": 0,
+    "duration_ms": 0,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "pt14bind"
+  },
+  "pt14native": {
+    "command": "target/debug/examples/task14_trainer.exe",
+    "exit_code": 0,
+    "duration_ms": 0,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "pt14native"
+  },
+  "ptsoak": {
+    "command": "python -B -u scripts/ux-review.py target/pt7base-dist target/ptsoak",
+    "exit_code": 0,
+    "duration_ms": 9000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptsoak"
+  },
+  "ptrsa": {
+    "command": "python -B -u scripts/pt07-graph.py",
+    "exit_code": 0,
+    "duration_ms": 4000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptrsa"
+  },
+  "ptcheck": {
+    "command": "cargo check --workspace --all-targets --locked",
+    "exit_code": 0,
+    "duration_ms": 0,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptcheck"
+  },
+  "ptlint": {
+    "command": "cargo clippy --workspace --all-targets --locked -- -D warnings",
+    "exit_code": 0,
+    "duration_ms": 1000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptlint"
+  },
+  "ptfmt": {
+    "command": "cargo fmt --all -- --check",
+    "exit_code": 0,
+    "duration_ms": 1000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptfmt"
+  },
+  "ptspec": {
+    "command": "python tools/check_spec.py",
+    "exit_code": 0,
+    "duration_ms": 2000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptspec"
+  },
+  "ptdiff": {
+    "command": "git diff --check",
+    "exit_code": 0,
+    "duration_ms": 0,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptdiff"
+  },
+  "pt14browser": {
+    "command": "python -B scripts/task14-browser.py target/pt7wasm/trainer target/pt14native.log",
+    "exit_code": 0,
+    "duration_ms": 35000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "pt14browser"
+  },
+  "pt13opt": {
+    "command": "cargo build --release --locked -p chess-bot --target wasm32-unknown-unknown --features web-worker --example task13_review",
+    "exit_code": 0,
+    "duration_ms": 7000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "pt13opt"
+  },
+  "pt13bin": {
+    "command": "& %LOCALAPPDATA%/trunkrs/trunk/cache/wasm-bindgen-0.2.130/wasm-bindgen.exe --target web --out-dir target/pt7wasm/review target/wasm32-unknown-unknown/release/examples/task13_review.wasm",
+    "exit_code": 0,
+    "duration_ms": 0,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "pt13bin"
+  },
+  "ptfinger": {
+    "command": "python -B scripts/pt07-scope.py target/pt7scope.json",
+    "exit_code": 0,
+    "duration_ms": 13000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptfinger"
+  },
+  "ptplay": {
+    "command": "python -B -u scripts/milestone-browser.py arena target/pt7base-dist target/ptarena",
+    "exit_code": 0,
+    "duration_ms": 95000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "ptplay"
+  },
+  "pt13browser": {
+    "command": "python -B -u scripts/task13-browser.py target/pt7wasm/review target/pttrace13.log target/pt7wasm/review/metrics.tsv",
+    "exit_code": 0,
+    "duration_ms": 59000,
+    "environment": "Local Windows x86_64 MSVC, rustc 1.100.1, Python 3.12, Chromium 160, PostgreSQL 16.16. Elapsed rounded to nearest second.",
+    "status": "pass",
+    "evidence_path": "evidence/product-transformation/pt07/prerequisites/checks.txt",
+    "reason": "pt13browser"
+  }
+}

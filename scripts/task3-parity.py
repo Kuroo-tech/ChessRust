@@ -38,7 +38,7 @@ document.body.textContent = parity();
         thread.start()
         try:
             with sync_playwright() as playwright:
-                browser = playwright.chromium.launch(executable_path="/usr/bin/chromium")
+                browser = playwright.chromium.launch(executable_path="/usr/bin/chromium" if Path("/usr/bin/chromium").exists() else None)
                 page = browser.new_page()
                 requests, errors = [], []
                 page.on("request", lambda request: requests.append(request.url))

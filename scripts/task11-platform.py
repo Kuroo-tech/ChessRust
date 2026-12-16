@@ -25,7 +25,7 @@ if mode == "wasm":
 
     lab = wire["browser_lab"]()
     with lab["serve"](Path(target)) as url, sync_playwright() as p, wire["NativeWire"](linux, "fixed-node") as native:
-        browser = p.chromium.launch(executable_path="/usr/bin/chromium")
+        browser = p.chromium.launch(executable_path="/usr/bin/chromium" if Path("/usr/bin/chromium").exists() else None)
         page = browser.new_page()
         page.goto(url)
         wire["open_worker"](page, lab)

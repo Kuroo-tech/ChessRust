@@ -70,7 +70,7 @@ def main():
         thread.start()
         try:
             with sync_playwright() as playwright:
-                browser = playwright.chromium.launch(executable_path="/usr/bin/chromium")
+                browser = playwright.chromium.launch(executable_path="/usr/bin/chromium" if Path("/usr/bin/chromium").exists() else None)
                 session = browser.new_browser_cdp_session()
                 page = browser.new_page()
                 page.set_default_timeout(120_000)

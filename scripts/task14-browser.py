@@ -53,7 +53,7 @@ def main():
     (web / "worker.js").write_text(WORKER)
 
     with serve(web) as origin, sync_playwright() as p:
-        browser = p.chromium.launch(executable_path="/usr/bin/chromium")
+        browser = p.chromium.launch(executable_path="/usr/bin/chromium" if Path("/usr/bin/chromium").exists() else None)
         print(f"Chromium {browser.version}, worker trace SHA-256 {sha256(native.encode()).hexdigest()}")
         for zone in ("America/New_York", "Pacific/Auckland"):
             context = browser.new_context(timezone_id=zone)
