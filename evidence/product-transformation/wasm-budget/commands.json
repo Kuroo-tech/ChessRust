@@ -1,0 +1,380 @@
+{
+  "bdoldscope": {
+    "command": "python -B scripts/pt07-verify.py target/bdoldscope.json",
+    "exit_code": 0,
+    "duration_seconds_rounded": 4,
+    "raw_sha256": "1de5d92fc4c70018b8f83d1c68987ed953f5d17c34cf5e8edbf0e660dfbaa19d"
+  },
+  "bdoldchain": {
+    "command": "python -B scripts/pt07-scope.py target/bdoldchain.json",
+    "exit_code": 0,
+    "duration_seconds_rounded": 26,
+    "raw_sha256": "6c71a5f7502e85a2bdda2836e9083b23e41bbab970551727103bb8e7206a3864"
+  },
+  "bdoldgraph": {
+    "command": "python -B scripts/pt07-graph.py --account",
+    "exit_code": 0,
+    "duration_seconds_rounded": 7,
+    "raw_sha256": "7a6c8f5c5495e03df9cbed6b84f9ffafe151fd910106eb8c1a4c096d90eaea05"
+  },
+  "bdoldspec": {
+    "command": "python tools/check_spec.py",
+    "exit_code": 0,
+    "duration_seconds_rounded": 6,
+    "raw_sha256": "f8045081bb05bb1231d90f42aa467c19e58fa4e002c53ab953d4e2fdb06218aa"
+  },
+  "bdbeforeui": {
+    "command": "trunk build --release --locked --dist target/bdbefore-dist",
+    "exit_code": 0,
+    "duration_seconds_rounded": 302,
+    "raw_sha256": "769a0522c0716abf1fdd508450ec1f1e3949ba7634e16d6d744e01e291ad870c"
+  },
+  "bdbeforeaccount": {
+    "command": "trunk build account.html --release --locked --dist target/bdbefore-account",
+    "exit_code": 0,
+    "duration_seconds_rounded": 3,
+    "raw_sha256": "16c7cfe48df309fd687da7af88d08a9c01205396c0acb454cc6140418af7b018"
+  },
+  "bdbeforeoff": {
+    "command": "python -B scripts/package-pwa.py target/bdbefore-dist target/bdbefore/site",
+    "exit_code": 0,
+    "duration_seconds_rounded": 0,
+    "raw_sha256": "92f34d76921bcaa28952245fa243d86b7817335855402fdd1cc001ecdbfd8225"
+  },
+  "bdbeforeconn": {
+    "command": "python -B scripts/package-pwa.py target/bdbefore-dist target/bdbefore/connected --account target/bdbefore-account --origin https://127.0.0.1:8443",
+    "exit_code": 0,
+    "duration_seconds_rounded": 0,
+    "raw_sha256": "6d33aa592b53dd2897553dfd4db598d3dad7d98484884dd4800a51da13c58f04"
+  },
+  "bdcommitoffline": {
+    "command": "node scripts/task1-bundles.mjs target/pt7offline",
+    "exit_code": 0,
+    "duration_seconds_rounded": 27,
+    "raw_sha256": "61048802b2fc5199f969b2497b67e6b31061bd7a78db9af927c634c38a5e183c"
+  },
+  "bdbeforeoffmeasure": {
+    "command": "node scripts/task1-bundles.mjs target/bdbefore/site",
+    "exit_code": 0,
+    "duration_seconds_rounded": 26,
+    "raw_sha256": "61048802b2fc5199f969b2497b67e6b31061bd7a78db9af927c634c38a5e183c"
+  },
+  "bdcommitconnected": {
+    "command": "node scripts/task1-bundles.mjs target/pt7site2",
+    "exit_code": 0,
+    "duration_seconds_rounded": 28,
+    "raw_sha256": "62c21e962bc7987c140cb9ba890823f02fb7178810c47b242504f1763c85f312"
+  },
+  "bdbeforeconnmeasure": {
+    "command": "node scripts/task1-bundles.mjs target/bdbefore/connected",
+    "exit_code": 0,
+    "duration_seconds_rounded": 28,
+    "raw_sha256": "62c21e962bc7987c140cb9ba890823f02fb7178810c47b242504f1763c85f312"
+  },
+  "bdbeforepwa": {
+    "command": "python -B -u scripts/task27-browser.py target/bdbefore/site",
+    "exit_code": 0,
+    "duration_seconds_rounded": 91,
+    "raw_sha256": "d4bffffc9c00d160ff0181a1dfa25d4eb3ce555cb2fec77c4530c3d4850e8768"
+  },
+  "bdafterui": {
+    "command": "trunk build --release --locked --dist target/bdafter-dist",
+    "exit_code": 0,
+    "duration_seconds_rounded": 10,
+    "raw_sha256": "9a65efdb20dd6fb8009d7ddacb3a7e12c1d2900ed08094bca63fc0d4405daf4f"
+  },
+  "bdcheck": {
+    "command": "cargo check --workspace --all-targets --locked",
+    "exit_code": 0,
+    "duration_seconds_rounded": 3,
+    "raw_sha256": "2d16e0d973c97c636a9e57540bfddacf69a3307ffb92c7f6d148ad1ffd8235cd"
+  },
+  "bdafteraccount": {
+    "command": "trunk build account.html --release --locked --dist target/bdafter-account",
+    "exit_code": 0,
+    "duration_seconds_rounded": 8,
+    "raw_sha256": "f312f796020ec5a8858881d0b15e3ec7bd32c6dfda611bb079c726ea28d913f5"
+  },
+  "bdafteroff": {
+    "command": "python -B scripts/package-pwa.py target/bdafter-dist target/bdafter/site",
+    "exit_code": 0,
+    "duration_seconds_rounded": 1,
+    "raw_sha256": "92f34d76921bcaa28952245fa243d86b7817335855402fdd1cc001ecdbfd8225"
+  },
+  "bdafterconn": {
+    "command": "python -B scripts/package-pwa.py target/bdafter-dist target/bdafter/connected --account target/bdafter-account --origin https://127.0.0.1:8443",
+    "exit_code": 0,
+    "duration_seconds_rounded": 0,
+    "raw_sha256": "6d33aa592b53dd2897553dfd4db598d3dad7d98484884dd4800a51da13c58f04"
+  },
+  "bdlint": {
+    "command": "cargo clippy --workspace --all-targets --locked -- -D warnings",
+    "exit_code": 0,
+    "duration_seconds_rounded": 3,
+    "raw_sha256": "949e26451bca5adca786dab20e7d655dab51d6f7f9c88ff5e7a04aeb7513cfcf"
+  },
+  "bdfmt": {
+    "command": "cargo fmt --all -- --check",
+    "exit_code": 0,
+    "duration_seconds_rounded": 5,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "bdbeforewarm": {
+    "command": "python -B -u scripts/pt07-startup.py target/bdbefore/site",
+    "exit_code": 0,
+    "duration_seconds_rounded": 69,
+    "raw_sha256": "52176cc8bbcf3d1cbd068d3834d0f625b0635e1f662364cb4a242ddb2dff2205"
+  },
+  "bdafteroffmeasure": {
+    "command": "node scripts/task1-bundles.mjs --profile=offline target/bdafter/site",
+    "exit_code": 0,
+    "duration_seconds_rounded": 33,
+    "raw_sha256": "608de1de71975c70eb3626979e3a5d7ae71af63755ef39b6af1ea7ce5c5e8125"
+  },
+  "bdtest": {
+    "command": "cargo test --workspace --locked",
+    "exit_code": 0,
+    "duration_seconds_rounded": 29,
+    "raw_sha256": "a2fc1c277228c7272589edc804df2b177f05b8ce9c00303ca06f6be795517f5e"
+  },
+  "bdwasm": {
+    "command": "cargo check -p chess-core -p chess-bot -p chess-store -p chess-connect -p chess-ui --target wasm32-unknown-unknown --locked",
+    "exit_code": 0,
+    "duration_seconds_rounded": 2,
+    "raw_sha256": "90be9f4bf92d7934d6a06be856b9657e3ebf4b2859304640d782ee097fa1574e"
+  },
+  "bdweb": {
+    "command": "cargo check -p chess-ui --features web -p chess-bot --features web-worker --target wasm32-unknown-unknown --locked",
+    "exit_code": 0,
+    "duration_seconds_rounded": 5,
+    "raw_sha256": "e3897bd49ccf785bad66ef984c7e22e69227023551cf787c6297664183b774e2"
+  },
+  "bdaccount": {
+    "command": "cargo clippy -p chess-ui --features account --target wasm32-unknown-unknown --locked -- -D warnings",
+    "exit_code": 0,
+    "duration_seconds_rounded": 1,
+    "raw_sha256": "4a3f4cfc46fd7fa16a25df5241afa279a51197ac8bfa063b44c407f62a32cd93"
+  },
+  "bdgraph": {
+    "command": "python -B scripts/pt07-graph.py --account",
+    "exit_code": 0,
+    "duration_seconds_rounded": 6,
+    "raw_sha256": "7a6c8f5c5495e03df9cbed6b84f9ffafe151fd910106eb8c1a4c096d90eaea05"
+  },
+  "bdgraphtest": {
+    "command": "python -B scripts/test_production_graph.py",
+    "exit_code": 0,
+    "duration_seconds_rounded": 0,
+    "raw_sha256": "6647857a81fcac9968a184ece28c0d2147611d510bd6d6752000b3d01aad52ae"
+  },
+  "bdafterconnmeasure": {
+    "command": "node scripts/task1-bundles.mjs --profile=connected target/bdafter/connected",
+    "exit_code": 0,
+    "duration_seconds_rounded": 26,
+    "raw_sha256": "a2e97bdc9005e20f3a07f60f4425ef615a269cbf07f1e6baaa0d7b99a3351696"
+  },
+  "bdprod": {
+    "command": "python -B scripts/production_graph.py",
+    "exit_code": 0,
+    "duration_seconds_rounded": 12,
+    "raw_sha256": "d46888515070aa89904b94ad9e241f6d87f8b88a067c540df7da8841a514dcfa"
+  },
+  "bdraw": {
+    "command": "node scripts/task1-bundles.mjs --profile=offline target/bdafter-dist",
+    "exit_code": 0,
+    "duration_seconds_rounded": 10,
+    "raw_sha256": "76607d8abfe784a2a9ef24c7469a786cd7506fef9fae118789c27a2f81bba27e"
+  },
+  "bdpurity": {
+    "command": "python -B scripts/task1-purity.py --dist target/bdafter-dist",
+    "exit_code": 0,
+    "duration_seconds_rounded": 0,
+    "raw_sha256": "ba74f84e741cd2e43585896c0d17ce92e4eca251f39cad361ef85f200233099b"
+  },
+  "bdnative": {
+    "command": "cargo test -p chess-store --features native --locked",
+    "exit_code": 0,
+    "duration_seconds_rounded": 10,
+    "raw_sha256": "81e41baaa6618e29975e6ea3d4764433475beab23d3860717ceae63c14112e43"
+  },
+  "bdserver": {
+    "command": "cargo build --release --locked -p chess-server",
+    "exit_code": 0,
+    "duration_seconds_rounded": 5,
+    "raw_sha256": "4c402b720e30497058e3a58ddf6b77961ee1a48e87a0f3d75c7bf9f2e8a4b823"
+  },
+  "bdafterpwa": {
+    "command": "python -B -u scripts/task27-browser.py target/bdafter/site",
+    "exit_code": 0,
+    "duration_seconds_rounded": 93,
+    "raw_sha256": "8d14ab061851171d4ee2aaa9edd6ccecfbad4abe5a1576142811cee01399f8e4"
+  },
+  "bdafterwarm": {
+    "command": "python -B -u scripts/pt07-startup.py target/bdafter/site",
+    "exit_code": 0,
+    "duration_seconds_rounded": 61,
+    "raw_sha256": "48806aef0ba0b48266cd0b6bd93889ef6d4ebaa3163d3fe92d3cecacf7d488aa"
+  },
+  "bdinstalled": {
+    "command": "python -B -u scripts/task27-browser.py target/bdafter/site installed",
+    "exit_code": 0,
+    "duration_seconds_rounded": 17,
+    "raw_sha256": "d061cf1630411e40ed49b09fccb3a598a29b47765bc98c6ac021b6ef8e8c1097"
+  },
+  "bdpaired": {
+    "command": "python -B -u scripts/product-perf.py target/bdbefore-dist target/bdafter-dist",
+    "exit_code": 0,
+    "duration_seconds_rounded": 25,
+    "raw_sha256": "31abce97618a57440cc1b9d1fe0278f1a1d4f0876cda77273bf4ed49e829cf53"
+  },
+  "bdtests": {
+    "command": "node --test scripts/wasm-budget.test.mjs",
+    "exit_code": 0,
+    "duration_seconds_rounded": 2,
+    "raw_sha256": "767ccea147627d5904a30b453824182121a3122ff58152a9e20d1ec5cbaec769"
+  },
+  "bdgeometry": {
+    "command": "python -B -u scripts/product-geometry.py target/bdafter-dist target/bdgeometry",
+    "exit_code": 0,
+    "duration_seconds_rounded": 11,
+    "raw_sha256": "63e1f31d5b0b46c5b3d8676e4a3fcc5972117a97930c2c4a11df800f0a82da71"
+  },
+  "bdfinaloffline": {
+    "command": "node scripts/task1-bundles.mjs --profile=offline target/bdafter/site",
+    "exit_code": 0,
+    "duration_seconds_rounded": 27,
+    "raw_sha256": "b3323293b657fc6572141cbd561c0f812433101ee529f13392106306c391fefd"
+  },
+  "bda11y": {
+    "command": "python -B -u scripts/product-qualify.py target/bdafter-dist target/bda11y",
+    "exit_code": 0,
+    "duration_seconds_rounded": 21,
+    "raw_sha256": "3ac82a82e61232367c9ecc972f902644e60ec82b1c967d4bb3d7c982dc803e6d"
+  },
+  "bdfinalconnected": {
+    "command": "node scripts/task1-bundles.mjs --profile=connected target/bdafter/connected",
+    "exit_code": 0,
+    "duration_seconds_rounded": 28,
+    "raw_sha256": "6e1286546efa70d8b37aa12d644b9f194b10b6068a131711897211ad3063c79c"
+  },
+  "bdreview": {
+    "command": "python -B -u scripts/principal-browser.py target/bdafter-dist target/bdreview",
+    "exit_code": 0,
+    "duration_seconds_rounded": 30,
+    "raw_sha256": "424d62a285408f01c616170c071bc972758b6013b484784c848af7b96b600762"
+  },
+  "bdsoak": {
+    "command": "python -B -u scripts/ux-review.py target/bdafter-dist target/bdsoak",
+    "exit_code": 0,
+    "duration_seconds_rounded": 13,
+    "raw_sha256": "13aee3e67f12cdaaec9cbeb3e0514e97da673bd49ba1526a8d6c1a05c1d5201e"
+  },
+  "bdfinalraw": {
+    "command": "node scripts/task1-bundles.mjs --profile=offline target/bdafter-dist",
+    "exit_code": 0,
+    "duration_seconds_rounded": 25,
+    "raw_sha256": "76607d8abfe784a2a9ef24c7469a786cd7506fef9fae118789c27a2f81bba27e"
+  },
+  "bdux": {
+    "command": "python -B scripts/ux-qualify.py target/bdafter/site target/bdafterpwa.log target/bdfinaloffline.log",
+    "exit_code": 0,
+    "duration_seconds_rounded": 0,
+    "raw_sha256": "49b3a8d88e1dd8a3219b7666d6b4b9de38007de6e6aafdfaa3bfab7e0a822e92"
+  },
+  "bdworker": {
+    "command": "python -B -u scripts/pt07-worker.py target/bdafter-dist target/debug/examples/task9_wire.exe",
+    "exit_code": 0,
+    "duration_seconds_rounded": 24,
+    "raw_sha256": "3f8be864debc2f6472f35ada78de8765ffcfa2871676b7bdfe20c0d8e869be66"
+  },
+  "bdboard": {
+    "command": "python -B -u scripts/milestone-browser.py board target/bdafter-dist target/bdboard",
+    "exit_code": 0,
+    "duration_seconds_rounded": 14,
+    "raw_sha256": "e631b3731e9c4985664f319b67296d3aa7aa9ca67ef5ab28097350f04ad2a5a9"
+  },
+  "bdstudy": {
+    "command": "python -B -u scripts/task21-browser.py target/bdafter-dist target/bdstudy",
+    "exit_code": 0,
+    "duration_seconds_rounded": 9,
+    "raw_sha256": "aef8c6023a23e140713a73e07d22ed54407f88fb74bb97ae41b9e18abbc56c32"
+  },
+  "bdarena": {
+    "command": "python -B -u scripts/milestone-browser.py arena target/bdafter-dist target/bdarena",
+    "exit_code": 1,
+    "duration_seconds_rounded": 8,
+    "raw_sha256": "b4b4308553b49e5efc837293665a285bab0a324358380dfa9294f33cb8fe2d4b"
+  },
+  "bdauth": {
+    "command": "python -B -u scripts/pt07-browser.py target/release/chess-server.exe \"C:/Program Files/PostgreSQL/16/bin\" \"C:/Program Files/Git/usr/bin/openssl.exe\" target/bdafter-dist target/bdafter-account target/bdauth",
+    "exit_code": 0,
+    "duration_seconds_rounded": 47,
+    "raw_sha256": "8bdeb73c895fce1f40fb2d1bd0bd327ded3c234789100e4989105c5f302dadce"
+  },
+  "bdreverse": {
+    "command": "python -B -u scripts/product-perf.py target/bdafter-dist target/bdbefore-dist",
+    "exit_code": 0,
+    "duration_seconds_rounded": 25,
+    "raw_sha256": "539555ced3289c78f7c2730885cc1424c565e13b30919a8f80844b91b6e5c5eb"
+  },
+  "bdrepeat": {
+    "command": "python -B -u scripts/product-perf.py target/bdbefore-dist target/bdafter-dist",
+    "exit_code": 0,
+    "duration_seconds_rounded": 24,
+    "raw_sha256": "2181cd6d7768b953b6769f76a2a42ba44725c50c27e94133d262907dc1b58a2a"
+  },
+  "bd22": {
+    "command": "python -B -u scripts/task22-server.py target/release/chess-server.exe \"C:/Program Files/PostgreSQL/16/bin\" \"C:/Program Files/Git/usr/bin/openssl.exe\"",
+    "exit_code": 0,
+    "duration_seconds_rounded": 51,
+    "raw_sha256": "f9138e7b672e4398def7315e2c4ace6ca11661880d1202f4db14dfa7269bed5e"
+  },
+  "bdspec": {
+    "command": "python tools/check_spec.py",
+    "exit_code": 0,
+    "duration_seconds_rounded": 10,
+    "raw_sha256": "45b3db22d43865949a21ada24fab74eb32cf8cd4631ed3eadd8e0a00b270ac18"
+  },
+  "bdreverse2": {
+    "command": "python -B -u scripts/product-perf.py target/bdafter-dist target/bdbefore-dist",
+    "exit_code": 0,
+    "duration_seconds_rounded": 34,
+    "raw_sha256": "073323ed89f9edf3745bc96cdcf273514c3b632cb4c6a1e1bf06c2d05d95c49f"
+  },
+  "bdscope": {
+    "command": "python -B scripts/pt07-scope.py target/bdscope.json",
+    "exit_code": 0,
+    "duration_seconds_rounded": 35,
+    "raw_sha256": "6c71a5f7502e85a2bdda2836e9083b23e41bbab970551727103bb8e7206a3864"
+  },
+  "bdvalidate": {
+    "command": "python -B target/bdvalidate.py",
+    "exit_code": 0,
+    "duration_seconds_rounded": 1,
+    "raw_sha256": "84f29d238b00bf98bd4f4160917ddf662ea27c66fb7b3f922a588d24ed3bfa3a"
+  },
+  "bdrustgraph": {
+    "command": "python -B scripts/task22-graph.py",
+    "exit_code": 0,
+    "duration_seconds_rounded": 5,
+    "raw_sha256": "1eb2c93f592a224759b79f2e70d7873dd654325ddbb87b0682faef0d95593b88"
+  },
+  "bdshellparse": {
+    "command": "$issues=$null; foreach($name in @('scripts/task20-gates.ps1','scripts/task21-gates.ps1')){[void][System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $name),[ref]$null,[ref]$issues);if($issues){throw $issues}}; git diff --cached --check",
+    "exit_code": 0,
+    "duration_seconds_rounded": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "bd23": {
+    "command": "python -B -u scripts/task23-server.py target/release/chess-server.exe \"C:/Program Files/PostgreSQL/16/bin\" \"C:/Program Files/Git/usr/bin/openssl.exe\"",
+    "exit_code": 0,
+    "duration_seconds_rounded": 92,
+    "raw_sha256": "90e5840a19aa9da3e22048405c64b1b5eaffe99d32cf1e058a81b2d8ac7a6581"
+  },
+  "bdarena2": {
+    "command": "python -B -u scripts/milestone-browser.py arena target/bdafter-dist target/bdarena2",
+    "exit_code": 0,
+    "duration_seconds_rounded": 112,
+    "raw_sha256": "a64e7ebe0d0f0acdc487ec275e44cef1667261ffcf2e2f88248592bc8f672a34"
+  }
+}

@@ -233,7 +233,8 @@ def make_result():
             "name": "UI and worker WASM size and PGN ablation",
             "configuration": {"profile": "Trunk release thin LTO without wasm-opt", "gzip": 9, "brotli": 11},
             "evidence_path": log_path("bundle"),
-            "summary": json.dumps({"wasm_bytes": bundle["full"]["wasm"], "pgn_delta_bytes": bundle["pgnDelta"]}),
+            "summary": json.dumps({"wasm_bytes": bundle["full"]["wasm"], "pgn_delta_bytes": bundle["pgnDelta"],
+                                   "utilization": bundle["full"]["budget"]["utilization"]}),
         })
     return {
         "schema_version": 1, "spec_id": "chessrust", "task_id": 1, "prerequisite_evidence": [],

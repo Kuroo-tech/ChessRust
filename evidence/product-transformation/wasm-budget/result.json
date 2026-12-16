@@ -1,0 +1,65 @@
+{
+  "spec_id": "chessrust",
+  "revision": "Owner-authorized WASM budget recalibration, 2026-12-16",
+  "status": "verified-local-policy",
+  "base": "7e98c8f287531f800a9844517b265ae72c1bb51884fb14f1fd0ffe55b5858c7d",
+  "scope_sha256": "963b77989fafbf9f00437fa0dc5aecfebfd132815028f70932dcf9a3b77f0ee8",
+  "spec_sha256": "1e486452cd5036d24ce1868a551e39c37de51e694c4295e2f1959d8c524526f6",
+  "diff_sha256": "53be2c237aabcf53b662f0e6bcd332a0c35db7238d666fa84b2e2e932edad081",
+  "artifacts": [
+    {
+      "path": "evidence/product-transformation/wasm-budget/bundles.json",
+      "sha256": "e02dc0511068b3296fcb9cfc3d8086458eca999edd23603e15ee0760fc9d1943",
+      "bytes": 22568
+    },
+    {
+      "path": "evidence/product-transformation/wasm-budget/checks.txt",
+      "sha256": "1427c3748cfc981272c1205ac544c7aef37ce1ffb0eb74e79aabed1e6a50ec22",
+      "bytes": 191671
+    },
+    {
+      "path": "evidence/product-transformation/wasm-budget/commands.json",
+      "sha256": "1aa06d8be79a116dbf2353a6110793083c2becbf40115f72cc60137dadd84fd9",
+      "bytes": 16112
+    },
+    {
+      "path": "evidence/product-transformation/wasm-budget/job-summary.md",
+      "sha256": "401bb843d70d4f05629364a80c186e6edd8c449d644808966c56d240e199934f",
+      "bytes": 1496
+    },
+    {
+      "path": "evidence/product-transformation/wasm-budget/performance.json",
+      "sha256": "67a6e54318339a4208bff97bdc3b2451af1865a77ba1f53cc2818d1c692940d6",
+      "bytes": 25331
+    },
+    {
+      "path": "evidence/product-transformation/wasm-budget/report.md",
+      "sha256": "5ae56f83f3a37dda7d72c8e25b86ac5ca6b9613c7799d94b4746d5a49e5f990c",
+      "bytes": 9984
+    },
+    {
+      "path": "evidence/product-transformation/wasm-budget/scope.json",
+      "sha256": "08c2685d5aae78e61a642071f026f367d1fedab24f6b9f2ae13103ffcc38ab10",
+      "bytes": 53933
+    },
+    {
+      "path": "evidence/product-transformation/wasm-budget/validation-script.txt",
+      "sha256": "c5b21b51bf144b8ae37d31abbb2e91308f2304e670d407bc7fe01fffd514d381",
+      "bytes": 3122
+    }
+  ],
+  "environment": "Windows 11 Pro x86_64 MSVC, i5-12450H, 32 GiB, rustc 1.100.1, Chromium 160, PostgreSQL 16.16, Python 3.12, Node 26.15.0",
+  "gates": 63,
+  "superseded_failures": {
+    "bdarena": "bdarena2"
+  },
+  "scope": "WASM policy and production size enforcement. No task or platform promotion.",
+  "not_run": [
+    "Linux desktop GUI",
+    "physical Android runtime",
+    "release packaging",
+    "cross-network staging",
+    "deployment"
+  ],
+  "rollback": "Revert the engineering policy revision and its gates together. No runtime or data changes."
+}

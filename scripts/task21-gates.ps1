@@ -55,12 +55,7 @@ switch ($Group) {
         New-Item -ItemType Directory -Force $measure | Out-Null
         Get-ChildItem -LiteralPath $dist -File | Where-Object Name -ne '.trunk-lock' | Copy-Item -Destination $measure
         Record-Gate bundle node @('scripts/task1-bundles.mjs', $measure)
-        $bundle = Get-Content -Raw "$logs/bundle.log" | ConvertFrom-Json
-        $ui = $bundle.full.files | Where-Object name -Like 'chess-ui-*.wasm'
-        if (-not $ui -or $ui.brotli -ge 850KB -or $bundle.full.wasm.brotli -gt 2MB) {
-            Write-Output 'Production WASM exceeds its budget'
-            $failed = $true
-        }
+        # Record-Gate propagates the common checker's nonzero exit code.
         Record-Gate purity $python @('-B', 'scripts/task1-purity.py', '--dist', $dist)
         Record-Gate e2e $python @('-B', '-u', 'scripts/task21-browser.py', $dist, "$run/browser")
         Record-Gate task20-regression $python @('-B', '-u', 'scripts/task20-browser.py', $dist, "$run/task20-regression")

@@ -31,7 +31,7 @@ Structural schemas (Rust semantic validation still mandatory):
 ## 3. Acceptance groups
 - **30-A** — All evidence schema/120 groups and actual full correctness/runtime/purity gates.
 - **30-B** — Official online mode matrix, pool isolation, concurrency/abuse/receipt/auth/DB restore and cross-network tests.
-- **30-C** — Measured engine/UI/bundle/server resources, calibration/CI, Qualified/Optional fallback.
+- **30-C** — Measured engine/UI/bundle/server resources including §11.3 offline and connected reports, calibration/CI, Qualified/Optional fallback.
 - **30-D** — Release artifacts/checksums/security/rights/ops/rollback and explicit owner approval; blockers honest.
 
 ## 4. Scope and evidence

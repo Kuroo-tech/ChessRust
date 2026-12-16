@@ -14,7 +14,7 @@ The workspace format, check, Clippy, test, and explicit client WASM gates passed
 | Compatibility worker | 6,475,676 | 625,525 | 270,804 |
 | Total | 10,765,876 | 1,826,158 | 1,103,606 |
 
-The production UI is **813.3 KiB Brotli** against the 850 KiB limit. Total WASM is **1.05 MiB Brotli** against the 2 MiB limit. gzip level 9 and Brotli quality 11 were used for the development measurements. [Bundle output](../evidence/milestone_1_21/bundle.log.gz)
+At that milestone the production UI was **813.3 KiB Brotli** against the former 850 KiB limit. New builds follow [§11.3](../CONTRACTS/11-runtime-distribution.md). Total WASM is **1.05 MiB Brotli** against the 2 MiB limit. gzip level 9 and Brotli quality 11 were used for the development measurements. [Bundle output](../evidence/milestone_1_21/bundle.log.gz)
 
 ## Chromium sweep
 

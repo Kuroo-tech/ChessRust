@@ -88,13 +88,13 @@ python -B -u scripts/task23-server.py target/release/chess-server /path/to/postg
 
 ## Continuous Integration
 
-Because this repository uses Git's `sha256` object format, workflows require `actions/checkout` version 6 or newer. Six least-privilege workflows run on `main` pushes and pull requests using `ubuntu-24.04` (and `windows-latest` for `src-tauri` CI checks):
+Because this repository uses Git's `sha256` object format, workflows require `actions/checkout` version 6 or newer. Five automatic workflows run on `main` pushes and pull requests using `ubuntu-24.04` (and `windows-latest` for `src-tauri` CI checks):
 
 - `.github/workflows/ci.yml`: Spec validation, formatting, workspace checks/clippy/tests, native `redb` + Linux `tmpfs` ENOSPC disk-full test, WASM checks, and worker wire protocol tests.
-- `.github/workflows/web.yml`: Production Trunk release build, Brotli size budgets, static purity, offline browser suites (including `principal-browser.py`), and PWA update safety.
+- `.github/workflows/web.yml`: Production Trunk builds, [offline and connected WASM budgets](CONTRACTS/11-runtime-distribution.md), static purity, offline browser suites, PWA updates and loopback browser authentication.
 - `.github/workflows/server.yml`: Disposable PostgreSQL 16 + Task 22 & Task 23 HTTPS/WSS integration suites.
 - `.github/workflows/native.yml`: Windows and Linux `src-tauri` CI compilation and unit checks (explicitly CI-only; not physical-device or desktop runtime qualification).
-- `.github/workflows/task29.yml`: Native shell WebView2/NSIS bundling and Linux/Android check workflow (`main` + manual dispatch).
+- `.github/workflows/task29.yml`: Manual AppImage and Android development packaging with the same offline WASM check.
 - `.github/workflows/security.yml`: `cargo-audit` lockfile scan with explicit reachability assertions, unsafe/secret hygiene.
 
 ## Governance & Documentation

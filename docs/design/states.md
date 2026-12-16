@@ -22,7 +22,7 @@ WCAG 2.2 AA mục tiêu: keyboard-only, focus restore, contrast, label không ch
 
 ## Ngân sách phải giữ
 
-Task 27: UI 835.702 B Brotli (~816,1 KiB; gate UI 850 KiB nếu còn áp dụng), combined 1.106.506 B (~1,055 MiB, trần 2 MiB); desktop offline startup p95 399 ms (≤1s), input→paint 41,25 ms (≤100ms), cancel ack 66,52 ms (≤150ms). Stabilization đo pooled cancel p95 55,34ms; không dùng làm cam kết thiết bị khác. Mid-range Android startup p95 ≤2,5s; 60Hz mục tiêu 60fps với frame metrics thực. [R12–R13]
+Task 27: UI 835.702 B Brotli (~816,1 KiB; giới hạn cũ 850 KiB, xem [§11.3](../../CONTRACTS/11-runtime-distribution.md) cho quy định hiện tại), combined 1.106.506 B (~1,055 MiB, trần 2 MiB); desktop offline startup p95 399 ms (≤1s), input→paint 41,25 ms (≤100ms), cancel ack 66,52 ms (≤150ms). Stabilization đo pooled cancel p95 55,34ms; không dùng làm cam kết thiết bị khác. Mid-range Android startup p95 ≤2,5s; 60Hz mục tiêu 60fps với frame metrics thực. [R12–R13]
 
 ## Capability and recovery matrix
 

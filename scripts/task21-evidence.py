@@ -103,9 +103,9 @@ def bundles():
         builds.append(dict(
             name=name, evidence_path=retain(path, name),
             configuration=dict(ui=ui, worker=worker, install=full["install"], wasm=full["wasm"],
-                               brotli_quality=11, gzip_level=9),
+                               brotli_quality=11, gzip_level=9, budget=full.get("budget")),
             summary=(f"UI WASM {ui['raw']:,} raw, {ui['gzip']:,} gzip and {ui['brotli']:,} Brotli bytes. "
-                     f"Worker {worker['raw']:,} raw, {worker['gzip']:,} gzip and {worker['brotli']:,} Brotli bytes."),
+                     f"Worker {worker['raw']:,} raw, {worker['gzip']:,} gzip and {worker['brotli']:,} Brotli bytes. " + full.get("budget", {}).get("utilization", "")),
         ))
     return builds
 
@@ -117,10 +117,7 @@ def result():
                 for name in required if commands.get(name, {}).get("status") != "pass"]
     measurements = bundles()
     release = next((item for item in measurements if item["name"] == "task21-production"), None)
-    budget_ok = bool(
-        release and release["configuration"]["ui"]["brotli"] < 850 * 1024
-        and release["configuration"]["wasm"]["brotli"] <= 2 * 1024 * 1024
-    )
+    budget_ok = bool(release and release["configuration"]["budget"]["passed"])
     if not budget_ok:
         blockers.append("Production Brotli budget is pending or exceeded")
     accepted = not blockers

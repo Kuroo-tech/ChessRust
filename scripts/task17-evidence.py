@@ -171,12 +171,8 @@ def make():
         for enc, key in (("Raw", "raw"), ("gzip", "gzip"), ("Brotli", "brotli"))
     )
     if after is not None:
-        wasm = [f for f in after["files"] if f["name"].endswith(".wasm")]
-        limits = {"compat-worker_bg.wasm": 750, "ui": 850}
-        assert len(wasm) == 2
-        for file in wasm:
-            assert file["brotli"] <= limits.get(file["name"], limits["ui"]) * 1024, file
-        assert after["install"]["brotli"] <= 2 * 1024 * 1024
+        assert after["budget"]["passed"]
+        size_table += "\n\n" + after["budget"]["utilization"]
     gate_table = "\n".join(
         f"| {name} | {row['status']} | {row['exit_code'] if row['exit_code'] is not None else '—'} | "
         f"[Output]({Path(row['evidence_path']).relative_to(output)}) |"

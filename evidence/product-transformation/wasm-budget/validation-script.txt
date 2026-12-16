@@ -1,0 +1,47 @@
+import json,hashlib,runpy,subprocess,ast
+from pathlib import Path
+t=Path('target')
+read=lambda path: json.loads(Path(path).read_text(encoding="utf8"))
+digest=lambda path: hashlib.sha256(Path(path).read_bytes()).hexdigest()
+policy=read('CONTRACTS/wasm-budgets.json')
+source=policy['baselineCommit']
+assert source==subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+def diff(paths):
+    return subprocess.check_output(['git','diff','--name-only',source,'--',*paths],text=True).splitlines()
+assert not diff(['crates','assets','Cargo.toml','Cargo.lock','index.html','account.html','Trunk.toml','pwa','src-tauri','rust-toolchain.toml','scripts/package-pwa.py','scripts/production_graph.py','scripts/task27-browser.py'])
+assert not diff(['evidence'])
+for path in diff(['scripts','tools']):
+    if path.endswith('.py'):
+        ast.parse(Path(path).read_text(encoding="utf8"),filename=path)
+print('Production source, lockfiles, runtime harness and historical evidence unchanged. Python tooling parses.')
+pt=Path('evidence/product-transformation/pt07')
+old=read(t/'bdoldscope.json')
+assert old['source']['git_commit']==source and old['source']['diff_sha256'] is None
+assert old['results']==read(pt/'result.json')['prerequisites']
+for item in read(pt/'result.json')['artifacts']:
+    assert digest(item['path'])==item['sha256'],item['path']
+assert digest(pt/'bundles.json')==policy['baselineSha256']
+print('PT-07 accepted artifact identities verified, including release server and original inventory.')
+new=read(t/'bdscope.json')
+assert new['current_source']['spec_sha256']!=old['source']['spec_sha256']
+assert new['current_source']['scope_sha256']!=old['source']['scope_sha256']
+assert new['closure']==old['verified_tasks']
+before=read(t/'bdoldchain.json')
+assert before['current_source']==old['source']
+assert len(before['retained'])==len(new['retained'])==25
+assert all(not entry['unchanged'] and entry['sha256']==before['retained'][n]['sha256'] for n,entry in new['retained'].items())
+print('All 25 originals retained and rechecked. New specification and scope fingerprints. Current closure', new['closure'])
+for k in ['offline','connected']:
+    release='offline' if k=='offline' else 'account_enabled'
+    old=read(t/('bdbefore'+('off' if k=='offline' else 'conn')+'measure.log'))['full']
+    current=read(t/('bdfinal'+k+'.log'))['full']
+    assert current['budget']['profile']==k and current['budget']['passed']
+    assert current['budget']['baseline']==source
+    assert all(not any(r['delta'].values()) for r in current['budget']['rows'].values())
+    assert old==read(pt/'bundles.json')[release]=={x:current[x] for x in old}
+    folder='site' if k=='offline' else 'connected'
+    for item in old['files']:
+        assert item['sha256']==digest(t/'bdbefore'/folder/item['name'])==digest(t/'bdafter'/folder/item['name'])
+    print(k,len(old['files']),'files identical on disk and against the accepted release. All deltas zero.')
+assert (t/'bdoldgraph.log').read_bytes()==(t/'bdgraph.log').read_bytes()
+print('All locked profile graph digests identical. Offline and account isolation assertions passed.')

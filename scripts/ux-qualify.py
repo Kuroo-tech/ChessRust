@@ -14,15 +14,13 @@ full = json.loads(bundles.read_text(encoding="utf8"))["full"]
 for asset in full["files"]:
     path = site / asset["name"]
     assert path.is_file() and sha256(path.read_bytes()).hexdigest() == asset["sha256"], path
-ui = next(asset["brotli"] for asset in full["files"]
-          if asset["name"].startswith("chess-ui") and asset["name"].endswith(".wasm"))
+budget = full["budget"]
 print("Packaged files checked", len(full["files"]))
-for key, current, previous, limit in [
-    ("UI Brotli bytes", ui, baseline["ui_br"], 850*1024),
-    ("Total WASM Brotli bytes", full["wasm"]["brotli"], baseline["wasm"]["brotli"], 2*1024*1024),
-]:
-    print(key, previous, "->", current, "limit", limit)
-    assert current <= limit
+print("WASM baseline", budget["baseline"])
+for name, row in budget["rows"].items():
+    print(name, row["status"], row["brotli"], "Brotli bytes,", row["utilizationPercent"], "%",
+          "headroom", row["headroom"], "delta", row["delta"]["brotli"])
+assert budget["passed"]
 for key, limit in [("offline",1000),("paint",100),("ack",150)]:
     count = len(samples[key])
     value = p95[key]["p95"]

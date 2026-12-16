@@ -28,6 +28,18 @@ def strict_json(path):
     return json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=pairs,
                       parse_constant=lambda x: (_ for _ in ()).throw(ValueError(x)))
 
+# §11.3 is a policy input. It adds no runtime wire or evidence schema.
+budget = strict_json(ROOT / 'CONTRACTS/wasm-budgets.json')
+require(set(budget) == {'baselineCommit', 'baselineSha256', 'warningPercent', 'criticalPercent', 'limits'},
+        'Unexpected WASM budget fields')
+require(all(re.fullmatch('[0-9a-f]{64}', budget[k]) for k in ('baselineCommit', 'baselineSha256')),
+        'Expected SHA-256 source and accepted inventory identifiers')
+require(set(budget['limits']) == {'ui', 'worker', 'account', 'multiplayer', 'offline', 'connected'},
+        'Missing or unknown WASM component or profile')
+require(all(type(value) is int and value > 0 for value in budget['limits'].values()),
+        'WASM limits must be positive integer bytes')
+require(0 < budget['warningPercent'] < budget['criticalPercent'] < 100, 'Invalid WASM utilization bands')
+
 schemas = {p.name: strict_json(p) for p in sorted((ROOT/'SCHEMAS').glob('*.schema.json'))}
 require(len(schemas) == 7, 'Expected seven schema files')
 require(len({j['$id'] for j in schemas.values()}) == len(schemas), 'Duplicate schema identifiers')

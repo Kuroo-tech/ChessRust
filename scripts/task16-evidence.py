@@ -218,7 +218,7 @@ Measured minimum text/non-text contrast ratios were 5.29/3.29 for light Sage and
 | --- | ---: | ---: | ---: |
 {size_table}
 
-Brotli WASM was {ui['brotli']:,} bytes for UI and {worker['brotli']:,} bytes for the compat worker, within the individual 850/750 KiB allocations and 2 MiB total. Hashes and per-file sizes are recorded in the bundle output. Interface data and vectors render locally. Chromium observed same-origin requests only during startup and zero request attempts during the tested offline interaction and history flows. The shipment uses generated WASM bindings, local CSS and SVG, plus the existing local browser or Tauri APIs. Display preferences contain enumerated visual options only. The design document records CC0 piece and avatar provenance.
+Brotli WASM was {ui['brotli']:,} bytes for UI and {worker['brotli']:,} bytes for the compat worker, with utilization of {after['budget']['utilization']}. Hashes and per-file sizes are recorded in the bundle output. Interface data and vectors render locally. Chromium observed same-origin requests only during startup and zero request attempts during the tested offline interaction and history flows. The shipment uses generated WASM bindings, local CSS and SVG, plus the existing local browser or Tauri APIs. Display preferences contain enumerated visual options only. The design document records CC0 piece and avatar provenance.
 
 ## Command results
 

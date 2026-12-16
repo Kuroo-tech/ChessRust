@@ -222,13 +222,13 @@ def assemble():
     assert "Offline practice" in (RUN / "browser.log").read_text()
     source = identity()
     bundle, baseline = (read_log(name)["full"] for name in ("artifacts", "artifacts-baseline"))
-    assert bundle["wasm"]["brotli"] < 2 * 1024 * 1024
+    assert bundle["budget"]["passed"]
     runtimes = ("native", "compat")
     data = tuple(map(calibration, runtimes))
     report = REPORT_BODY
     for key, value in paths.items():
         report = report.replace(f"@{key}@", str(Path(value).relative_to(ROOT)))
-    report = report.replace("@CALIBRATION@", calibration_tables(data)).replace("@BUNDLE@", runtime_table(baseline, bundle))
+    report = report.replace("@CALIBRATION@", calibration_tables(data)).replace("@BUNDLE@", runtime_table(baseline, bundle) + "\n\n" + bundle['budget']['utilization'])
     report = report.replace("@RUNTIME@", timings(read_log("browser-baseline"), read_log("browser-regression")))
     for key in ("git_commit", "diff_sha256", "spec_sha256", "scope_sha256", "tree_sha256"):
         report = report.replace(f"@{key}@", source[key])

@@ -97,6 +97,7 @@ jobs:
         run: |
           set -euo pipefail
           trunk build --release --locked --dist target/native-ci-dist
+          node scripts/task1-bundles.mjs --profile=offline target/native-ci-dist
 
       - name: Run src-tauri format, check, clippy, and unit tests
         shell: bash

@@ -1,6 +1,12 @@
 # Agent handover
 
-## Current checkpoint · PT-07 on 16 December 2026
+## Current checkpoint · WASM policy revision on 16 December 2026
+
+The owner authorized the [§11.3 budget revision](../../CONTRACTS/11-runtime-distribution.md) after PT-07. Use the [machine-readable limits](../../CONTRACTS/wasm-budgets.json) and [qualification report](../../evidence/product-transformation/wasm-budget/report.md). The reference is 7e98c8f. All current modules and both totals are Healthy. The UI has 444,146 bytes of Brotli headroom with unchanged production artifacts. The previously reported 3,826-byte margin used the former policy.
+
+Run the [bundle checks](performance.md) on the actual release outputs and investigate utilization and latency changes independently. Retain measured initialization, security, offline and runtime requirements. Any new limit increase requires explicit owner authorization. The conditional multiplayer ceiling does not authorize PT-08, a new binary or a deployment. Native Linux desktop and physical Android tests remain outstanding.
+
+## PT-07 checkpoint on 16 December 2026
 
 The product owner accepted 88d4501 as the design baseline within its verified platforms. The [prerequisite checkpoint](../../evidence/product-transformation/pt07/prerequisites/report.md) at edac668 verifies the local dependency closure for Tasks 22 and 23. All 25 historical records differ in scope and remain intact. See the [tested delta](../../evidence/product-transformation/pt07/scope.json) for the subsequent changes.
 

@@ -62,7 +62,8 @@ def build():
                         ("cold-0.1.1", "Windows fresh WebView2 profile with startup proxy")]:
         raw = (run / "commands" / (name + ".log")).read_text(encoding="utf8")
         if name == "size":
-            summary = str(json.loads(raw)["full"]["wasm"])
+            full = json.loads(raw)["full"]
+            summary = f"{full['wasm']} {full['budget']['utilization']}"
         else:
             summary = next((line for line in raw.splitlines() if line.startswith("Summary ms ")), "")
         assert summary

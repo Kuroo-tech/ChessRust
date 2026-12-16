@@ -1,0 +1,14 @@
+{
+  "baselineCommit": "7e98c8f287531f800a9844517b265ae72c1bb51884fb14f1fd0ffe55b5858c7d",
+  "baselineSha256": "c36458f5ade5c4c2b09fab38f4b619a89a8ac59b61215b3b3504ec4ca4f130e9",
+  "warningPercent": 80,
+  "criticalPercent": 95,
+  "limits": {
+    "ui": 1310720,
+    "worker": 768000,
+    "account": 458752,
+    "multiplayer": 524288,
+    "offline": 2097152,
+    "connected": 3145728
+  }
+}

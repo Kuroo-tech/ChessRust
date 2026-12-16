@@ -145,12 +145,12 @@ def assemble():
             ui = next(row for row in sizes["files"] if row["name"].startswith("chess-ui-")
                       and row["name"].endswith(".wasm"))
             if name == "bundle":
-                assert ui["brotli"] < 850 * 1024, ui
+                assert sizes["budget"]["passed"]
             benchmarks.append(dict(name=name, configuration={
                 "brotli_quality": 11, "gzip_level": 9, "ui": ui, "wasm_total": sizes["wasm"],
                 "install": sizes["install"],
             }, evidence_path=commands[name]["evidence_path"],
-                summary=f"UI WASM {ui['raw']:,} raw, {ui['gzip']:,} gzip, {ui['brotli']:,} Brotli bytes."))
+                summary=f"UI WASM {ui['raw']:,} raw, {ui['gzip']:,} gzip, {ui['brotli']:,} Brotli bytes. {sizes['budget']['utilization']}"))
     benchmark_report = "\n".join(
         f"- {item['name']}. {item['summary']}" for item in benchmarks
     ) or "Bundle measurement is pending."

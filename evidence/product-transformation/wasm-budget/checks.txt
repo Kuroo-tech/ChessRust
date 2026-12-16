@@ -1,0 +1,2807 @@
+## bdoldscope | exit 0 | 4s | python -B scripts/pt07-verify.py target/bdoldscope.json
+Verified 17 supplemental records, original scope, 68 group IDs, evidence and prerequisite hashes
+Product delta
+.github/workflows/web.yml
+Cargo.lock
+account.html
+assets/account.css
+crates/chess-connect/Cargo.toml
+crates/chess-connect/src/browser.rs
+crates/chess-connect/src/lib.rs
+crates/chess-server/src/auth.rs
+crates/chess-server/src/main.rs
+crates/chess-server/src/site.rs
+crates/chess-ui/Cargo.toml
+crates/chess-ui/src/account.rs
+crates/chess-ui/src/bin/account.rs
+crates/chess-ui/src/web.rs
+docs/product-transformation/handover.md
+docs/product-transformation/pt07.md
+docs/purity-exceptions.md
+docs/task-22-server.md
+scripts/package-pwa.py
+scripts/production_graph.py
+scripts/pt07-browser.py
+scripts/pt07-verify.py
+scripts/task1-bundles.mjs
+scripts/task22-server.py
+
+## bdoldchain | exit 0 | 26s | python -B scripts/pt07-scope.py target/bdoldchain.json
+1 41e61a3 verified-local 7 generated outputs superseded
+2 41e61a3 verified-local 11 generated outputs superseded
+3 41e61a3 verified-local 16 generated outputs superseded
+4 41e61a3 verified-local 16 generated outputs superseded
+5 41e61a3 verified-local 26 generated outputs superseded
+6 34fc7e0 verified-local 0 generated outputs superseded
+7 fad6c6c accepted-with-disabled-capabilities 0 generated outputs superseded
+8 b33045c accepted-with-disabled-capabilities 0 generated outputs superseded
+9 5496031 accepted-with-disabled-capabilities 0 generated outputs superseded
+10 c918648 accepted-with-disabled-capabilities 0 generated outputs superseded
+11 e389290 verified-local 0 generated outputs superseded
+12 e91deb0 accepted-with-disabled-capabilities 7 generated outputs superseded
+13 c22ce9f accepted-with-disabled-capabilities 7 generated outputs superseded
+14 d5ee658 verified-local 9 generated outputs superseded
+15 7ab380b accepted-with-disabled-capabilities 3 generated outputs superseded
+16 4253f43 verified-local 7 generated outputs superseded
+17 479e733 verified-local 7 generated outputs superseded
+18 1c08223 verified-local 7 generated outputs superseded
+19 b7e377e verified-local 8 generated outputs superseded
+20 31717b3 accepted-with-disabled-capabilities 12 generated outputs superseded
+21 f8ebf58 accepted-with-disabled-capabilities 11 generated outputs superseded
+22 5459ae1 verified-local 8 generated outputs superseded
+23 85dcb44 verified-local 8 generated outputs superseded
+27 704ba99 accepted-with-disabled-capabilities 12 generated outputs superseded
+29 4155461 blocked 17 generated outputs superseded
+
+## bdoldgraph | exit 0 | 7s | python -B scripts/pt07-graph.py --account
+rsa 0.9.10 lockfile parents ['sqlx-mysql']
+sqlx-mysql 0.8.6 lockfile parents ['sqlx', 'sqlx-macros-core']
+chess-server x86_64-pc-windows-msvc [] 186 packages, rsa absent ea9c180cf70c8e9975059a44e329c95e8685b789286a19b5b51daf0ad4a24a8a
+chess-server x86_64-unknown-linux-gnu [] 184 packages, rsa absent f0ee1b41829f89bea665a2d2a67dd4dc75d4bdcbfe0b2205b85557eca316d749
+chess-connect x86_64-pc-windows-msvc [] 12 packages, rsa absent 9d043f959a3fdc4a6eb3df3abd479f4d843966530891901301fcf2da2e950fc6
+chess-connect x86_64-unknown-linux-gnu [] 12 packages, rsa absent 9d043f959a3fdc4a6eb3df3abd479f4d843966530891901301fcf2da2e950fc6
+chess-ui wasm32-unknown-unknown ['--features', 'web'] 193 packages, rsa absent ea8f7c5ed934bf7b1baf4d0cad8142e1e1bc79bf197a1e569a6c521455c9a440
+chess-bot wasm32-unknown-unknown ['--features', 'web-worker'] 42 packages, rsa absent a09eef329586fbe30336ea802b8b6a0fbed8bcda3d496d38ef790611a197af25
+chess-ui wasm32-unknown-unknown ['--features', 'account'] 176 packages, rsa absent 015a16507cc2a8e11ac3cec5ceff0ae4d1d458db7a9d786b5da88ebf6e7da108
+shell x86_64-pc-windows-msvc [] 228 packages, rsa absent 553f545ebb2f9bad2a40384b3a9478e1396ed2ff814a7e662b40d0c55f8b58bc
+shell x86_64-unknown-linux-gnu [] 265 packages, rsa absent 26c4869161a4c46efd127d3d1e24d3087c70bec05ad139800bfa2f33beaca05f
+shell aarch64-linux-android [] 247 packages, rsa absent 53a0c2f375b924c7170fedf091ce35f899f1dd0cf6a95e503b74f4fe229a214e
+shell x86_64-linux-android [] 248 packages, rsa absent 589adfe7c93e30d33f75ec9b8155dad584feafeb8e72aee686484db144641991
+
+## bdoldspec | exit 0 | 6s | python tools/check_spec.py
+PASS: 7 Draft 2020-12 schemas; local reference closure; 30 tasks; 120 acceptance IDs; 1858 Markdown links; DAG and independent preview branch; 189 positive/negative structural fixtures.
+This is specification QA only. No Rust implementation, build, signature, runtime or performance has been verified.
+
+## bdbeforeui | exit 0 | 302s | trunk build --release --locked --dist target/bdbefore-dist
+   Compiling chess-ui v0.1.0 (.\crates\chess-ui)
+    Finished `size` profile [optimized] target(s) in 4m 54s
+    Finished `release` profile [optimized] target(s) in 1.59s
+
+## bdbeforeaccount | exit 0 | 3s | trunk build account.html --release --locked --dist target/bdbefore-account
+    Finished `size` profile [optimized] target(s) in 1.02s
+
+## bdbeforeoff | exit 0 | 0s | python -B scripts/package-pwa.py target/bdbefore-dist target/bdbefore/site
+{"compat": {"VERSION": "1", "ENGINE_VERSION": "scalar-search-1", "EVAL_VERSION": "scalar-hce-1"}, "files": [{"path": "/app-bf52b68c1105221c13f4.png", "bytes": 3072, "sha256": "bf52b68c1105221c13f4b9b58d1e79c45cbabdd4ed689b05b4167bebf2ff1dfa", "mime": "image/png"}, {"path": "/app-ddcdb695870c889aa801.png", "bytes": 8435, "sha256": "ddcdb695870c889aa801857a0a7103c06e4de5be76423c0067dad17b4266079e", "mime": "image/png"}, {"path": "/chess-ui-5d7b2ea513f796aa_bg.wasm", "bytes": 4032664, "sha256": "f515855188b55aa86c108d5d2309752750a20bea8328f046079e7c55fef29977", "mime": "application/wasm"}, {"path": "/chess-ui-d5da0c5a33f40e65.js", "bytes": 68237, "sha256": "77b3ae384a7c7c18b96fe4a952e99fe0dd68f9fac7cc55b344724f5fe2990f21", "mime": "text/javascript"}, {"path": "/chessrust-acac1e6e350fa9b24899.webmanifest", "bytes": 608, "sha256": "acac1e6e350fa9b2489926de12f65f805ed6d59b9a2ad9383b95a66b74eac23e", "mime": "application/manifest+json"}, {"path": "/compat-worker-744796fc968c350cb3fa.wasm", "bytes": 6432661, "sha256": "744796fc968c350cb3face0036d2f7fbdb984f87dd3f672ca8c38c0d6e30bbd0", "mime": "application/wasm"}, {"path": "/compat-worker-83ce4a743ebc37e0b5bf.js", "bytes": 12151, "sha256": "83ce4a743ebc37e0b5bf468e72d6fd3b8ec31ed6b3cf7d6070237f4333960af1", "mime": "text/javascript"}, {"path": "/compat-worker-loader-4d3fd7c22afd0c36310c.js", "bytes": 71, "sha256": "4d3fd7c22afd0c36310c6bfaa8564cc106f93127adba436d42669f5c2a9b4273", "mime": "text/javascript"}, {"path": "/index.html", "bytes": 1779, "sha256": "2610750a9a314b1566d3538c4a6e212c6f95f8ed15207fd8a2a26dafa3d8fc56", "mime": "text/html"}, {"path": "/maskable-4995d2ebba16d4d71f02.png", "bytes": 7558, "sha256": "4995d2ebba16d4d71f0223901c4cd236f7dad90076a0e89c5676e12bc8725539", "mime": "image/png"}, {"path": "/maskable-51ea4241cba336c373ed.png", "bytes": 2707, "sha256": "51ea4241cba336c373ed8d847a68bf6a0ae570124fea39c43f47eef5034641f7", "mime": "image/png"}, {"path": "/opponents-42cc028abecc4aa7.css", "bytes": 62941, "sha256": "e7697a33164519a22c1c3b2087f59dd4427ce004ad8a0143f75dd7f09ea97163", "mime": "text/css"}, {"path": "/start-af038f5143b4d13129fe.js", "bytes": 264, "sha256": "af038f5143b4d13129fe3a7ffee3bab9456627ac2096e062e628ab338295a08c", "mime": "text/javascript"}], "id": "6fc14881b23c5a05702c48ae6d6947f1bf4d526fa5de28aeac126c9ec84c052d"}
+
+## bdbeforeconn | exit 0 | 0s | python -B scripts/package-pwa.py target/bdbefore-dist target/bdbefore/connected --account target/bdbefore-account --origin https://127.0.0.1:8443
+{"compat": {"VERSION": "1", "ENGINE_VERSION": "scalar-search-1", "EVAL_VERSION": "scalar-hce-1"}, "files": [{"path": "/account-23b48fab9eb3a70e.css", "bytes": 1571, "sha256": "ea9e6f0b8da90f4309e8cdf78cb1bf6aa854d590cf7f4e49404099fa19405c9d", "mime": "text/css"}, {"path": "/account-e67efdb34fc4c041.js", "bytes": 37627, "sha256": "4ce7daf5d01b273d07c2a5d026a774253b2564c876db848c0293a872742f7cf0", "mime": "text/javascript"}, {"path": "/account-e80021ab4e054ec5_bg.wasm", "bytes": 239589, "sha256": "3da2c37eb0bf852717d238420b98104a75f3fabfd5e2bf8c8c82a7fe94b7e5b2", "mime": "application/wasm"}, {"path": "/account-start-fdcf6868d9b833aedcb3.js", "bytes": 262, "sha256": "fdcf6868d9b833aedcb3a6d94735e8b710dc68c74237dc52e062a2ba8d8c49cb", "mime": "text/javascript"}, {"path": "/account.html", "bytes": 1845, "sha256": "a15de084fa4357b0594c71527575186e8034338ad89c4b7ad30e1d219af9252b", "mime": "text/html"}, {"path": "/app-bf52b68c1105221c13f4.png", "bytes": 3072, "sha256": "bf52b68c1105221c13f4b9b58d1e79c45cbabdd4ed689b05b4167bebf2ff1dfa", "mime": "image/png"}, {"path": "/app-ddcdb695870c889aa801.png", "bytes": 8435, "sha256": "ddcdb695870c889aa801857a0a7103c06e4de5be76423c0067dad17b4266079e", "mime": "image/png"}, {"path": "/chess-ui-5d7b2ea513f796aa_bg.wasm", "bytes": 4032664, "sha256": "f515855188b55aa86c108d5d2309752750a20bea8328f046079e7c55fef29977", "mime": "application/wasm"}, {"path": "/chess-ui-d5da0c5a33f40e65.js", "bytes": 68237, "sha256": "77b3ae384a7c7c18b96fe4a952e99fe0dd68f9fac7cc55b344724f5fe2990f21", "mime": "text/javascript"}, {"path": "/chessrust-acac1e6e350fa9b24899.webmanifest", "bytes": 608, "sha256": "acac1e6e350fa9b2489926de12f65f805ed6d59b9a2ad9383b95a66b74eac23e", "mime": "application/manifest+json"}, {"path": "/compat-worker-744796fc968c350cb3fa.wasm", "bytes": 6432661, "sha256": "744796fc968c350cb3face0036d2f7fbdb984f87dd3f672ca8c38c0d6e30bbd0", "mime": "application/wasm"}, {"path": "/compat-worker-83ce4a743ebc37e0b5bf.js", "bytes": 12151, "sha256": "83ce4a743ebc37e0b5bf468e72d6fd3b8ec31ed6b3cf7d6070237f4333960af1", "mime": "text/javascript"}, {"path": "/compat-worker-loader-4d3fd7c22afd0c36310c.js", "bytes": 71, "sha256": "4d3fd7c22afd0c36310c6bfaa8564cc106f93127adba436d42669f5c2a9b4273", "mime": "text/javascript"}, {"path": "/index.html", "bytes": 1838, "sha256": "fa12438d31b7cb66cc001d8a90f7a7435d9e7616f3e0cb365e359a0efa53fad1", "mime": "text/html"}, {"path": "/maskable-4995d2ebba16d4d71f02.png", "bytes": 7558, "sha256": "4995d2ebba16d4d71f0223901c4cd236f7dad90076a0e89c5676e12bc8725539", "mime": "image/png"}, {"path": "/maskable-51ea4241cba336c373ed.png", "bytes": 2707, "sha256": "51ea4241cba336c373ed8d847a68bf6a0ae570124fea39c43f47eef5034641f7", "mime": "image/png"}, {"path": "/opponents-42cc028abecc4aa7.css", "bytes": 62941, "sha256": "e7697a33164519a22c1c3b2087f59dd4427ce004ad8a0143f75dd7f09ea97163", "mime": "text/css"}, {"path": "/start-af038f5143b4d13129fe.js", "bytes": 264, "sha256": "af038f5143b4d13129fe3a7ffee3bab9456627ac2096e062e628ab338295a08c", "mime": "text/javascript"}], "id": "3494dff0f91999504c3fe979761964f6c665e1732da0c13b3f10155268868d26"}
+
+## bdcommitoffline | exit 0 | 27s | node scripts/task1-bundles.mjs target/pt7offline
+{
+  "node": "v26.15.0",
+  "full": {
+    "files": [
+      {
+        "name": "app-bf52b68c1105221c13f4.png",
+        "sha256": "bf52b68c1105221c13f4b9b58d1e79c45cbabdd4ed689b05b4167bebf2ff1dfa",
+        "raw": 3072,
+        "gzip": 2886,
+        "brotli": 2858
+      },
+      {
+        "name": "app-ddcdb695870c889aa801.png",
+        "sha256": "ddcdb695870c889aa801857a0a7103c06e4de5be76423c0067dad17b4266079e",
+        "raw": 8435,
+        "gzip": 7387,
+        "brotli": 7349
+      },
+      {
+        "name": "chess-ui-5d7b2ea513f796aa_bg.wasm",
+        "sha256": "f515855188b55aa86c108d5d2309752750a20bea8328f046079e7c55fef29977",
+        "raw": 4032664,
+        "gzip": 1190150,
+        "brotli": 866574,
+        "imports": [
+          "./chess-ui_bg.js"
+        ]
+      },
+      {
+        "name": "chess-ui-d5da0c5a33f40e65.js",
+        "sha256": "77b3ae384a7c7c18b96fe4a952e99fe0dd68f9fac7cc55b344724f5fe2990f21",
+        "raw": 68237,
+        "gzip": 11218,
+        "brotli": 9547
+      },
+      {
+        "name": "chessrust-acac1e6e350fa9b24899.webmanifest",
+        "sha256": "acac1e6e350fa9b2489926de12f65f805ed6d59b9a2ad9383b95a66b74eac23e",
+        "raw": 608,
+        "gzip": 272,
+        "brotli": 237
+      },
+      {
+        "name": "compat-worker-744796fc968c350cb3fa.wasm",
+        "sha256": "744796fc968c350cb3face0036d2f7fbdb984f87dd3f672ca8c38c0d6e30bbd0",
+        "raw": 6432661,
+        "gzip": 617225,
+        "brotli": 263821,
+        "imports": [
+          "./compat-worker_bg.js"
+        ]
+      },
+      {
+        "name": "compat-worker-83ce4a743ebc37e0b5bf.js",
+        "sha256": "83ce4a743ebc37e0b5bf468e72d6fd3b8ec31ed6b3cf7d6070237f4333960af1",
+        "raw": 12151,
+        "gzip": 3277,
+        "brotli": 2913
+      },
+      {
+        "name": "compat-worker-loader-4d3fd7c22afd0c36310c.js",
+        "sha256": "4d3fd7c22afd0c36310c6bfaa8564cc106f93127adba436d42669f5c2a9b4273",
+        "raw": 71,
+        "gzip": 87,
+        "brotli": 65
+      },
+      {
+        "name": "index.html",
+        "sha256": "2610750a9a314b1566d3538c4a6e212c6f95f8ed15207fd8a2a26dafa3d8fc56",
+        "raw": 1779,
+        "gzip": 1215,
+        "brotli": 1048
+      },
+      {
+        "name": "maskable-4995d2ebba16d4d71f02.png",
+        "sha256": "4995d2ebba16d4d71f0223901c4cd236f7dad90076a0e89c5676e12bc8725539",
+        "raw": 7558,
+        "gzip": 6270,
+        "brotli": 6229
+      },
+      {
+        "name": "maskable-51ea4241cba336c373ed.png",
+        "sha256": "51ea4241cba336c373ed8d847a68bf6a0ae570124fea39c43f47eef5034641f7",
+        "raw": 2707,
+        "gzip": 2462,
+        "brotli": 2430
+      },
+      {
+        "name": "opponents-42cc028abecc4aa7.css",
+        "sha256": "e7697a33164519a22c1c3b2087f59dd4427ce004ad8a0143f75dd7f09ea97163",
+        "raw": 62941,
+        "gzip": 12917,
+        "brotli": 11121
+      },
+      {
+        "name": "start-af038f5143b4d13129fe.js",
+        "sha256": "af038f5143b4d13129fe3a7ffee3bab9456627ac2096e062e628ab338295a08c",
+        "raw": 264,
+        "gzip": 220,
+        "brotli": 194
+      },
+      {
+        "name": "sw.js",
+        "sha256": "c966d559dfa8b9bd7153af73c53d6811219311965926594a559265dc419d6143",
+        "raw": 6082,
+        "gzip": 2503,
+        "brotli": 2093
+      }
+    ],
+    "wasm": {
+      "raw": 10465325,
+      "gzip": 1807375,
+      "brotli": 1130395
+    },
+    "install": {
+      "raw": 10639230,
+      "gzip": 1858089,
+      "brotli": 1176479
+    }
+  },
+  "ablation": null,
+  "pgnDelta": null
+}
+
+## bdbeforeoffmeasure | exit 0 | 26s | node scripts/task1-bundles.mjs target/bdbefore/site
+{
+  "node": "v26.15.0",
+  "full": {
+    "files": [
+      {
+        "name": "app-bf52b68c1105221c13f4.png",
+        "sha256": "bf52b68c1105221c13f4b9b58d1e79c45cbabdd4ed689b05b4167bebf2ff1dfa",
+        "raw": 3072,
+        "gzip": 2886,
+        "brotli": 2858
+      },
+      {
+        "name": "app-ddcdb695870c889aa801.png",
+        "sha256": "ddcdb695870c889aa801857a0a7103c06e4de5be76423c0067dad17b4266079e",
+        "raw": 8435,
+        "gzip": 7387,
+        "brotli": 7349
+      },
+      {
+        "name": "chess-ui-5d7b2ea513f796aa_bg.wasm",
+        "sha256": "f515855188b55aa86c108d5d2309752750a20bea8328f046079e7c55fef29977",
+        "raw": 4032664,
+        "gzip": 1190150,
+        "brotli": 866574,
+        "imports": [
+          "./chess-ui_bg.js"
+        ]
+      },
+      {
+        "name": "chess-ui-d5da0c5a33f40e65.js",
+        "sha256": "77b3ae384a7c7c18b96fe4a952e99fe0dd68f9fac7cc55b344724f5fe2990f21",
+        "raw": 68237,
+        "gzip": 11218,
+        "brotli": 9547
+      },
+      {
+        "name": "chessrust-acac1e6e350fa9b24899.webmanifest",
+        "sha256": "acac1e6e350fa9b2489926de12f65f805ed6d59b9a2ad9383b95a66b74eac23e",
+        "raw": 608,
+        "gzip": 272,
+        "brotli": 237
+      },
+      {
+        "name": "compat-worker-744796fc968c350cb3fa.wasm",
+        "sha256": "744796fc968c350cb3face0036d2f7fbdb984f87dd3f672ca8c38c0d6e30bbd0",
+        "raw": 6432661,
+        "gzip": 617225,
+        "brotli": 263821,
+        "imports": [
+          "./compat-worker_bg.js"
+        ]
+      },
+      {
+        "name": "compat-worker-83ce4a743ebc37e0b5bf.js",
+        "sha256": "83ce4a743ebc37e0b5bf468e72d6fd3b8ec31ed6b3cf7d6070237f4333960af1",
+        "raw": 12151,
+        "gzip": 3277,
+        "brotli": 2913
+      },
+      {
+        "name": "compat-worker-loader-4d3fd7c22afd0c36310c.js",
+        "sha256": "4d3fd7c22afd0c36310c6bfaa8564cc106f93127adba436d42669f5c2a9b4273",
+        "raw": 71,
+        "gzip": 87,
+        "brotli": 65
+      },
+      {
+        "name": "index.html",
+        "sha256": "2610750a9a314b1566d3538c4a6e212c6f95f8ed15207fd8a2a26dafa3d8fc56",
+        "raw": 1779,
+        "gzip": 1215,
+        "brotli": 1048
+      },
+      {
+        "name": "maskable-4995d2ebba16d4d71f02.png",
+        "sha256": "4995d2ebba16d4d71f0223901c4cd236f7dad90076a0e89c5676e12bc8725539",
+        "raw": 7558,
+        "gzip": 6270,
+        "brotli": 6229
+      },
+      {
+        "name": "maskable-51ea4241cba336c373ed.png",
+        "sha256": "51ea4241cba336c373ed8d847a68bf6a0ae570124fea39c43f47eef5034641f7",
+        "raw": 2707,
+        "gzip": 2462,
+        "brotli": 2430
+      },
+      {
+        "name": "opponents-42cc028abecc4aa7.css",
+        "sha256": "e7697a33164519a22c1c3b2087f59dd4427ce004ad8a0143f75dd7f09ea97163",
+        "raw": 62941,
+        "gzip": 12917,
+        "brotli": 11121
+      },
+      {
+        "name": "start-af038f5143b4d13129fe.js",
+        "sha256": "af038f5143b4d13129fe3a7ffee3bab9456627ac2096e062e628ab338295a08c",
+        "raw": 264,
+        "gzip": 220,
+        "brotli": 194
+      },
+      {
+        "name": "sw.js",
+        "sha256": "c966d559dfa8b9bd7153af73c53d6811219311965926594a559265dc419d6143",
+        "raw": 6082,
+        "gzip": 2503,
+        "brotli": 2093
+      }
+    ],
+    "wasm": {
+      "raw": 10465325,
+      "gzip": 1807375,
+      "brotli": 1130395
+    },
+    "install": {
+      "raw": 10639230,
+      "gzip": 1858089,
+      "brotli": 1176479
+    }
+  },
+  "ablation": null,
+  "pgnDelta": null
+}
+
+## bdcommitconnected | exit 0 | 28s | node scripts/task1-bundles.mjs target/pt7site2
+{
+  "node": "v26.15.0",
+  "full": {
+    "files": [
+      {
+        "name": "account-23b48fab9eb3a70e.css",
+        "sha256": "ea9e6f0b8da90f4309e8cdf78cb1bf6aa854d590cf7f4e49404099fa19405c9d",
+        "raw": 1571,
+        "gzip": 661,
+        "brotli": 525
+      },
+      {
+        "name": "account-e67efdb34fc4c041.js",
+        "sha256": "4ce7daf5d01b273d07c2a5d026a774253b2564c876db848c0293a872742f7cf0",
+        "raw": 37627,
+        "gzip": 7262,
+        "brotli": 6288
+      },
+      {
+        "name": "account-e80021ab4e054ec5_bg.wasm",
+        "sha256": "3da2c37eb0bf852717d238420b98104a75f3fabfd5e2bf8c8c82a7fe94b7e5b2",
+        "raw": 239589,
+        "gzip": 98925,
+        "brotli": 82858,
+        "imports": [
+          "./account_bg.js"
+        ]
+      },
+      {
+        "name": "account-start-fdcf6868d9b833aedcb3.js",
+        "sha256": "fdcf6868d9b833aedcb3a6d94735e8b710dc68c74237dc52e062a2ba8d8c49cb",
+        "raw": 262,
+        "gzip": 218,
+        "brotli": 178
+      },
+      {
+        "name": "account.html",
+        "sha256": "a15de084fa4357b0594c71527575186e8034338ad89c4b7ad30e1d219af9252b",
+        "raw": 1845,
+        "gzip": 1236,
+        "brotli": 1073
+      },
+      {
+        "name": "app-bf52b68c1105221c13f4.png",
+        "sha256": "bf52b68c1105221c13f4b9b58d1e79c45cbabdd4ed689b05b4167bebf2ff1dfa",
+        "raw": 3072,
+        "gzip": 2886,
+        "brotli": 2858
+      },
+      {
+        "name": "app-ddcdb695870c889aa801.png",
+        "sha256": "ddcdb695870c889aa801857a0a7103c06e4de5be76423c0067dad17b4266079e",
+        "raw": 8435,
+        "gzip": 7387,
+        "brotli": 7349
+      },
+      {
+        "name": "chess-ui-5d7b2ea513f796aa_bg.wasm",
+        "sha256": "f515855188b55aa86c108d5d2309752750a20bea8328f046079e7c55fef29977",
+        "raw": 4032664,
+        "gzip": 1190150,
+        "brotli": 866574,
+        "imports": [
+          "./chess-ui_bg.js"
+        ]
+      },
+      {
+        "name": "chess-ui-d5da0c5a33f40e65.js",
+        "sha256": "77b3ae384a7c7c18b96fe4a952e99fe0dd68f9fac7cc55b344724f5fe2990f21",
+        "raw": 68237,
+        "gzip": 11218,
+        "brotli": 9547
+      },
+      {
+        "name": "chessrust-acac1e6e350fa9b24899.webmanifest",
+        "sha256": "acac1e6e350fa9b2489926de12f65f805ed6d59b9a2ad9383b95a66b74eac23e",
+        "raw": 608,
+        "gzip": 272,
+        "brotli": 237
+      },
+      {
+        "name": "compat-worker-744796fc968c350cb3fa.wasm",
+        "sha256": "744796fc968c350cb3face0036d2f7fbdb984f87dd3f672ca8c38c0d6e30bbd0",
+        "raw": 6432661,
+        "gzip": 617225,
+        "brotli": 263821,
+        "imports": [
+          "./compat-worker_bg.js"
+        ]
+      },
+      {
+        "name": "compat-worker-83ce4a743ebc37e0b5bf.js",
+        "sha256": "83ce4a743ebc37e0b5bf468e72d6fd3b8ec31ed6b3cf7d6070237f4333960af1",
+        "raw": 12151,
+        "gzip": 3277,
+        "brotli": 2913
+      },
+      {
+        "name": "compat-worker-loader-4d3fd7c22afd0c36310c.js",
+        "sha256": "4d3fd7c22afd0c36310c6bfaa8564cc106f93127adba436d42669f5c2a9b4273",
+        "raw": 71,
+        "gzip": 87,
+        "brotli": 65
+      },
+      {
+        "name": "index.html",
+        "sha256": "fa12438d31b7cb66cc001d8a90f7a7435d9e7616f3e0cb365e359a0efa53fad1",
+        "raw": 1838,
+        "gzip": 1245,
+        "brotli": 1071
+      },
+      {
+        "name": "maskable-4995d2ebba16d4d71f02.png",
+        "sha256": "4995d2ebba16d4d71f0223901c4cd236f7dad90076a0e89c5676e12bc8725539",
+        "raw": 7558,
+        "gzip": 6270,
+        "brotli": 6229
+      },
+      {
+        "name": "maskable-51ea4241cba336c373ed.png",
+        "sha256": "51ea4241cba336c373ed8d847a68bf6a0ae570124fea39c43f47eef5034641f7",
+        "raw": 2707,
+        "gzip": 2462,
+        "brotli": 2430
+      },
+      {
+        "name": "opponents-42cc028abecc4aa7.css",
+        "sha256": "e7697a33164519a22c1c3b2087f59dd4427ce004ad8a0143f75dd7f09ea97163",
+        "raw": 62941,
+        "gzip": 12917,
+        "brotli": 11121
+      },
+      {
+        "name": "start-af038f5143b4d13129fe.js",
+        "sha256": "af038f5143b4d13129fe3a7ffee3bab9456627ac2096e062e628ab338295a08c",
+        "raw": 264,
+        "gzip": 220,
+        "brotli": 194
+      },
+      {
+        "name": "sw.js",
+        "sha256": "22ae05e71aaaba1f47d36401b31f89eb393dd0330e8203e2047dc1f825271c3d",
+        "raw": 6883,
+        "gzip": 2793,
+        "brotli": 2347
+      }
+    ],
+    "wasm": {
+      "raw": 10704914,
+      "gzip": 1906300,
+      "brotli": 1213253
+    },
+    "install": {
+      "raw": 10920984,
+      "gzip": 1966711,
+      "brotli": 1267678
+    }
+  },
+  "ablation": null,
+  "pgnDelta": null
+}
+
+## bdbeforeconnmeasure | exit 0 | 28s | node scripts/task1-bundles.mjs target/bdbefore/connected
+{
+  "node": "v26.15.0",
+  "full": {
+    "files": [
+      {
+        "name": "account-23b48fab9eb3a70e.css",
+        "sha256": "ea9e6f0b8da90f4309e8cdf78cb1bf6aa854d590cf7f4e49404099fa19405c9d",
+        "raw": 1571,
+        "gzip": 661,
+        "brotli": 525
+      },
+      {
+        "name": "account-e67efdb34fc4c041.js",
+        "sha256": "4ce7daf5d01b273d07c2a5d026a774253b2564c876db848c0293a872742f7cf0",
+        "raw": 37627,
+        "gzip": 7262,
+        "brotli": 6288
+      },
+      {
+        "name": "account-e80021ab4e054ec5_bg.wasm",
+        "sha256": "3da2c37eb0bf852717d238420b98104a75f3fabfd5e2bf8c8c82a7fe94b7e5b2",
+        "raw": 239589,
+        "gzip": 98925,
+        "brotli": 82858,
+        "imports": [
+          "./account_bg.js"
+        ]
+      },
+      {
+        "name": "account-start-fdcf6868d9b833aedcb3.js",
+        "sha256": "fdcf6868d9b833aedcb3a6d94735e8b710dc68c74237dc52e062a2ba8d8c49cb",
+        "raw": 262,
+        "gzip": 218,
+        "brotli": 178
+      },
+      {
+        "name": "account.html",
+        "sha256": "a15de084fa4357b0594c71527575186e8034338ad89c4b7ad30e1d219af9252b",
+        "raw": 1845,
+        "gzip": 1236,
+        "brotli": 1073
+      },
+      {
+        "name": "app-bf52b68c1105221c13f4.png",
+        "sha256": "bf52b68c1105221c13f4b9b58d1e79c45cbabdd4ed689b05b4167bebf2ff1dfa",
+        "raw": 3072,
+        "gzip": 2886,
+        "brotli": 2858
+      },
+      {
+        "name": "app-ddcdb695870c889aa801.png",
+        "sha256": "ddcdb695870c889aa801857a0a7103c06e4de5be76423c0067dad17b4266079e",
+        "raw": 8435,
+        "gzip": 7387,
+        "brotli": 7349
+      },
+      {
+        "name": "chess-ui-5d7b2ea513f796aa_bg.wasm",
+        "sha256": "f515855188b55aa86c108d5d2309752750a20bea8328f046079e7c55fef29977",
+        "raw": 4032664,
+        "gzip": 1190150,
+        "brotli": 866574,
+        "imports": [
+          "./chess-ui_bg.js"
+        ]
+      },
+      {
+        "name": "chess-ui-d5da0c5a33f40e65.js",
+        "sha256": "77b3ae384a7c7c18b96fe4a952e99fe0dd68f9fac7cc55b344724f5fe2990f21",
+        "raw": 68237,
+        "gzip": 11218,
+        "brotli": 9547
+      },
+      {
+        "name": "chessrust-acac1e6e350fa9b24899.webmanifest",
+        "sha256": "acac1e6e350fa9b2489926de12f65f805ed6d59b9a2ad9383b95a66b74eac23e",
+        "raw": 608,
+        "gzip": 272,
+        "brotli": 237
+      },
+      {
+        "name": "compat-worker-744796fc968c350cb3fa.wasm",
+        "sha256": "744796fc968c350cb3face0036d2f7fbdb984f87dd3f672ca8c38c0d6e30bbd0",
+        "raw": 6432661,
+        "gzip": 617225,
+        "brotli": 263821,
+        "imports": [
+          "./compat-worker_bg.js"
+        ]
+      },
+      {
+        "name": "compat-worker-83ce4a743ebc37e0b5bf.js",
+        "sha256": "83ce4a743ebc37e0b5bf468e72d6fd3b8ec31ed6b3cf7d6070237f4333960af1",
+        "raw": 12151,
+        "gzip": 3277,
+        "brotli": 2913
+      },
+      {
+        "name": "compat-worker-loader-4d3fd7c22afd0c36310c.js",
+        "sha256": "4d3fd7c22afd0c36310c6bfaa8564cc106f93127adba436d42669f5c2a9b4273",
+        "raw": 71,
+        "gzip": 87,
+        "brotli": 65
+      },
+      {
+        "name": "index.html",
+        "sha256": "fa12438d31b7cb66cc001d8a90f7a7435d9e7616f3e0cb365e359a0efa53fad1",
+        "raw": 1838,
+        "gzip": 1245,
+        "brotli": 1071
+      },
+      {
+        "name": "maskable-4995d2ebba16d4d71f02.png",
+        "sha256": "4995d2ebba16d4d71f0223901c4cd236f7dad90076a0e89c5676e12bc8725539",
+        "raw": 7558,
+        "gzip": 6270,
+        "brotli": 6229
+      },
+      {
+        "name": "maskable-51ea4241cba336c373ed.png",
+        "sha256": "51ea4241cba336c373ed8d847a68bf6a0ae570124fea39c43f47eef5034641f7",
+        "raw": 2707,
+        "gzip": 2462,
+        "brotli": 2430
+      },
+      {
+        "name": "opponents-42cc028abecc4aa7.css",
+        "sha256": "e7697a33164519a22c1c3b2087f59dd4427ce004ad8a0143f75dd7f09ea97163",
+        "raw": 62941,
+        "gzip": 12917,
+        "brotli": 11121
+      },
+      {
+        "name": "start-af038f5143b4d13129fe.js",
+        "sha256": "af038f5143b4d13129fe3a7ffee3bab9456627ac2096e062e628ab338295a08c",
+        "raw": 264,
+        "gzip": 220,
+        "brotli": 194
+      },
+      {
+        "name": "sw.js",
+        "sha256": "22ae05e71aaaba1f47d36401b31f89eb393dd0330e8203e2047dc1f825271c3d",
+        "raw": 6883,
+        "gzip": 2793,
+        "brotli": 2347
+      }
+    ],
+    "wasm": {
+      "raw": 10704914,
+      "gzip": 1906300,
+      "brotli": 1213253
+    },
+    "install": {
+      "raw": 10920984,
+      "gzip": 1966711,
+      "brotli": 1267678
+    }
+  },
+  "ablation": null,
+  "pgnDelta": null
+}
+
+## bdbeforepwa | exit 0 | 91s | python -B -u scripts/task27-browser.py target/bdbefore/site
+installed credentialless first connected ms 491.5099999997765
+Isolation, private cache exclusions, CORS, offline worker and lost module passed credentialless
+installed require-corp first connected ms 479.7799999997951
+Isolation, private cache exclusions, CORS, offline worker and lost module passed require-corp
+installed compat first connected ms 424.40000000037253
+Isolation, private cache exclusions, CORS, offline worker and lost module passed compat
+Chromium 160.0.8195.19
+installed require-corp first connected ms 534
+Storage estimate {'quota': 10748084996, 'usage': 10666756, 'usageDetails': {'caches': 10647552, 'indexedDB': 13122, 'serviceWorkerRegistrations': 6082}}
+Cold offline process restart ms 482.89999999990687
+Explorer move input to rendered next position and paint checkpoint 75 ms.
+Offline corpus, deep navigation, real AI move, finalization, unrated statistics passed
+Offline Study and Explorer passed, zero origin requests
+Digest failure, two tabs, Chess960 game, import, backup, activation, rollback, populated DB passed
+installed require-corp first connected ms 467.82500000018626
+Quick resumed from 3/20. Resume to completion 932 ms.
+Offline Review, Trainer, grade recovery and backup passed
+cached worker ready ms False {'p50': 356.125, 'p95': 383.2299999999814}
+cached worker ready ms True {'p50': 349.93000000016764, 'p95': 383.30500000016764}
+Search {'best_move': 'b1c3', 'terminal': False, 'lines': [{'move': 'b1c3', 'eval': {'kind': 'cp', 'value': 38}, 'bound': 'exact', 'pv': ['b1c3', 'b8c6', 'g1f3']}], 'completed_depth': 3, 'nodes': 4000, 'elapsed_ms': 32, 'runtime_profile': 'compat', 'engine_version': 'scalar-search-1', 'eval_version': 'scalar-hce-1', 'asset_version': 'none', 'outcome': 'partial'} nps 125000.0
+CDP {'Nodes': 1439, 'TaskDuration': 2.328094, 'JSHeapUsedSize': 2797976}
+Frame intervals over 25 ms 0 / 60
+ms {"connected": [362.4799999999814, 370.13500000024214, 384.84499999973923, 356.125, 342.25, 371.5649999999441, 327.6300000003539, 340.0449999999255, 360.6450000000186, 343.27500000037253, 330.23000000044703, 383.2299999999814, 319.1850000000559, 374.375, 321.7449999996461, 376.1999999997206, 360.9399999999441, 375.61499999975786, 368.54000000003725, 343.65000000037253, 341.16500000003725, 375.4399999999441, 362.81999999983236, 342.82500000018626, 369.61499999975786, 350.1649999995716, 353.6699999999255, 340.5150000001304, 347.3650000002235, 382.04999999981374], "offline": [338, 349.93000000016764, 333.2050000000745, 333.34499999973923, 347.32500000018626, 350.7050000000745, 360.875, 351.0449999999255, 363.9199999999255, 383.30500000016764, 344.09499999973923, 356.43000000016764, 374.52499999990687, 350.42000000039116, 351.7050000000745, 330.00499999988824, 328.9350000000559, 358.1699999999255, 352.3300000000745, 315.19499999983236, 324.714999999851, 331.81999999983236, 353.76000000024214, 316.33499999996275, 321.5, 347.87999999988824, 377.7050000000745, 318.40999999968335, 360.20999999996275, 387.40000000037253], "paint": [34.609999999869615, 33.35499999998137, 33.22499999962747, 33.09499999973923, 33.6750000002794, 33.90000000037253, 33.91500000003725, 33.16000000014901, 34.08499999996275, 32.234999999869615, 32.77500000037253, 34.830000000074506, 33.799999999813735, 32.90999999968335, 34.06499999994412, 33.41499999957159, 34.390000000130385, 34.10000000009313, 32.79000000003725, 34.610000000335276, 32.765000000130385, 32.99500000011176, 34.109999999869615, 33.59000000031665, 33.94500000029802, 34.27000000001863, 33.52499999990687, 33.06000000005588, 32.8699999996461, 33.74500000011176], "frames": [16.665000000000077, 16.66999999999996, 16.665000000000077, 16.664999999999964, 16.665000000000077, 16.664999999999964, 16.665000000000077, 16.66999999999996, 16.670000000000073, 16.664999999999964, 16.670000000000073, 16.664999999999964, 16.665000000000077, 16.664999999999964, 16.665000000000077, 16.670000000000073, 16.664999999999964, 16.664999999999964, 16.670000000000073, 16.664999999999964, 16.670000000000073, 16.664999999999964, 16.664999999999964, 16.664999999999964, 16.669999999999845, 16.664999999999964, 16.669999999999845, 16.660000000000082, 16.659999999999854, 16.670000000000073, 16.664999999999964, 16.670000000000073, 16.664999999999964, 16.664999999999964, 16.669999999999845, 16.664999999999964, 16.664999999999964, 16.669999999999845, 16.659999999999854, 16.670000000000073, 16.664999999999964, 16.664999999999964, 16.664999999999964, 16.664999999999964, 16.669999999999845, 16.660000000000082, 16.669999999999845, 16.660000000000082, 16.659999999999854, 16.670000000000073, 16.664999999999964, 16.664999999999964, 16.664999999999964, 16.664999999999964, 16.669999999999845, 16.664999999999964, 16.670000000000073, 16.659999999999854, 16.664999999999964, 16.664999999999964], "ack": [17.104999999981374, 17.52500000037253, 8.799999999813735, 10.389999999664724, 24.615000000223517, 27.295000000391155, 27.31499999994412, 29.91000000014901, 9.669999999925494, 33.46499999985099, 39.95999999996275, 38.39999999990687, 39.22999999998137, 30.625, 34.43000000016764, 8.569999999832362, 30.044999999925494, 25.899999999906868, 11.165000000037253, 26.625, 8.850000000093132, 10.93999999994412, 26.575000000186265, 9.229999999981374, 28.955000000074506, 30.084999999962747, 35.484999999869615, 27.020000000018626, 31.709999999962747, 33.10000000009313], "terminate": [0.2950000003911555, 0.13500000024214387, 0.14000000013038516, 0.13999999966472387, 0.11500000022351742, 0.15000000037252903, 0.13500000024214387, 0.14000000013038516, 0.15499999979510903, 0.1299999998882413, 0.10499999998137355, 0.12000000011175871, 0.09500000020489097, 0.125, 0.12000000011175871, 0.125, 0.12000000011175871, 0.11500000022351742, 0.12000000011175871, 0.12000000011175871, 0.11499999975785613, 0.08999999985098839, 0.12000000011175871, 0.13499999977648258, 0.125, 0.10000000009313226, 0.12000000011175871, 0.10999999986961484, 0.12000000011175871, 0.11500000022351742], "recreate": [87.1300000003539, 83.65500000026077, 99.87999999988824, 107.16500000003725, 123.18999999994412, 154.8000000002794, 152.49500000011176, 174.96500000031665, 205.6999999997206, 214.77000000001863, 217.19500000029802, 220.285000000149, 215.7550000003539, 174.36000000033528, 177.89500000001863, 180.1699999999255, 357.9199999999255, 133.7050000000745, 193.82500000018626, 145.5050000003539, 152.4049999997951, 186.5800000000745, 177.14999999990687, 187.41500000003725, 168.12000000011176, 204.84000000031665, 161.65999999968335, 172.61500000022352, 167.54000000003725, 162.89500000001863]}
+Summary ms {"connected": {"p50": 356.125, "p95": 383.2299999999814}, "offline": {"p50": 349.93000000016764, "p95": 383.30500000016764}, "paint": {"p50": 33.59000000031665, "p95": 34.610000000335276}, "frames": {"p50": 16.664999999999964, "p95": 16.670000000000073}, "ack": {"p50": 27.020000000018626, "p95": 39.22999999998137}, "terminate": {"p50": 0.12000000011175871, "p95": 0.15499999979510903}, "recreate": {"p50": 172.61500000022352, "p95": 220.285000000149}}
+Loopback only, exact static paths ['/', '/app-bf52b68c1105221c13f4.png', '/app-ddcdb695870c889aa801.png', '/chess-ui-5d7b2ea513f796aa_bg.wasm', '/chess-ui-d5da0c5a33f40e65.js', '/chessrust-acac1e6e350fa9b24899.webmanifest', '/compat-worker-744796fc968c350cb3fa.wasm', '/compat-worker-83ce4a743ebc37e0b5bf.js', '/compat-worker-loader-4d3fd7c22afd0c36310c.js', '/index.html', '/maskable-4995d2ebba16d4d71f02.png', '/maskable-51ea4241cba336c373ed.png', '/opponents-42cc028abecc4aa7.css', '/start-af038f5143b4d13129fe.js', '/sw.js']
+
+## bdafterui | exit 0 | 10s | trunk build --release --locked --dist target/bdafter-dist
+    Finished `release` profile [optimized] target(s) in 1.02s
+    Finished `size` profile [optimized] target(s) in 2.03s
+
+## bdcheck | exit 0 | 3s | cargo check --workspace --all-targets --locked
+    Blocking waiting for file lock on package cache
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.21s
+
+## bdafteraccount | exit 0 | 8s | trunk build account.html --release --locked --dist target/bdafter-account
+    Blocking waiting for file lock on package cache
+    Finished `size` profile [optimized] target(s) in 1.94s
+
+## bdafteroff | exit 0 | 1s | python -B scripts/package-pwa.py target/bdafter-dist target/bdafter/site
+{"compat": {"VERSION": "1", "ENGINE_VERSION": "scalar-search-1", "EVAL_VERSION": "scalar-hce-1"}, "files": [{"path": "/app-bf52b68c1105221c13f4.png", "bytes": 3072, "sha256": "bf52b68c1105221c13f4b9b58d1e79c45cbabdd4ed689b05b4167bebf2ff1dfa", "mime": "image/png"}, {"path": "/app-ddcdb695870c889aa801.png", "bytes": 8435, "sha256": "ddcdb695870c889aa801857a0a7103c06e4de5be76423c0067dad17b4266079e", "mime": "image/png"}, {"path": "/chess-ui-5d7b2ea513f796aa_bg.wasm", "bytes": 4032664, "sha256": "f515855188b55aa86c108d5d2309752750a20bea8328f046079e7c55fef29977", "mime": "application/wasm"}, {"path": "/chess-ui-d5da0c5a33f40e65.js", "bytes": 68237, "sha256": "77b3ae384a7c7c18b96fe4a952e99fe0dd68f9fac7cc55b344724f5fe2990f21", "mime": "text/javascript"}, {"path": "/chessrust-acac1e6e350fa9b24899.webmanifest", "bytes": 608, "sha256": "acac1e6e350fa9b2489926de12f65f805ed6d59b9a2ad9383b95a66b74eac23e", "mime": "application/manifest+json"}, {"path": "/compat-worker-744796fc968c350cb3fa.wasm", "bytes": 6432661, "sha256": "744796fc968c350cb3face0036d2f7fbdb984f87dd3f672ca8c38c0d6e30bbd0", "mime": "application/wasm"}, {"path": "/compat-worker-83ce4a743ebc37e0b5bf.js", "bytes": 12151, "sha256": "83ce4a743ebc37e0b5bf468e72d6fd3b8ec31ed6b3cf7d6070237f4333960af1", "mime": "text/javascript"}, {"path": "/compat-worker-loader-4d3fd7c22afd0c36310c.js", "bytes": 71, "sha256": "4d3fd7c22afd0c36310c6bfaa8564cc106f93127adba436d42669f5c2a9b4273", "mime": "text/javascript"}, {"path": "/index.html", "bytes": 1779, "sha256": "2610750a9a314b1566d3538c4a6e212c6f95f8ed15207fd8a2a26dafa3d8fc56", "mime": "text/html"}, {"path": "/maskable-4995d2ebba16d4d71f02.png", "bytes": 7558, "sha256": "4995d2ebba16d4d71f0223901c4cd236f7dad90076a0e89c5676e12bc8725539", "mime": "image/png"}, {"path": "/maskable-51ea4241cba336c373ed.png", "bytes": 2707, "sha256": "51ea4241cba336c373ed8d847a68bf6a0ae570124fea39c43f47eef5034641f7", "mime": "image/png"}, {"path": "/opponents-42cc028abecc4aa7.css", "bytes": 62941, "sha256": "e7697a33164519a22c1c3b2087f59dd4427ce004ad8a0143f75dd7f09ea97163", "mime": "text/css"}, {"path": "/start-af038f5143b4d13129fe.js", "bytes": 264, "sha256": "af038f5143b4d13129fe3a7ffee3bab9456627ac2096e062e628ab338295a08c", "mime": "text/javascript"}], "id": "6fc14881b23c5a05702c48ae6d6947f1bf4d526fa5de28aeac126c9ec84c052d"}
+
+## bdafterconn | exit 0 | 0s | python -B scripts/package-pwa.py target/bdafter-dist target/bdafter/connected --account target/bdafter-account --origin https://127.0.0.1:8443
+{"compat": {"VERSION": "1", "ENGINE_VERSION": "scalar-search-1", "EVAL_VERSION": "scalar-hce-1"}, "files": [{"path": "/account-23b48fab9eb3a70e.css", "bytes": 1571, "sha256": "ea9e6f0b8da90f4309e8cdf78cb1bf6aa854d590cf7f4e49404099fa19405c9d", "mime": "text/css"}, {"path": "/account-e67efdb34fc4c041.js", "bytes": 37627, "sha256": "4ce7daf5d01b273d07c2a5d026a774253b2564c876db848c0293a872742f7cf0", "mime": "text/javascript"}, {"path": "/account-e80021ab4e054ec5_bg.wasm", "bytes": 239589, "sha256": "3da2c37eb0bf852717d238420b98104a75f3fabfd5e2bf8c8c82a7fe94b7e5b2", "mime": "application/wasm"}, {"path": "/account-start-fdcf6868d9b833aedcb3.js", "bytes": 262, "sha256": "fdcf6868d9b833aedcb3a6d94735e8b710dc68c74237dc52e062a2ba8d8c49cb", "mime": "text/javascript"}, {"path": "/account.html", "bytes": 1845, "sha256": "a15de084fa4357b0594c71527575186e8034338ad89c4b7ad30e1d219af9252b", "mime": "text/html"}, {"path": "/app-bf52b68c1105221c13f4.png", "bytes": 3072, "sha256": "bf52b68c1105221c13f4b9b58d1e79c45cbabdd4ed689b05b4167bebf2ff1dfa", "mime": "image/png"}, {"path": "/app-ddcdb695870c889aa801.png", "bytes": 8435, "sha256": "ddcdb695870c889aa801857a0a7103c06e4de5be76423c0067dad17b4266079e", "mime": "image/png"}, {"path": "/chess-ui-5d7b2ea513f796aa_bg.wasm", "bytes": 4032664, "sha256": "f515855188b55aa86c108d5d2309752750a20bea8328f046079e7c55fef29977", "mime": "application/wasm"}, {"path": "/chess-ui-d5da0c5a33f40e65.js", "bytes": 68237, "sha256": "77b3ae384a7c7c18b96fe4a952e99fe0dd68f9fac7cc55b344724f5fe2990f21", "mime": "text/javascript"}, {"path": "/chessrust-acac1e6e350fa9b24899.webmanifest", "bytes": 608, "sha256": "acac1e6e350fa9b2489926de12f65f805ed6d59b9a2ad9383b95a66b74eac23e", "mime": "application/manifest+json"}, {"path": "/compat-worker-744796fc968c350cb3fa.wasm", "bytes": 6432661, "sha256": "744796fc968c350cb3face0036d2f7fbdb984f87dd3f672ca8c38c0d6e30bbd0", "mime": "application/wasm"}, {"path": "/compat-worker-83ce4a743ebc37e0b5bf.js", "bytes": 12151, "sha256": "83ce4a743ebc37e0b5bf468e72d6fd3b8ec31ed6b3cf7d6070237f4333960af1", "mime": "text/javascript"}, {"path": "/compat-worker-loader-4d3fd7c22afd0c36310c.js", "bytes": 71, "sha256": "4d3fd7c22afd0c36310c6bfaa8564cc106f93127adba436d42669f5c2a9b4273", "mime": "text/javascript"}, {"path": "/index.html", "bytes": 1838, "sha256": "fa12438d31b7cb66cc001d8a90f7a7435d9e7616f3e0cb365e359a0efa53fad1", "mime": "text/html"}, {"path": "/maskable-4995d2ebba16d4d71f02.png", "bytes": 7558, "sha256": "4995d2ebba16d4d71f0223901c4cd236f7dad90076a0e89c5676e12bc8725539", "mime": "image/png"}, {"path": "/maskable-51ea4241cba336c373ed.png", "bytes": 2707, "sha256": "51ea4241cba336c373ed8d847a68bf6a0ae570124fea39c43f47eef5034641f7", "mime": "image/png"}, {"path": "/opponents-42cc028abecc4aa7.css", "bytes": 62941, "sha256": "e7697a33164519a22c1c3b2087f59dd4427ce004ad8a0143f75dd7f09ea97163", "mime": "text/css"}, {"path": "/start-af038f5143b4d13129fe.js", "bytes": 264, "sha256": "af038f5143b4d13129fe3a7ffee3bab9456627ac2096e062e628ab338295a08c", "mime": "text/javascript"}], "id": "3494dff0f91999504c3fe979761964f6c665e1732da0c13b3f10155268868d26"}
+
+## bdlint | exit 0 | 3s | cargo clippy --workspace --all-targets --locked -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.48s
+
+## bdfmt | exit 0 | 5s | cargo fmt --all -- --check
+
+## bdbeforewarm | exit 0 | 69s | python -B -u scripts/pt07-startup.py target/bdbefore/site
+installed require-corp first connected ms 468.40500000026077
+1 tabs navigation {"ui": {"p50": 76.25, "p95": 85.32500000018626}, "start": {"p50": 76.91500000003725, "p95": 86.07500000018626}, "worker": {"p50": 88.07500000018626, "p95": 162.18999999994412}, "ready": {"p50": 163.35499999998137, "p95": 241.79999999981374}}
+1 tabs reload {"ui": {"p50": 88.625, "p95": 103.47999999998137}, "start": {"p50": 89.31499999994412, "p95": 104.12000000011176}, "worker": {"p50": 96.81000000005588, "p95": 138.8249999997206}, "ready": {"p50": 183.90999999968335, "p95": 230.64000000013039}}
+4 tabs navigation {"ui": {"p50": 130.45000000018626, "p95": 605.3199999998324}, "start": {"p50": 131.14999999990687, "p95": 605.9599999999627}, "worker": {"p50": 188.7899999995716, "p95": 281.7649999996647}, "ready": {"p50": 361.4700000002049, "p95": 712.4199999999255}}
+4 tabs reload {"ui": {"p50": 144.13999999966472, "p95": 207.74000000022352}, "start": {"p50": 145.03499999968335, "p95": 208.47999999998137}, "worker": {"p50": 198.12999999988824, "p95": 336.09499999973923}, "ready": {"p50": 349.5649999999441, "p95": 550.6850000000559}}
+{"1 tabs navigation": [{"ui": 66.45999999996275, "start": 67.06499999994412, "ready": 140.06000000005588, "worker": 72.99500000011176, "origin": 1797427036599.79, "online": 0}, {"ui": 67.3000000002794, "start": 67.89999999990687, "ready": 150.6750000002794, "worker": 82.77500000037253, "origin": 1797427039765.035, "online": 0}, {"ui": 68.24000000022352, "start": 68.89000000013039, "ready": 142.125, "worker": 73.23499999986961, "origin": 1797427040284.525, "online": 0}, {"ui": 78.26500000013039, "start": 78.875, "ready": 159.31499999994412, "worker": 80.43999999994412, "origin": 1797427043614.585, "online": 0}, {"ui": 68.01500000013039, "start": 68.64000000013039, "ready": 149.7550000003539, "worker": 81.11500000022352, "origin": 1797427044168.15, "online": 0}, {"ui": 76.25, "start": 76.91500000003725, "ready": 167.97999999998137, "worker": 91.06499999994412, "origin": 1797427047395.43, "online": 0}, {"ui": 72.625, "start": 73.18999999994412, "ready": 153.45999999996275, "worker": 80.27000000001863, "origin": 1797427047939.41, "online": 0}, {"ui": 77.66000000014901, "start": 78.47500000009313, "ready": 151.06000000005588, "worker": 72.58499999996275, "origin": 1797427051263.65, "online": 0}, {"ui": 69.55499999970198, "start": 70.25999999977648, "ready": 150.65999999968335, "worker": 80.39999999990687, "origin": 1797427051773.345, "online": 0}, {"ui": 78.17499999981374, "start": 80.55500000016764, "ready": 160.43000000016764, "worker": 79.875, "origin": 1797427054883.7, "online": 0}, {"ui": 69.29999999981374, "start": 69.9949999996461, "ready": 182.53499999968335, "worker": 112.54000000003725, "origin": 1797427055422.86, "online": 0}, {"ui": 76.7050000000745, "start": 77.27999999979511, "ready": 150.20000000018626, "worker": 72.92000000039116, "origin": 1797427058846.97, "online": 0}, {"ui": 71.67999999970198, "start": 72.20999999996275, "ready": 153.45999999996275, "worker": 81.25, "origin": 1797427059387.86, "online": 0}, {"ui": 79.89000000013039, "start": 80.60000000009313, "ready": 233.875, "worker": 153.27499999990687, "origin": 1797427062829.615, "online": 0}, {"ui": 70.60000000009313, "start": 71.125, "ready": 207.14500000001863, "worker": 136.02000000001863, "origin": 1797427063521.485, "online": 0}, {"ui": 85.64500000001863, "start": 86.23500000033528, "ready": 183.5950000002049, "worker": 97.35999999986961, "origin": 1797427066811.585, "online": 0}, {"ui": 81.18000000016764, "start": 81.77500000037253, "ready": 178.4700000002049, "worker": 96.69499999983236, "origin": 1797427067621.56, "online": 0}, {"ui": 81.52000000001863, "start": 82.1699999999255, "ready": 172.47500000009313, "worker": 90.30500000016764, "origin": 1797427070942.995, "online": 0}, {"ui": 78.72499999962747, "start": 79.31499999994412, "ready": 163.35499999998137, "worker": 84.04000000003725, "origin": 1797427071462.13, "online": 0}, {"ui": 81.22499999962747, "start": 81.97499999962747, "ready": 209.17999999970198, "worker": 127.2050000000745, "origin": 1797427075434.76, "online": 0}, {"ui": 85.32500000018626, "start": 86.07500000018626, "ready": 248.26500000013039, "worker": 162.18999999994412, "origin": 1797427076244.14, "online": 0}, {"ui": 78.59000000031665, "start": 79.0800000000745, "ready": 178.62000000011176, "worker": 99.54000000003725, "origin": 1797427080978.665, "online": 0}, {"ui": 84.73999999975786, "start": 85.43500000005588, "ready": 188.92499999981374, "worker": 103.48999999975786, "origin": 1797427081564.4, "online": 0}, {"ui": 64.03000000026077, "start": 64.68999999994412, "ready": 224.5800000000745, "worker": 159.89000000013039, "origin": 1797427085098.645, "online": 0}, {"ui": 82.1750000002794, "start": 82.82500000018626, "ready": 206.61500000022352, "worker": 123.79000000003725, "origin": 1797427085809.62, "online": 0}, {"ui": 78.25499999988824, "start": 78.87999999988824, "ready": 241.79999999981374, "worker": 162.9199999999255, "origin": 1797427089556.695, "online": 0}, {"ui": 75.90499999979511, "start": 76.52499999990687, "ready": 196.18500000005588, "worker": 119.66000000014901, "origin": 1797427090263.595, "online": 0}, {"ui": 73.23999999975786, "start": 73.83999999985099, "ready": 159.04000000003725, "worker": 85.20000000018626, "origin": 1797427093504.41, "online": 0}, {"ui": 71.24500000011176, "start": 71.9199999999255, "ready": 157.81999999983236, "worker": 85.89999999990687, "origin": 1797427093997.465, "online": 0}, {"ui": 72.38500000024214, "start": 72.99500000011176, "ready": 161.07000000029802, "worker": 88.07500000018626, "origin": 1797427097667.63, "online": 0}], "1 tabs reload": [{"ui": 100.45499999960884, "start": 101.07999999960884, "ready": 169.8249999997206, "worker": 68.74500000011176, "origin": 1797427036791.405, "online": 0}, {"ui": 83.70999999996275, "start": 84.31999999983236, "ready": 162.3450000002049, "worker": 78.02500000037253, "origin": 1797427039962.68, "online": 0}, {"ui": 89.43000000016764, "start": 90.06000000005588, "ready": 164.68999999994412, "worker": 74.62999999988824, "origin": 1797427040493.66, "online": 0}, {"ui": 97.18500000005588, "start": 98.05500000016764, "ready": 187.1300000003539, "worker": 89.07500000018626, "origin": 1797427043823.62, "online": 0}, {"ui": 87.52500000037253, "start": 88.16000000014901, "ready": 191.07000000029802, "worker": 102.91000000014901, "origin": 1797427044371.52, "online": 0}, {"ui": 89.46499999985099, "start": 89.98499999986961, "ready": 194.81499999994412, "worker": 104.8300000000745, "origin": 1797427047606.365, "online": 0}, {"ui": 81.09500000020489, "start": 81.8300000000745, "ready": 165.9700000002049, "worker": 84.14000000013039, "origin": 1797427048131.185, "online": 0}, {"ui": 71.11000000033528, "start": 71.81000000005588, "ready": 153.9700000002049, "worker": 82.16000000014901, "origin": 1797427051464.21, "online": 0}, {"ui": 88.8249999997206, "start": 89.61499999975786, "ready": 172.89000000013039, "worker": 83.27500000037253, "origin": 1797427051976.32, "online": 0}, {"ui": 89.47000000020489, "start": 90.09000000031665, "ready": 174.19500000029802, "worker": 84.10499999998137, "origin": 1797427055090.06, "online": 0}, {"ui": 78.72000000020489, "start": 79.45000000018626, "ready": 166.39999999990687, "worker": 86.9499999997206, "origin": 1797427055614.56, "online": 0}, {"ui": 85.54999999981374, "start": 86.14000000013039, "ready": 170.97999999998137, "worker": 84.83999999985099, "origin": 1797427059042.035, "online": 0}, {"ui": 99.10999999986961, "start": 99.90999999968335, "ready": 199.74500000011176, "worker": 99.83500000042841, "origin": 1797427059584.195, "online": 0}, {"ui": 89.69499999983236, "start": 90.33499999996275, "ready": 204.56499999994412, "worker": 114.22999999998137, "origin": 1797427063169.97, "online": 0}, {"ui": 98.58499999996275, "start": 99.39500000001863, "ready": 199.87999999988824, "worker": 100.48499999986961, "origin": 1797427063765.11, "online": 0}, {"ui": 363.69499999983236, "start": 364.37999999988824, "ready": 465.84999999962747, "worker": 101.46999999973923, "origin": 1797427067016.17, "online": 0}, {"ui": 91.53500000014901, "start": 92.4550000000745, "ready": 195.589999999851, "worker": 103.13499999977648, "origin": 1797427067840.54, "online": 0}, {"ui": 88.77499999990687, "start": 89.31499999994412, "ready": 186.125, "worker": 96.81000000005588, "origin": 1797427071142.865, "online": 0}, {"ui": 80.26500000013039, "start": 80.91000000014901, "ready": 175.49500000011176, "worker": 94.58499999996275, "origin": 1797427071671.495, "online": 0}, {"ui": 98.25499999988824, "start": 98.96999999973923, "ready": 230.64000000013039, "worker": 131.67000000039116, "origin": 1797427075758.405, "online": 0}, {"ui": 88.625, "start": 89.3249999997206, "ready": 223.03499999968335, "worker": 133.70999999996275, "origin": 1797427076585.83, "online": 0}, {"ui": 70.28500000014901, "start": 70.97999999998137, "ready": 223.214999999851, "worker": 152.23499999986961, "origin": 1797427081195.8, "online": 0}, {"ui": 84.1699999999255, "start": 84.81499999994412, "ready": 183.90999999968335, "worker": 99.09499999973923, "origin": 1797427081786.57, "online": 0}, {"ui": 103.47999999998137, "start": 104.12000000011176, "ready": 221.1699999999255, "worker": 117.04999999981374, "origin": 1797427085439.975, "online": 0}, {"ui": 90.40500000026077, "start": 91.08500000042841, "ready": 229.910000000149, "worker": 138.8249999997206, "origin": 1797427086034.355, "online": 0}, {"ui": 65.91500000003725, "start": 66.6750000002794, "ready": 197.97999999998137, "worker": 131.30499999970198, "origin": 1797427089908.065, "online": 0}, {"ui": 79.625, "start": 80.2050000000745, "ready": 181.56499999994412, "worker": 101.35999999986961, "origin": 1797427090479.93, "online": 0}, {"ui": 74.76500000013039, "start": 75.41000000014901, "ready": 163.92499999981374, "worker": 88.51499999966472, "origin": 1797427093695.43, "online": 0}, {"ui": 75.72999999998137, "start": 76.27499999990687, "ready": 170.51500000013039, "worker": 94.24000000022352, "origin": 1797427094193.41, "online": 0}, {"ui": 74.58499999996275, "start": 75.14500000001863, "ready": 171.23499999986961, "worker": 96.08999999985099, "origin": 1797427097873.285, "online": 0}], "4 tabs navigation": [{"ui": 90.77499999990687, "start": 91.48499999986961, "ready": 271.3000000002794, "worker": 179.81500000040978, "origin": 1797427037284.915, "online": 0}, {"ui": 119.06000000005588, "start": 119.80500000016764, "ready": 293.08499999996275, "worker": 173.2799999997951, "origin": 1797427038635.29, "online": 0}, {"ui": 146.5, "start": 147.26000000024214, "ready": 336.04999999981374, "worker": 188.7899999995716, "origin": 1797427040948.58, "online": 0}, {"ui": 86.64000000013039, "start": 87.4199999999255, "ready": 266.5649999999441, "worker": 179.14500000001863, "origin": 1797427042348.01, "online": 0}, {"ui": 113.47500000009313, "start": 114.19500000029802, "ready": 272.55500000016764, "worker": 158.35999999986961, "origin": 1797427044810.205, "online": 0}, {"ui": 101.9550000000745, "start": 102.68000000016764, "ready": 269.71500000031665, "worker": 167.035000000149, "origin": 1797427046190.5, "online": 0}, {"ui": 89.11499999975786, "start": 89.76500000013039, "ready": 340.30500000016764, "worker": 250.54000000003725, "origin": 1797427048591.245, "online": 0}, {"ui": 139.32000000029802, "start": 140.1750000002794, "ready": 401.88500000024214, "worker": 261.70999999996275, "origin": 1797427050037.67, "online": 0}, {"ui": 94.20999999996275, "start": 94.91000000014901, "ready": 306.81999999983236, "worker": 211.90999999968335, "origin": 1797427052412.685, "online": 0}, {"ui": 134.8000000002794, "start": 135.5, "ready": 299.24500000011176, "worker": 163.74500000011176, "origin": 1797427053715.15, "online": 0}, {"ui": 108, "start": 108.73999999975786, "ready": 270.7700000000186, "worker": 162.03000000026077, "origin": 1797427056075.3, "online": 0}, {"ui": 370.48999999975786, "start": 371.61499999975786, "ready": 475.61499999975786, "worker": 104, "origin": 1797427057456.74, "online": 0}, {"ui": 140.62999999988824, "start": 141.27499999990687, "ready": 362.25, "worker": 220.97500000009313, "origin": 1797427060063.035, "online": 0}, {"ui": 124.43500000005588, "start": 125.86499999975786, "ready": 326.8599999998696, "worker": 200.99500000011176, "origin": 1797427061395.755, "online": 0}, {"ui": 205.5449999999255, "start": 206.34000000031665, "ready": 366.1400000001304, "worker": 159.79999999981374, "origin": 1797427064238.975, "online": 0}, {"ui": 132.5, "start": 133.20000000018626, "ready": 318.69499999983236, "worker": 185.4949999996461, "origin": 1797427065561.635, "online": 0}, {"ui": 110.38499999977648, "start": 110.92499999981374, "ready": 261.1349999997765, "worker": 150.20999999996275, "origin": 1797427068300.23, "online": 0}, {"ui": 130.45000000018626, "start": 131.14999999990687, "ready": 330.87999999988824, "worker": 199.72999999998137, "origin": 1797427069720.26, "online": 0}, {"ui": 185.93000000016764, "start": 186.6549999997951, "ready": 396.42499999981374, "worker": 209.77000000001863, "origin": 1797427072122.85, "online": 0}, {"ui": 645.8799999998882, "start": 646.5649999999441, "ready": 782.054999999702, "worker": 135.48999999975786, "origin": 1797427073804.675, "online": 0}, {"ui": 98.17499999981374, "start": 98.89000000013039, "ready": 380.6549999997951, "worker": 281.7649999996647, "origin": 1797427077287.43, "online": 0}, {"ui": 166.70999999996275, "start": 167.68500000005588, "ready": 380.3950000000186, "worker": 212.70999999996275, "origin": 1797427078870.72, "online": 0}, {"ui": 188.01000000024214, "start": 188.68500000005588, "ready": 365.64999999990687, "worker": 176.964999999851, "origin": 1797427082275.075, "online": 0}, {"ui": 131.98499999986961, "start": 132.85499999998137, "ready": 361.4700000002049, "worker": 228.61500000022352, "origin": 1797427083690.99, "online": 0}, {"ui": 133.65999999968335, "start": 134.56000000005588, "ready": 379.1099999998696, "worker": 244.54999999981374, "origin": 1797427086650.63, "online": 0}, {"ui": 101.98499999986961, "start": 102.67999999970198, "ready": 372.91500000003725, "worker": 270.2350000003353, "origin": 1797427088130.05, "online": 0}, {"ui": 153.3699999996461, "start": 154.375, "ready": 374.4499999997206, "worker": 220.0749999997206, "origin": 1797427090916.99, "online": 0}, {"ui": 123.97999999998137, "start": 124.77500000037253, "ready": 386.03000000026077, "worker": 261.25499999988824, "origin": 1797427092273.315, "online": 0}, {"ui": 104.25, "start": 104.9550000000745, "ready": 445.25499999988824, "worker": 340.29999999981374, "origin": 1797427094610.06, "online": 0}, {"ui": 605.3199999998324, "start": 605.9599999999627, "ready": 712.4199999999255, "worker": 106.45999999996275, "origin": 1797427096137.68, "online": 0}], "4 tabs reload": [{"ui": 110.77999999979511, "start": 111.45000000018626, "ready": 295.3900000001304, "worker": 183.93999999994412, "origin": 1797427037905.385, "online": 0}, {"ui": 101.91000000014901, "start": 102.41000000014901, "ready": 282.6850000000559, "worker": 180.27499999990687, "origin": 1797427039156.93, "online": 0}, {"ui": 115.10000000009313, "start": 115.8000000002794, "ready": 273.4250000002794, "worker": 157.625, "origin": 1797427041597.02, "online": 0}, {"ui": 150.77000000001863, "start": 151.48499999986961, "ready": 304.86499999975786, "worker": 153.37999999988824, "origin": 1797427042966.47, "online": 0}, {"ui": 124.02499999990687, "start": 124.79999999981374, "ready": 303.46999999973923, "worker": 178.6699999999255, "origin": 1797427045417.315, "online": 0}, {"ui": 159.3300000000745, "start": 159.98499999986961, "ready": 366.29999999981374, "worker": 206.31499999994412, "origin": 1797427046750.595, "online": 0}, {"ui": 102.94500000029802, "start": 103.55500000016764, "ready": 416.8000000002794, "worker": 313.24500000011176, "origin": 1797427049192.955, "online": 0}, {"ui": 143.04000000003725, "start": 143.785000000149, "ready": 384.20999999996275, "worker": 240.42499999981374, "origin": 1797427050661.91, "online": 0}, {"ui": 142.35999999986961, "start": 143.125, "ready": 286.66500000003725, "worker": 143.54000000003725, "origin": 1797427052985.785, "online": 0}, {"ui": 131.42999999970198, "start": 132.1999999997206, "ready": 313.6649999995716, "worker": 181.464999999851, "origin": 1797427054261.465, "online": 0}, {"ui": 144.13999999966472, "start": 145.03499999968335, "ready": 319.50499999988824, "worker": 174.4700000002049, "origin": 1797427056679.945, "online": 0}, {"ui": 149.56499999994412, "start": 150.35000000009313, "ready": 285.47500000009313, "worker": 135.125, "origin": 1797427058225.035, "online": 0}, {"ui": 157.50499999988824, "start": 158.2050000000745, "ready": 349.5649999999441, "worker": 191.35999999986961, "origin": 1797427060687.6, "online": 0}, {"ui": 207.74000000022352, "start": 208.47999999998137, "ready": 550.6850000000559, "worker": 342.2050000000745, "origin": 1797427062036.105, "online": 0}, {"ui": 146.48499999986961, "start": 148.5299999997951, "ready": 392.1899999999441, "worker": 243.660000000149, "origin": 1797427064841.905, "online": 0}, {"ui": 166.62999999988824, "start": 167.33499999996275, "ready": 365.464999999851, "worker": 198.12999999988824, "origin": 1797427066187.07, "online": 0}, {"ui": 156.14500000001863, "start": 156.79000000003725, "ready": 337.875, "worker": 181.08499999996275, "origin": 1797427068995.44, "online": 0}, {"ui": 143.47999999998137, "start": 144.1199999996461, "ready": 340.3549999999814, "worker": 196.23500000033528, "origin": 1797427070289.84, "online": 0}, {"ui": 180.49500000011176, "start": 181.15000000037253, "ready": 517.2450000001118, "worker": 336.09499999973923, "origin": 1797427072800.355, "online": 0}, {"ui": 144.13500000024214, "start": 144.8300000000745, "ready": 388.2650000001304, "worker": 243.43500000005588, "origin": 1797427074835.33, "online": 0}, {"ui": 155.78499999968335, "start": 157.71999999973923, "ready": 448.45999999996275, "worker": 290.7400000002235, "origin": 1797427077935.945, "online": 0}, {"ui": 996.8450000002049, "start": 997.6499999999069, "ready": 1132.1699999999255, "worker": 134.52000000001863, "origin": 1797427079524.595, "online": 0}, {"ui": 158.25999999977648, "start": 159.0399999995716, "ready": 358.37999999988824, "worker": 199.34000000031665, "origin": 1797427082918.195, "online": 0}, {"ui": 122.7050000000745, "start": 123.41500000003725, "ready": 385.2050000000745, "worker": 261.79000000003725, "origin": 1797427084384.245, "online": 0}, {"ui": 176.625, "start": 177.410000000149, "ready": 389.3950000000186, "worker": 211.98499999986961, "origin": 1797427087325.305, "online": 0}, {"ui": 160.70999999996275, "start": 161.3300000000745, "ready": 456.6400000001304, "worker": 295.3100000000559, "origin": 1797427088778.245, "online": 0}, {"ui": 169.29000000003725, "start": 169.97999999998137, "ready": 355.1850000000559, "worker": 185.2050000000745, "origin": 1797427091536.12, "online": 0}, {"ui": 97.43999999994412, "start": 98.08499999996275, "ready": 305.97500000009313, "worker": 207.89000000013039, "origin": 1797427092923.85, "online": 0}, {"ui": 121.27000000001863, "start": 122.02000000001863, "ready": 349.39999999990687, "worker": 227.37999999988824, "origin": 1797427095374.57, "online": 0}, {"ui": 108.625, "start": 109.21000000042841, "ready": 327.54500000039116, "worker": 218.33499999996275, "origin": 1797427097105.88, "online": 0}]}
+
+## bdafteroffmeasure | exit 0 | 33s | node scripts/task1-bundles.mjs --profile=offline target/bdafter/site
+{
+  "node": "v26.15.0",
+  "full": {
+    "files": [
+      {
+        "name": "app-bf52b68c1105221c13f4.png",
+        "sha256": "bf52b68c1105221c13f4b9b58d1e79c45cbabdd4ed689b05b4167bebf2ff1dfa",
+        "raw": 3072,
+        "gzip": 2886,
+        "brotli": 2858
+      },
+      {
+        "name": "app-ddcdb695870c889aa801.png",
+        "sha256": "ddcdb695870c889aa801857a0a7103c06e4de5be76423c0067dad17b4266079e",
+        "raw": 8435,
+        "gzip": 7387,
+        "brotli": 7349
+      },
+      {
+        "name": "chess-ui-5d7b2ea513f796aa_bg.wasm",
+        "sha256": "f515855188b55aa86c108d5d2309752750a20bea8328f046079e7c55fef29977",
+        "raw": 4032664,
+        "gzip": 1190150,
+        "brotli": 866574,
+        "imports": [
+          "./chess-ui_bg.js"
+        ]
+      },
+      {
+        "name": "chess-ui-d5da0c5a33f40e65.js",
+        "sha256": "77b3ae384a7c7c18b96fe4a952e99fe0dd68f9fac7cc55b344724f5fe2990f21",
+        "raw": 68237,
+        "gzip": 11218,
+        "brotli": 9547
+      },
+      {
+        "name": "chessrust-acac1e6e350fa9b24899.webmanifest",
+        "sha256": "acac1e6e350fa9b2489926de12f65f805ed6d59b9a2ad9383b95a66b74eac23e",
+        "raw": 608,
+        "gzip": 272,
+        "brotli": 237
+      },
+      {
+        "name": "compat-worker-744796fc968c350cb3fa.wasm",
+        "sha256": "744796fc968c350cb3face0036d2f7fbdb984f87dd3f672ca8c38c0d6e30bbd0",
+        "raw": 6432661,
+        "gzip": 617225,
+        "brotli": 263821,
+        "imports": [
+          "./compat-worker_bg.js"
+        ]
+      },
+      {
+        "name": "compat-worker-83ce4a743ebc37e0b5bf.js",
+        "sha256": "83ce4a743ebc37e0b5bf468e72d6fd3b8ec31ed6b3cf7d6070237f4333960af1",
+        "raw": 12151,
+        "gzip": 3277,
+        "brotli": 2913
+      },
+      {
+        "name": "compat-worker-loader-4d3fd7c22afd0c36310c.js",
+        "sha256": "4d3fd7c22afd0c36310c6bfaa8564cc106f93127adba436d42669f5c2a9b4273",
+        "raw": 71,
+        "gzip": 87,
+        "brotli": 65
+      },
+      {
+        "name": "index.html",
+        "sha256": "2610750a9a314b1566d3538c4a6e212c6f95f8ed15207fd8a2a26dafa3d8fc56",
+        "raw": 1779,
+        "gzip": 1215,
+        "brotli": 1048
+      },
+      {
+        "name": "maskable-4995d2ebba16d4d71f02.png",
+        "sha256": "4995d2ebba16d4d71f0223901c4cd236f7dad90076a0e89c5676e12bc8725539",
+        "raw": 7558,
+        "gzip": 6270,
+        "brotli": 6229
+      },
+      {
+        "name": "maskable-51ea4241cba336c373ed.png",
+        "sha256": "51ea4241cba336c373ed8d847a68bf6a0ae570124fea39c43f47eef5034641f7",
+        "raw": 2707,
+        "gzip": 2462,
+        "brotli": 2430
+      },
+      {
+        "name": "opponents-42cc028abecc4aa7.css",
+        "sha256": "e7697a33164519a22c1c3b2087f59dd4427ce004ad8a0143f75dd7f09ea97163",
+        "raw": 62941,
+        "gzip": 12917,
+        "brotli": 11121
+      },
+      {
+        "name": "start-af038f5143b4d13129fe.js",
+        "sha256": "af038f5143b4d13129fe3a7ffee3bab9456627ac2096e062e628ab338295a08c",
+        "raw": 264,
+        "gzip": 220,
+        "brotli": 194
+      },
+      {
+        "name": "sw.js",
+        "sha256": "c966d559dfa8b9bd7153af73c53d6811219311965926594a559265dc419d6143",
+        "raw": 6082,
+        "gzip": 2503,
+        "brotli": 2093
+      }
+    ],
+    "wasm": {
+      "raw": 10465325,
+      "gzip": 1807375,
+      "brotli": 1130395
+    },
+    "install": {
+      "raw": 10639230,
+      "gzip": 1858089,
+      "brotli": 1176479
+    },
+    "budget": {
+      "profile": "offline",
+      "baseline": "7e98c8f287531f800a9844517b265ae72c1bb51884fb14f1fd0ffe55b5858c7d",
+      "passed": true,
+      "rows": {
+        "ui": {
+          "raw": 4032664,
+          "gzip": 1190150,
+          "brotli": 866574,
+          "limit": 1310720,
+          "headroom": 444146,
+          "utilizationPercent": 66.11435,
+          "status": "Healthy",
+          "delta": {
+            "raw": 0,
+            "gzip": 0,
+            "brotli": 0
+          }
+        },
+        "worker": {
+          "raw": 6432661,
+          "gzip": 617225,
+          "brotli": 263821,
+          "limit": 768000,
+          "headroom": 504179,
+          "utilizationPercent": 34.35169,
+          "status": "Healthy",
+          "delta": {
+            "raw": 0,
+            "gzip": 0,
+            "brotli": 0
+          }
+        },
+        "offline": {
+          "raw": 10465325,
+          "gzip": 1807375,
+          "brotli": 1130395,
+          "limit": 2097152,
+          "headroom": 966757,
+          "utilizationPercent": 53.90143,
+          "status": "Healthy",
+          "delta": {
+            "raw": 0,
+            "gzip": 0,
+            "brotli": 0
+          }
+        }
+      }
+    }
+  },
+  "ablation": null,
+  "pgnDelta": null
+}
+
+## bdtest | exit 0 | 29s | cargo test --workspace --locked
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.91s
+     Running unittests src\lib.rs (target\debug\build\chess-bot/b7bb79dff988cff9\out\chess_bot-b7bb79dff988cff9.exe)
+
+running 11 tests
+test review::model::tests::thresholds_proxy_bounds_and_accuracy ... ok
+test search::tests::quiescence_searches_a_quiet_check_evasion_before_vetting_stand_pat ... ok
+test search::tt::tests::full_key_collision_replacement_and_mate_normalization ... ok
+test search::tests::search_stores_and_reuses_proven_tt_bounds ... ok
+test tests::rejects_unsupported_command ... ok
+test search::tests::tt_distinguishes_rule_context_and_resets_after_irreversible_moves ... ok
+test policy::tests::both_variants_use_search_fallback_and_reject_deadline_or_cancellation ... ok
+test policy::tests::tier_seed_boundaries_and_scramble_budget_are_exact ... ok
+test policy::tests::resign_and_draw_require_fresh_exact_evidence_and_respect_timeout ... ok
+test policy::tests::selection_respects_exactness_legality_drop_and_typed_mates ... ok
+test policy::tests::roster_styles_shift_only_eligible_probabilities ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.23s
+
+     Running tests\task11_universe.rs (target\debug\build\chess-bot/71c416c6f985be58\out\task11_universe-71c416c6f985be58.exe)
+
+running 2 tests
+test direct_challenge_cancel_rematch_and_personal_records ... ok
+test roster_selection_preserves_branch_color_and_anchor_admission ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.73s
+
+     Running tests\task13_review.rs (target\debug\build\chess-bot/4dfb78efeeb2adc1\out\task13_review-4dfb78efeeb2adc1.exe)
+
+running 7 tests
+test canonical_puzzle_context_keeps_only_legal_en_passant_and_castling ... ok
+test missed_mate_is_typed_and_stalemate_yields_equivalent_mates ... ok
+test deadline_unknown_and_stable_puzzle_merge ... ok
+test typed_castling_and_content_hash_invalidation ... ok
+test cancellation_resume_rejects_incompatible_paths_profiles_and_content ... ok
+test both_sides_and_same_root_for_quiet_tactical_and_black_mate ... ok
+test bounded_mate_verification_and_badge_fallback_across_variants ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.00s
+
+     Running tests\task14_training.rs (target\debug\build\chess-bot/07d3d598c8e53297\out\task14_training-07d3d598c8e53297.exe)
+
+running 1 test
+test training_keeps_progress_when_review_adds_equivalent_solution_provenance ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests\task5_matchmaking.rs (target\debug\build\chess-bot/007ae12a7f6dbb51\out\task5_matchmaking-007ae12a7f6dbb51.exe)
+
+running 2 tests
+test fallback_rematch_challenge_and_qualified_anchor_filters ... ok
+test seeded_10000_selection_distribution_disjoint_bands_and_roster_order ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+
+     Running tests\task6_search.rs (target\debug\build\chess-bot/15212e81b897cef0\out\task6_search-15212e81b897cef0.exe)
+
+running 8 tests
+test board_terminals_precede_scores_claims_and_cancellation ... ok
+test delta_special_moves_overlapping_castles_and_king_context ... ok
+test scalar_scores_invert_with_side_and_color ... ok
+test repetition_history_is_ordered_and_automatic_draw_is_distinct_from_claim ... ok
+test tactics_mate_distance_and_legal_unique_multipv ... ok
+test authoritative_snapshot_and_review_replay_share_results ... ok
+test exact_node_depth_memory_and_cancellation_caps_with_stable_fallback ... ok
+test seeded_bitboard_recompute_and_full_rollback_in_both_variants ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+
+     Running tests\task8_evaluation.rs (target\debug\build\chess-bot/abf67578fa53c6af\out\task8_evaluation-abf67578fa53c6af.exe)
+
+running 3 tests
+test review_cache_keys_reject_a_different_evaluator_or_model ... ok
+test ranked_pins_reject_old_evaluators_and_unavailable_models_in_both_variants ... ok
+test unavailable_local_models_fall_back_before_a_job_and_do_not_warm_its_tt ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.22s
+
+     Running unittests src\lib.rs (target\debug\build\chess-connect/2fd1b48c8eed1e3d\out\chess_connect-2fd1b48c8eed1e3d.exe)
+
+running 1 test
+test tests::rejects_bad_inputs_and_unexpected_responses ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\build\chess-core/a9369a7a40ad1106\out\chess_core-a9369a7a40ad1106.exe)
+
+running 4 tests
+test rating::category_edges ... ok
+test rating::tests::half_point_deltas_round_away_from_zero ... ok
+test tests::variants_and_castling ... ok
+test universe::tests::published_identities_and_artwork_are_unique ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\chess960.rs (target\debug\build\chess-core/85173daae2b3f045\out\chess960-85173daae2b3f045.exe)
+
+running 8 tests
+test castles_with_blockers_check_and_rook_pins_and_lost_rights ... ok
+test chess960_ep_underpromotion_and_long_counters ... ok
+test atomic_castles_cover_both_wings_and_both_colors ... ok
+test unbiased_injected_random_selection_and_record_provenance ... ok
+test uci_san_and_xfen_boundaries_resolve_intent ... ok
+test published_chess960_perft ... ok
+test all_starts_bijective_legal_and_index_roundtrip ... ok
+test variant_keys_history_and_random_legal_replay ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
+
+     Running tests\claims.rs (target\debug\build\chess-core/8452df31b5aa4d49\out\claims-8452df31b5aa4d49.exe)
+
+running 1 test
+test intended_claim_clock_and_record ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests\records.rs (target\debug\build\chess-core/8c642e87da21dbd6\out\records-8c642e87da21dbd6.exe)
+
+running 8 tests
+test dto_negative_metadata_unknown_keys_and_tampered_raw ... ok
+test invalid_tree_payloads_and_notes_leave_existing_tree_untouched ... ok
+test indexed_chess960_and_en_passant_round_trip ... ok
+test official_provenance_is_preserved_without_rating_authority ... ok
+test path_identity_dedup_delete_and_promote ... ok
+test malformed_pgn_has_game_ply_and_byte_context ... ok
+test raw_multigame_utf8_escapes_nested_rav_and_canonical_exports ... ok
+test bounded_input_depth_count_and_seeded_mutation_fuzz ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+     Running tests\standard.rs (target\debug\build\chess-core/acc050be2be46390\out\standard-acc050be2be46390.exe)
+
+running 12 tests
+test current_proposed_and_automatic_repetition ... ok
+test malformed_and_oversize_inputs_and_checked_counters ... ok
+test offer_accept_resign_abort_and_ranked_guards ... ok
+test promotion_ep_and_san_boundaries ... ok
+test repetition_uses_legal_ep_and_castling_rights ... ok
+test fifty_and_seventy_five_move_and_mate_precedence ... ok
+test standard_castling_both_sides_and_invalid_rights ... ok
+test terminal_and_dead_positions ... ok
+test clock_command_failures_undo_and_recovery ... ok
+test flag_no_mate_possible_mate_and_uncertainty_both_colors ... ok
+test published_golden_perft ... ok
+test seeded_legal_replay_notation_hash_history_and_counters ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.76s
+
+     Running tests\task12_corpus.rs (target\debug\build\chess-core/895a73dd05383c22\out\task12_corpus-895a73dd05383c22.exe)
+
+running 2 tests
+test bad_assets_fall_back_without_mutating_personal_state_or_a_pinned_study ... ok
+test coverage_and_every_completed_game_replay ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.84s
+
+     Running tests\task14_trainer.rs (target\debug\build\chess-core/f5ba142252679d15\out\task14_trainer-f5ba142252679d15.exe)
+
+running 6 tests
+test ids_use_system_entropy ... ok
+test wrong_moves_hints_equivalents_explicit_grades_and_concurrent_attempts ... ok
+test replay_permutation_clock_rollback_future_and_correction_migration ... ok
+test fsrs6_again_hard_good_easy_reference_vectors ... ok
+test finite_cache_intervals_and_rebuild_hold_across_seeded_histories ... ok
+test bounded_queues_preserve_overdue_counts_at_utc_boundaries ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.31s
+
+     Running tests\task5_policy.rs (target\debug\build\chess-core/306e931361faced5\out\task5_policy-306e931361faced5.exe)
+
+running 8 tests
+test all_presets_custom_wire_bounds_and_correspondence_deadline ... ok
+test human_queue_exact_expansion_and_closest_oldest_selection ... ok
+test exact_flag_priority_mate_and_duplicate_receipts ... ok
+test increment_once_projection_recovery_and_draw_race ... ok
+test ranked_locks_all_or_nothing_admission_and_source_rejection ... ok
+test rating_overflow_and_seat_provenance_leave_proposals_atomic ... ok
+test rating_wire_shape_and_seeded_properties ... ok
+test independent_elo_vectors_same_delta_in_every_format ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src\main.rs (target\debug\build\chess-server/1b4b9a76d6ed2419\out\chess_server-1b4b9a76d6ed2419.exe)
+
+running 2 tests
+test match_service::deadlines::simultaneous_deadlines ... ignored, run via scripts/deadline-load.py with disposable PostgreSQL
+test match_game::tests::deadline_tie_flags_without_move_or_increment ... ok
+
+test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\bot_policy.rs (target\debug\build\chess-server/09cbbfcc9ee1395c\out\bot_policy-09cbbfcc9ee1395c.exe)
+
+running 1 test
+test native_executor_uses_live_reducer_and_rejects_late_stale_and_ranked_practice ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.10s
+
+     Running tests\postgres.rs (target\debug\build\chess-server/6f1393cbd81dbb33\out\postgres-6f1393cbd81dbb33.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\build\chess-store/909d08b9207c0d3e\out\chess_store-909d08b9207c0d3e.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\process_kill.rs (target\debug\build\chess-store/21f7d5869a5e46b3\out\process_kill-21f7d5869a5e46b3.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\task11_profiles.rs (target\debug\build\chess-store/0d1846b8a86800f8\out\task11_profiles-0d1846b8a86800f8.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\task17_study.rs (target\debug\build\chess-store/c035a113ed5d599c\out\task17_study-c035a113ed5d599c.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\task18_gameplay.rs (target\debug\build\chess-store/b8855a88ec75cab3\out\task18_gameplay-b8855a88ec75cab3.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\task21_opening.rs (target\debug\build\chess-store/ddcbebeee1350df8\out\task21_opening-ddcbebeee1350df8.exe)
+
+running 2 tests
+test variants_sources_duplicates_and_rebuild_after_invalid_replay ... ok
+test exact_counts_over_one_thousand_games_and_transpositions ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+
+     Running tests\task21_study.rs (target\debug\build\chess-store/8e34b482e139dd97\out\task21_study-8e34b482e139dd97.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\ux_display.rs (target\debug\build\chess-store/d0b4ab391eb42656\out\ux_display-d0b4ab391eb42656.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\build\chess-ui/a0b23ea98914da60\out\chess_ui-a0b23ea98914da60.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\debug\build\chess-ui/48613ae3f2b8d4c1\out\chess_ui-48613ae3f2b8d4c1.exe)
+
+running 4 tests
+test board_model::tests::captures_and_promotion_follow_the_canonical_position ... ok
+test board_model::tests::orientation_round_trips_every_square ... ok
+test board_model::tests::chess960_stationary_pieces_and_swap ... ok
+test update::tests::any_blocker_defers ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\task17.rs (target\debug\build\chess-ui/e230ad3aa6d3ac0c\out\task17-e230ad3aa6d3ac0c.exe)
+
+running 1 test
+test board_interaction_contract ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+   Doc-tests chess_bot
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests chess_connect
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests chess_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests chess_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests chess_ui
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+## bdwasm | exit 0 | 2s | cargo check -p chess-core -p chess-bot -p chess-store -p chess-connect -p chess-ui --target wasm32-unknown-unknown --locked
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.30s
+
+## bdweb | exit 0 | 5s | cargo check -p chess-ui --features web -p chess-bot --features web-worker --target wasm32-unknown-unknown --locked
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.98s
+
+## bdaccount | exit 0 | 1s | cargo clippy -p chess-ui --features account --target wasm32-unknown-unknown --locked -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.17s
+
+## bdgraph | exit 0 | 6s | python -B scripts/pt07-graph.py --account
+rsa 0.9.10 lockfile parents ['sqlx-mysql']
+sqlx-mysql 0.8.6 lockfile parents ['sqlx', 'sqlx-macros-core']
+chess-server x86_64-pc-windows-msvc [] 186 packages, rsa absent ea9c180cf70c8e9975059a44e329c95e8685b789286a19b5b51daf0ad4a24a8a
+chess-server x86_64-unknown-linux-gnu [] 184 packages, rsa absent f0ee1b41829f89bea665a2d2a67dd4dc75d4bdcbfe0b2205b85557eca316d749
+chess-connect x86_64-pc-windows-msvc [] 12 packages, rsa absent 9d043f959a3fdc4a6eb3df3abd479f4d843966530891901301fcf2da2e950fc6
+chess-connect x86_64-unknown-linux-gnu [] 12 packages, rsa absent 9d043f959a3fdc4a6eb3df3abd479f4d843966530891901301fcf2da2e950fc6
+chess-ui wasm32-unknown-unknown ['--features', 'web'] 193 packages, rsa absent ea8f7c5ed934bf7b1baf4d0cad8142e1e1bc79bf197a1e569a6c521455c9a440
+chess-bot wasm32-unknown-unknown ['--features', 'web-worker'] 42 packages, rsa absent a09eef329586fbe30336ea802b8b6a0fbed8bcda3d496d38ef790611a197af25
+chess-ui wasm32-unknown-unknown ['--features', 'account'] 176 packages, rsa absent 015a16507cc2a8e11ac3cec5ceff0ae4d1d458db7a9d786b5da88ebf6e7da108
+shell x86_64-pc-windows-msvc [] 228 packages, rsa absent 553f545ebb2f9bad2a40384b3a9478e1396ed2ff814a7e662b40d0c55f8b58bc
+shell x86_64-unknown-linux-gnu [] 265 packages, rsa absent 26c4869161a4c46efd127d3d1e24d3087c70bec05ad139800bfa2f33beaca05f
+shell aarch64-linux-android [] 247 packages, rsa absent 53a0c2f375b924c7170fedf091ce35f899f1dd0cf6a95e503b74f4fe229a214e
+shell x86_64-linux-android [] 248 packages, rsa absent 589adfe7c93e30d33f75ec9b8155dad584feafeb8e72aee686484db144641991
+
+## bdgraphtest | exit 0 | 0s | python -B scripts/test_production_graph.py
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.010s
+
+OK
+shell fixture metadata 2 normal 1 additional build 1
+
+## bdafterconnmeasure | exit 0 | 26s | node scripts/task1-bundles.mjs --profile=connected target/bdafter/connected
+{
+  "node": "v26.15.0",
+  "full": {
+    "files": [
+      {
+        "name": "account-23b48fab9eb3a70e.css",
+        "sha256": "ea9e6f0b8da90f4309e8cdf78cb1bf6aa854d590cf7f4e49404099fa19405c9d",
+        "raw": 1571,
+        "gzip": 661,
+        "brotli": 525
+      },
+      {
+        "name": "account-e67efdb34fc4c041.js",
+        "sha256": "4ce7daf5d01b273d07c2a5d026a774253b2564c876db848c0293a872742f7cf0",
+        "raw": 37627,
+        "gzip": 7262,
+        "brotli": 6288
+      },
+      {
+        "name": "account-e80021ab4e054ec5_bg.wasm",
+        "sha256": "3da2c37eb0bf852717d238420b98104a75f3fabfd5e2bf8c8c82a7fe94b7e5b2",
+        "raw": 239589,
+        "gzip": 98925,
+        "brotli": 82858,
+        "imports": [
+          "./account_bg.js"
+        ]
+      },
+      {
+        "name": "account-start-fdcf6868d9b833aedcb3.js",
+        "sha256": "fdcf6868d9b833aedcb3a6d94735e8b710dc68c74237dc52e062a2ba8d8c49cb",
+        "raw": 262,
+        "gzip": 218,
+        "brotli": 178
+      },
+      {
+        "name": "account.html",
+        "sha256": "a15de084fa4357b0594c71527575186e8034338ad89c4b7ad30e1d219af9252b",
+        "raw": 1845,
+        "gzip": 1236,
+        "brotli": 1073
+      },
+      {
+        "name": "app-bf52b68c1105221c13f4.png",
+        "sha256": "bf52b68c1105221c13f4b9b58d1e79c45cbabdd4ed689b05b4167bebf2ff1dfa",
+        "raw": 3072,
+        "gzip": 2886,
+        "brotli": 2858
+      },
+      {
+        "name": "app-ddcdb695870c889aa801.png",
+        "sha256": "ddcdb695870c889aa801857a0a7103c06e4de5be76423c0067dad17b4266079e",
+        "raw": 8435,
+        "gzip": 7387,
+        "brotli": 7349
+      },
+      {
+        "name": "chess-ui-5d7b2ea513f796aa_bg.wasm",
+        "sha256": "f515855188b55aa86c108d5d2309752750a20bea8328f046079e7c55fef29977",
+        "raw": 4032664,
+        "gzip": 1190150,
+        "brotli": 866574,
+        "imports": [
+          "./chess-ui_bg.js"
+        ]
+      },
+      {
+        "name": "chess-ui-d5da0c5a33f40e65.js",
+        "sha256": "77b3ae384a7c7c18b96fe4a952e99fe0dd68f9fac7cc55b344724f5fe2990f21",
+        "raw": 68237,
+        "gzip": 11218,
+        "brotli": 9547
+      },
+      {
+        "name": "chessrust-acac1e6e350fa9b24899.webmanifest",
+        "sha256": "acac1e6e350fa9b2489926de12f65f805ed6d59b9a2ad9383b95a66b74eac23e",
+        "raw": 608,
+        "gzip": 272,
+        "brotli": 237
+      },
+      {
+        "name": "compat-worker-744796fc968c350cb3fa.wasm",
+        "sha256": "744796fc968c350cb3face0036d2f7fbdb984f87dd3f672ca8c38c0d6e30bbd0",
+        "raw": 6432661,
+        "gzip": 617225,
+        "brotli": 263821,
+        "imports": [
+          "./compat-worker_bg.js"
+        ]
+      },
+      {
+        "name": "compat-worker-83ce4a743ebc37e0b5bf.js",
+        "sha256": "83ce4a743ebc37e0b5bf468e72d6fd3b8ec31ed6b3cf7d6070237f4333960af1",
+        "raw": 12151,
+        "gzip": 3277,
+        "brotli": 2913
+      },
+      {
+        "name": "compat-worker-loader-4d3fd7c22afd0c36310c.js",
+        "sha256": "4d3fd7c22afd0c36310c6bfaa8564cc106f93127adba436d42669f5c2a9b4273",
+        "raw": 71,
+        "gzip": 87,
+        "brotli": 65
+      },
+      {
+        "name": "index.html",
+        "sha256": "fa12438d31b7cb66cc001d8a90f7a7435d9e7616f3e0cb365e359a0efa53fad1",
+        "raw": 1838,
+        "gzip": 1245,
+        "brotli": 1071
+      },
+      {
+        "name": "maskable-4995d2ebba16d4d71f02.png",
+        "sha256": "4995d2ebba16d4d71f0223901c4cd236f7dad90076a0e89c5676e12bc8725539",
+        "raw": 7558,
+        "gzip": 6270,
+        "brotli": 6229
+      },
+      {
+        "name": "maskable-51ea4241cba336c373ed.png",
+        "sha256": "51ea4241cba336c373ed8d847a68bf6a0ae570124fea39c43f47eef5034641f7",
+        "raw": 2707,
+        "gzip": 2462,
+        "brotli": 2430
+      },
+      {
+        "name": "opponents-42cc028abecc4aa7.css",
+        "sha256": "e7697a33164519a22c1c3b2087f59dd4427ce004ad8a0143f75dd7f09ea97163",
+        "raw": 62941,
+        "gzip": 12917,
+        "brotli": 11121
+      },
+      {
+        "name": "start-af038f5143b4d13129fe.js",
+        "sha256": "af038f5143b4d13129fe3a7ffee3bab9456627ac2096e062e628ab338295a08c",
+        "raw": 264,
+        "gzip": 220,
+        "brotli": 194
+      },
+      {
+        "name": "sw.js",
+        "sha256": "22ae05e71aaaba1f47d36401b31f89eb393dd0330e8203e2047dc1f825271c3d",
+        "raw": 6883,
+        "gzip": 2793,
+        "brotli": 2347
+      }
+    ],
+    "wasm": {
+      "raw": 10704914,
+      "gzip": 1906300,
+      "brotli": 1213253
+    },
+    "install": {
+      "raw": 10920984,
+      "gzip": 1966711,
+      "brotli": 1267678
+    },
+    "budget": {
+      "profile": "connected",
+      "baseline": "7e98c8f287531f800a9844517b265ae72c1bb51884fb14f1fd0ffe55b5858c7d",
+      "passed": true,
+      "rows": {
+        "ui": {
+          "raw": 4032664,
+          "gzip": 1190150,
+          "brotli": 866574,
+          "limit": 1310720,
+          "headroom": 444146,
+          "utilizationPercent": 66.11435,
+          "status": "Healthy",
+          "delta": {
+            "raw": 0,
+            "gzip": 0,
+            "brotli": 0
+          }
+        },
+        "worker": {
+          "raw": 6432661,
+          "gzip": 617225,
+          "brotli": 263821,
+          "limit": 768000,
+          "headroom": 504179,
+          "utilizationPercent": 34.35169,
+          "status": "Healthy",
+          "delta": {
+            "raw": 0,
+            "gzip": 0,
+            "brotli": 0
+          }
+        },
+        "account": {
+          "raw": 239589,
+          "gzip": 98925,
+          "brotli": 82858,
+          "limit": 458752,
+          "headroom": 375894,
+          "utilizationPercent": 18.06161,
+          "status": "Healthy",
+          "delta": {
+            "raw": 0,
+            "gzip": 0,
+            "brotli": 0
+          }
+        },
+        "offline": {
+          "raw": 10465325,
+          "gzip": 1807375,
+          "brotli": 1130395,
+          "limit": 2097152,
+          "headroom": 966757,
+          "utilizationPercent": 53.90143,
+          "status": "Healthy",
+          "delta": {
+            "raw": 0,
+            "gzip": 0,
+            "brotli": 0
+          }
+        },
+        "connected": {
+          "raw": 10704914,
+          "gzip": 1906300,
+          "brotli": 1213253,
+          "limit": 3145728,
+          "headroom": 1932475,
+          "utilizationPercent": 38.56827,
+          "status": "Healthy",
+          "delta": {
+            "raw": 0,
+            "gzip": 0,
+            "brotli": 0
+          }
+        }
+      }
+    }
+  },
+  "ablation": null,
+  "pgnDelta": null
+}
+
+## bdprod | exit 0 | 12s | python -B scripts/production_graph.py
+chessrust-native x86_64-pc-windows-msvc metadata 425 normal 225 additional build 15
+chessrust-native x86_64-unknown-linux-gnu metadata 425 normal 254 additional build 24
+chessrust-native aarch64-linux-android metadata 425 normal 245 additional build 17
+chessrust-native x86_64-linux-android metadata 425 normal 246 additional build 17
+chess-ui wasm32-unknown-unknown metadata 356 normal 195 additional build 3
+chess-ui wasm32-unknown-unknown metadata 356 normal 178 additional build 3
+chess-bot wasm32-unknown-unknown metadata 265 normal 40 additional build 2
+chess-server x86_64-unknown-linux-gnu metadata 265 normal 184 additional build 7
+chess-server x86_64-pc-windows-msvc metadata 265 normal 187 additional build 7
+Production union 483
+
+## bdraw | exit 0 | 10s | node scripts/task1-bundles.mjs --profile=offline target/bdafter-dist
+{
+  "node": "v26.15.0",
+  "full": {
+    "files": [
+      {
+        "name": "chess-ui-5d7b2ea513f796aa_bg.wasm",
+        "sha256": "f515855188b55aa86c108d5d2309752750a20bea8328f046079e7c55fef29977",
+        "raw": 4032664,
+        "gzip": 1190150,
+        "brotli": 866574,
+        "imports": [
+          "./chess-ui_bg.js"
+        ]
+      },
+      {
+        "name": "chess-ui-d5da0c5a33f40e65.js",
+        "sha256": "77b3ae384a7c7c18b96fe4a952e99fe0dd68f9fac7cc55b344724f5fe2990f21",
+        "raw": 68237,
+        "gzip": 11218,
+        "brotli": 9547
+      },
+      {
+        "name": "compat-worker.js",
+        "sha256": "9254cd4e48dd4ffe3d7eb818b673a8b8db986ce72c9adc52ff52cae1909ab41c",
+        "raw": 12132,
+        "gzip": 3257,
+        "brotli": 2892
+      },
+      {
+        "name": "compat-worker_bg.wasm",
+        "sha256": "744796fc968c350cb3face0036d2f7fbdb984f87dd3f672ca8c38c0d6e30bbd0",
+        "raw": 6432661,
+        "gzip": 617225,
+        "brotli": 263821,
+        "imports": [
+          "./compat-worker_bg.js"
+        ]
+      },
+      {
+        "name": "compat-worker_loader.js",
+        "sha256": "31d0214cf6a09da27241332eb3b70601a9a60b47fef5ecf8efae7e04668f22bc",
+        "raw": 51,
+        "gzip": 67,
+        "brotli": 55
+      },
+      {
+        "name": "index.html",
+        "sha256": "e10e17c4703b8329a95921e8477a0c0fbe2e27aad6ed8af7e87c30057dd73297",
+        "raw": 1851,
+        "gzip": 1244,
+        "brotli": 1073
+      },
+      {
+        "name": "opponents-42cc028abecc4aa7.css",
+        "sha256": "e7697a33164519a22c1c3b2087f59dd4427ce004ad8a0143f75dd7f09ea97163",
+        "raw": 62941,
+        "gzip": 12917,
+        "brotli": 11121
+      }
+    ],
+    "wasm": {
+      "raw": 10465325,
+      "gzip": 1807375,
+      "brotli": 1130395
+    },
+    "install": {
+      "raw": 10610537,
+      "gzip": 1836078,
+      "brotli": 1155083
+    },
+    "budget": {
+      "profile": "offline",
+      "baseline": "7e98c8f287531f800a9844517b265ae72c1bb51884fb14f1fd0ffe55b5858c7d",
+      "passed": true,
+      "rows": {
+        "ui": {
+          "raw": 4032664,
+          "gzip": 1190150,
+          "brotli": 866574,
+          "limit": 1310720,
+          "headroom": 444146,
+          "utilizationPercent": 66.11435,
+          "status": "Healthy",
+          "delta": {
+            "raw": 0,
+            "gzip": 0,
+            "brotli": 0
+          }
+        },
+        "worker": {
+          "raw": 6432661,
+          "gzip": 617225,
+          "brotli": 263821,
+          "limit": 768000,
+          "headroom": 504179,
+          "utilizationPercent": 34.35169,
+          "status": "Healthy",
+          "delta": {
+            "raw": 0,
+            "gzip": 0,
+            "brotli": 0
+          }
+        },
+        "offline": {
+          "raw": 10465325,
+          "gzip": 1807375,
+          "brotli": 1130395,
+          "limit": 2097152,
+          "headroom": 966757,
+          "utilizationPercent": 53.90143,
+          "status": "Healthy",
+          "delta": {
+            "raw": 0,
+            "gzip": 0,
+            "brotli": 0
+          }
+        }
+      },
+      "utilization": "ui Healthy (66.11435%), worker Healthy (34.35169%), offline Healthy (53.90143%)"
+    }
+  },
+  "ablation": null,
+  "pgnDelta": null
+}
+
+## bdpurity | exit 0 | 0s | python -B scripts/task1-purity.py --dist target/bdafter-dist
+Reviewed 135 owned Rust probes and the local Tauri capability declaration.
+Owned HTML has no script or external URL. Worker bootstrap is a wasm-bindgen initialization.
+Cargo profile audit and bundle manifest cover actual graph, import and distribution inputs.
+
+## bdnative | exit 0 | 10s | cargo test -p chess-store --features native --locked
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.85s
+     Running unittests src\lib.rs (target\debug\build\chess-store/834818f50fb9dd8a\out\chess_store-834818f50fb9dd8a.exe)
+
+running 4 tests
+test native::tests::disk_full_preserves_generation_and_retry ... ignored, requires an isolated, size-limited filesystem supplied by task15-disk-full.sh
+test native::tests::writer_process ... ok
+test native::tests::future_redb_schema_and_upgrade_rollback ... ok
+test native::tests::repository_process_death ... ok
+
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests\process_kill.rs (target\debug\build\chess-store/6571aaff51255e88\out\process_kill-6571aaff51255e88.exe)
+
+running 2 tests
+test writer_process_entry ... ok
+test killed_before_and_after_commit ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests\task11_profiles.rs (target\debug\build\chess-store/4814fd481e3a8341\out\task11_profiles-4814fd481e3a8341.exe)
+
+running 1 test
+test redb_profile_updates_reopen_and_reject_corruption_without_replacing_it ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests\task17_study.rs (target\debug\build\chess-store/0e01dcb11c604eb8\out\task17_study-0e01dcb11c604eb8.exe)
+
+running 1 test
+test study_node_save_is_atomic_revisioned_and_reopenable_through_native_ipc ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\task18_gameplay.rs (target\debug\build\chess-store/7723aa85acbb72d0\out\task18_gameplay-7723aa85acbb72d0.exe)
+
+running 1 test
+test recovered_practice_finalization_is_atomic_and_idempotent_in_redb ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests\task21_opening.rs (target\debug\build\chess-store/f23559b6cf4d99e5\out\task21_opening-f23559b6cf4d99e5.exe)
+
+running 2 tests
+test variants_sources_duplicates_and_rebuild_after_invalid_replay ... ok
+test exact_counts_over_one_thousand_games_and_transpositions ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests\task21_study.rs (target\debug\build\chess-store/8c5baa0bccc2e628\out\task21_study-8c5baa0bccc2e628.exe)
+
+running 1 test
+test named_study_is_atomic_portable_and_never_a_library_game ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests\ux_display.rs (target\debug\build\chess-store/b6baba16a2b2390a\out\ux_display-b6baba16a2b2390a.exe)
+
+running 1 test
+test display_settings_survive_ipc_reopen_and_portable_restore ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+   Doc-tests chess_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+## bdserver | exit 0 | 5s | cargo build --release --locked -p chess-server
+    Finished `release` profile [optimized] target(s) in 4.41s
+
+## bdafterpwa | exit 0 | 93s | python -B -u scripts/task27-browser.py target/bdafter/site
+installed credentialless first connected ms 451.445000000298
+Isolation, private cache exclusions, CORS, offline worker and lost module passed credentialless
+installed require-corp first connected ms 483.9350000000559
+Isolation, private cache exclusions, CORS, offline worker and lost module passed require-corp
+installed compat first connected ms 362.60000000009313
+Isolation, private cache exclusions, CORS, offline worker and lost module passed compat
+Chromium 160.0.8195.19
+installed require-corp first connected ms 452.3900000001304
+Storage estimate {'quota': 10748084996, 'usage': 10666756, 'usageDetails': {'caches': 10647552, 'indexedDB': 13122, 'serviceWorkerRegistrations': 6082}}
+Cold offline process restart ms 434.375
+Explorer move input to rendered next position and paint checkpoint 85 ms.
+Offline corpus, deep navigation, real AI move, finalization, unrated statistics passed
+Offline Study and Explorer passed, zero origin requests
+Digest failure, two tabs, Chess960 game, import, backup, activation, rollback, populated DB passed
+installed require-corp first connected ms 487.87000000011176
+Quick resumed from 1/20. Resume to completion 959 ms.
+Offline Review, Trainer, grade recovery and backup passed
+cached worker ready ms False {'p50': 353.56999999983236, 'p95': 375.4399999999441}
+cached worker ready ms True {'p50': 349.22500000009313, 'p95': 376.0449999999255}
+Search {'best_move': 'b1c3', 'terminal': False, 'lines': [{'move': 'b1c3', 'eval': {'kind': 'cp', 'value': 38}, 'bound': 'exact', 'pv': ['b1c3', 'b8c6', 'g1f3']}], 'completed_depth': 3, 'nodes': 4000, 'elapsed_ms': 15, 'runtime_profile': 'compat', 'engine_version': 'scalar-search-1', 'eval_version': 'scalar-hce-1', 'asset_version': 'none', 'outcome': 'partial'} nps 266666.6666666667
+CDP {'Nodes': 1439, 'TaskDuration': 2.148792, 'JSHeapUsedSize': 2785064}
+Frame intervals over 25 ms 0 / 60
+ms {"connected": [358.0449999999255, 341.65500000026077, 373.32999999960884, 342.01000000024214, 368.59000000031665, 379.1099999998696, 345.5200000000186, 351.6899999999441, 342.0800000000745, 353.7599999997765, 364.6400000001304, 356.8249999997206, 351.09000000031665, 374.6300000003539, 360.74500000011176, 346.5950000002049, 366.429999999702, 375.4399999999441, 353.56999999983236, 364.1349999997765, 343.3300000000745, 365.80500000016764, 360.76000000024214, 348.7200000002049, 345.6549999997951, 337.29000000003725, 351.24500000011176, 351.66500000003725, 325.0150000001304, 356.92499999981374], "offline": [373.40999999968335, 352.43000000016764, 340.3600000003353, 340.9399999999441, 346.410000000149, 373.26000000024214, 334.55500000016764, 329.49500000011176, 338.50499999988824, 371.3900000001304, 348.1649999995716, 376.0449999999255, 360.0200000000186, 385.18000000016764, 340.1899999999441, 346.714999999851, 333.72500000009313, 351.29000000003725, 359.285000000149, 358.1850000000559, 370.94499999983236, 361.9199999999255, 320.4399999999441, 321.52499999990687, 342.10000000009313, 363.839999999851, 358.35000000009313, 342.6549999997951, 353.160000000149, 349.22500000009313], "paint": [33.06499999994412, 33.450000000186265, 33.74000000022352, 33.28999999957159, 32.35499999998137, 34.14500000001863, 33.265000000130385, 33.419999999925494, 31.799999999813735, 32.885000000242144, 33.64500000001863, 34.75999999977648, 33.58999999985099, 33.79000000003725, 33.64999999990687, 33.110000000335276, 32.33499999996275, 32.799999999813735, 33.609999999869615, 33.14999999990687, 33.40499999979511, 33.6999999997206, 34.484999999869615, 32.75499999988824, 31.290000000037253, 34.30499999970198, 34.54000000003725, 32.6199999996461, 33.16500000003725, 33.31499999994412], "frames": [16.662000000000035, 16.66999999999996, 16.664999999999964, 16.66999999999996, 16.659999999999968, 16.664999999999964, 16.664999999999964, 16.664999999999964, 16.664999999999964, 16.66999999999996, 16.664999999999964, 16.664999999999964, 16.664999999999964, 16.66500000000019, 16.669999999999845, 16.66500000000019, 16.664999999999964, 16.664999999999964, 16.664999999999964, 16.664999999999964, 16.664999999999964, 16.66500000000019, 16.669999999999845, 16.66500000000019, 16.664999999999964, 16.664999999999964, 16.664999999999964, 16.664999999999964, 16.664999999999964, 16.660000000000082, 16.664999999999964, 16.66500000000019, 16.664999999999964, 16.66500000000019, 16.669999999999845, 16.66500000000019, 16.670000000000073, 16.664999999999964, 16.670000000000073, 16.660000000000082, 16.670000000000073, 16.664999999999964, 16.664999999999964, 16.670000000000073, 16.664999999999964, 16.670000000000073, 16.664999999999964, 16.670000000000073, 16.659999999999854, 16.670000000000073, 16.664999999999964, 16.670000000000073, 16.660000000000082, 16.669999999999845, 16.664999999999964, 16.670000000000073, 16.664999999999964, 16.664999999999964, 16.664999999999964, 16.669999999999618], "ack": [17.854999999981374, 9.725000000093132, 14.270000000018626, 10.009999999776483, 18.24500000011176, 22.705000000074506, 21.225000000093132, 26.359999999869615, 23.140000000130385, 29.25499999988824, 30.209999999962747, 33.77999999979511, 32.72500000009313, 31.5, 34.12000000011176, 28.78499999968335, 26.850000000093132, 32.14500000001863, 23.59500000020489, 25.794999999925494, 27.990000000223517, 28.575000000186265, 36.16500000003725, 27.350000000093132, 28.145000000018626, 28.205000000074506, 26.62999999988824, 24.75, 25.010000000242144, 24.429999999701977], "terminate": [0.3449999997392297, 0.125, 0.1299999998882413, 0.11999999964609742, 0.125, 0.12000000011175871, 0.10999999986961484, 0.11499999975785613, 0.10999999986961484, 0.09499999973922968, 0.12000000011175871, 0.11999999964609742, 0.11499999975785613, 0.11000000033527613, 0.11499999975785613, 0.11499999975785613, 0.11500000022351742, 0.11500000022351742, 0.11500000022351742, 0.125, 0.11500000022351742, 0.10999999986961484, 0.11500000022351742, 0.14500000001862645, 0.10999999986961484, 0.125, 0.10499999998137355, 0.10000000009313226, 0.11500000022351742, 0.10499999998137355], "recreate": [81.64500000001863, 67.47999999998137, 65.97500000009313, 81.8300000000745, 99.79000000003725, 124.61500000022352, 129.32500000018626, 161.55499999970198, 166.9049999997951, 184.4499999997206, 204.06499999994412, 199.05499999970198, 220.81999999983236, 179.51000000024214, 246.6699999999255, 164.31499999994412, 141.21500000031665, 172.52499999990687, 158.9199999999255, 145.0800000000745, 176.10499999998137, 191.89000000013039, 210.1750000002794, 170.16500000003725, 170.25, 197.125, 172.35000000009313, 153.0950000002049, 169.10999999986961, 162.35999999986961]}
+Summary ms {"connected": {"p50": 353.56999999983236, "p95": 375.4399999999441}, "offline": {"p50": 349.22500000009313, "p95": 376.0449999999255}, "paint": {"p50": 33.31499999994412, "p95": 34.54000000003725}, "frames": {"p50": 16.664999999999964, "p95": 16.670000000000073}, "ack": {"p50": 26.62999999988824, "p95": 34.12000000011176}, "terminate": {"p50": 0.11500000022351742, "p95": 0.14500000001862645}, "recreate": {"p50": 166.9049999997951, "p95": 220.81999999983236}}
+Loopback only, exact static paths ['/', '/app-bf52b68c1105221c13f4.png', '/app-ddcdb695870c889aa801.png', '/chess-ui-5d7b2ea513f796aa_bg.wasm', '/chess-ui-d5da0c5a33f40e65.js', '/chessrust-acac1e6e350fa9b24899.webmanifest', '/compat-worker-744796fc968c350cb3fa.wasm', '/compat-worker-83ce4a743ebc37e0b5bf.js', '/compat-worker-loader-4d3fd7c22afd0c36310c.js', '/index.html', '/maskable-4995d2ebba16d4d71f02.png', '/maskable-51ea4241cba336c373ed.png', '/opponents-42cc028abecc4aa7.css', '/start-af038f5143b4d13129fe.js', '/sw.js']
+
+## bdafterwarm | exit 0 | 61s | python -B -u scripts/pt07-startup.py target/bdafter/site
+installed require-corp first connected ms 447.5649999999441
+1 tabs navigation {"ui": {"p50": 69.6999999997206, "p95": 80}, "start": {"p50": 70.27499999990687, "p95": 80.68499999959022}, "worker": {"p50": 77.11500000022352, "p95": 103.71500000031665}, "ready": {"p50": 147.660000000149, "p95": 183.88999999966472}}
+1 tabs reload {"ui": {"p50": 83.28000000026077, "p95": 98.375}, "start": {"p50": 83.81499999994412, "p95": 99.13500000024214}, "worker": {"p50": 77.2050000000745, "p95": 98.27000000001863}, "ready": {"p50": 162.35499999998137, "p95": 200.375}}
+4 tabs navigation {"ui": {"p50": 102.22999999998137, "p95": 174.26000000024214}, "start": {"p50": 103.1750000002794, "p95": 174.68000000016764}, "worker": {"p50": 165.875, "p95": 206.47999999998137}, "ready": {"p50": 276.8950000000186, "p95": 376.4799999999814}}
+4 tabs reload {"ui": {"p50": 129.2949999999255, "p95": 162.68500000005588}, "start": {"p50": 129.9049999997951, "p95": 163.36499999975786}, "worker": {"p50": 154.14000000013039, "p95": 230.89000000013039}, "ready": {"p50": 277.0200000000186, "p95": 354.4700000002049}}
+{"1 tabs navigation": [{"ui": 70.76500000013039, "start": 71.39000000013039, "ready": 153.45999999996275, "worker": 82.06999999983236, "origin": 1797427268454.95, "online": 0}, {"ui": 67.81000000005588, "start": 68.39000000013039, "ready": 149.10999999986961, "worker": 80.71999999973923, "origin": 1797427271226.64, "online": 0}, {"ui": 68.34000000031665, "start": 68.90000000037253, "ready": 134.2200000002049, "worker": 65.31999999983236, "origin": 1797427271746.545, "online": 0}, {"ui": 69.93499999959022, "start": 70.51499999966472, "ready": 140.56499999994412, "worker": 70.0500000002794, "origin": 1797427274862.82, "online": 0}, {"ui": 70.03000000026077, "start": 70.61000000033528, "ready": 150.3450000002049, "worker": 79.73499999986961, "origin": 1797427275363.65, "online": 0}, {"ui": 65.43999999994412, "start": 66.0749999997206, "ready": 146.29000000003725, "worker": 80.21500000031665, "origin": 1797427278601.575, "online": 0}, {"ui": 69.6999999997206, "start": 70.27499999990687, "ready": 141.63499999977648, "worker": 71.35999999986961, "origin": 1797427279101.095, "online": 0}, {"ui": 68.91500000003725, "start": 69.61499999975786, "ready": 146.72999999998137, "worker": 77.11500000022352, "origin": 1797427282038.745, "online": 0}, {"ui": 66.66500000003725, "start": 67.10499999998137, "ready": 140.5449999999255, "worker": 73.43999999994412, "origin": 1797427282538.36, "online": 0}, {"ui": 66.22999999998137, "start": 66.83499999996275, "ready": 170.5500000002794, "worker": 103.71500000031665, "origin": 1797427285365.08, "online": 0}, {"ui": 72.60999999986961, "start": 73.26500000013039, "ready": 161.63500000024214, "worker": 88.37000000011176, "origin": 1797427285865.245, "online": 0}, {"ui": 77.97500000009313, "start": 80.54000000003725, "ready": 168.75, "worker": 88.20999999996275, "origin": 1797427288851.58, "online": 0}, {"ui": 68.19499999983236, "start": 68.79000000003725, "ready": 147.6699999999255, "worker": 78.87999999988824, "origin": 1797427289398.2, "online": 0}, {"ui": 67.58999999985099, "start": 68.14999999990687, "ready": 140.97499999962747, "worker": 72.8249999997206, "origin": 1797427292282.84, "online": 0}, {"ui": 70.97999999998137, "start": 71.57500000018626, "ready": 147.660000000149, "worker": 76.08499999996275, "origin": 1797427292800.54, "online": 0}, {"ui": 79.56999999983236, "start": 80.22999999998137, "ready": 183.88999999966472, "worker": 103.65999999968335, "origin": 1797427296005.815, "online": 0}, {"ui": 78.27999999979511, "start": 78.9199999999255, "ready": 168.84499999973923, "worker": 89.92499999981374, "origin": 1797427296716.66, "online": 0}, {"ui": 66.55500000016764, "start": 67.11499999975786, "ready": 142.13499999977648, "worker": 75.02000000001863, "origin": 1797427299853.14, "online": 0}, {"ui": 74.47999999998137, "start": 74.97999999998137, "ready": 157.68499999959022, "worker": 82.70499999960884, "origin": 1797427300381.96, "online": 0}, {"ui": 78.875, "start": 80.22999999998137, "ready": 167.01500000013039, "worker": 86.78500000014901, "origin": 1797427303355.63, "online": 0}, {"ui": 80, "start": 80.68499999959022, "ready": 157.6549999997951, "worker": 76.97000000020489, "origin": 1797427303900.425, "online": 0}, {"ui": 298.05500000016764, "start": 298.6099999998696, "ready": 403.339999999851, "worker": 104.72999999998137, "origin": 1797427307140.28, "online": 0}, {"ui": 74.28000000026077, "start": 74.93999999994412, "ready": 157.7200000002049, "worker": 82.78000000026077, "origin": 1797427307912.855, "online": 0}, {"ui": 73.02499999990687, "start": 73.6699999999255, "ready": 152.56499999994412, "worker": 78.89500000001863, "origin": 1797427311000.29, "online": 0}, {"ui": 68.06499999994412, "start": 68.64000000013039, "ready": 136.43500000005588, "worker": 67.7949999999255, "origin": 1797427311496.08, "online": 0}, {"ui": 66.62000000011176, "start": 67.46500000031665, "ready": 143.14000000013039, "worker": 75.67499999981374, "origin": 1797427314603.975, "online": 0}, {"ui": 66.52499999990687, "start": 67.06000000005588, "ready": 140.27499999990687, "worker": 73.21499999985099, "origin": 1797427315124.8, "online": 0}, {"ui": 67.15500000026077, "start": 67.66500000003725, "ready": 143.59000000031665, "worker": 75.9250000002794, "origin": 1797427318095.235, "online": 0}, {"ui": 68.11499999975786, "start": 68.64999999990687, "ready": 141.31999999983236, "worker": 72.6699999999255, "origin": 1797427318603.495, "online": 0}, {"ui": 74.7449999996461, "start": 76.7949999999255, "ready": 147.28499999968335, "worker": 70.48999999975786, "origin": 1797427322053.01, "online": 0}], "1 tabs reload": [{"ui": 70.18000000016764, "start": 70.8300000000745, "ready": 147.44000000040978, "worker": 76.61000000033528, "origin": 1797427268656.255, "online": 0}, {"ui": 73.06999999983236, "start": 73.64500000001863, "ready": 153.2050000000745, "worker": 79.56000000005588, "origin": 1797427271431.615, "online": 0}, {"ui": 90.71999999973923, "start": 91.40499999979511, "ready": 162.35499999998137, "worker": 70.95000000018626, "origin": 1797427271934.82, "online": 0}, {"ui": 84.93999999994412, "start": 85.49500000011176, "ready": 165.27499999990687, "worker": 79.77999999979511, "origin": 1797427275050.095, "online": 0}, {"ui": 82.37000000011176, "start": 83.12000000011176, "ready": 152.39000000013039, "worker": 69.27000000001863, "origin": 1797427275564.605, "online": 0}, {"ui": 98.375, "start": 99.13500000024214, "ready": 178.81499999994412, "worker": 79.67999999970198, "origin": 1797427278783.46, "online": 0}, {"ui": 75.18999999994412, "start": 75.86500000022352, "ready": 152.99500000011176, "worker": 77.12999999988824, "origin": 1797427279296.355, "online": 0}, {"ui": 89.25499999988824, "start": 89.81499999994412, "ready": 164.64000000013039, "worker": 74.82500000018626, "origin": 1797427282229.87, "online": 0}, {"ui": 65.61499999975786, "start": 68.10000000009313, "ready": 147.51499999966472, "worker": 79.41499999957159, "origin": 1797427282722.72, "online": 0}, {"ui": 71.93500000005588, "start": 72.58499999996275, "ready": 142.92499999981374, "worker": 70.33999999985099, "origin": 1797427285559.1, "online": 0}, {"ui": 79.8699999996461, "start": 80.39999999990687, "ready": 154.35499999998137, "worker": 73.9550000000745, "origin": 1797427286080.985, "online": 0}, {"ui": 93.10000000009313, "start": 93.7949999999255, "ready": 174.82500000018626, "worker": 81.03000000026077, "origin": 1797427289065.35, "online": 0}, {"ui": 88.21999999973923, "start": 90.53499999968335, "ready": 168.13499999977648, "worker": 77.60000000009313, "origin": 1797427289582.17, "online": 0}, {"ui": 87.47500000009313, "start": 87.99500000011176, "ready": 160.5749999997206, "worker": 72.57999999960884, "origin": 1797427292473.845, "online": 0}, {"ui": 79.42999999970198, "start": 80.06000000005588, "ready": 200.375, "worker": 120.31499999994412, "origin": 1797427292987.88, "online": 0}, {"ui": 272.0500000002794, "start": 272.68000000016764, "ready": 350.8149999999441, "worker": 78.13499999977648, "origin": 1797427296216.25, "online": 0}, {"ui": 87.16000000014901, "start": 87.6750000002794, "ready": 164.29500000039116, "worker": 76.62000000011176, "origin": 1797427296915.295, "online": 0}, {"ui": 91.52000000001863, "start": 92.45999999996275, "ready": 171.2949999999255, "worker": 78.83499999996275, "origin": 1797427300048.135, "online": 0}, {"ui": 86.28500000014901, "start": 87.01500000013039, "ready": 164.2200000002049, "worker": 77.2050000000745, "origin": 1797427300578.2, "online": 0}, {"ui": 82.34499999973923, "start": 82.91500000003725, "ready": 161.4199999999255, "worker": 78.50499999988824, "origin": 1797427303563.115, "online": 0}, {"ui": 82.75999999977648, "start": 83.30499999970198, "ready": 160.38999999966472, "worker": 77.08499999996275, "origin": 1797427304103.025, "online": 0}, {"ui": 87.70999999996275, "start": 90.09500000020489, "ready": 168.35000000009313, "worker": 78.25499999988824, "origin": 1797427307581.14, "online": 0}, {"ui": 97.05500000016764, "start": 97.57500000018626, "ready": 177.64500000001863, "worker": 80.06999999983236, "origin": 1797427308114.645, "online": 0}, {"ui": 90.52000000001863, "start": 93.22500000009313, "ready": 173.20999999996275, "worker": 79.98499999986961, "origin": 1797427311196.02, "online": 0}, {"ui": 79.4250000002794, "start": 79.99500000011176, "ready": 178.26500000013039, "worker": 98.27000000001863, "origin": 1797427311697.41, "online": 0}, {"ui": 76.29000000003725, "start": 78.74500000011176, "ready": 155.89500000001863, "worker": 77.14999999990687, "origin": 1797427314792.16, "online": 0}, {"ui": 83.28000000026077, "start": 83.81499999994412, "ready": 160.60499999998137, "worker": 76.79000000003725, "origin": 1797427315321.35, "online": 0}, {"ui": 84.56999999983236, "start": 85.16500000003725, "ready": 162.36499999975786, "worker": 77.1999999997206, "origin": 1797427318278.49, "online": 0}, {"ui": 79.64999999990687, "start": 80.18999999994412, "ready": 160.64500000001863, "worker": 80.4550000000745, "origin": 1797427318794.16, "online": 0}, {"ui": 81.9550000000745, "start": 82.61500000022352, "ready": 158.07500000018626, "worker": 75.45999999996275, "origin": 1797427322249.375, "online": 0}], "4 tabs navigation": [{"ui": 98.70999999996275, "start": 99.34999999962747, "ready": 259.67499999981374, "worker": 160.32500000018626, "origin": 1797427269082.775, "online": 0}, {"ui": 108.11499999975786, "start": 108.71999999973923, "ready": 263.4499999997206, "worker": 154.72999999998137, "origin": 1797427270202.755, "online": 0}, {"ui": 106.65000000037253, "start": 107.52000000001863, "ready": 297.4250000002794, "worker": 189.90500000026077, "origin": 1797427272373.75, "online": 0}, {"ui": 111.12999999988824, "start": 111.83499999996275, "ready": 277.70999999996275, "worker": 165.875, "origin": 1797427273647.84, "online": 0}, {"ui": 140.5950000002049, "start": 141.3450000002049, "ready": 305.9700000002049, "worker": 164.625, "origin": 1797427276011.165, "online": 0}, {"ui": 100.8699999996461, "start": 101.69499999983236, "ready": 308.17499999981374, "worker": 206.47999999998137, "origin": 1797427277370.84, "online": 0}, {"ui": 74.47500000009313, "start": 75.06000000005588, "ready": 245.64500000001863, "worker": 170.58499999996275, "origin": 1797427279710.125, "online": 0}, {"ui": 94.89500000001863, "start": 95.60000000009313, "ready": 283.8599999998696, "worker": 188.25999999977648, "origin": 1797427280828.14, "online": 0}, {"ui": 100.26000000024214, "start": 101.0800000000745, "ready": 285.8100000000559, "worker": 184.72999999998137, "origin": 1797427283121.355, "online": 0}, {"ui": 108.39999999990687, "start": 109.33499999996275, "ready": 276.8950000000186, "worker": 167.56000000005588, "origin": 1797427284319.055, "online": 0}, {"ui": 65.02499999990687, "start": 65.64999999990687, "ready": 244.9499999997206, "worker": 179.29999999981374, "origin": 1797427286510.655, "online": 0}, {"ui": 125.54000000003725, "start": 126.14500000001863, "ready": 299.42499999981374, "worker": 173.2799999997951, "origin": 1797427287784.885, "online": 0}, {"ui": 100.19000000040978, "start": 100.81000000005588, "ready": 269.7650000001304, "worker": 168.9550000000745, "origin": 1797427290007.755, "online": 0}, {"ui": 72.60499999998137, "start": 73.25999999977648, "ready": 266.7299999999814, "worker": 193.4700000002049, "origin": 1797427291103.74, "online": 0}, {"ui": 102.22999999998137, "start": 103.1750000002794, "ready": 267.24500000011176, "worker": 164.06999999983236, "origin": 1797427293413.315, "online": 0}, {"ui": 174.26000000024214, "start": 174.68000000016764, "ready": 302.75, "worker": 128.06999999983236, "origin": 1797427294737.45, "online": 0}, {"ui": 86.35000000009313, "start": 86.78500000014901, "ready": 270.24500000011176, "worker": 183.45999999996275, "origin": 1797427297342.125, "online": 0}, {"ui": 106.60499999998137, "start": 107.32999999960884, "ready": 271.97499999962747, "worker": 164.64500000001863, "origin": 1797427298631.9, "online": 0}, {"ui": 69.23499999986961, "start": 69.64500000001863, "ready": 228.85999999986961, "worker": 159.214999999851, "origin": 1797427301053.43, "online": 0}, {"ui": 120.125, "start": 120.8000000002794, "ready": 276.4399999999441, "worker": 155.63999999966472, "origin": 1797427302190.71, "online": 0}, {"ui": 135.27499999990687, "start": 135.72499999962747, "ready": 287.5299999997951, "worker": 151.80500000016764, "origin": 1797427304501.78, "online": 0}, {"ui": 99.37000000011176, "start": 99.97000000020489, "ready": 376.4799999999814, "worker": 276.5099999997765, "origin": 1797427305824.045, "online": 0}, {"ui": 138.33499999996275, "start": 138.97999999998137, "ready": 274.22500000009313, "worker": 135.24500000011176, "origin": 1797427308561.49, "online": 0}, {"ui": 95.41000000014901, "start": 95.84500000020489, "ready": 293.95999999996275, "worker": 198.11499999975786, "origin": 1797427309899.62, "online": 0}, {"ui": 128.20000000018626, "start": 128.89999999990687, "ready": 301.95000000018626, "worker": 173.0500000002794, "origin": 1797427312101.7, "online": 0}, {"ui": 130.60999999986961, "start": 131.56999999983236, "ready": 281.7299999999814, "worker": 150.160000000149, "origin": 1797427313433.255, "online": 0}, {"ui": 121.33499999996275, "start": 121.90499999979511, "ready": 257.47499999962747, "worker": 135.56999999983236, "origin": 1797427315733.635, "online": 0}, {"ui": 96.31999999983236, "start": 97.23999999975786, "ready": 255.0800000000745, "worker": 157.84000000031665, "origin": 1797427316930.735, "online": 0}, {"ui": 84.47500000009313, "start": 85.0749999997206, "ready": 288.5649999999441, "worker": 203.49000000022352, "origin": 1797427319235.965, "online": 0}, {"ui": 677.75, "start": 678.3500000000931, "ready": 767.7100000004284, "worker": 89.36000000033528, "origin": 1797427320544.505, "online": 0}], "4 tabs reload": [{"ui": 92.375, "start": 94.71500000031665, "ready": 244.08499999996275, "worker": 149.3699999996461, "origin": 1797427269590.6, "online": 0}, {"ui": 112.09499999973923, "start": 112.73499999986961, "ready": 287.02499999990687, "worker": 174.29000000003725, "origin": 1797427270650.65, "online": 0}, {"ui": 128.0399999995716, "start": 128.714999999851, "ready": 271.6649999995716, "worker": 142.9499999997206, "origin": 1797427272962.46, "online": 0}, {"ui": 107.82000000029802, "start": 108.48500000033528, "ready": 271.51000000024214, "worker": 163.02499999990687, "origin": 1797427274251.795, "online": 0}, {"ui": 122.65500000026077, "start": 123.5800000000745, "ready": 354.4700000002049, "worker": 230.89000000013039, "origin": 1797427276632.65, "online": 0}, {"ui": 162.68500000005588, "start": 163.36499999975786, "ready": 323.57500000018626, "worker": 160.2100000004284, "origin": 1797427277986.615, "online": 0}, {"ui": 99.08999999985099, "start": 100.32500000018626, "ready": 249.35999999986961, "worker": 149.03499999968335, "origin": 1797427280277.7, "online": 0}, {"ui": 134.214999999851, "start": 135.85000000009313, "ready": 310.5200000000186, "worker": 174.6699999999255, "origin": 1797427281441.115, "online": 0}, {"ui": 161.47499999962747, "start": 162.125, "ready": 258.33499999996275, "worker": 96.20999999996275, "origin": 1797427283700.295, "online": 0}, {"ui": 150.25, "start": 150.8300000000745, "ready": 263.7799999997951, "worker": 112.9499999997206, "origin": 1797427284897.595, "online": 0}, {"ui": 102.04999999981374, "start": 102.64000000013039, "ready": 256.89999999990687, "worker": 154.25999999977648, "origin": 1797427287095.035, "online": 0}, {"ui": 134.3249999997206, "start": 134.9949999996461, "ready": 260.5600000000559, "worker": 125.56500000040978, "origin": 1797427288359.13, "online": 0}, {"ui": 138.15999999968335, "start": 138.91500000003725, "ready": 289.60000000009313, "worker": 150.68500000005588, "origin": 1797427290487.865, "online": 0}, {"ui": 99.52000000001863, "start": 100.22999999998137, "ready": 283.089999999851, "worker": 182.85999999986961, "origin": 1797427291652.43, "online": 0}, {"ui": 92.03500000014901, "start": 93.09500000020489, "ready": 267.875, "worker": 174.7799999997951, "origin": 1797427293994.825, "online": 0}, {"ui": 140.83499999996275, "start": 141.47999999998137, "ready": 301.339999999851, "worker": 159.85999999986961, "origin": 1797427295388.12, "online": 0}, {"ui": 147.86500000022352, "start": 148.4700000002049, "ready": 272.51000000024214, "worker": 124.04000000003725, "origin": 1797427297900.875, "online": 0}, {"ui": 116.68999999994412, "start": 117.79000000003725, "ready": 277.0200000000186, "worker": 159.22999999998137, "origin": 1797427299254.135, "online": 0}, {"ui": 154.28000000026077, "start": 154.85000000009313, "ready": 274.3350000004284, "worker": 119.48500000033528, "origin": 1797427301589.48, "online": 0}, {"ui": 95.10000000009313, "start": 96.1699999999255, "ready": 343.3149999999441, "worker": 247.14500000001863, "origin": 1797427302783.975, "online": 0}, {"ui": 88.88500000024214, "start": 89.49500000011176, "ready": 243.63500000024214, "worker": 154.14000000013039, "origin": 1797427305127.66, "online": 0}, {"ui": 186.68499999959022, "start": 188.13499999977648, "ready": 413.0099999997765, "worker": 224.875, "origin": 1797427306448.175, "online": 0}, {"ui": 126.15499999979511, "start": 126.5800000000745, "ready": 342.31999999983236, "worker": 215.73999999975786, "origin": 1797427309129.225, "online": 0}, {"ui": 152.72999999998137, "start": 153.40999999968335, "ready": 280.72500000009313, "worker": 127.31500000040978, "origin": 1797427310498.215, "online": 0}, {"ui": 134.15999999968335, "start": 134.85000000009313, "ready": 284.8149999999441, "worker": 149.964999999851, "origin": 1797427312732.11, "online": 0}, {"ui": 147.1549999997951, "start": 147.7799999997951, "ready": 314.5800000000745, "worker": 166.8000000002794, "origin": 1797427314041.09, "online": 0}, {"ui": 143.14000000013039, "start": 143.76000000024214, "ready": 289.945000000298, "worker": 146.18500000005588, "origin": 1797427316204.81, "online": 0}, {"ui": 129.2949999999255, "start": 129.9049999997951, "ready": 260.6450000000186, "worker": 130.74000000022352, "origin": 1797427317528.22, "online": 0}, {"ui": 91.74500000011176, "start": 92.375, "ready": 264.42499999981374, "worker": 172.04999999981374, "origin": 1797427319801.195, "online": 0}, {"ui": 146.89500000001863, "start": 147.98499999986961, "ready": 278.7949999999255, "worker": 130.81000000005588, "origin": 1797427321555.78, "online": 0}]}
+
+## bdinstalled | exit 0 | 17s | python -B -u scripts/task27-browser.py target/bdafter/site installed
+installed require-corp first connected ms 526.1349999997765
+Installed 160.0.8195.19 {'badgeCount': 0, 'fileHandlers': []}
+Registered app cold launch without HTTPS listener, worker and database ready 658.7900000000373 ms, standalone media query True
+installed require-corp first connected ms 562.3999999999069
+Installed 160.0.8195.19 {'badgeCount': 0, 'fileHandlers': []}
+Registered app cold launch without HTTPS listener, worker and database ready 617.054999999702 ms, standalone media query True
+
+## bdpaired | exit 0 | 25s | python -B -u scripts/product-perf.py target/bdbefore-dist target/bdafter-dist
+Chromium 160.0.8195.19
+before {"ready_ms": 391.00000000053114, "warm_reload_ms": 203.00000000042928, "main_task_ms": 240.703, "retained_js_bytes": 2097468, "js_heap_bytes": 2859988, "library_two_frames_ms": 32.89999999990687, "board_two_frames_ms": 40}
+after {"ready_ms": 359.9999999996726, "warm_reload_ms": 234.00000000037835, "main_task_ms": 257.739, "retained_js_bytes": 2097980, "js_heap_bytes": 2866276, "library_two_frames_ms": 30.100000000093132, "board_two_frames_ms": 36.30000000074506}
+after {"ready_ms": 422.0000000004802, "warm_reload_ms": 202.9999999995198, "main_task_ms": 228.085, "retained_js_bytes": 2116396, "js_heap_bytes": 2948672, "library_two_frames_ms": 29.59999999962747, "board_two_frames_ms": 45.10000000055879}
+before {"ready_ms": 344.00000000005093, "warm_reload_ms": 203.00000000042928, "main_task_ms": 245.67600000000002, "retained_js_bytes": 2097568, "js_heap_bytes": 2261596, "library_two_frames_ms": 41.5, "board_two_frames_ms": 37.39999999944121}
+before {"ready_ms": 327.9999999995198, "warm_reload_ms": 203.00000000042928, "main_task_ms": 246.923, "retained_js_bytes": 2098124, "js_heap_bytes": 2262088, "library_two_frames_ms": 41.5, "board_two_frames_ms": 37.299999999813735}
+after {"ready_ms": 358.99999999946886, "warm_reload_ms": 202.9999999995198, "main_task_ms": 263.03900000000004, "retained_js_bytes": 2098212, "js_heap_bytes": 2262256, "library_two_frames_ms": 38.10000000055879, "board_two_frames_ms": 46.700000000186265}
+after {"ready_ms": 342.9999999998472, "warm_reload_ms": 203.00000000042928, "main_task_ms": 264.829, "retained_js_bytes": 2097468, "js_heap_bytes": 2806284, "library_two_frames_ms": 36.60000000055879, "board_two_frames_ms": 40.799999999813735}
+before {"ready_ms": 453.0000000004293, "warm_reload_ms": 219.00000000005093, "main_task_ms": 250.65500000000003, "retained_js_bytes": 2119476, "js_heap_bytes": 2891072, "library_two_frames_ms": 29.799999999813735, "board_two_frames_ms": 28.600000000558794}
+before {"ready_ms": 344.00000000005093, "warm_reload_ms": 219.00000000005093, "main_task_ms": 231.673, "retained_js_bytes": 2097980, "js_heap_bytes": 2819004, "library_two_frames_ms": 28.200000000186265, "board_two_frames_ms": 48.200000000186265}
+after {"ready_ms": 453.0000000004293, "warm_reload_ms": 202.9999999995198, "main_task_ms": 261.52599999999995, "retained_js_bytes": 2116608, "js_heap_bytes": 2876636, "library_two_frames_ms": 28.899999999441206, "board_two_frames_ms": 29.5}
+after {"ready_ms": 342.9999999998472, "warm_reload_ms": 234.00000000037835, "main_task_ms": 255.179, "retained_js_bytes": 2097228, "js_heap_bytes": 2799880, "library_two_frames_ms": 25.5, "board_two_frames_ms": 43.69999999925494}
+before {"ready_ms": 344.00000000005093, "warm_reload_ms": 203.00000000042928, "main_task_ms": 260.877, "retained_js_bytes": 2097424, "js_heap_bytes": 2808312, "library_two_frames_ms": 49.90000000037253, "board_two_frames_ms": 43.10000000055879}
+before {"ready_ms": 469.00000000005093, "warm_reload_ms": 219.00000000005093, "main_task_ms": 267.579, "retained_js_bytes": 2116468, "js_heap_bytes": 2866084, "library_two_frames_ms": 29.200000000186265, "board_two_frames_ms": 42.69999999925494}
+after {"ready_ms": 359.00000000037835, "warm_reload_ms": 234.99999999967258, "main_task_ms": 265.141, "retained_js_bytes": 2098212, "js_heap_bytes": 2260212, "library_two_frames_ms": 45.200000000186265, "board_two_frames_ms": 40.5}
+after {"ready_ms": 467.9999999998472, "warm_reload_ms": 217.9999999998472, "main_task_ms": 276.846, "retained_js_bytes": 2119424, "js_heap_bytes": 2898996, "library_two_frames_ms": 33.60000000055879, "board_two_frames_ms": 33.200000000186265}
+before {"ready_ms": 311.99999999989814, "warm_reload_ms": 188.00000000010186, "main_task_ms": 230.711, "retained_js_bytes": 2098052, "js_heap_bytes": 2849424, "library_two_frames_ms": 43.700000000186265, "board_two_frames_ms": 38}
+median before {"ready_ms": 344.0, "warm_reload_ms": 203.0, "main_task_ms": 246.3, "retained_js_bytes": 2098016.0, "js_heap_bytes": 2834214.0, "library_two_frames_ms": 37.2, "board_two_frames_ms": 39.0}
+median after {"ready_ms": 359.5, "warm_reload_ms": 210.5, "main_task_ms": 262.28, "retained_js_bytes": 2098212.0, "js_heap_bytes": 2836280.0, "library_two_frames_ms": 31.85, "board_two_frames_ms": 40.65}
+
+## bdtests | exit 0 | 2s | node --test scripts/wasm-budget.test.mjs
+✔ every threshold is inclusive at its lower bound and the maximum is inclusive (1.9976ms)
+✔ connected measurement counts each shipped module once and checks its offline subset (0.8558ms)
+✔ reject unexpected, missing, duplicated, invalid or misclassified modules (1.8949ms)
+✔ show warning and critical while passing, then report a failed gate with signed headroom (2.3133ms)
+✔ the CLI fails over budget, retains the report and rejects a mismatched profile (1846.2908ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2046.9017
+
+## bdgeometry | exit 0 | 11s | python -B -u scripts/product-geometry.py target/bdafter-dist target/bdgeometry
+{"locale": "en-US", "theme": "dark", "w": 390, "h": 844, "state": "start", "board": [5.59375, 125, 378.8125, 378.8125], "clipped": [], "scrollY": 0, "width": 390, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 390, "h": 844, "state": "e2e4", "board": [5.59375, 125, 378.8125, 378.8125], "clipped": [], "scrollY": 0, "width": 390, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 390, "h": 844, "state": "d7d5", "board": [5.59375, 125, 378.8125, 378.8125], "clipped": [], "scrollY": 0, "width": 390, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 390, "h": 844, "state": "e4d5", "board": [5.59375, 125, 378.8125, 378.8125], "clipped": [], "scrollY": 0, "width": 390, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 390, "h": 844, "state": "d8d5", "board": [5.59375, 125, 378.8125, 378.8125], "clipped": [], "scrollY": 0, "width": 390, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 320, "h": 640, "state": "capture", "board": [5.59375, 125, 308.8125, 308.8125], "clipped": [], "scrollY": 0, "width": 320, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 360, "h": 740, "state": "capture", "board": [5.59375, 125, 348.8125, 348.8125], "clipped": [], "scrollY": 0, "width": 360, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 390, "h": 844, "state": "capture", "board": [5.59375, 125, 378.8125, 378.8125], "clipped": [], "scrollY": 0, "width": 390, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 430, "h": 932, "state": "capture", "board": [5.59375, 125, 418.8125, 418.8125], "clipped": [], "scrollY": 0, "width": 430, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 640, "h": 320, "state": "capture", "board": [78.65625, 95, 179, 179], "clipped": [], "scrollY": 0, "width": 640, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 844, "h": 390, "state": "capture", "board": [96.703125, 95, 249, 249], "clipped": [], "scrollY": 0, "width": 844, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 768, "h": 1024, "state": "capture", "board": [12, 227.5, 456, 456], "clipped": [], "scrollY": 0, "width": 768, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 1024, "h": 768, "state": "capture", "board": [196.46875, 99.46875, 519.0625, 519.0625], "clipped": [], "scrollY": 0, "width": 1024, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 1280, "h": 720, "state": "capture", "board": [289.40625, 76, 518, 518], "clipped": [], "scrollY": 0, "width": 1280, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 1366, "h": 768, "state": "capture", "board": [302.796875, 76, 566, 566], "clipped": [], "scrollY": 0, "width": 1366, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 1440, "h": 900, "state": "capture", "board": [268.96875, 76, 698, 698], "clipped": [], "scrollY": 0, "width": 1440, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 1920, "h": 1080, "state": "capture", "board": [409, 76, 878, 878], "clipped": [], "scrollY": 0, "width": 1920, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 2560, "h": 1440, "state": "capture", "board": [592, 119, 1152, 1152], "clipped": [], "scrollY": 0, "width": 2560, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 320, "h": 640, "state": "long-name-fixture", "board": [5.59375, 138.75, 308.8125, 308.8125], "clipped": [], "scrollY": 0, "width": 320, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 640, "h": 320, "state": "long-name-fixture", "board": [82.5, 102.6875, 171.3125, 171.3125], "clipped": [], "scrollY": 0, "width": 640, "squares": 64}
+{"locale": "en-US", "theme": "dark", "w": 1280, "h": 720, "state": "long-name-fixture", "board": [289.40625, 76, 518, 518], "clipped": [], "scrollY": 0, "width": 1280, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 390, "h": 844, "state": "start", "board": [5.59375, 125, 378.8125, 378.8125], "clipped": [], "scrollY": 0, "width": 390, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 390, "h": 844, "state": "e2e4", "board": [5.59375, 125, 378.8125, 378.8125], "clipped": [], "scrollY": 0, "width": 390, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 390, "h": 844, "state": "d7d5", "board": [5.59375, 125, 378.8125, 378.8125], "clipped": [], "scrollY": 0, "width": 390, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 390, "h": 844, "state": "e4d5", "board": [5.59375, 125, 378.8125, 378.8125], "clipped": [], "scrollY": 0, "width": 390, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 390, "h": 844, "state": "d8d5", "board": [5.59375, 125, 378.8125, 378.8125], "clipped": [], "scrollY": 0, "width": 390, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 320, "h": 640, "state": "capture", "board": [5.59375, 125, 308.8125, 308.8125], "clipped": [], "scrollY": 0, "width": 320, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 360, "h": 740, "state": "capture", "board": [5.59375, 125, 348.8125, 348.8125], "clipped": [], "scrollY": 0, "width": 360, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 390, "h": 844, "state": "capture", "board": [5.59375, 125, 378.8125, 378.8125], "clipped": [], "scrollY": 0, "width": 390, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 430, "h": 932, "state": "capture", "board": [5.59375, 125, 418.8125, 418.8125], "clipped": [], "scrollY": 0, "width": 430, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 640, "h": 320, "state": "capture", "board": [78.65625, 95, 179, 179], "clipped": [], "scrollY": 0, "width": 640, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 844, "h": 390, "state": "capture", "board": [96.703125, 95, 249, 249], "clipped": [], "scrollY": 0, "width": 844, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 768, "h": 1024, "state": "capture", "board": [12, 227.5, 456, 456], "clipped": [], "scrollY": 0, "width": 768, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 1024, "h": 768, "state": "capture", "board": [196.46875, 99.46875, 519.0625, 519.0625], "clipped": [], "scrollY": 0, "width": 1024, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 1280, "h": 720, "state": "capture", "board": [289.40625, 76, 518, 518], "clipped": [], "scrollY": 0, "width": 1280, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 1366, "h": 768, "state": "capture", "board": [302.796875, 76, 566, 566], "clipped": [], "scrollY": 0, "width": 1366, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 1440, "h": 900, "state": "capture", "board": [268.96875, 76, 698, 698], "clipped": [], "scrollY": 0, "width": 1440, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 1920, "h": 1080, "state": "capture", "board": [409, 76, 878, 878], "clipped": [], "scrollY": 0, "width": 1920, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 2560, "h": 1440, "state": "capture", "board": [592, 119, 1152, 1152], "clipped": [], "scrollY": 0, "width": 2560, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 320, "h": 640, "state": "long-name-fixture", "board": [5.59375, 138.75, 308.8125, 308.8125], "clipped": [], "scrollY": 0, "width": 320, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 640, "h": 320, "state": "long-name-fixture", "board": [82.5, 102.6875, 171.3125, 171.3125], "clipped": [], "scrollY": 0, "width": 640, "squares": 64}
+{"locale": "vi-VN", "theme": "light", "w": 1280, "h": 720, "state": "long-name-fixture", "board": [289.40625, 76, 518, 518], "clipped": [], "scrollY": 0, "width": 1280, "squares": 64}
+
+## bdfinaloffline | exit 0 | 27s | node scripts/task1-bundles.mjs --profile=offline target/bdafter/site
+{
+  "node": "v26.15.0",
+  "full": {
+    "files": [
+      {
+        "name": "app-bf52b68c1105221c13f4.png",
+        "sha256": "bf52b68c1105221c13f4b9b58d1e79c45cbabdd4ed689b05b4167bebf2ff1dfa",
+        "raw": 3072,
+        "gzip": 2886,
+        "brotli": 2858
+      },
+      {
+        "name": "app-ddcdb695870c889aa801.png",
+        "sha256": "ddcdb695870c889aa801857a0a7103c06e4de5be76423c0067dad17b4266079e",
+        "raw": 8435,
+        "gzip": 7387,
+        "brotli": 7349
+      },
+      {
+        "name": "chess-ui-5d7b2ea513f796aa_bg.wasm",
+        "sha256": "f515855188b55aa86c108d5d2309752750a20bea8328f046079e7c55fef29977",
+        "raw": 4032664,
+        "gzip": 1190150,
+        "brotli": 866574,
+        "imports": [
+          "./chess-ui_bg.js"
+        ]
+      },
+      {
+        "name": "chess-ui-d5da0c5a33f40e65.js",
+        "sha256": "77b3ae384a7c7c18b96fe4a952e99fe0dd68f9fac7cc55b344724f5fe2990f21",
+        "raw": 68237,
+        "gzip": 11218,
+        "brotli": 9547
+      },
+      {
+        "name": "chessrust-acac1e6e350fa9b24899.webmanifest",
+        "sha256": "acac1e6e350fa9b2489926de12f65f805ed6d59b9a2ad9383b95a66b74eac23e",
+        "raw": 608,
+        "gzip": 272,
+        "brotli": 237
+      },
+      {
+        "name": "compat-worker-744796fc968c350cb3fa.wasm",
+        "sha256": "744796fc968c350cb3face0036d2f7fbdb984f87dd3f672ca8c38c0d6e30bbd0",
+        "raw": 6432661,
+        "gzip": 617225,
+        "brotli": 263821,
+        "imports": [
+          "./compat-worker_bg.js"
+        ]
+      },
+      {
+        "name": "compat-worker-83ce4a743ebc37e0b5bf.js",
+        "sha256": "83ce4a743ebc37e0b5bf468e72d6fd3b8ec31ed6b3cf7d6070237f4333960af1",
+        "raw": 12151,
+        "gzip": 3277,
+        "brotli": 2913
+      },
+      {
+        "name": "compat-worker-loader-4d3fd7c22afd0c36310c.js",
+        "sha256": "4d3fd7c22afd0c36310c6bfaa8564cc106f93127adba436d42669f5c2a9b4273",
+        "raw": 71,
+        "gzip": 87,
+        "brotli": 65
+      },
+      {
+        "name": "index.html",
+        "sha256": "2610750a9a314b1566d3538c4a6e212c6f95f8ed15207fd8a2a26dafa3d8fc56",
+        "raw": 1779,
+        "gzip": 1215,
+        "brotli": 1048
+      },
+      {
+        "name": "maskable-4995d2ebba16d4d71f02.png",
+        "sha256": "4995d2ebba16d4d71f0223901c4cd236f7dad90076a0e89c5676e12bc8725539",
+        "raw": 7558,
+        "gzip": 6270,
+        "brotli": 6229
+      },
+      {
+        "name": "maskable-51ea4241cba336c373ed.png",
+        "sha256": "51ea4241cba336c373ed8d847a68bf6a0ae570124fea39c43f47eef5034641f7",
+        "raw": 2707,
+        "gzip": 2462,
+        "brotli": 2430
+      },
+      {
+        "name": "opponents-42cc028abecc4aa7.css",
+        "sha256": "e7697a33164519a22c1c3b2087f59dd4427ce004ad8a0143f75dd7f09ea97163",
+        "raw": 62941,
+        "gzip": 12917,
+        "brotli": 11121
+      },
+      {
+        "name": "start-af038f5143b4d13129fe.js",
+        "sha256": "af038f5143b4d13129fe3a7ffee3bab9456627ac2096e062e628ab338295a08c",
+        "raw": 264,
+        "gzip": 220,
+        "brotli": 194
+      },
+      {
+        "name": "sw.js",
+        "sha256": "c966d559dfa8b9bd7153af73c53d6811219311965926594a559265dc419d6143",
+        "raw": 6082,
+        "gzip": 2503,
+        "brotli": 2093
+      }
+    ],
+    "wasm": {
+      "raw": 10465325,
+      "gzip": 1807375,
+      "brotli": 1130395
+    },
+    "install": {
+      "raw": 10639230,
+      "gzip": 1858089,
+      "brotli": 1176479
+    },
+    "budget": {
+      "profile": "offline",
+      "baseline": "7e98c8f287531f800a9844517b265ae72c1bb51884fb14f1fd0ffe55b5858c7d",
+      "passed": true,
+      "rows": {
+        "ui": {
+          "raw": 4032664,
+          "gzip": 1190150,
+          "brotli": 866574,
+          "limit": 1310720,
+          "headroom": 444146,
+          "utilizationPercent": 66.11435,
+          "status": "Healthy",
+          "delta": {
+            "raw": 0,
+            "gzip": 0,
+            "brotli": 0
+          }
+        },
+        "worker": {
+          "raw": 6432661,
+          "gzip": 617225,
+          "brotli": 263821,
+          "limit": 768000,
+          "headroom": 504179,
+          "utilizationPercent": 34.35169,
+          "status": "Healthy",
+          "delta": {
+            "raw": 0,
+            "gzip": 0,
+            "brotli": 0
+          }
+        },
+        "offline": {
+          "raw": 10465325,
+          "gzip": 1807375,
+          "brotli": 1130395,
+          "limit": 2097152,
+          "headroom": 966757,
+          "utilizationPercent": 53.90143,
+          "status": "Healthy",
+          "delta": {
+            "raw": 0,
+            "gzip": 0,
+            "brotli": 0
+          }
+        }
+      },
+      "utilization": "ui Healthy (66.11435%), worker Healthy (34.35169%), offline Healthy (53.90143%)"
+    }
+  },
+  "ablation": null,
+  "pgnDelta": null
+}
+
+## bda11y | exit 0 | 21s | python -B -u scripts/product-qualify.py target/bdafter-dist target/bda11y
+Qualification completed: {"viewports_checked": 150, "themes_and_locales": 2, "dpr_2": {"viewport": "720x450@2x", "routes_checked": 10, "overflow": false}, "keyboard_and_focus": {"mobile_more_sheet_escape_restores_focus": true, "keyboard_move_and_resign_cancel": true}, "review_36_ply": {"plies": 36, "key_moments": 3, "accuracy_visible": true, "eval_graph_visible": true, "retry_triggered": true}, "midgame_captures": {"plies": 8, "verdict_visible": true}, "analysis_branching": {"variation_branch_created": true, "engine_status": "Analysis complete"}}
+
+## bdfinalconnected | exit 0 | 28s | node scripts/task1-bundles.mjs --profile=connected target/bdafter/connected
+{
+  "node": "v26.15.0",
+  "full": {
+    "files": [
+      {
+        "name": "account-23b48fab9eb3a70e.css",
+        "sha256": "ea9e6f0b8da90f4309e8cdf78cb1bf6aa854d590cf7f4e49404099fa19405c9d",
+        "raw": 1571,
+        "gzip": 661,
+        "brotli": 525
+      },
+      {
+        "name": "account-e67efdb34fc4c041.js",
+        "sha256": "4ce7daf5d01b273d07c2a5d026a774253b2564c876db848c0293a872742f7cf0",
+        "raw": 37627,
+        "gzip": 7262,
+        "brotli": 6288
+      },
+      {
+        "name": "account-e80021ab4e054ec5_bg.wasm",
+        "sha256": "3da2c37eb0bf852717d238420b98104a75f3fabfd5e2bf8c8c82a7fe94b7e5b2",
+        "raw": 239589,
+        "gzip": 98925,
+        "brotli": 82858,
+        "imports": [
+          "./account_bg.js"
+        ]
+      },
+      {
+        "name": "account-start-fdcf6868d9b833aedcb3.js",
+        "sha256": "fdcf6868d9b833aedcb3a6d94735e8b710dc68c74237dc52e062a2ba8d8c49cb",
+        "raw": 262,
+        "gzip": 218,
+        "brotli": 178
+      },
+      {
+        "name": "account.html",
+        "sha256": "a15de084fa4357b0594c71527575186e8034338ad89c4b7ad30e1d219af9252b",
+        "raw": 1845,
+        "gzip": 1236,
+        "brotli": 1073
+      },
+      {
+        "name": "app-bf52b68c1105221c13f4.png",
+        "sha256": "bf52b68c1105221c13f4b9b58d1e79c45cbabdd4ed689b05b4167bebf2ff1dfa",
+        "raw": 3072,
+        "gzip": 2886,
+        "brotli": 2858
+      },
+      {
+        "name": "app-ddcdb695870c889aa801.png",
+        "sha256": "ddcdb695870c889aa801857a0a7103c06e4de5be76423c0067dad17b4266079e",
+        "raw": 8435,
+        "gzip": 7387,
+        "brotli": 7349
+      },
+      {
+        "name": "chess-ui-5d7b2ea513f796aa_bg.wasm",
+        "sha256": "f515855188b55aa86c108d5d2309752750a20bea8328f046079e7c55fef29977",
+        "raw": 4032664,
+        "gzip": 1190150,
+        "brotli": 866574,
+        "imports": [
+          "./chess-ui_bg.js"
+        ]
+      },
+      {
+        "name": "chess-ui-d5da0c5a33f40e65.js",
+        "sha256": "77b3ae384a7c7c18b96fe4a952e99fe0dd68f9fac7cc55b344724f5fe2990f21",
+        "raw": 68237,
+        "gzip": 11218,
+        "brotli": 9547
+      },
+      {
+        "name": "chessrust-acac1e6e350fa9b24899.webmanifest",
+        "sha256": "acac1e6e350fa9b2489926de12f65f805ed6d59b9a2ad9383b95a66b74eac23e",
+        "raw": 608,
+        "gzip": 272,
+        "brotli": 237
+      },
+      {
+        "name": "compat-worker-744796fc968c350cb3fa.wasm",
+        "sha256": "744796fc968c350cb3face0036d2f7fbdb984f87dd3f672ca8c38c0d6e30bbd0",
+        "raw": 6432661,
+        "gzip": 617225,
+        "brotli": 263821,
+        "imports": [
+          "./compat-worker_bg.js"
+        ]
+      },
+      {
+        "name": "compat-worker-83ce4a743ebc37e0b5bf.js",
+        "sha256": "83ce4a743ebc37e0b5bf468e72d6fd3b8ec31ed6b3cf7d6070237f4333960af1",
+        "raw": 12151,
+        "gzip": 3277,
+        "brotli": 2913
+      },
+      {
+        "name": "compat-worker-loader-4d3fd7c22afd0c36310c.js",
+        "sha256": "4d3fd7c22afd0c36310c6bfaa8564cc106f93127adba436d42669f5c2a9b4273",
+        "raw": 71,
+        "gzip": 87,
+        "brotli": 65
+      },
+      {
+        "name": "index.html",
+        "sha256": "fa12438d31b7cb66cc001d8a90f7a7435d9e7616f3e0cb365e359a0efa53fad1",
+        "raw": 1838,
+        "gzip": 1245,
+        "brotli": 1071
+      },
+      {
+        "name": "maskable-4995d2ebba16d4d71f02.png",
+        "sha256": "4995d2ebba16d4d71f0223901c4cd236f7dad90076a0e89c5676e12bc8725539",
+        "raw": 7558,
+        "gzip": 6270,
+        "brotli": 6229
+      },
+      {
+        "name": "maskable-51ea4241cba336c373ed.png",
+        "sha256": "51ea4241cba336c373ed8d847a68bf6a0ae570124fea39c43f47eef5034641f7",
+        "raw": 2707,
+        "gzip": 2462,
+        "brotli": 2430
+      },
+      {
+        "name": "opponents-42cc028abecc4aa7.css",
+        "sha256": "e7697a33164519a22c1c3b2087f59dd4427ce004ad8a0143f75dd7f09ea97163",
+        "raw": 62941,
+        "gzip": 12917,
+        "brotli": 11121
+      },
+      {
+        "name": "start-af038f5143b4d13129fe.js",
+        "sha256": "af038f5143b4d13129fe3a7ffee3bab9456627ac2096e062e628ab338295a08c",
+        "raw": 264,
+        "gzip": 220,
+        "brotli": 194
+      },
+      {
+        "name": "sw.js",
+        "sha256": "22ae05e71aaaba1f47d36401b31f89eb393dd0330e8203e2047dc1f825271c3d",
+        "raw": 6883,
+        "gzip": 2793,
+        "brotli": 2347
+      }
+    ],
+    "wasm": {
+      "raw": 10704914,
+      "gzip": 1906300,
+      "brotli": 1213253
+    },
+    "install": {
+      "raw": 10920984,
+      "gzip": 1966711,
+      "brotli": 1267678
+    },
+    "budget": {
+      "profile": "connected",
+      "baseline": "7e98c8f287531f800a9844517b265ae72c1bb51884fb14f1fd0ffe55b5858c7d",
+      "passed": true,
+      "rows": {
+        "ui": {
+          "raw": 4032664,
+          "gzip": 1190150,
+          "brotli": 866574,
+          "limit": 1310720,
+          "headroom": 444146,
+          "utilizationPercent": 66.11435,
+          "status": "Healthy",
+          "delta": {
+            "raw": 0,
+            "gzip": 0,
+            "brotli": 0
+          }
+        },
+        "worker": {
+          "raw": 6432661,
+          "gzip": 617225,
+          "brotli": 263821,
+          "limit": 768000,
+          "headroom": 504179,
+          "utilizationPercent": 34.35169,
+          "status": "Healthy",
+          "delta": {
+            "raw": 0,
+            "gzip": 0,
+            "brotli": 0
+          }
+        },
+        "account": {
+          "raw": 239589,
+          "gzip": 98925,
+          "brotli": 82858,
+          "limit": 458752,
+          "headroom": 375894,
+          "utilizationPercent": 18.06161,
+          "status": "Healthy",
+          "delta": {
+            "raw": 0,
+            "gzip": 0,
+            "brotli": 0
+          }
+        },
+        "offline": {
+          "raw": 10465325,
+          "gzip": 1807375,
+          "brotli": 1130395,
+          "limit": 2097152,
+          "headroom": 966757,
+          "utilizationPercent": 53.90143,
+          "status": "Healthy",
+          "delta": {
+            "raw": 0,
+            "gzip": 0,
+            "brotli": 0
+          }
+        },
+        "connected": {
+          "raw": 10704914,
+          "gzip": 1906300,
+          "brotli": 1213253,
+          "limit": 3145728,
+          "headroom": 1932475,
+          "utilizationPercent": 38.56827,
+          "status": "Healthy",
+          "delta": {
+            "raw": 0,
+            "gzip": 0,
+            "brotli": 0
+          }
+        }
+      },
+      "utilization": "ui Healthy (66.11435%), worker Healthy (34.35169%), account Healthy (18.06161%), offline Healthy (53.90143%), connected Healthy (38.56827%)"
+    }
+  },
+  "ablation": null,
+  "pgnDelta": null
+}
+
+## bdreview | exit 0 | 30s | python -B -u scripts/principal-browser.py target/bdafter-dist target/bdreview
+Immediate keyboard selection persisted through two plies and keyboard toggles
+standard 7 Draw
+Threefold repetition · Unrated
+Isolated legacy claim, export retained original, clean import rejected
+standard 8 Draw
+Threefold repetition · Unrated
+standard 16 Draw
+Fivefold repetition · Unrated
+960 7 Draw
+Threefold repetition · Unrated
+960 8 Draw
+Threefold repetition · Unrated
+960 16 Draw
+Fivefold repetition · Unrated
+Clean import conflict c7c5
+Confirmed recovery retained e5
+Stale finalization, winner changed during confirmation, final reloaded
+Clean import active e2e4
+Clean import final e2e4
+Empty trainer opens Library
+Both transaction completions required for Saved
+Preserved saved game abort
+Preserved saved game capacity
+Preserved saved game permission
+Version 2 refused without fallback
+Temporary AI, permissions restored, across routes, no game/profile writes
+Vietnamese touch claim, 320x640 dark
+
+## bdsoak | exit 0 | 13s | python -B -u scripts/ux-review.py target/bdafter-dist target/bdsoak
+1 1 2 112.1 ms to saved partial
+2 1 2 98.2 ms to saved partial
+3 1 2 76.9 ms to saved partial
+4 1 2 77.9 ms to saved partial
+5 1 2 93.3 ms to saved partial
+6 1 2 94.1 ms to saved partial
+7 1 2 84.3 ms to saved partial
+8 1 2 92.8 ms to saved partial
+9 1 2 72.0 ms to saved partial
+10 1 2 79.5 ms to saved partial
+11 1 2 78.1 ms to saved partial
+12 1 2 79.1 ms to saved partial
+13 1 2 77.4 ms to saved partial
+14 1 2 63.3 ms to saved partial
+15 1 2 75.7 ms to saved partial
+16 1 2 78.7 ms to saved partial
+17 1 2 98.2 ms to saved partial
+18 1 2 86.4 ms to saved partial
+19 1 2 74.3 ms to saved partial
+20 1 2 78.9 ms to saved partial
+20 cycles, both movers, line reset, Quick/Deep/Quick, graph seek, accuracy and stored rows preserved
+
+## bdfinalraw | exit 0 | 25s | node scripts/task1-bundles.mjs --profile=offline target/bdafter-dist
+{
+  "node": "v26.15.0",
+  "full": {
+    "files": [
+      {
+        "name": "chess-ui-5d7b2ea513f796aa_bg.wasm",
+        "sha256": "f515855188b55aa86c108d5d2309752750a20bea8328f046079e7c55fef29977",
+        "raw": 4032664,
+        "gzip": 1190150,
+        "brotli": 866574,
+        "imports": [
+          "./chess-ui_bg.js"
+        ]
+      },
+      {
+        "name": "chess-ui-d5da0c5a33f40e65.js",
+        "sha256": "77b3ae384a7c7c18b96fe4a952e99fe0dd68f9fac7cc55b344724f5fe2990f21",
+        "raw": 68237,
+        "gzip": 11218,
+        "brotli": 9547
+      },
+      {
+        "name": "compat-worker.js",
+        "sha256": "9254cd4e48dd4ffe3d7eb818b673a8b8db986ce72c9adc52ff52cae1909ab41c",
+        "raw": 12132,
+        "gzip": 3257,
+        "brotli": 2892
+      },
+      {
+        "name": "compat-worker_bg.wasm",
+        "sha256": "744796fc968c350cb3face0036d2f7fbdb984f87dd3f672ca8c38c0d6e30bbd0",
+        "raw": 6432661,
+        "gzip": 617225,
+        "brotli": 263821,
+        "imports": [
+          "./compat-worker_bg.js"
+        ]
+      },
+      {
+        "name": "compat-worker_loader.js",
+        "sha256": "31d0214cf6a09da27241332eb3b70601a9a60b47fef5ecf8efae7e04668f22bc",
+        "raw": 51,
+        "gzip": 67,
+        "brotli": 55
+      },
+      {
+        "name": "index.html",
+        "sha256": "e10e17c4703b8329a95921e8477a0c0fbe2e27aad6ed8af7e87c30057dd73297",
+        "raw": 1851,
+        "gzip": 1244,
+        "brotli": 1073
+      },
+      {
+        "name": "opponents-42cc028abecc4aa7.css",
+        "sha256": "e7697a33164519a22c1c3b2087f59dd4427ce004ad8a0143f75dd7f09ea97163",
+        "raw": 62941,
+        "gzip": 12917,
+        "brotli": 11121
+      }
+    ],
+    "wasm": {
+      "raw": 10465325,
+      "gzip": 1807375,
+      "brotli": 1130395
+    },
+    "install": {
+      "raw": 10610537,
+      "gzip": 1836078,
+      "brotli": 1155083
+    },
+    "budget": {
+      "profile": "offline",
+      "baseline": "7e98c8f287531f800a9844517b265ae72c1bb51884fb14f1fd0ffe55b5858c7d",
+      "passed": true,
+      "rows": {
+        "ui": {
+          "raw": 4032664,
+          "gzip": 1190150,
+          "brotli": 866574,
+          "limit": 1310720,
+          "headroom": 444146,
+          "utilizationPercent": 66.11435,
+          "status": "Healthy",
+          "delta": {
+            "raw": 0,
+            "gzip": 0,
+            "brotli": 0
+          }
+        },
+        "worker": {
+          "raw": 6432661,
+          "gzip": 617225,
+          "brotli": 263821,
+          "limit": 768000,
+          "headroom": 504179,
+          "utilizationPercent": 34.35169,
+          "status": "Healthy",
+          "delta": {
+            "raw": 0,
+            "gzip": 0,
+            "brotli": 0
+          }
+        },
+        "offline": {
+          "raw": 10465325,
+          "gzip": 1807375,
+          "brotli": 1130395,
+          "limit": 2097152,
+          "headroom": 966757,
+          "utilizationPercent": 53.90143,
+          "status": "Healthy",
+          "delta": {
+            "raw": 0,
+            "gzip": 0,
+            "brotli": 0
+          }
+        }
+      },
+      "utilization": "ui Healthy (66.11435%), worker Healthy (34.35169%), offline Healthy (53.90143%)"
+    }
+  },
+  "ablation": null,
+  "pgnDelta": null
+}
+
+## bdux | exit 0 | 0s | python -B scripts/ux-qualify.py target/bdafter/site target/bdafterpwa.log target/bdfinaloffline.log
+Packaged files checked 14
+WASM baseline 7e98c8f287531f800a9844517b265ae72c1bb51884fb14f1fd0ffe55b5858c7d
+ui Healthy 866574 Brotli bytes, 66.11435 % headroom 444146 delta 0
+worker Healthy 263821 Brotli bytes, 34.35169 % headroom 504179 delta 0
+offline Healthy 1130395 Brotli bytes, 53.90143 % headroom 966757 delta 0
+offline 30 samples, p95 ms 180.875 -> 376.045 limit 1000
+paint 30 samples, p95 ms 34.59 -> 34.54 limit 100
+ack 30 samples, p95 ms 106.785 -> 34.12 limit 150
+Local security workflow hygiene checks passed. No native or staging claim.
+
+## bdworker | exit 0 | 24s | python -B -u scripts/pt07-worker.py target/bdafter-dist target/debug/examples/task9_wire.exe
+parity 17
+{"priority": "live Review worker terminated; Play completed", "rejected_same_link_fields_or_payloads": 8, "rejected_prior_transport": true, "request_after_preempt": "2", "review_queued_behind_play": true, "active_watchdog": "dropped late result, clean next worker", "position_invalidation": "old result ignored after FEN/variant edit", "offline_resident_search": "Chess960 under browser offline mode"}
+{"timeout_ms": 2521, "fresh_worker_after_explicit_retry": true}
+isolation ['none', 'credentialless', 'require-corp']
+
+## bdboard | exit 0 | 14s | python -B -u scripts/milestone-browser.py board target/bdafter-dist target/bdboard
+Chromium 160.0.8195.19
+17-A production mouse click/double-click, captured drag, outside/lost capture/blur/cancel, keyboard, promotion focus, en passant, and three Chess960 castles
+17-B production right mark/arrow, Alt draw, color control, keyboard draw, flip, zoom, toggle, clear
+17-C production timed AI practice queued a mouse move, then played it once after the worker reply
+17-B/D explicit study save, canonical squares bound to the replay node, offline IndexedDB, reload, clear and resave; transient marks disappeared on reload
+17-A/B real Chromium touch taps and CDP touch drag, distinct Draw arrow and Mark square modes
+Board interaction passed with zero requests in disconnected play.
+
+## bdstudy | exit 0 | 9s | python -B -u scripts/task21-browser.py target/bdafter-dist target/bdstudy
+Chromium 160.0.8195.19
+Explorer move input to rendered next position and paint checkpoint 70 ms.
+21-A/B/C/D: Study and IndexedDB reopen, exact source/variant counts, cancel and rebuild, disabled World Explorer, keyboard and six widths, zero offline requests.
+
+## bdarena | exit 1 | 8s | python -B -u scripts/milestone-browser.py arena target/bdafter-dist target/bdarena
+Traceback (most recent call last):
+  File ".\scripts\milestone-browser.py", line 48, in <module>
+    arena(Path(dist), Path(output))
+  File ".\scripts\milestone-browser.py", line 40, in arena
+    runpy.run_path(str(path), run_name="__main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File ".\scripts\task18-browser.py", line 21, in <module>
+    SPEC = run_path("tools/check_spec.py")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "tools/check_spec.py", line 132, in <module>
+    require(target.is_relative_to(ROOT) and target.exists(),f'Broken local link: {p.relative_to(ROOT)} → {link}')
+  File "tools/check_spec.py", line 19, in require
+    raise ValueError(message)
+ValueError: Broken local link: docs\product-transformation\handover.md → ../../evidence/product-transformation/wasm-budget/report.md
+
+## bdauth | exit 0 | 47s | python -B -u scripts/pt07-browser.py target/release/chess-server.exe "C:/Program Files/PostgreSQL/16/bin" "C:/Program Files/Git/usr/bin/openssl.exe" target/bdafter-dist target/bdafter-account target/bdauth
+PostgreSQL 16.16, compiled by Visual C++ build 1944, 64-bit
+Profile entry, route isolation, username validation, signup, HttpOnly reload and real WSS
+EN/VI, touch, narrow dark layout, duplicate signup, wrong password, recovery rotation and revoke all
+Guest expiry, failed logout retained, logout, installed offline worker, static-only cache, no external requests
+
+## bdreverse | exit 0 | 25s | python -B -u scripts/product-perf.py target/bdafter-dist target/bdbefore-dist
+Chromium 160.0.8195.19
+before {"ready_ms": 453.9999999997235, "warm_reload_ms": 203.00000000042928, "main_task_ms": 239.916, "retained_js_bytes": 2094808, "js_heap_bytes": 2273876, "library_two_frames_ms": 27.699999999254942, "board_two_frames_ms": 34}
+after {"ready_ms": 421.9999999995707, "warm_reload_ms": 203.00000000042928, "main_task_ms": 236.653, "retained_js_bytes": 2119364, "js_heap_bytes": 2875808, "library_two_frames_ms": 29.59999999962747, "board_two_frames_ms": 33.30000000074506}
+after {"ready_ms": 359.00000000037835, "warm_reload_ms": 234.00000000037835, "main_task_ms": 253.90600000000003, "retained_js_bytes": 2294528, "js_heap_bytes": 3068968, "library_two_frames_ms": 29, "board_two_frames_ms": 37.799999999813735}
+before {"ready_ms": 344.00000000005093, "warm_reload_ms": 217.9999999998472, "main_task_ms": 240.52, "retained_js_bytes": 2294640, "js_heap_bytes": 3090640, "library_two_frames_ms": 30.09999999962747, "board_two_frames_ms": 33.200000000186265}
+before {"ready_ms": 313.00000000010186, "warm_reload_ms": 203.00000000042928, "main_task_ms": 223.008, "retained_js_bytes": 2097980, "js_heap_bytes": 2805752, "library_two_frames_ms": 28.799999999813735, "board_two_frames_ms": 29.59999999962747}
+after {"ready_ms": 438.00000000010186, "warm_reload_ms": 219.00000000005093, "main_task_ms": 240.313, "retained_js_bytes": 2318168, "js_heap_bytes": 3120040, "library_two_frames_ms": 28.40000000037253, "board_two_frames_ms": 34.10000000055879}
+after {"ready_ms": 436.99999999989814, "warm_reload_ms": 219.00000000005093, "main_task_ms": 243.33599999999998, "retained_js_bytes": 2119292, "js_heap_bytes": 2875008, "library_two_frames_ms": 27.5, "board_two_frames_ms": 35.89999999944121}
+before {"ready_ms": 453.0000000004293, "warm_reload_ms": 219.00000000005093, "main_task_ms": 238.581, "retained_js_bytes": 2116424, "js_heap_bytes": 2884308, "library_two_frames_ms": 28.09999999962747, "board_two_frames_ms": 34.59999999962747}
+before {"ready_ms": 344.00000000005093, "warm_reload_ms": 186.99999999989814, "main_task_ms": 240.078, "retained_js_bytes": 2097980, "js_heap_bytes": 2854776, "library_two_frames_ms": 28.700000000186265, "board_two_frames_ms": 32.10000000055879}
+after {"ready_ms": 469.00000000005093, "warm_reload_ms": 203.9999999997235, "main_task_ms": 268.689, "retained_js_bytes": 2318000, "js_heap_bytes": 3136200, "library_two_frames_ms": 27.59999999962747, "board_two_frames_ms": 33.299999999813735}
+after {"ready_ms": 421.9999999995707, "warm_reload_ms": 202.9999999995198, "main_task_ms": 237.475, "retained_js_bytes": 2120724, "js_heap_bytes": 2865608, "library_two_frames_ms": 27.59999999962747, "board_two_frames_ms": 34.5}
+before {"ready_ms": 297.0000000004802, "warm_reload_ms": 203.00000000042928, "main_task_ms": 221.80700000000002, "retained_js_bytes": 2097396, "js_heap_bytes": 2822856, "library_two_frames_ms": 31.5, "board_two_frames_ms": 34.39999999944121}
+before {"ready_ms": 407.0000000001528, "warm_reload_ms": 188.00000000010186, "main_task_ms": 230.556, "retained_js_bytes": 2116396, "js_heap_bytes": 2909796, "library_two_frames_ms": 27.899999999441206, "board_two_frames_ms": 31.200000000186265}
+after {"ready_ms": 311.99999999989814, "warm_reload_ms": 186.99999999989814, "main_task_ms": 232.849, "retained_js_bytes": 2098124, "js_heap_bytes": 2261004, "library_two_frames_ms": 28.299999999813735, "board_two_frames_ms": 33.09999999962747}
+after {"ready_ms": 421.9999999995707, "warm_reload_ms": 202.9999999995198, "main_task_ms": 230.05800000000002, "retained_js_bytes": 2116468, "js_heap_bytes": 2950676, "library_two_frames_ms": 29.200000000186265, "board_two_frames_ms": 33.39999999944121}
+before {"ready_ms": 421.9999999995707, "warm_reload_ms": 186.99999999989814, "main_task_ms": 240.697, "retained_js_bytes": 2318168, "js_heap_bytes": 3139568, "library_two_frames_ms": 26.800000000745058, "board_two_frames_ms": 33.799999999813735}
+median before {"ready_ms": 375.5, "warm_reload_ms": 203.0, "main_task_ms": 239.25, "retained_js_bytes": 2107188.0, "js_heap_bytes": 2869542.0, "library_two_frames_ms": 28.4, "board_two_frames_ms": 33.5}
+median after {"ready_ms": 422.0, "warm_reload_ms": 203.5, "main_task_ms": 238.89, "retained_js_bytes": 2120044.0, "js_heap_bytes": 2913242.0, "library_two_frames_ms": 28.35, "board_two_frames_ms": 33.75}
+
+## bdrepeat | exit 0 | 24s | python -B -u scripts/product-perf.py target/bdbefore-dist target/bdafter-dist
+Chromium 160.0.8195.19
+before {"ready_ms": 561.9999999998981, "warm_reload_ms": 219.00000000005093, "main_task_ms": 235.97299999999998, "retained_js_bytes": 2119336, "js_heap_bytes": 2846180, "library_two_frames_ms": 29.799999999813735, "board_two_frames_ms": 29}
+after {"ready_ms": 280.99999999994907, "warm_reload_ms": 186.99999999989814, "main_task_ms": 218.384, "retained_js_bytes": 2097532, "js_heap_bytes": 2822972, "library_two_frames_ms": 27.800000000745058, "board_two_frames_ms": 32.40000000037253}
+after {"ready_ms": 313.00000000010186, "warm_reload_ms": 202.9999999995198, "main_task_ms": 221.39000000000001, "retained_js_bytes": 2098052, "js_heap_bytes": 2822416, "library_two_frames_ms": 29.90000000037253, "board_two_frames_ms": 29}
+before {"ready_ms": 407.0000000001528, "warm_reload_ms": 203.00000000042928, "main_task_ms": 217.306, "retained_js_bytes": 2116396, "js_heap_bytes": 2872644, "library_two_frames_ms": 27.09999999962747, "board_two_frames_ms": 31.300000000745058}
+before {"ready_ms": 311.99999999989814, "warm_reload_ms": 202.9999999995198, "main_task_ms": 218.23999999999998, "retained_js_bytes": 2098124, "js_heap_bytes": 2261612, "library_two_frames_ms": 27.5, "board_two_frames_ms": 30.299999999813735}
+after {"ready_ms": 391.00000000053114, "warm_reload_ms": 186.99999999989814, "main_task_ms": 226.58100000000002, "retained_js_bytes": 2118832, "js_heap_bytes": 2306336, "library_two_frames_ms": 30.59999999962747, "board_two_frames_ms": 30.100000000558794}
+after {"ready_ms": 407.0000000001528, "warm_reload_ms": 203.00000000042928, "main_task_ms": 218.684, "retained_js_bytes": 2119364, "js_heap_bytes": 2875520, "library_two_frames_ms": 30.5, "board_two_frames_ms": 33.5}
+before {"ready_ms": 313.00000000010186, "warm_reload_ms": 202.9999999995198, "main_task_ms": 227.427, "retained_js_bytes": 2097228, "js_heap_bytes": 2846976, "library_two_frames_ms": 28.09999999962747, "board_two_frames_ms": 33}
+before {"ready_ms": 389.9999999994179, "warm_reload_ms": 219.00000000005093, "main_task_ms": 227.434, "retained_js_bytes": 2120724, "js_heap_bytes": 2869608, "library_two_frames_ms": 27.90000000037253, "board_two_frames_ms": 48.09999999962747}
+after {"ready_ms": 313.00000000010186, "warm_reload_ms": 203.9999999997235, "main_task_ms": 227.86999999999998, "retained_js_bytes": 2098124, "js_heap_bytes": 2261680, "library_two_frames_ms": 27.40000000037253, "board_two_frames_ms": 30.799999999813735}
+after {"ready_ms": 311.99999999989814, "warm_reload_ms": 203.00000000042928, "main_task_ms": 232.168, "retained_js_bytes": 2097540, "js_heap_bytes": 2261160, "library_two_frames_ms": 31.299999999813735, "board_two_frames_ms": 32}
+before {"ready_ms": 296.9999999995707, "warm_reload_ms": 188.00000000010186, "main_task_ms": 216.125, "retained_js_bytes": 2098068, "js_heap_bytes": 2819320, "library_two_frames_ms": 27.799999999813735, "board_two_frames_ms": 36.90000000037253}
+before {"ready_ms": 421.9999999995707, "warm_reload_ms": 203.9999999997235, "main_task_ms": 238.739, "retained_js_bytes": 2318168, "js_heap_bytes": 3153076, "library_two_frames_ms": 27.100000000558794, "board_two_frames_ms": 27.09999999962747}
+after {"ready_ms": 436.99999999989814, "warm_reload_ms": 203.00000000042928, "main_task_ms": 231.017, "retained_js_bytes": 2116424, "js_heap_bytes": 2896996, "library_two_frames_ms": 26.799999999813735, "board_two_frames_ms": 30}
+after {"ready_ms": 405.99999999994907, "warm_reload_ms": 203.9999999997235, "main_task_ms": 226.19400000000002, "retained_js_bytes": 2119336, "js_heap_bytes": 2949528, "library_two_frames_ms": 28.299999999813735, "board_two_frames_ms": 29.09999999962747}
+before {"ready_ms": 311.99999999989814, "warm_reload_ms": 188.00000000010186, "main_task_ms": 231.716, "retained_js_bytes": 2298420, "js_heap_bytes": 3115780, "library_two_frames_ms": 27.40000000037253, "board_two_frames_ms": 31.90000000037253}
+median before {"ready_ms": 351.5, "warm_reload_ms": 203.0, "main_task_ms": 227.43, "retained_js_bytes": 2117866.0, "js_heap_bytes": 2858292.0, "library_two_frames_ms": 27.65, "board_two_frames_ms": 31.6}
+median after {"ready_ms": 352.0, "warm_reload_ms": 203.0, "main_task_ms": 226.39, "retained_js_bytes": 2107274.0, "js_heap_bytes": 2822694.0, "library_two_frames_ms": 29.1, "board_two_frames_ms": 30.45}
+
+## bd22 | exit 0 | 51s | python -B -u scripts/task22-server.py target/release/chess-server.exe "C:/Program Files/PostgreSQL/16/bin" "C:/Program Files/Git/usr/bin/openssl.exe"
+PostgreSQL 16.16, compiled by Visual C++ build 1944, 64-bit
+v1 upgrade refused active locks, preserved legacy rows and left all pools unseeded
+Auth, PG least privilege and rollback, account ACLs, revocation, WSS protocol bounds and rate limits
+Cookie resume, origin, duplicates, bearer rejection, CSRF stability and revocation
+Chromium secure HttpOnly cookie, CSRF rejection, credential-free browser storage and WSS
+Real pg_dump/pg_restore, process restarts, failed migration rollback, revert and reapply
+
+## bdspec | exit 0 | 10s | python tools/check_spec.py
+PASS: 7 Draft 2020-12 schemas; local reference closure; 30 tasks; 120 acceptance IDs; 1875 Markdown links; DAG and independent preview branch; 189 positive/negative structural fixtures.
+This is specification QA only. No Rust implementation, build, signature, runtime or performance has been verified.
+
+## bdreverse2 | exit 0 | 34s | python -B -u scripts/product-perf.py target/bdafter-dist target/bdbefore-dist
+Chromium 160.0.8195.19
+before {"ready_ms": 594.0000000000509, "warm_reload_ms": 203.00000000042928, "main_task_ms": 247.64600000000002, "retained_js_bytes": 2119504, "js_heap_bytes": 2861988, "library_two_frames_ms": 27.59999999962747, "board_two_frames_ms": 30.699999999254942}
+after {"ready_ms": 452.9999999995198, "warm_reload_ms": 234.99999999967258, "main_task_ms": 240.091, "retained_js_bytes": 2120636, "js_heap_bytes": 2904816, "library_two_frames_ms": 28.5, "board_two_frames_ms": 32.5}
+after {"ready_ms": 467.9999999998472, "warm_reload_ms": 250.0, "main_task_ms": 244.285, "retained_js_bytes": 2119044, "js_heap_bytes": 2322680, "library_two_frames_ms": 27.09999999962747, "board_two_frames_ms": 31.100000000558794}
+before {"ready_ms": 452.9999999995198, "warm_reload_ms": 219.00000000005093, "main_task_ms": 257.804, "retained_js_bytes": 2318168, "js_heap_bytes": 3154912, "library_two_frames_ms": 27.300000000745058, "board_two_frames_ms": 29.799999999813735}
+before {"ready_ms": 421.9999999995707, "warm_reload_ms": 217.9999999998472, "main_task_ms": 235.38899999999998, "retained_js_bytes": 2120564, "js_heap_bytes": 2861520, "library_two_frames_ms": 27.200000000186265, "board_two_frames_ms": 33.80000000074506}
+after {"ready_ms": 422.0000000004802, "warm_reload_ms": 219.00000000005093, "main_task_ms": 234.178, "retained_js_bytes": 2118832, "js_heap_bytes": 2305764, "library_two_frames_ms": 26.200000000186265, "board_two_frames_ms": 32.799999999813735}
+after {"ready_ms": 436.99999999989814, "warm_reload_ms": 202.9999999995198, "main_task_ms": 249.169, "retained_js_bytes": 2118892, "js_heap_bytes": 2306604, "library_two_frames_ms": 27.300000000745058, "board_two_frames_ms": 32}
+before {"ready_ms": 421.9999999995707, "warm_reload_ms": 233.99999999946886, "main_task_ms": 232.601, "retained_js_bytes": 2116396, "js_heap_bytes": 2853252, "library_two_frames_ms": 28, "board_two_frames_ms": 34.60000000055879}
+before {"ready_ms": 438.00000000010186, "warm_reload_ms": 203.00000000042928, "main_task_ms": 245.976, "retained_js_bytes": 2120636, "js_heap_bytes": 2891576, "library_two_frames_ms": 28.59999999962747, "board_two_frames_ms": 33.200000000186265}
+after {"ready_ms": 453.0000000004293, "warm_reload_ms": 217.9999999998472, "main_task_ms": 250.88899999999998, "retained_js_bytes": 2318200, "js_heap_bytes": 3127832, "library_two_frames_ms": 27.09999999962747, "board_two_frames_ms": 33.5}
+after {"ready_ms": 469.00000000005093, "warm_reload_ms": 359.9999999996726, "main_task_ms": 251.43300000000002, "retained_js_bytes": 2116608, "js_heap_bytes": 2842268, "library_two_frames_ms": 29.100000000558794, "board_two_frames_ms": 34}
+before {"ready_ms": 546.0000000002765, "warm_reload_ms": 233.99999999946886, "main_task_ms": 249.485, "retained_js_bytes": 2133296, "js_heap_bytes": 2880568, "library_two_frames_ms": 27.90000000037253, "board_two_frames_ms": 34.700000000186265}
+before {"ready_ms": 436.99999999989814, "warm_reload_ms": 234.00000000037835, "main_task_ms": 245.655, "retained_js_bytes": 2120564, "js_heap_bytes": 2880120, "library_two_frames_ms": 27.59999999962747, "board_two_frames_ms": 32.299999999813735}
+after {"ready_ms": 469.00000000005093, "warm_reload_ms": 219.00000000005093, "main_task_ms": 256.282, "retained_js_bytes": 2318200, "js_heap_bytes": 3141384, "library_two_frames_ms": 29.100000000558794, "board_two_frames_ms": 34.80000000074506}
+after {"ready_ms": 421.9999999995707, "warm_reload_ms": 202.9999999995198, "main_task_ms": 245.271, "retained_js_bytes": 2120652, "js_heap_bytes": 2871368, "library_two_frames_ms": 28.59999999962747, "board_two_frames_ms": 30.700000000186265}
+before {"ready_ms": 438.00000000010186, "warm_reload_ms": 203.00000000042928, "main_task_ms": 251.411, "retained_js_bytes": 2125320, "js_heap_bytes": 2829924, "library_two_frames_ms": 27.899999999441206, "board_two_frames_ms": 34.39999999944121}
+median before {"ready_ms": 438.0, "warm_reload_ms": 218.5, "main_task_ms": 246.81, "retained_js_bytes": 2120600.0, "js_heap_bytes": 2871054.0, "library_two_frames_ms": 27.75, "board_two_frames_ms": 33.5}
+median after {"ready_ms": 453.0, "warm_reload_ms": 219.0, "main_task_ms": 247.22, "retained_js_bytes": 2119840.0, "js_heap_bytes": 2856818.0, "library_two_frames_ms": 27.9, "board_two_frames_ms": 32.65}
+
+## bdscope | exit 0 | 35s | python -B scripts/pt07-scope.py target/bdscope.json
+1 41e61a3 verified-local 7 generated outputs superseded
+2 41e61a3 verified-local 11 generated outputs superseded
+3 41e61a3 verified-local 16 generated outputs superseded
+4 41e61a3 verified-local 16 generated outputs superseded
+5 41e61a3 verified-local 26 generated outputs superseded
+6 34fc7e0 verified-local 0 generated outputs superseded
+7 fad6c6c accepted-with-disabled-capabilities 0 generated outputs superseded
+8 b33045c accepted-with-disabled-capabilities 0 generated outputs superseded
+9 5496031 accepted-with-disabled-capabilities 0 generated outputs superseded
+10 c918648 accepted-with-disabled-capabilities 0 generated outputs superseded
+11 e389290 verified-local 0 generated outputs superseded
+12 e91deb0 accepted-with-disabled-capabilities 7 generated outputs superseded
+13 c22ce9f accepted-with-disabled-capabilities 7 generated outputs superseded
+14 d5ee658 verified-local 9 generated outputs superseded
+15 7ab380b accepted-with-disabled-capabilities 3 generated outputs superseded
+16 4253f43 verified-local 7 generated outputs superseded
+17 479e733 verified-local 7 generated outputs superseded
+18 1c08223 verified-local 7 generated outputs superseded
+19 b7e377e verified-local 8 generated outputs superseded
+20 31717b3 accepted-with-disabled-capabilities 12 generated outputs superseded
+21 f8ebf58 accepted-with-disabled-capabilities 11 generated outputs superseded
+22 5459ae1 verified-local 8 generated outputs superseded
+23 85dcb44 verified-local 8 generated outputs superseded
+27 704ba99 accepted-with-disabled-capabilities 12 generated outputs superseded
+29 4155461 blocked 17 generated outputs superseded
+
+## bdvalidate | exit 0 | 1s | python -B target/bdvalidate.py
+Production source, lockfiles, runtime harness and historical evidence unchanged. Python tooling parses.
+PT-07 accepted artifact identities verified, including release server and original inventory.
+All 25 originals retained and rechecked. New specification and scope fingerprints. Current closure [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 22, 23]
+offline 14 files identical on disk and against the accepted release. All deltas zero.
+connected 19 files identical on disk and against the accepted release. All deltas zero.
+All locked profile graph digests identical. Offline and account isolation assertions passed.
+
+## bdrustgraph | exit 0 | 5s | python -B scripts/task22-graph.py
+allocator-api2 v0.2.22 | MIT OR Apache-2.0 | links=None | build=False
+arc-swap v1.9.5 | MIT OR Apache-2.0 | links=None | build=False
+argon2 v0.5.3 | MIT OR Apache-2.0 | links=None | build=False
+atoi v2.0.0 | MIT | links=None | build=False
+atomic-waker v1.1.2 | Apache-2.0 OR MIT | links=None | build=False
+autocfg v1.5.1 | Apache-2.0 OR MIT | links=None | build=False
+axum v0.8.9 | MIT | links=None | build=False
+axum-core v0.5.6 | MIT | links=None | build=False
+axum-server v0.9.2 | MIT | links=None | build=False
+base64 v0.22.1 | MIT OR Apache-2.0 | links=None | build=False
+base64ct v1.8.3 | Apache-2.0 OR MIT | links=None | build=False
+bitflags v2.13.2 | MIT OR Apache-2.0 | links=None | build=False
+blake2 v0.10.6 | MIT OR Apache-2.0 | links=None | build=False
+block-buffer v0.10.4 | MIT OR Apache-2.0 | links=None | build=False
+byteorder v1.5.1 | Unlicense OR MIT | links=None | build=False
+bytes v1.12.2 | MIT | links=None | build=False
+cc v1.13.0 | MIT OR Apache-2.0 | links=None | build=False
+cfg-if v1.0.5 | MIT OR Apache-2.0 | links=None | build=False
+chess-core v0.1.0 | None | links=None | build=False
+chess-server v0.1.0 | None | links=None | build=False
+chess-store v0.1.0 | None | links=None | build=False
+cozy-chess v0.3.4 | MIT | links=None | build=True
+cozy-chess-types v0.2.2 | MIT | links=None | build=False
+cpufeatures v0.2.17 | MIT OR Apache-2.0 | links=None | build=False
+crc v3.4.0 | MIT OR Apache-2.0 | links=None | build=False
+crc-catalog v2.5.0 | MIT OR Apache-2.0 | links=None | build=False
+crossbeam-queue v0.3.14 | MIT OR Apache-2.0 | links=None | build=False
+crossbeam-utils v0.8.23 | MIT OR Apache-2.0 | links=None | build=True
+crypto-common v0.1.7 | MIT OR Apache-2.0 | links=None | build=False
+curve25519-dalek v4.1.3 | BSD-3-Clause | links=None | build=True
+curve25519-dalek-derive v0.1.1 | MIT/Apache-2.0 | links=None | build=False
+data-encoding v2.11.1 | MIT | links=None | build=False
+deranged v0.5.9 | MIT OR Apache-2.0 | links=None | build=False
+digest v0.10.7 | MIT OR Apache-2.0 | links=None | build=False
+displaydoc v0.2.7 | MIT OR Apache-2.0 | links=None | build=False
+dotenvy v0.15.7 | MIT | links=None | build=False
+ed25519 v2.2.3 | Apache-2.0 OR MIT | links=None | build=False
+ed25519-dalek v2.1.1 | BSD-3-Clause | links=None | build=False
+either v1.19.0 | MIT OR Apache-2.0 | links=None | build=False
+equivalent v1.0.3 | Apache-2.0 OR MIT | links=None | build=False
+etcetera v0.8.0 | MIT OR Apache-2.0 | links=None | build=False
+event-listener v5.4.2 | Apache-2.0 OR MIT | links=None | build=False
+find-msvc-tools v0.1.17 | MIT OR Apache-2.0 | links=None | build=False
+fnv v1.0.7 | Apache-2.0 / MIT | links=None | build=False
+foldhash v0.1.5 | Zlib | links=None | build=False
+form_urlencoded v1.2.3 | MIT OR Apache-2.0 | links=None | build=False
+fs-err v3.3.2 | MIT OR Apache-2.0 | links=None | build=True
+futures-channel v0.3.34 | MIT OR Apache-2.0 | links=None | build=False
+futures-core v0.3.34 | MIT OR Apache-2.0 | links=None | build=False
+futures-intrusive v0.5.0 | MIT OR Apache-2.0 | links=None | build=False
+futures-io v0.3.34 | MIT OR Apache-2.0 | links=None | build=False
+futures-sink v0.3.34 | MIT OR Apache-2.0 | links=None | build=False
+futures-task v0.3.34 | MIT OR Apache-2.0 | links=None | build=False
+futures-util v0.3.34 | MIT OR Apache-2.0 | links=None | build=False
+generic-array v0.14.7 | MIT | links=None | build=True
+getrandom v0.2.17 | MIT OR Apache-2.0 | links=None | build=False
+getrandom v0.3.4 | MIT OR Apache-2.0 | links=None | build=True
+h2 v0.4.21 | MIT | links=None | build=False
+hashbrown v0.15.5 | MIT OR Apache-2.0 | links=None | build=False
+hashbrown v0.17.2 | MIT OR Apache-2.0 | links=None | build=False
+hashlink v0.10.0 | MIT OR Apache-2.0 | links=None | build=False
+hex v0.4.3 | MIT OR Apache-2.0 | links=None | build=False
+hkdf v0.12.4 | MIT OR Apache-2.0 | links=None | build=False
+hmac v0.12.1 | MIT OR Apache-2.0 | links=None | build=False
+home v0.5.12 | MIT OR Apache-2.0 | links=None | build=False
+http v1.6.0 | MIT OR Apache-2.0 | links=None | build=False
+http-body v1.1.0 | MIT | links=None | build=False
+http-body-util v0.1.5 | MIT | links=None | build=False
+httparse v1.10.1 | MIT OR Apache-2.0 | links=None | build=True
+httpdate v1.0.3 | MIT OR Apache-2.0 | links=None | build=False
+hyper v1.13.1 | MIT | links=None | build=False
+hyper-util v0.1.22 | MIT | links=None | build=False
+icu_collections v2.4.0 | Unicode-3.0 | links=None | build=False
+icu_locale_core v2.4.0 | Unicode-3.0 | links=None | build=False
+icu_normalizer v2.4.0 | Unicode-3.0 | links=None | build=False
+icu_normalizer_data v2.4.0 | Unicode-3.0 | links=None | build=True
+icu_properties v2.4.0 | Unicode-3.0 | links=None | build=False
+icu_properties_data v2.4.0 | Unicode-3.0 | links=None | build=True
+icu_provider v2.4.0 | Unicode-3.0 | links=None | build=False
+idna v1.1.0 | MIT OR Apache-2.0 | links=None | build=False
+idna_adapter v1.2.2 | Apache-2.0 OR MIT | links=None | build=False
+indexmap v2.14.2 | Apache-2.0 OR MIT | links=None | build=False
+itoa v1.0.19 | MIT OR Apache-2.0 | links=None | build=False
+libm v0.2.16 | MIT | links=None | build=True
+litemap v0.8.3 | Unicode-3.0 | links=None | build=False
+lock_api v0.4.14 | MIT OR Apache-2.0 | links=None | build=False
+log v0.4.35 | MIT OR Apache-2.0 | links=None | build=False
+matchit v0.8.4 | MIT AND BSD-3-Clause | links=None | build=False
+md-5 v0.10.6 | MIT OR Apache-2.0 | links=None | build=False
+memchr v2.8.4 | Unlicense OR MIT | links=None | build=False
+mime v0.3.18 | MIT OR Apache-2.0 | links=None | build=False
+mio v1.2.5 | MIT | links=None | build=False
+num-conv v0.2.2 | MIT OR Apache-2.0 | links=None | build=False
+num-traits v0.2.19 | MIT OR Apache-2.0 | links=None | build=True
+once_cell v1.21.4 | MIT OR Apache-2.0 | links=None | build=False
+parking v2.2.1 | Apache-2.0 OR MIT | links=None | build=False
+parking_lot v0.12.5 | MIT OR Apache-2.0 | links=None | build=False
+parking_lot_core v0.9.12 | MIT OR Apache-2.0 | links=None | build=True
+password-hash v0.5.0 | MIT OR Apache-2.0 | links=None | build=False
+percent-encoding v2.3.2 | MIT OR Apache-2.0 | links=None | build=False
+pin-project-lite v0.2.19 | Apache-2.0 OR MIT | links=None | build=False
+potential_utf v0.1.6 | Unicode-3.0 | links=None | build=False
+powerfmt v0.2.1 | MIT OR Apache-2.0 | links=None | build=False
+ppv-lite86 v0.2.21 | MIT OR Apache-2.0 | links=None | build=False
+proc-macro2 v1.0.107 | MIT OR Apache-2.0 | links=None | build=True
+quote v1.0.47 | MIT OR Apache-2.0 | links=None | build=True
+rand v0.8.8 | MIT OR Apache-2.0 | links=None | build=False
+rand v0.9.5 | MIT OR Apache-2.0 | links=None | build=False
+rand_chacha v0.3.1 | MIT OR Apache-2.0 | links=None | build=False
+rand_chacha v0.9.0 | MIT OR Apache-2.0 | links=None | build=False
+rand_core v0.6.4 | MIT OR Apache-2.0 | links=None | build=False
+rand_core v0.9.5 | MIT OR Apache-2.0 | links=None | build=False
+ring v0.17.14 | Apache-2.0 AND ISC | links=ring_core_0_17_14_ | build=True
+rustc_version v0.4.1 | MIT OR Apache-2.0 | links=None | build=False
+rustls v0.23.48 | Apache-2.0 OR ISC OR MIT | links=None | build=True
+rustls-pki-types v1.16.0 | MIT OR Apache-2.0 | links=None | build=False
+rustls-webpki v0.103.17 | ISC | links=None | build=False
+rustversion v1.0.23 | MIT OR Apache-2.0 | links=None | build=True
+ryu v1.0.23 | Apache-2.0 OR BSL-1.0 | links=None | build=False
+ryu-js v1.0.3 | Apache-2.0 OR BSL-1.0 | links=None | build=False
+scopeguard v1.2.0 | MIT OR Apache-2.0 | links=None | build=False
+semver v1.0.28 | MIT OR Apache-2.0 | links=None | build=False
+serde v1.0.230 | MIT OR Apache-2.0 | links=None | build=True
+serde_core v1.0.230 | MIT OR Apache-2.0 | links=None | build=True
+serde_derive v1.0.230 | MIT OR Apache-2.0 | links=None | build=False
+serde_json v1.0.157 | MIT OR Apache-2.0 | links=None | build=True
+serde_path_to_error v0.1.20 | MIT OR Apache-2.0 | links=None | build=False
+serde_urlencoded v0.7.1 | MIT/Apache-2.0 | links=None | build=False
+sha1 v0.10.7 | MIT OR Apache-2.0 | links=None | build=False
+sha2 v0.10.9 | MIT OR Apache-2.0 | links=None | build=False
+shlex v2.0.1 | MIT OR Apache-2.0 | links=None | build=False
+signature v2.2.0 | Apache-2.0 OR MIT | links=None | build=False
+slab v0.4.12 | MIT | links=None | build=False
+smallvec v1.16.6 | MIT OR Apache-2.0 | links=None | build=False
+socket2 v0.6.5 | MIT OR Apache-2.0 | links=None | build=False
+sqlx v0.8.6 | MIT OR Apache-2.0 | links=None | build=False
+sqlx-core v0.8.6 | MIT OR Apache-2.0 | links=None | build=False
+sqlx-postgres v0.8.6 | MIT OR Apache-2.0 | links=None | build=False
+stable_deref_trait v1.2.1 | MIT OR Apache-2.0 | links=None | build=False
+stringprep v0.1.5 | MIT/Apache-2.0 | links=None | build=False
+subtle v2.6.1 | BSD-3-Clause | links=None | build=False
+syn v2.0.119 | MIT OR Apache-2.0 | links=None | build=False
+syn v3.0.10 | MIT OR Apache-2.0 | links=None | build=False
+sync_wrapper v1.0.3 | Apache-2.0 | links=None | build=False
+synstructure v0.14.0 | MIT | links=None | build=False
+thiserror v2.0.21 | MIT OR Apache-2.0 | links=None | build=True
+thiserror-impl v2.0.21 | MIT OR Apache-2.0 | links=None | build=False
+time v0.3.55 | MIT OR Apache-2.0 | links=None | build=False
+time-core v0.1.9 | MIT OR Apache-2.0 | links=None | build=False
+tinystr v0.8.5 | Unicode-3.0 | links=None | build=False
+tinyvec v1.13.3 | Zlib OR Apache-2.0 OR MIT | links=None | build=False
+tokio v1.54.1 | MIT | links=None | build=False
+tokio-macros v2.7.2 | MIT | links=None | build=False
+tokio-rustls v0.26.6 | MIT OR Apache-2.0 | links=None | build=False
+tokio-stream v0.1.19 | MIT | links=None | build=False
+tokio-tungstenite v0.29.0 | MIT | links=None | build=False
+tokio-util v0.7.20 | MIT | links=None | build=False
+tower v0.5.3 | MIT | links=None | build=False
+tower-layer v0.3.3 | MIT | links=None | build=False
+tower-service v0.3.3 | MIT | links=None | build=False
+tracing v0.1.44 | MIT | links=None | build=False
+tracing-attributes v0.1.31 | MIT | links=None | build=False
+tracing-core v0.1.36 | MIT | links=None | build=False
+tungstenite v0.29.0 | MIT OR Apache-2.0 | links=None | build=False
+typenum v1.20.1 | MIT OR Apache-2.0 | links=None | build=False
+unicode-bidi v0.3.18 | MIT OR Apache-2.0 | links=None | build=False
+unicode-ident v1.0.27 | (MIT OR Apache-2.0) AND Unicode-3.0 | links=None | build=False
+unicode-normalization v0.1.26 | (MIT OR Apache-2.0) AND Unicode-3.0 | links=None | build=False
+unicode-properties v0.1.5 | (MIT OR Apache-2.0) AND Unicode-3.0 | links=None | build=False
+untrusted v0.9.0 | ISC | links=None | build=False
+url v2.5.9 | MIT OR Apache-2.0 | links=None | build=False
+utf8_iter v1.1.0 | Apache-2.0 OR MIT | links=None | build=False
+utf_types v1.0.0 | Apache-2.0 OR MIT | links=None | build=False
+uuid v1.29.3 | Apache-2.0 OR MIT | links=None | build=False
+version_check v0.9.5 | MIT/Apache-2.0 | links=None | build=False
+webpki-roots v0.26.11 | CDLA-Permissive-2.0 | links=None | build=False
+webpki-roots v1.0.12 | CDLA-Permissive-2.0 | links=None | build=False
+whoami v1.6.1 | Apache-2.0 OR BSL-1.0 OR MIT | links=None | build=False
+windows-link v0.2.1 | MIT OR Apache-2.0 | links=None | build=False
+windows-sys v0.48.0 | MIT OR Apache-2.0 | links=None | build=False
+windows-sys v0.61.2 | MIT OR Apache-2.0 | links=None | build=False
+windows-targets v0.48.5 | MIT OR Apache-2.0 | links=None | build=False
+windows_x86_64_msvc v0.48.5 | MIT OR Apache-2.0 | links=None | build=True
+writeable v0.6.4 | Unicode-3.0 | links=None | build=False
+yoke v0.8.4 | Unicode-3.0 | links=None | build=False
+yoke-derive v0.8.4 | Unicode-3.0 | links=None | build=False
+zerocopy v0.8.66 | BSD-2-Clause OR Apache-2.0 OR MIT | links=None | build=True
+zerofrom v0.1.8 | Unicode-3.0 | links=None | build=False
+zerofrom-derive v0.1.8 | Unicode-3.0 | links=None | build=False
+zeroize v1.9.2 | Apache-2.0 OR MIT | links=None | build=False
+zerotrie v0.2.5 | Unicode-3.0 | links=None | build=False
+zerovec v0.11.9 | Unicode-3.0 | links=None | build=False
+zerovec-derive v0.11.7 | Unicode-3.0 | links=None | build=False
+zmij v1.0.23 | MIT | links=None | build=True
+chess-server x86_64-pc-windows-msvc: 186 reachable packages, target\bdgraph\chess-server-features.txt
+chess-ui wasm32-unknown-unknown: 193 reachable packages, target\bdgraph\chess-ui-features.txt
+chess-bot wasm32-unknown-unknown: 42 reachable packages, target\bdgraph\chess-bot-features.txt
+
+## bdshellparse | exit 0 | 0s | $issues=$null; foreach($name in @('scripts/task20-gates.ps1','scripts/task21-gates.ps1')){[void][System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $name),[ref]$null,[ref]$issues);if($issues){throw $issues}}; git diff --cached --check
+
+## bd23 | exit 0 | 92s | python -B -u scripts/task23-server.py target/release/chess-server.exe "C:/Program Files/PostgreSQL/16/bin" "C:/Program Files/Git/usr/bin/openssl.exe"
+PostgreSQL 16.16, compiled by Visual C++ build 1944, 64-bit
+Standard WSS legality, global lock race, server increment, committed event broadcast, missing ACK, second-write rollback and signed two-player Elo
+Friend Chess960 canonical castling, replay offset and independent pool after Standard
+Contiguous 128+4 ply snapshots and bounded replay over WSS. 132 loopback command-to-ACK samples p50=11.69ms p95=16.03ms p99=25.07ms
+Timeout visible via snapshot, ms after deadline bounded by ready handshake 62.0 109.0
+Disconnected bullet flag adjudicated by the actor timer
+Rapid updates only Rapid. Ranked AI and client pool overrides rejected.
+Match database connections lost during an active game, account reads survived, and retry committed once
+Restart aborted an uncertain active clock without Elo, preserved receipts and audited correction
+Live WSS draw offer decline, threefold draw claim, terminal rejection and automatic checkmate
+
+## bdarena2 | exit 0 | 112s | python -B -u scripts/milestone-browser.py arena target/bdafter-dist target/bdarena2
+PASS: 7 Draft 2020-12 schemas; local reference closure; 30 tasks; 120 acceptance IDs; 1875 Markdown links; DAG and independent preview branch; 189 positive/negative structural fixtures.
+This is specification QA only. No Rust implementation, build, signature, runtime or performance has been verified.
+Chromium 160.0.8195.19
+18-A/B/D: Standard mate; Chess960 draw and fresh-ID abort; actual atomic IDB abort/retry; history, no hotseat assistance, gesture audio and cleanup, opt-in vibration available=True, Zen clocks.
+Hotseat sample: input to observed move 184.7 ms, main-thread task CPU 1454.4 ms, JS heap sample 5236312 bytes from Chromium CDP.
+18-A/C: standard practice as white, real worker and timed delay 1402.1 ms, stale reply ignored, immutable unrated finish and exact Review.
+18-A/C: standard practice as black, real worker and timed delay 888.4 ms, stale reply ignored, immutable unrated finish and exact Review.
+18-A/C: 960 practice as white, real worker and timed delay 887.1 ms, stale reply ignored, immutable unrated finish and exact Review.
+18-A/C: 960 practice as black, real worker and timed delay 1377.5 ms, stale reply ignored, immutable unrated finish and exact Review.
+18-B/C: background freeze charges real elapsed time; two tabs contend and release offline; the same saved ID returns paused after close and reload.
+18-B/D: one-minute real elapsed Chromium flag while in Zen, 60.20s from click.
+18-C/D: real failure loading /compat-worker_loader.js; explicit failure and working hotseat fallback.
+18-C/D: real failure loading /compat-worker_bg.wasm; explicit failure and working hotseat fallback.
+All exercised paths completed with zero unauthorized browser requests.

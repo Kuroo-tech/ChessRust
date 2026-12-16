@@ -1,4 +1,25 @@
-# Performance engineering (`PT-06B`)
+# Performance engineering
+
+The [production WASM policy](../../CONTRACTS/11-runtime-distribution.md) governs Trunk, offline PWA, native frontend and connected builds. Its [JSON input](../../CONTRACTS/wasm-budgets.json) is authoritative. The [policy revision evidence](../../evidence/product-transformation/wasm-budget/report.md) compares the same release profiles against 7e98c8f.
+
+From the repository root run the following with fresh output directories.
+
+```sh
+trunk build --release --locked --dist target/measure-dist
+trunk build account.html --release --locked --dist target/measure-account
+python -B scripts/package-pwa.py target/measure-dist target/measure/site
+python -B scripts/package-pwa.py target/measure-dist target/measure/connected --account target/measure-account --origin https://127.0.0.1:8443
+node --test scripts/wasm-budget.test.mjs
+node scripts/task1-bundles.mjs --profile=offline target/measure-dist
+node scripts/task1-bundles.mjs --profile=offline target/measure/site
+node scripts/task1-bundles.mjs --profile=connected target/measure/connected
+```
+
+Each command measuring files emits JSON with per-file hashes and sizes. The `full.budget` object records each applicable component and total, utilization, remaining bytes, status and raw/gzip/Brotli deltas. GitHub Actions writes the same statuses and Brotli deltas to the job summary. Preserve Warning and Critical rows in qualification reports. Investigate growth by component and import graph. An Exceeded row fails the process even when the combined package fits. The connected gate also checks the offline subset. Full install bytes remain separate from WASM totals.
+
+Keep the accepted reference inventory immutable. Changes to the limits require prior product-owner authorization, documented impact and before/after measurements. Verify fresh builds, actual offline startup, frame and input latency, cancellation, isolation, dependency and storage gates independently. The following PT-06B measurements and verdicts remain historical.
+
+## PT-06B
 
 All measurements compare clean production Trunk builds (`trunk build --release --locked`) of baseline commit **`54254dc`** vs the rebuilt working tree in headless Chromium `160.0.8195.19` on Windows using `scripts/product-perf.py` (10 alternating paired contexts per variant, explicit `HeapProfiler.collectGarbage` before retained heap sampling). Raw data: [perf-paired.json](../../evidence/product-transformation/rebuild/logs/perf-paired.json).
 

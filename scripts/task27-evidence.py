@@ -85,7 +85,7 @@ def build():
     timings = ", ".join(f"{key} {x['p50']:.2f}/{x['p95']:.2f}" for key, x in summary.items())
     benchmarks = [
         dict(name="Release bytes", configuration={"brotli": 11, "gzip": 9}, evidence_path=links["size"],
-             summary=f"WASM {size['wasm']}. Packaged site {size['install']}."),
+             summary=f"WASM {size['wasm']}. Packaged site {size['install']}. {size['budget']['utilization']}"),
         dict(name="Chromium desktop", configuration={"cpu": "i5-12450H", "samples": 30, "frames": 60,
              "browser": "160.0.8195.19", "profile": "release compat"}, evidence_path=links["runtime"],
              summary="p50/p95 ms, " + timings),

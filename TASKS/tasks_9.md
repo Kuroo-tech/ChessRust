@@ -20,7 +20,7 @@ Structural schemas (Rust semantic validation still mandatory):
 ## 2. Implementation checklist
 - Separate UI WASM and compat engine worker compilation. Worker protocol typed version/request/game/position/generation/budget/result/progress/error/cancel; actual handshake, stale rejection and true cooperative cancellation or terminate/recreate, Play priority over Review.
 - Scalar Core; qualify SIMD128 and threads with runtime instantiate/SharedArrayBuffer/isolation, bounded 4 desktop/2 Android, total nodes/time/TT/memory not multiplied. Native execution optional same engine via scoped IPC. No remote worker. Fallback between jobs or cancel/restart with remaining budget, not mid-ranked hidden policy switch.
-- Measure 850+750+448 KiB Brotli target allocation, report all actual files/assets, cancel p95 and startup; probe COEP credentialless/require-corp and compatible fallback without unsafe CORS/Origin changes. Account/game requests work under actual isolation or choose compat before match.
+- Apply §11.3 component and aggregate Brotli gates with utilization, signed headroom and baseline changes, report all actual files/assets, cancel p95 and startup; probe COEP credentialless/require-corp and compatible fallback without unsafe CORS/Origin changes. Account/game requests work under actual isolation or choose compat before match.
 
 ## 3. Acceptance groups
 - **09-A** — Actual browser worker handshake/cancel/stale/watchdog, typed schema/semantic tests.

@@ -80,7 +80,10 @@ def runtime_summary():
     assert browser["scheduler"]["review_queued_behind_play"] and browser["startup_watchdog"]["fresh_worker_after_explicit_retry"]
     assert browser["cancel_summary_ms"]["ack"]["p95"] <= 150
     assert browser["cancel_summary_ms"]["recreate"]["p95"] <= 500
-    assert len(bundle["files"]) == 6 and bundle["wasm"]["brotli"] < 2 << 20
+    # The original six Trunk artifacts now ship with one shared stylesheet.
+    css = [f for f in bundle["files"] if f["name"].endswith(".css")]
+    assert len(css) == 1 and css[0]["name"].startswith("opponents-")
+    assert len(bundle["files"]) == 7 and bundle["budget"]["passed"]
     assert all(not profile["wasm_probe"]["isolated"] if key == "none"
                else profile["wasm_probe"]["total"] == 4 and profile["two_worker_probe"]["total"] == 2
                for key, profile in browser["profiles"].items())
@@ -144,8 +147,8 @@ def assemble():
         "commands": commands, "acceptance": acceptance, "capabilities": caps,
         "artifacts": [artifact(path) for path in paths],
         "benchmarks": [
-            bench("Compat production bundle", {"files": 6, "profile": "Trunk release", "brotli_target_kib": [850, 750, 448]},
-                  "artifacts", f"Total WASM {bundle['wasm']['raw']:,} raw, {bundle['wasm']['gzip']:,} gzip and {bundle['wasm']['brotli']:,} Brotli bytes; full install {bundle['install']['brotli']:,} Brotli bytes."),
+            bench("Compat production bundle", {"files": len(bundle["files"]), "profile": "Trunk release", "budget": bundle["budget"]},
+                  "artifacts", f"Total WASM {bundle['wasm']['raw']:,} raw, {bundle['wasm']['gzip']:,} gzip and {bundle['wasm']['brotli']:,} Brotli bytes; full install {bundle['install']['brotli']:,} Brotli bytes. {bundle['budget']['utilization']}"),
             bench("Compat worker startup and true cancellation", {"browser": browser["browser"], "samples_each": 30, "logical_cpu": 0, "watchdog_ms": [2500, 10000]},
                   "chromium", f"Warm worker p95 {warm:.2f} ms; acknowledgement p95 {a:.2f} ms and recreated worker readiness p95 {r:.2f} ms."),
             bench("Native, dedicated Chromium worker and Android parity", {"fixtures": android["fixture_count"], "max_nodes": 3200, "depth_cap": 4, "requested_thread_cap": 4, "effective_search_threads": 1, "memory_cap_bytes": 1310720},

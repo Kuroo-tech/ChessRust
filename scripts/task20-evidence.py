@@ -65,8 +65,8 @@ def measurements(name, path):
                f"Worker WASM {worker['raw']:,} raw, {worker['gzip']:,} gzip and {worker['brotli']:,} Brotli bytes.")
     return {
         "name": name, "configuration": dict(ui=ui, worker=worker, wasm=sizes["wasm"],
-                                           gzip_level=9, brotli_quality=11, install=sizes["install"]),
-        "evidence_path": retained_log(path, name), "summary": summary,
+                                           gzip_level=9, brotli_quality=11, install=sizes["install"], budget=sizes.get("budget")),
+        "evidence_path": retained_log(path, name), "summary": summary + " " + sizes.get("budget", {}).get("utilization", ""),
     }
 
 
@@ -100,15 +100,15 @@ def make_result():
     if commands.get("bundle", {}).get("status") == "pass":
         release = measurements("task20-production", logs / "bundle.log")
         benchmarks.append(release)
-        if release["configuration"]["ui"]["brotli"] >= 850 * 1024:
-            missing.append("850 KiB Brotli UI budget")
+        if not release["configuration"]["budget"]["passed"]:
+            missing.append("Production WASM budget")
     acceptance, capabilities = [], []
     for key, (feature, needs, summary) in zip(task["acceptance_ids"], GROUPS, strict=True):
         needs = needs.split()
         paths = [commands[name]["evidence_path"] for name in needs if name in commands]
         status = ("fail" if any(commands.get(name, {}).get("status") == "fail" for name in needs)
                   else "not-run" if any(name not in commands for name in needs) else "pass")
-        if feature == "local-library" and "850 KiB Brotli UI budget" in missing:
+        if feature == "local-library" and "Production WASM budget" in missing:
             status = "fail"
         reason = summary if status == "pass" else "Required acceptance evidence is incomplete."
         acceptance.append(dict(id=key, status=status, evidence_paths=paths, reason=reason))

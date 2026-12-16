@@ -97,6 +97,7 @@ jobs:
         run: |
           set -euo pipefail
           trunk build --release --locked --dist dist
+          node scripts/task1-bundles.mjs --profile=offline dist
 
       - name: Run src-tauri checks and unit tests
         if: matrix.package == 'appimage'

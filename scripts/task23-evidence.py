@@ -92,12 +92,12 @@ def measurements(records, blockers):
             digest((Path("target/task23-dist") / entry["name"]).read_bytes()) == entry["sha256"]
             for entry in bundle["files"]
         )
-        if not parity or bundle["wasm"]["brotli"] > 2 * 1024 * 1024 or ui["brotli"] >= 850 * 1024:
+        if not parity or not bundle["budget"]["passed"]:
             blockers.append("Production bundle parity or size budget failed")
         size = bundle["wasm"]
         metrics.append(dict(name="production-wasm", configuration=dict(bundle, byte_identical_to_task_22=parity),
                             summary=f"{size['raw']:,} bytes raw, {size['gzip']:,} gzip and "
-                            f"{size['brotli']:,} Brotli. Primary UI Brotli {ui['brotli']:,} bytes.",
+                            f"{size['brotli']:,} Brotli. Primary UI Brotli {ui['brotli']:,} bytes. {bundle['budget']['utilization']}",
                             evidence_path=records["bundle"]["evidence_path"]))
     if records["match-postgres"]["status"] == "pass":
         log = (work / "commands/match-postgres.log").read_text(encoding="utf-8")

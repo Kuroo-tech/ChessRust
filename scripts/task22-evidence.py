@@ -80,11 +80,10 @@ def bundle_metrics(cmds):
     ):
         totals = bundle["wasm"]
         measurements.append(dict(name=name, configuration=bundle, evidence_path=location,
-                                 summary=f"WASM total {totals['raw']:,} raw, {totals['gzip']:,} gzip and {totals['brotli']:,} Brotli bytes."))
+                                 summary=f"WASM total {totals['raw']:,} raw, {totals['gzip']:,} gzip and {totals['brotli']:,} Brotli bytes. " + bundle.get("budget", {}).get("utilization", "")))
     file_hashes = lambda bundle: {entry["name"]: entry["sha256"] for entry in bundle["files"]}
-    ui = next(entry for entry in current["files"] if entry["name"].startswith("chess-ui-") and entry["name"].endswith(".wasm"))
     unchanged = file_hashes(previous) == file_hashes(current)
-    budget = current["wasm"]["brotli"] <= 2 * 1024 * 1024 and ui["brotli"] < 850 * 1024
+    budget = current["budget"]["passed"]
     return unchanged and budget, measurements
 
 
