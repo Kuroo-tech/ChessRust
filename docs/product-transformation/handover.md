@@ -1,6 +1,16 @@
 # Agent handover
 
-## Current checkpoint on 16 December 2026
+## Current checkpoint · PT-07 on 16 December 2026
+
+The product owner accepted 88d4501 as the design baseline within its verified platforms. The [prerequisite checkpoint](../../evidence/product-transformation/pt07/prerequisites/report.md) at edac668 verifies the local dependency closure for Tasks 22 and 23. All 25 historical records differ in scope and remain intact. See the [tested delta](../../evidence/product-transformation/pt07/scope.json) for the subsequent changes.
+
+[29d8bcf](https://github.com/Kuroo-tech/ChessRust/commit/29d8bcf4ca3cf2d696c76886e67612c481e2fbaf78494c4d54af56c0c49d5cbd) implements the [local browser account client](pt07.md). Use the opt-in loopback HTTPS package and a disposable PostgreSQL cluster. The ordinary build stays offline. Profile and Settings open the pinned account page in a separate tab. Check registration, recovery, guest expiry, revocation and offline logout failure with disposable credentials. A session does not transfer local games, ratings or trainer data.
+
+The [PT-07 evidence](../../evidence/product-transformation/pt07/report.md) includes bundle hashes, isolated and simultaneous startup traces, server authority retests and [implementation CI](../../evidence/product-transformation/pt07/actions.json). All five implementation workflows passed, including the real PostgreSQL, TLS and WSS browser journey in Web & PWA. Main UI headroom is 3,826 bytes Brotli. All connected WASM totals 1,213,253 bytes Brotli. Concurrent warm reload p95 reached 845.97 ms and individual loads exceeded one second. Preserve the original 1,046.3 ms failure. The rsa advisory remains open and inactive in the tested graphs.
+
+**Stop before PT-08.** New owner authorization and a fresh check of the applicable canonical prerequisites are required. Full Task 24, external staging and cross-network qualification remain open. The Windows browser test does not qualify native account UI, Linux desktop or Android hardware. No public deployment, signing or release. Keep the offline path, gameplay geometry, review, analysis and existing native ACL intact.
+
+## Historical design refinement checkpoint on 16 December 2026
 
 The starting checkout and remote were clean at `0b44d2f` after the PT-01 through PT-06B rebuild. [9c5db7a](https://github.com/Kuroo-tech/ChessRust/commit/9c5db7a8ac590b254e6ffb9da34d16ac88369e68390bbcbf45eb5634b3636380) implements the refinement and its regression checks. The documentation commit `81b9cd1` introduced this handover, the [reference comparison and feature inventory](experience.md) and the [local qualification record](../../evidence/product-transformation/refinement/report.md). The first [Web run](https://github.com/Kuroo-tech/ChessRust/actions/runs/49719689992) exposed a delayed disclosure event. [ca612d8](https://github.com/Kuroo-tech/ChessRust/commit/ca612d8c31293aa0246b8ff262089cccf862583d531ab3b5cdc50f74c2e185fe) makes the keyboard selector persist synchronously, exercises immediate selection before the queued event and retains the original delayed-transaction assertions. Use the [latest runs](https://github.com/Kuroo-tech/ChessRust/actions) for final CI status. The previous checkpoint below is historical.
 
@@ -55,12 +65,12 @@ Continue only with the next owner-authorized package. PT-07 was neither present 
   - `file-inventory.txt` (`1,868 B`): `4f66b16841373bf2ce6bfdab8a91abefc408d6c54e90f7a8a7353f372a5ec993`
   - `RECOVERY.md` (`1,071 B`): `de1b9cf4047cc13b8509496bbb33559aa84086cf9e06d4e4bb26ce271eb03848`
 
-## 7. Remaining defects, blockers & unavailable targets
+## 7. Historical rebuild blockers & unavailable targets
 
 1. **Online product features (`PT-07..PT-11`, canonical Tasks 24–26, 28, 30) not implemented**: Live auth login/session UI, online matchmaking queue, friend invite rooms, verified competitive leaderboards, expanded puzzle bank, Daily chess lifecycle, and staging cross-network release qualification await dedicated slices.
 2. **Unavailable platform tests on Windows host**: Native Linux tmpfs `disk_full` test (`#[ignore]` on Windows, executed in Ubuntu CI), interactive Linux desktop WebKitGTK, and physical Android / high-DPI touch device testing remain **NOT RUN** interactively on hardware.
 3. **Helper script & upstream advisory notes**: `scripts/ux-screens.py` expects `"ChessRust"` accessible name on `<h1>` while Chromium computes `"Chess Rust"` across `<h1>"Chess"<span>"Rust"</span></h1>`; existing upstream lockfile advisories (`RUSTSEC-2026-0620`, `RUSTSEC-2026-0459`, `RUSTSEC-2023-0071`) remain tracked via `.github/workflows/security.yml`.
 
-## 8. Next eligible engineering task
+## 8. Historical plan before PT-07
 
 **`PT-07` — Rust connectivity client and authentication** (canonical **Task 24** preparation / client auth wiring), followed by **`PT-08` — Human matchmaking, friend invitations and reconnect**, building against the preserved `chess-server` independent pool authority (`9cb291c`).

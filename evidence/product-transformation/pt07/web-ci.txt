@@ -1,0 +1,4 @@
+Summary ms {"connected": {"p50": 141.31000000005588, "p95": 155.2050000000745}, "offline": {"p50": 142.64500000001863, "p95": 156.65999999991618}, "paint": {"p50": 33.32000000006519, "p95": 33.38500000000931}, "frames": {"p50": 16.664999999999964, "p95": 16.670000000000073}, "ack": {"p50": 22.459999999962747, "p95": 42.14999999990687}, "terminate": {"p50": 0.10499999998137355, "p95": 0.1299999998882413}, "recreate": {"p50": 169.28499999991618, "p95": 251.32499999995343}}
+Profile entry, route isolation, username validation, signup, HttpOnly reload and real WSS
+EN/VI, touch, narrow dark layout, duplicate signup, wrong password, recovery rotation and revoke all
+Guest expiry, failed logout retained, logout, installed offline worker, static-only cache, no external requests

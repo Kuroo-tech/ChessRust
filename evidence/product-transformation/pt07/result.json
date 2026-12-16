@@ -1,0 +1,174 @@
+{
+  "spec_id": "chessrust",
+  "package": "PT-07",
+  "source": "29d8bcf4ca3cf2d696c76886e67612c481e2fbaf78494c4d54af56c0c49d5cbd",
+  "scope_sha256": "a54d85f22f64811116e1f4fb341a79b08b057085f66b7afa02262f9a8fe64401",
+  "spec_sha256": "5ec15d3d1d629b2c009da1ae2ab5986cabb69a59c2276b162999c8f82324e70f",
+  "status": "verified-local-web",
+  "canonical_task_24": "not qualified",
+  "prerequisites": {
+    "1": {
+      "path": "evidence/product-transformation/pt07/prerequisites/task_1/result.json",
+      "sha256": "49fd03d2b7ec079dfe922e6024c21e82cf1691479c5fc5f1339c4c6313beaf95",
+      "bytes": 52692
+    },
+    "2": {
+      "path": "evidence/product-transformation/pt07/prerequisites/task_2/result.json",
+      "sha256": "d57737d5cc9bebc67c9e7923cf0c60cd0405402063c535bc085bd32c1ea1ba91",
+      "bytes": 50455
+    },
+    "3": {
+      "path": "evidence/product-transformation/pt07/prerequisites/task_3/result.json",
+      "sha256": "b7e26fb988bd509042edf7063495a6d80c6fb4ad5fbf344cdfc7d775d33a76a9",
+      "bytes": 50471
+    },
+    "4": {
+      "path": "evidence/product-transformation/pt07/prerequisites/task_4/result.json",
+      "sha256": "7c4ca72bc4e5095d5db6a4edc2d02d6d6b6b1f1345bbf708ecc1788eaeda3b8e",
+      "bytes": 50596
+    },
+    "5": {
+      "path": "evidence/product-transformation/pt07/prerequisites/task_5/result.json",
+      "sha256": "b491458a9dfee93c4b93c3071a2f739a3d191a767a30bbeb9f32676b8f7d1d43",
+      "bytes": 51934
+    },
+    "6": {
+      "path": "evidence/product-transformation/pt07/prerequisites/task_6/result.json",
+      "sha256": "ada877e44bdc3fcb03d0714cf091a9e1eee4014662890cf5acfe1ef0113fa6ce",
+      "bytes": 51101
+    },
+    "7": {
+      "path": "evidence/product-transformation/pt07/prerequisites/task_7/result.json",
+      "sha256": "5562d07ad81f90dee42ac198b97c75ab681014e57d206a142613129e3722b75e",
+      "bytes": 52538
+    },
+    "8": {
+      "path": "evidence/product-transformation/pt07/prerequisites/task_8/result.json",
+      "sha256": "14e279e8997201e4a5a11f0933c71bb6b37a460b62f02fe7ca6a2e16b4ac167e",
+      "bytes": 51595
+    },
+    "9": {
+      "path": "evidence/product-transformation/pt07/prerequisites/task_9/result.json",
+      "sha256": "8a8497aa2b17571300d2d472361abfa8047736114da9fe907fe84042c648ec8a",
+      "bytes": 52666
+    },
+    "10": {
+      "path": "evidence/product-transformation/pt07/prerequisites/task_10/result.json",
+      "sha256": "c908153acd441b593b4fcf4b29254be67db7ffe17f35f1a5c9654fa96229e878",
+      "bytes": 52617
+    },
+    "11": {
+      "path": "evidence/product-transformation/pt07/prerequisites/task_11/result.json",
+      "sha256": "2b146ecad8c4c318f8d8f4923546087606a8af7ee81e3641c96652195afbf8ee",
+      "bytes": 51779
+    },
+    "12": {
+      "path": "evidence/product-transformation/pt07/prerequisites/task_12/result.json",
+      "sha256": "9a64c8b54632907606ea1277b12c518c485897dd93f63e149a92fa70b0362f9b",
+      "bytes": 51495
+    },
+    "13": {
+      "path": "evidence/product-transformation/pt07/prerequisites/task_13/result.json",
+      "sha256": "e3a8f5c2a77f5692afdfbfe53a261d387efce121e2addb925fd3ead6f936f013",
+      "bytes": 53879
+    },
+    "14": {
+      "path": "evidence/product-transformation/pt07/prerequisites/task_14/result.json",
+      "sha256": "03c3f102933f52ea8036e01860ffc62359002eb0db9b19a0bb8f85df361cb05b",
+      "bytes": 50632
+    },
+    "15": {
+      "path": "evidence/product-transformation/pt07/prerequisites/task_15/result.json",
+      "sha256": "914422c5bc1b19fb4197d9d2f6206b4039f888ddc256f2a16c750e792fcd1c45",
+      "bytes": 52929
+    },
+    "22": {
+      "path": "evidence/product-transformation/pt07/prerequisites/task_22/result.json",
+      "sha256": "a41c1b267f6346abb450852f9b30a70e5d44fe183287e1b2883a636d2e0aaad6",
+      "bytes": 51847
+    },
+    "23": {
+      "path": "evidence/product-transformation/pt07/prerequisites/task_23/result.json",
+      "sha256": "eecde95818c66416a33217f727fdd215500743ecea640f9ce6720d859e0c7524",
+      "bytes": 53133
+    }
+  },
+  "artifacts": [
+    {
+      "path": "evidence/product-transformation/pt07/account.png",
+      "bytes": 22457,
+      "sha256": "ffd4f728a45a1dca1e7e21f4c31d8bbb6560e133a7d4e085ae18b32f0ae7160d"
+    },
+    {
+      "path": "evidence/product-transformation/pt07/actions.json",
+      "bytes": 1847,
+      "sha256": "dfa2c66c8518be97fc8c550b544afa698c96b8d417a1f81244fe046f894e43e2"
+    },
+    {
+      "path": "evidence/product-transformation/pt07/bundles.json",
+      "bytes": 11431,
+      "sha256": "c36458f5ade5c4c2b09fab38f4b619a89a8ac59b61215b3b3504ec4ca4f130e9"
+    },
+    {
+      "path": "evidence/product-transformation/pt07/checks.txt",
+      "bytes": 276385,
+      "sha256": "9d1c994925e61156f34356e9a51efb18a5140931a100640b23434bb87a87aeea"
+    },
+    {
+      "path": "evidence/product-transformation/pt07/commands.json",
+      "bytes": 13749,
+      "sha256": "cd65fd9512314ff02f7fdaeff4a8121cc1e6bae174b9eaf68c60a92cbd18b28e"
+    },
+    {
+      "path": "evidence/product-transformation/pt07/mobile.png",
+      "bytes": 20738,
+      "sha256": "2a175756a90635c61f46eeea6a1bc82ae563af90626eb50637770b983cf75202"
+    },
+    {
+      "path": "evidence/product-transformation/pt07/report.md",
+      "bytes": 10063,
+      "sha256": "90a87caabbd2ac326cbfdf908ca29e19c3a6a80a6af24c38d81e043a6cacb79c"
+    },
+    {
+      "path": "evidence/product-transformation/pt07/scope.json",
+      "bytes": 48229,
+      "sha256": "bda912bdd330093cb19885ef6485463b6b519fb9e34608865f8d9475b31767b1"
+    },
+    {
+      "path": "evidence/product-transformation/pt07/security.txt",
+      "bytes": 713,
+      "sha256": "365a145cfc0155371fcee0af424548a70fc4685b4de2e77887f81484704714a4"
+    },
+    {
+      "path": "evidence/product-transformation/pt07/timings.json",
+      "bytes": 12950,
+      "sha256": "3d0b9ec71a1575f08879d7699d6f7e428e7a2e889cbd8f3300fa6fcf841081d8"
+    },
+    {
+      "path": "evidence/product-transformation/pt07/web-ci.txt",
+      "bytes": 779,
+      "sha256": "0d8cbf370e9521c38025f5a6267280301b28d471dc8dbef384d18c47496ad639"
+    },
+    {
+      "path": "target/release/chess-server.exe",
+      "bytes": 12076544,
+      "sha256": "862131fb2561e265ff59b2713374035db39cde31503bb7765fbc0e439b132303"
+    }
+  ],
+  "environment": "Windows x86_64 MSVC, rustc 1.100.1, Chromium 160, Node 26.15, PostgreSQL 16.16, Python 3.12, isolated loopback TLS",
+  "runs": 57,
+  "superseded_failures": {
+    "aclintweb": "aclintweb2",
+    "acpwa": "acpwa2"
+  },
+  "not_run": [
+    "external staging",
+    "cross-network",
+    "native account client",
+    "Linux GUI",
+    "Android hardware",
+    "deployment",
+    "release"
+  ],
+  "rollback": "Unset CHESSRUST_SITE and use the previous offline build. Do not delete local data."
+}

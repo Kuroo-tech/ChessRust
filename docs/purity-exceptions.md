@@ -125,3 +125,9 @@ evaluation data remain local in the existing Rust build. The rook icons
 are original geometric artwork. Python packaging, Node compression, local
 TLS keys and Chromium probes are development inputs only. No new crate,
 native interface, model, provider, remote font or analytics service is used.
+
+## PT-07 browser account surface
+
+The opt-in account build uses Rust in `chess-connect` and the `account` binary of `chess-ui`. The owned HTML and CSS provide layout, pinned origin metadata and Trunk declarations. Generated WASM bindings use platform Fetch, AbortSignal, cookie handling and WebSocket transport. Only Rust owns request construction, decoding, session state and user actions. No handwritten JavaScript, remote executable content, native permission, provider, credential store or telemetry is added. The static service worker cache includes the installed account bytes and excludes all API routes. The optional loopback site loader serves a trusted local release manifest using the existing Rust TLS service. The offline app and native shell do not import the account client. Python integration and Node size analysis are development tooling.
+
+See the [account runbook](product-transformation/pt07.md) and [graph and bundle evidence](../evidence/product-transformation/pt07/report.md). Only workspace dependency edges changed. All package versions and sources remain pinned.

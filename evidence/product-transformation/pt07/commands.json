@@ -1,0 +1,344 @@
+{
+  "ptbytes": {
+    "exit_code": 0,
+    "seconds_rounded": 11,
+    "command": "node scripts/task1-bundles.mjs target/pt7base/site",
+    "raw_sha256": "5bf48c41ac67af025198c8a394863ac94d3faddee441b437d5848abea94185b2"
+  },
+  "ptstart": {
+    "exit_code": 0,
+    "seconds_rounded": 28,
+    "command": "python -B -u scripts/pt07-startup.py target/pt7base/site",
+    "raw_sha256": "34a0be210b8eee10966c15e074fde86d42dbf5bd870b94bc6748c5b7319fed71"
+  },
+  "ptcost": {
+    "exit_code": 0,
+    "seconds_rounded": 25,
+    "command": "python -B -u scripts/pt07-cost.py %USERPROFILE%\\AppData\\Local/trunkrs/trunk/cache/wasm-bindgen-0.2.130/wasm-bindgen.exe",
+    "raw_sha256": "e6e62e866db95c3cc484c8ff13f57b88a79b9e82f9354fef227656095a50ba73"
+  },
+  "acserver": {
+    "exit_code": 0,
+    "seconds_rounded": 32,
+    "command": "cargo build --release --locked -p chess-server",
+    "raw_sha256": "c9d708b90b1036e0e88299394ebc902fb82e79e68f5afac57f7bb90944ffaaaa"
+  },
+  "acbase": {
+    "exit_code": 0,
+    "seconds_rounded": 109,
+    "command": "trunk build --release --locked --dist target/pt7dist",
+    "raw_sha256": "1ce7593616c50c29f5c27268291a3d14725a095a31aa8e86f8e7bee9972e73b6"
+  },
+  "acpurity": {
+    "exit_code": 0,
+    "seconds_rounded": 0,
+    "command": "python -B scripts/task1-purity.py --dist target/pt7dist",
+    "raw_sha256": "dd00040a736ee6b6df7ae3b3b0e05f80ed5181e90c1c70f622aa504497a863d9"
+  },
+  "acgeometry": {
+    "exit_code": 0,
+    "seconds_rounded": 7,
+    "command": "python -B -u scripts/product-geometry.py target/pt7dist target/pt7geometry",
+    "raw_sha256": "63e1f31d5b0b46c5b3d8676e4a3fcc5972117a97930c2c4a11df800f0a82da71"
+  },
+  "ac22": {
+    "exit_code": 0,
+    "seconds_rounded": 33,
+    "command": "python -B -u scripts/task22-server.py target/release/chess-server.exe \"C:/Program Files/PostgreSQL/16/bin\" \"C:/Program Files/Git/usr/bin/openssl.exe\"",
+    "raw_sha256": "f9138e7b672e4398def7315e2c4ace6ca11661880d1202f4db14dfa7269bed5e"
+  },
+  "ac23": {
+    "exit_code": 0,
+    "seconds_rounded": 73,
+    "command": "python -B -u scripts/task23-server.py target/release/chess-server.exe \"C:/Program Files/PostgreSQL/16/bin\" \"C:/Program Files/Git/usr/bin/openssl.exe\"",
+    "raw_sha256": "844ac6cda1442fa9bfbad4ec282dbc4f81976088aebe8e5c4a15a8565a931388"
+  },
+  "acdeadline": {
+    "exit_code": 0,
+    "seconds_rounded": 27,
+    "command": "python -B -u scripts/deadline-load.py target/release/chess-server.exe \"C:/Program Files/PostgreSQL/16/bin\" 1",
+    "raw_sha256": "e26d8d4545b12d74f1592d09a11df2dffbd52c80bd1d7a2544c30f472d5a0f66"
+  },
+  "acoffline": {
+    "exit_code": 0,
+    "seconds_rounded": 0,
+    "command": "python -B scripts/package-pwa.py target/pt7dist target/pt7offline",
+    "raw_sha256": "92f34d76921bcaa28952245fa243d86b7817335855402fdd1cc001ecdbfd8225"
+  },
+  "acsize": {
+    "exit_code": 0,
+    "seconds_rounded": 10,
+    "command": "node scripts/task1-bundles.mjs target/pt7offline",
+    "raw_sha256": "61048802b2fc5199f969b2497b67e6b31061bd7a78db9af927c634c38a5e183c"
+  },
+  "acbuild": {
+    "exit_code": 0,
+    "seconds_rounded": 34,
+    "command": "trunk build account.html --release --locked --dist target/pt7account",
+    "raw_sha256": "4b9accfe9d2701d1616fe805723477c26cc69980ee40a5ec4adf65c9129a572e"
+  },
+  "aclintweb": {
+    "exit_code": 101,
+    "seconds_rounded": 2,
+    "command": "cargo clippy -p chess-ui --features account --target wasm32-unknown-unknown --locked -- -D warnings",
+    "raw_sha256": "7ffd5ab9e76fd9fb2b9ec63a15f3fbba25ee8e5b01d1ad15ef806721dcef8ba9"
+  },
+  "acstart": {
+    "exit_code": 0,
+    "seconds_rounded": 28,
+    "command": "python -B scripts/pt07-startup.py target/pt7offline",
+    "raw_sha256": "751fce75e500c503b493b7af1733bdeb40a8b9d21612d96d3d0eac5c284f1e77"
+  },
+  "acpack": {
+    "exit_code": 0,
+    "seconds_rounded": 0,
+    "command": "python -B scripts/package-pwa.py target/pt7dist target/pt7site --account target/pt7account --origin https://127.0.0.1:8443",
+    "raw_sha256": "42427fde898639530e875eb3d52d80aca10bfcb63ccf009e72a43f8d0230c4b0"
+  },
+  "acbytes": {
+    "exit_code": 0,
+    "seconds_rounded": 11,
+    "command": "node scripts/task1-bundles.mjs target/pt7site",
+    "raw_sha256": "e92efe982a718f7b62a6ca43ed687793cac4fa667de7de7b17eea715ca4494a1"
+  },
+  "acgraph": {
+    "exit_code": 0,
+    "seconds_rounded": 3,
+    "command": "python -B scripts/pt07-graph.py --account",
+    "raw_sha256": "7a6c8f5c5495e03df9cbed6b84f9ffafe151fd910106eb8c1a4c096d90eaea05"
+  },
+  "acrsagraph": {
+    "exit_code": 0,
+    "seconds_rounded": 1,
+    "command": "python -B scripts/task22-graph.py",
+    "raw_sha256": "5918b3ae8f3c83b3f09591b14b23c95700c580010877c2292b09e0f8b4d15d9e"
+  },
+  "accheck": {
+    "exit_code": 0,
+    "seconds_rounded": 2,
+    "command": "cargo check --workspace --all-targets --locked",
+    "raw_sha256": "32d9c81f925054d4c413ce1ab6db945c226f18d56cd06e79c8cdf8c051a421fb"
+  },
+  "aclint": {
+    "exit_code": 0,
+    "seconds_rounded": 3,
+    "command": "cargo clippy --workspace --all-targets --locked -- -D warnings",
+    "raw_sha256": "7d580615af93e2edd229a9ac86e30db22cc935184ce4e97a3eeca1b9d74536a8"
+  },
+  "acpwa": {
+    "exit_code": 1,
+    "seconds_rounded": 26,
+    "command": "python -B -u scripts/task27-browser.py target/pt7offline",
+    "raw_sha256": "5365a5012070c7c3201296c869961008a516b97681509e1073a8383bafa3fffe"
+  },
+  "acinstalled": {
+    "exit_code": 0,
+    "seconds_rounded": 13,
+    "command": "python -B -u scripts/task27-browser.py target/pt7offline installed",
+    "raw_sha256": "a4c390442708661a284fd7a2afbaa3b51f29a7a2dfdd22116423875f860182bf"
+  },
+  "actest": {
+    "exit_code": 0,
+    "seconds_rounded": 27,
+    "command": "cargo test --workspace --locked",
+    "raw_sha256": "7981a59dde0bfa56305af711ec477ebd6ea2e74976429361df48fad9717e5df8"
+  },
+  "acwasm": {
+    "exit_code": 0,
+    "seconds_rounded": 3,
+    "command": "cargo check -p chess-core -p chess-bot -p chess-store -p chess-connect -p chess-ui --target wasm32-unknown-unknown --locked",
+    "raw_sha256": "fbf7115c4757949c4337a2b7c3859f93b73d8393a35266259de6dd30add36648"
+  },
+  "acqualify": {
+    "exit_code": 0,
+    "seconds_rounded": 12,
+    "command": "python -B -u scripts/product-qualify.py target/pt7dist target/pt7qualify",
+    "raw_sha256": "3ac82a82e61232367c9ecc972f902644e60ec82b1c967d4bb3d7c982dc803e6d"
+  },
+  "acjourney": {
+    "exit_code": 0,
+    "seconds_rounded": 22,
+    "command": "python -B -u scripts/pt07-browser.py target/release/chess-server.exe \"C:/Program Files/PostgreSQL/16/bin\" \"C:/Program Files/Git/usr/bin/openssl.exe\" target/pt7dist target/pt7account target/pt7browser",
+    "raw_sha256": "8bdeb73c895fce1f40fb2d1bd0bd327ded3c234789100e4989105c5f302dadce"
+  },
+  "acweb": {
+    "exit_code": 0,
+    "seconds_rounded": 31,
+    "command": "cargo check -p chess-ui --features web -p chess-bot --features web-worker --target wasm32-unknown-unknown --locked",
+    "raw_sha256": "e1a6a698dae4c49ee83bd9eaa236ec10699e4a44ea540c37b2f016ce2b1ce66a"
+  },
+  "acoffline2": {
+    "exit_code": 0,
+    "seconds_rounded": 0,
+    "command": "python -B scripts/package-pwa.py target/pt7dist target/pt7/site",
+    "raw_sha256": "92f34d76921bcaa28952245fa243d86b7817335855402fdd1cc001ecdbfd8225"
+  },
+  "acpwa2": {
+    "exit_code": 0,
+    "seconds_rounded": 56,
+    "command": "python -B -u scripts/task27-browser.py target/pt7/site",
+    "raw_sha256": "13f646d6077ba3ec24c98eaabc28340b1bdaa8faa810f15e2878fdd713331348"
+  },
+  "acfmtfix": {
+    "exit_code": 0,
+    "seconds_rounded": 1,
+    "command": "cargo fmt --all",
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "aclintweb2": {
+    "exit_code": 0,
+    "seconds_rounded": 1,
+    "command": "cargo clippy -p chess-ui --features account --target wasm32-unknown-unknown --locked -- -D warnings",
+    "raw_sha256": "a4d54f766e054e5e0d73ba4b5fa783ba43dd92e48347ff4d6c78075add2974d5"
+  },
+  "acbuild2": {
+    "exit_code": 0,
+    "seconds_rounded": 9,
+    "command": "trunk build account.html --release --locked --dist target/pt7account",
+    "raw_sha256": "7c5bc6753c43f2c771c5b094369458478fe9ca0a4b212994271b4aeab4448c4f"
+  },
+  "acpack2": {
+    "exit_code": 0,
+    "seconds_rounded": 0,
+    "command": "python -B scripts/package-pwa.py target/pt7dist target/pt7site2 --account target/pt7account --origin https://127.0.0.1:8443",
+    "raw_sha256": "6d33aa592b53dd2897553dfd4db598d3dad7d98484884dd4800a51da13c58f04"
+  },
+  "acbytes2": {
+    "exit_code": 0,
+    "seconds_rounded": 10,
+    "command": "node scripts/task1-bundles.mjs target/pt7site2",
+    "raw_sha256": "62c21e962bc7987c140cb9ba890823f02fb7178810c47b242504f1763c85f312"
+  },
+  "acplay": {
+    "exit_code": 0,
+    "seconds_rounded": 93,
+    "command": "python -B -u scripts/milestone-browser.py arena target/pt7dist target/pt7play",
+    "raw_sha256": "9a47b3ed11e84ec47e5e770d15df006c0549525f04866d564a958ed82a122bfb"
+  },
+  "acreview": {
+    "exit_code": 0,
+    "seconds_rounded": 18,
+    "command": "python -B -u scripts/principal-browser.py target/pt7dist target/pt7review",
+    "raw_sha256": "424d62a285408f01c616170c071bc972758b6013b484784c848af7b96b600762"
+  },
+  "acboard": {
+    "exit_code": 0,
+    "seconds_rounded": 10,
+    "command": "python -B -u scripts/milestone-browser.py board target/pt7dist target/pt7board",
+    "raw_sha256": "e631b3731e9c4985664f319b67296d3aa7aa9ca67ef5ab28097350f04ad2a5a9"
+  },
+  "acgraphunit": {
+    "exit_code": 0,
+    "seconds_rounded": 1,
+    "command": "python -B scripts/test_production_graph.py",
+    "raw_sha256": "13cfc6d219739501c77a9c65c20e373ac2c1eaafbf4705452280ed42c7f4d18a"
+  },
+  "acprod": {
+    "exit_code": 0,
+    "seconds_rounded": 37,
+    "command": "python -B scripts/production_graph.py",
+    "raw_sha256": "d46888515070aa89904b94ad9e241f6d87f8b88a067c540df7da8841a514dcfa"
+  },
+  "acfmt": {
+    "exit_code": 0,
+    "seconds_rounded": 6,
+    "command": "cargo fmt --all -- --check",
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "acjourney2": {
+    "exit_code": 0,
+    "seconds_rounded": 50,
+    "command": "python -B -u scripts/pt07-browser.py target/release/chess-server.exe \"C:/Program Files/PostgreSQL/16/bin\" \"C:/Program Files/Git/usr/bin/openssl.exe\" target/pt7dist target/pt7account target/pt7browser",
+    "raw_sha256": "8bdeb73c895fce1f40fb2d1bd0bd327ded3c234789100e4989105c5f302dadce"
+  },
+  "acverify": {
+    "exit_code": 0,
+    "seconds_rounded": 7,
+    "command": "cargo check --workspace --all-targets --locked",
+    "raw_sha256": "d95a6e29febb31a70bfd641b35adced197461ee3ecd4e0bfdf66823ab4bdc22a"
+  },
+  "acclippy": {
+    "exit_code": 0,
+    "seconds_rounded": 3,
+    "command": "cargo clippy --workspace --all-targets --locked -- -D warnings",
+    "raw_sha256": "89c291560a6e07f9fcc185aba7c95621af51a099df401f3dace9ccafac0944c7"
+  },
+  "acworker": {
+    "exit_code": 0,
+    "seconds_rounded": 26,
+    "command": "python -B -u scripts/pt07-worker.py target/pt7dist target/debug/examples/task9_wire.exe",
+    "raw_sha256": "bbed2cc3b30ed80f2bc1710abdb69435335da01c5b7aacd123084a0065fb197a"
+  },
+  "acstudy": {
+    "exit_code": 0,
+    "seconds_rounded": 10,
+    "command": "python -B -u scripts/task21-browser.py target/pt7dist target/pt7study",
+    "raw_sha256": "c93cbd0815c213fc4f20ea01531eb87290f0bff272649eee9a8f46365acaad15"
+  },
+  "actests": {
+    "exit_code": 0,
+    "seconds_rounded": 45,
+    "command": "cargo test --workspace --locked",
+    "raw_sha256": "bb665512598f4b4275a4b7e455ce307277dfcedadead0c0b97ddf4463ae9fac8"
+  },
+  "acspec": {
+    "exit_code": 0,
+    "seconds_rounded": 8,
+    "command": "python tools/check_spec.py",
+    "raw_sha256": "e6ab98e3d9a5fe4b813fda108df18b95a9dd878b067f5685e44282f1349de64c"
+  },
+  "acdiff": {
+    "exit_code": 0,
+    "seconds_rounded": 0,
+    "command": "git diff --check",
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "acscope": {
+    "exit_code": 0,
+    "seconds_rounded": 3,
+    "command": "python -B scripts/pt07-verify.py target/acscope.json",
+    "raw_sha256": "9305241aca64b220d0b7f572e5753bd665cdcf4224e2372ff24fc93dd7d6f1c3"
+  },
+  "acoriginal": {
+    "exit_code": 0,
+    "seconds_rounded": 36,
+    "command": "python -B scripts/pt07-scope.py target/acoriginal.json",
+    "raw_sha256": "6c71a5f7502e85a2bdda2836e9083b23e41bbab970551727103bb8e7206a3864"
+  },
+  "acwarmbase": {
+    "exit_code": 0,
+    "seconds_rounded": 39,
+    "command": "python -B scripts/pt07-startup.py target/pt7base/site",
+    "raw_sha256": "919554df2e7c6ad9d5df9112c4d08fe2a95f2939fb66bd516b518c8613798f67"
+  },
+  "acwarmfinal": {
+    "exit_code": 0,
+    "seconds_rounded": 66,
+    "command": "python -B scripts/pt07-startup.py target/pt7/site",
+    "raw_sha256": "3f496afddcc5033fad715e4d7ef701bde01e87871b8399ed768d263311a19cf4"
+  },
+  "acwarmonline": {
+    "exit_code": 0,
+    "seconds_rounded": 59,
+    "command": "python -B scripts/pt07-startup.py target/pt7site2",
+    "raw_sha256": "fec051cdc2aafe62a8d47fe32b15cfdbda896b32dc29604bcfcc518c44ac8233"
+  },
+  "acwarmreturn": {
+    "exit_code": 0,
+    "seconds_rounded": 54,
+    "command": "python -B scripts/pt07-startup.py target/pt7base/site",
+    "raw_sha256": "1e308ce5de3540304ecac9019563889a00428608cefd5d83ca4f1d9daab41d2b"
+  },
+  "acstressbase": {
+    "exit_code": 0,
+    "seconds_rounded": 93,
+    "command": "python -B scripts/pt07-startup.py target/pt7base/site",
+    "raw_sha256": "4012e9ccc436c5f14d1c6ac898bb9d941eeb4d497d273eb24a95ea4fb2b89333"
+  },
+  "acstressfinal": {
+    "exit_code": 0,
+    "seconds_rounded": 96,
+    "command": "python -B scripts/pt07-startup.py target/pt7/site",
+    "raw_sha256": "9efde72d3ebd81bdb462b6ed11ded66537d4a3c7ad848fdcb1e26842eba912e0"
+  }
+}

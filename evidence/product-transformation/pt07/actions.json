@@ -1,0 +1,52 @@
+[
+  {
+    "conclusion": "success",
+    "createdAt": "2026-12-16T12:47:18Z",
+    "databaseId": 49800088369,
+    "headSha": "29d8bcf4ca3cf2d696c76886e67612c481e2fbaf78494c4d54af56c0c49d5cbd",
+    "name": "Security & Supply Chain",
+    "status": "completed",
+    "updatedAt": "2026-12-16T12:47:57Z",
+    "url": "https://github.com/Kuroo-tech/ChessRust/actions/runs/49800088369"
+  },
+  {
+    "conclusion": "success",
+    "createdAt": "2026-12-16T12:47:18Z",
+    "databaseId": 49800088245,
+    "headSha": "29d8bcf4ca3cf2d696c76886e67612c481e2fbaf78494c4d54af56c0c49d5cbd",
+    "name": "CI",
+    "status": "completed",
+    "updatedAt": "2026-12-16T12:49:49Z",
+    "url": "https://github.com/Kuroo-tech/ChessRust/actions/runs/49800088245"
+  },
+  {
+    "conclusion": "success",
+    "createdAt": "2026-12-16T12:47:18Z",
+    "databaseId": 49800088095,
+    "headSha": "29d8bcf4ca3cf2d696c76886e67612c481e2fbaf78494c4d54af56c0c49d5cbd",
+    "name": "Server & PostgreSQL",
+    "status": "completed",
+    "updatedAt": "2026-12-16T12:51:26Z",
+    "url": "https://github.com/Kuroo-tech/ChessRust/actions/runs/49800088095"
+  },
+  {
+    "conclusion": "success",
+    "createdAt": "2026-12-16T12:47:18Z",
+    "databaseId": 49800088149,
+    "headSha": "29d8bcf4ca3cf2d696c76886e67612c481e2fbaf78494c4d54af56c0c49d5cbd",
+    "name": "Native CI Checks",
+    "status": "completed",
+    "updatedAt": "2026-12-16T12:55:05Z",
+    "url": "https://github.com/Kuroo-tech/ChessRust/actions/runs/49800088149"
+  },
+  {
+    "conclusion": "success",
+    "createdAt": "2026-12-16T12:47:18Z",
+    "databaseId": 49800088111,
+    "headSha": "29d8bcf4ca3cf2d696c76886e67612c481e2fbaf78494c4d54af56c0c49d5cbd",
+    "name": "Web & PWA",
+    "status": "completed",
+    "updatedAt": "2026-12-16T12:57:18Z",
+    "url": "https://github.com/Kuroo-tech/ChessRust/actions/runs/49800088111"
+  }
+]
