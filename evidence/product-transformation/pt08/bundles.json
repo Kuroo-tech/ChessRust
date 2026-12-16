@@ -1,0 +1,291 @@
+{
+  "node": "v26.15.0",
+  "full": {
+    "files": [
+      {
+        "name": "account-15a97727933b7f97_bg.wasm",
+        "sha256": "71cb295cc63fdea28802934ad5bce61ebb571c0478d76720db6c80fc876115aa",
+        "raw": 242386,
+        "gzip": 100317,
+        "brotli": 84014,
+        "imports": [
+          "./account_bg.js"
+        ]
+      },
+      {
+        "name": "account-23b48fab9eb3a70e.css",
+        "sha256": "ea9e6f0b8da90f4309e8cdf78cb1bf6aa854d590cf7f4e49404099fa19405c9d",
+        "raw": 1571,
+        "gzip": 661,
+        "brotli": 525
+      },
+      {
+        "name": "account-b52c8f114ac66fbd.js",
+        "sha256": "8ab47e28fd5a2957b51b8b8180e3d2393de7a926aadc06c6a4c151fa1722423f",
+        "raw": 37742,
+        "gzip": 7283,
+        "brotli": 6302
+      },
+      {
+        "name": "account-start-d790d8f28923df1094b0.js",
+        "sha256": "d790d8f28923df1094b036d91d95373d8b669c4757bc2281f8ce14978a8e9f10",
+        "raw": 262,
+        "gzip": 220,
+        "brotli": 184
+      },
+      {
+        "name": "account.html",
+        "sha256": "2803dd4785913571d5603c4e4b7201488b5e2bd9bf7fc259dacec8b6fff21572",
+        "raw": 1938,
+        "gzip": 1272,
+        "brotli": 1095
+      },
+      {
+        "name": "app-bf52b68c1105221c13f4.png",
+        "sha256": "bf52b68c1105221c13f4b9b58d1e79c45cbabdd4ed689b05b4167bebf2ff1dfa",
+        "raw": 3072,
+        "gzip": 2886,
+        "brotli": 2858
+      },
+      {
+        "name": "app-ddcdb695870c889aa801.png",
+        "sha256": "ddcdb695870c889aa801857a0a7103c06e4de5be76423c0067dad17b4266079e",
+        "raw": 8435,
+        "gzip": 7387,
+        "brotli": 7349
+      },
+      {
+        "name": "chess-ui-6042394461c1ecc6.js",
+        "sha256": "58e78aa5777e3d2f51678e3a309273f643eef6c2e06ac8c8387d469df0d53ffc",
+        "raw": 68237,
+        "gzip": 11220,
+        "brotli": 9533
+      },
+      {
+        "name": "chess-ui-bd35f6284d96213e_bg.wasm",
+        "sha256": "36870e7875de21841bc01b040254376a7575e78add69326036d8ab418745936c",
+        "raw": 4033404,
+        "gzip": 1190343,
+        "brotli": 866555,
+        "imports": [
+          "./chess-ui_bg.js"
+        ]
+      },
+      {
+        "name": "chessrust-87ba3e50c9b7d61ed0b2.webmanifest",
+        "sha256": "87ba3e50c9b7d61ed0b235195bba42cb8c9fa97d152c75bd206a7c1589dc6e86",
+        "raw": 628,
+        "gzip": 285,
+        "brotli": 246
+      },
+      {
+        "name": "compat-worker-365998bdb36bd2eff770.wasm",
+        "sha256": "365998bdb36bd2eff7706e6bcc7d6d83e914a4a4269849da245eb8a0f04de340",
+        "raw": 6432658,
+        "gzip": 617218,
+        "brotli": 263720,
+        "imports": [
+          "./compat-worker_bg.js"
+        ]
+      },
+      {
+        "name": "compat-worker-46117611eda2992304e8.js",
+        "sha256": "46117611eda2992304e8cd84280d6afd00becc33eab004a6ebd5fac3fa06961d",
+        "raw": 12151,
+        "gzip": 3276,
+        "brotli": 2901
+      },
+      {
+        "name": "compat-worker-loader-c7d79b95c5f7c28b6d65.js",
+        "sha256": "c7d79b95c5f7c28b6d65922b50d1419df5f77c83538f55d6c1687c6050dfc685",
+        "raw": 71,
+        "gzip": 87,
+        "brotli": 70
+      },
+      {
+        "name": "index.html",
+        "sha256": "ea8bc3c603c7e2c1d29c28dcdbc003dc04b31987a5c49d8ed26af94a2e8c52bc",
+        "raw": 1931,
+        "gzip": 1271,
+        "brotli": 1090
+      },
+      {
+        "name": "maskable-4995d2ebba16d4d71f02.png",
+        "sha256": "4995d2ebba16d4d71f0223901c4cd236f7dad90076a0e89c5676e12bc8725539",
+        "raw": 7558,
+        "gzip": 6270,
+        "brotli": 6229
+      },
+      {
+        "name": "maskable-51ea4241cba336c373ed.png",
+        "sha256": "51ea4241cba336c373ed8d847a68bf6a0ae570124fea39c43f47eef5034641f7",
+        "raw": 2707,
+        "gzip": 2462,
+        "brotli": 2430
+      },
+      {
+        "name": "multiplayer-3e6aa1ccbf70b758.css",
+        "sha256": "b27ef972dfac4cd61dde8e981fdc8168b3fc0ce9850d7c49c55d63834865f5e9",
+        "raw": 2447,
+        "gzip": 1003,
+        "brotli": 819
+      },
+      {
+        "name": "multiplayer-53dfcff3ac5c6003_bg.wasm",
+        "sha256": "49847a62327b9714db6059c46775ef40676b3a1bfa95f84ced615e187b7da7fc",
+        "raw": 2445053,
+        "gzip": 657694,
+        "brotli": 493473,
+        "imports": [
+          "./multiplayer_bg.js"
+        ]
+      },
+      {
+        "name": "multiplayer-ec4df6789b3576a4.js",
+        "sha256": "0e4077b3a3c44c3bada6595655dfb344dcb66a2f2a9cae8bb8d9bbb8a7f9b824",
+        "raw": 54980,
+        "gzip": 9525,
+        "brotli": 8083
+      },
+      {
+        "name": "multiplayer-start-32c5a544727def47f2d3.js",
+        "sha256": "32c5a544727def47f2d3dbf3cdbc23ee03054db11bb6db0473caa7b0ea889963",
+        "raw": 270,
+        "gzip": 222,
+        "brotli": 181
+      },
+      {
+        "name": "online.html",
+        "sha256": "0b9649d3af0c160e72d6d586894df89b2bbac2b0386d47d2eca0774409ddb2e2",
+        "raw": 1958,
+        "gzip": 1278,
+        "brotli": 1103
+      },
+      {
+        "name": "opponents-42cc028abecc4aa7.css",
+        "sha256": "e7697a33164519a22c1c3b2087f59dd4427ce004ad8a0143f75dd7f09ea97163",
+        "raw": 62941,
+        "gzip": 12917,
+        "brotli": 11121
+      },
+      {
+        "name": "start-76d63c5a96e51cc5ea8c.js",
+        "sha256": "76d63c5a96e51cc5ea8c9f41c401efcce68b26d68d4929b19efac8242c3ac2d9",
+        "raw": 264,
+        "gzip": 221,
+        "brotli": 190
+      },
+      {
+        "name": "sw.js",
+        "sha256": "430473819d6056ad96081b8ae9273d92963d63018f721dd75544a59e40a23960",
+        "raw": 7700,
+        "gzip": 3090,
+        "brotli": 2590
+      }
+    ],
+    "wasm": {
+      "raw": 13153501,
+      "gzip": 2565572,
+      "brotli": 1707762
+    },
+    "install": {
+      "raw": 13430364,
+      "gzip": 2638408,
+      "brotli": 1772661
+    },
+    "budget": {
+      "profile": "connected",
+      "baseline": "7e98c8f287531f800a9844517b265ae72c1bb51884fb14f1fd0ffe55b5858c7d",
+      "passed": true,
+      "rows": {
+        "ui": {
+          "raw": 4033404,
+          "gzip": 1190343,
+          "brotli": 866555,
+          "limit": 1310720,
+          "headroom": 444165,
+          "utilizationPercent": 66.1129,
+          "status": "Healthy",
+          "delta": {
+            "raw": 740,
+            "gzip": 193,
+            "brotli": -19
+          }
+        },
+        "worker": {
+          "raw": 6432658,
+          "gzip": 617218,
+          "brotli": 263720,
+          "limit": 768000,
+          "headroom": 504280,
+          "utilizationPercent": 34.33854,
+          "status": "Healthy",
+          "delta": {
+            "raw": -3,
+            "gzip": -7,
+            "brotli": -101
+          }
+        },
+        "account": {
+          "raw": 242386,
+          "gzip": 100317,
+          "brotli": 84014,
+          "limit": 458752,
+          "headroom": 374738,
+          "utilizationPercent": 18.3136,
+          "status": "Healthy",
+          "delta": {
+            "raw": 2797,
+            "gzip": 1392,
+            "brotli": 1156
+          }
+        },
+        "multiplayer": {
+          "raw": 2445053,
+          "gzip": 657694,
+          "brotli": 493473,
+          "limit": 524288,
+          "headroom": 30815,
+          "utilizationPercent": 94.12251,
+          "status": "Warning",
+          "delta": {
+            "raw": 2445053,
+            "gzip": 657694,
+            "brotli": 493473
+          }
+        },
+        "offline": {
+          "raw": 10466062,
+          "gzip": 1807561,
+          "brotli": 1130275,
+          "limit": 2097152,
+          "headroom": 966877,
+          "utilizationPercent": 53.89571,
+          "status": "Healthy",
+          "delta": {
+            "raw": 737,
+            "gzip": 186,
+            "brotli": -120
+          }
+        },
+        "connected": {
+          "raw": 13153501,
+          "gzip": 2565572,
+          "brotli": 1707762,
+          "limit": 3145728,
+          "headroom": 1437966,
+          "utilizationPercent": 54.28829,
+          "status": "Healthy",
+          "delta": {
+            "raw": 2448587,
+            "gzip": 659272,
+            "brotli": 494509
+          }
+        }
+      },
+      "utilization": "ui Healthy (66.1129%), worker Healthy (34.33854%), account Healthy (18.3136%), multiplayer Warning (94.12251%), offline Healthy (53.89571%), connected Healthy (54.28829%)"
+    }
+  },
+  "ablation": null,
+  "pgnDelta": null
+}

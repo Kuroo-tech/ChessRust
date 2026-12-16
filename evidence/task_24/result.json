@@ -1,0 +1,2677 @@
+{
+  "schema_version": 1,
+  "spec_id": "chessrust",
+  "task_id": 24,
+  "status": "verified-local",
+  "source_identity": {
+    "git_commit": "9dd87b9d8d1e29bcd58e4d777981229e8734f93914a13b1c84174b51af1adccb",
+    "tree_sha256": "0f360bce579b3040c94770401945ec3132c2b567c65d4a66e2aaaeaec5be1220",
+    "diff_sha256": null,
+    "spec_sha256": "17e837ca49b93ca2f149655879a49328f44a1f2bfddd87e40714bc3bd451909c",
+    "scope_sha256": "92f00762731da53a13363fb460aeb292a176cd961faf674c7b61695a60a8508b",
+    "scope_paths": [
+      ".github/ISSUE_TEMPLATE/bug_report.md",
+      ".github/ISSUE_TEMPLATE/feature_request.md",
+      ".github/PULL_REQUEST_TEMPLATE.md",
+      ".github/dependabot.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/native.yml",
+      ".github/workflows/security.yml",
+      ".github/workflows/server.yml",
+      ".github/workflows/task29.yml",
+      ".github/workflows/testing-release.yml",
+      ".github/workflows/web.yml",
+      ".gitignore",
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "CODE_OF_CONDUCT.md",
+      "CONTRACTS/01-product.md",
+      "CONTRACTS/02-architecture.md",
+      "CONTRACTS/03-chess-rules.md",
+      "CONTRACTS/04-unified-elo.md",
+      "CONTRACTS/05-engine.md",
+      "CONTRACTS/06-review-training.md",
+      "CONTRACTS/07-gameplay-ux.md",
+      "CONTRACTS/08-storage.md",
+      "CONTRACTS/09-universe-study.md",
+      "CONTRACTS/10-online-private.md",
+      "CONTRACTS/11-runtime-distribution.md",
+      "CONTRACTS/12-quality-release.md",
+      "CONTRACTS/wasm-budgets.json",
+      "CONTRIBUTING.md",
+      "Cargo.lock",
+      "Cargo.toml",
+      "LICENSE",
+      "SCHEMAS/README.md",
+      "SCHEMAS/export-bundle.v1.schema.json",
+      "SCHEMAS/match-receipt.v1.schema.json",
+      "SCHEMAS/online-protocol.v1.schema.json",
+      "SCHEMAS/signed-envelope.v1.schema.json",
+      "SCHEMAS/task-manifest.schema.json",
+      "SCHEMAS/task-result.v1.schema.json",
+      "SCHEMAS/worker-protocol.v1.schema.json",
+      "SECURITY.md",
+      "TASKS/tasks_1.md",
+      "TASKS/tasks_10.md",
+      "TASKS/tasks_11.md",
+      "TASKS/tasks_12.md",
+      "TASKS/tasks_13.md",
+      "TASKS/tasks_14.md",
+      "TASKS/tasks_15.md",
+      "TASKS/tasks_16.md",
+      "TASKS/tasks_17.md",
+      "TASKS/tasks_18.md",
+      "TASKS/tasks_19.md",
+      "TASKS/tasks_2.md",
+      "TASKS/tasks_20.md",
+      "TASKS/tasks_21.md",
+      "TASKS/tasks_22.md",
+      "TASKS/tasks_23.md",
+      "TASKS/tasks_24.md",
+      "TASKS/tasks_25.md",
+      "TASKS/tasks_26.md",
+      "TASKS/tasks_27.md",
+      "TASKS/tasks_28.md",
+      "TASKS/tasks_29.md",
+      "TASKS/tasks_3.md",
+      "TASKS/tasks_30.md",
+      "TASKS/tasks_4.md",
+      "TASKS/tasks_5.md",
+      "TASKS/tasks_6.md",
+      "TASKS/tasks_7.md",
+      "TASKS/tasks_8.md",
+      "TASKS/tasks_9.md",
+      "TASKS/tasks_manifest.json",
+      "TASKS/tasks_roadmap.md",
+      "THIRD_PARTY_NOTICES.md",
+      "Trunk.toml",
+      "account.html",
+      "assets/account.css",
+      "assets/bot-avatars/README.md",
+      "assets/bot-avatars/basalt-heron.svg",
+      "assets/bot-avatars/cinder-kite.svg",
+      "assets/bot-avatars/copper-comet.svg",
+      "assets/bot-avatars/ember-pike.svg",
+      "assets/bot-avatars/flint-moth.svg",
+      "assets/bot-avatars/glacier-fern.svg",
+      "assets/bot-avatars/granite-quill.svg",
+      "assets/bot-avatars/indigo-ford.svg",
+      "assets/bot-avatars/ivory-tern.svg",
+      "assets/bot-avatars/juniper-loom.svg",
+      "assets/bot-avatars/marble-finch.svg",
+      "assets/bot-avatars/moss-lantern.svg",
+      "assets/bot-avatars/ochre-latch.svg",
+      "assets/bot-avatars/opal-thimble.svg",
+      "assets/bot-avatars/orbit-wren.svg",
+      "assets/bot-avatars/porcelain-reef.svg",
+      "assets/bot-avatars/prism-nettle.svg",
+      "assets/bot-avatars/quartz-jackal.svg",
+      "assets/bot-avatars/saffron-cairn.svg",
+      "assets/bot-avatars/silver-vesper.svg",
+      "assets/bot-avatars/slate-shell.svg",
+      "assets/bot-avatars/teal-kestrel.svg",
+      "assets/bot-avatars/umber-dune.svg",
+      "assets/bot-avatars/velvet-rook.svg",
+      "assets/bot-corpus/README.md",
+      "assets/bot-corpus/v1/games.jsonl",
+      "assets/bot-corpus/v1/manifest.json",
+      "assets/bot-corpus/v1/manifest.sha256",
+      "assets/branding/android/drawable/chessrust.xml",
+      "assets/branding/android/mipmap-anydpi-v26/ic_launcher.xml",
+      "assets/branding/android/values/colors.xml",
+      "assets/branding/app-128.png",
+      "assets/branding/app-16.png",
+      "assets/branding/app-192.png",
+      "assets/branding/app-24.png",
+      "assets/branding/app-256.png",
+      "assets/branding/app-32.png",
+      "assets/branding/app-48.png",
+      "assets/branding/app-512.png",
+      "assets/branding/app-64.png",
+      "assets/branding/app.svg",
+      "assets/branding/chessrust-mark.svg",
+      "assets/branding/chessrust.ico",
+      "assets/branding/favicon-16.png",
+      "assets/branding/favicon-32.png",
+      "assets/branding/favicon-48.png",
+      "assets/branding/favicon.svg",
+      "assets/branding/lettering.svg",
+      "assets/branding/lockup-dark.svg",
+      "assets/branding/lockup-light.svg",
+      "assets/branding/lockup-mono-ink.svg",
+      "assets/branding/lockup-mono-ivory.svg",
+      "assets/branding/manifest.json",
+      "assets/branding/mark-dark.svg",
+      "assets/branding/mark-light.svg",
+      "assets/branding/mark-mono-ink.svg",
+      "assets/branding/mark-mono-ivory.svg",
+      "assets/branding/maskable-192.png",
+      "assets/branding/maskable-512.png",
+      "assets/branding/maskable.svg",
+      "assets/multiplayer.css",
+      "assets/opponents.css",
+      "crates/chess-bot/Cargo.toml",
+      "crates/chess-bot/examples/task10_policy.rs",
+      "crates/chess-bot/examples/task12_corpus.rs",
+      "crates/chess-bot/examples/task13_review.rs",
+      "crates/chess-bot/examples/task2_parity.rs",
+      "crates/chess-bot/examples/task3_parity.rs",
+      "crates/chess-bot/examples/task4_parity.rs",
+      "crates/chess-bot/examples/task5_parity.rs",
+      "crates/chess-bot/examples/task6_scalar.rs",
+      "crates/chess-bot/examples/task8_eval.rs",
+      "crates/chess-bot/examples/task9_wire.rs",
+      "crates/chess-bot/src/bin/compat-worker.rs",
+      "crates/chess-bot/src/bin/task1-worker.rs",
+      "crates/chess-bot/src/eval.rs",
+      "crates/chess-bot/src/lib.rs",
+      "crates/chess-bot/src/matchmaking.rs",
+      "crates/chess-bot/src/policy.rs",
+      "crates/chess-bot/src/review/mod.rs",
+      "crates/chess-bot/src/review/model.rs",
+      "crates/chess-bot/src/review/puzzle.rs",
+      "crates/chess-bot/src/search/mod.rs",
+      "crates/chess-bot/src/search/tt.rs",
+      "crates/chess-bot/src/universe.rs",
+      "crates/chess-bot/src/worker.rs",
+      "crates/chess-bot/tests/task11_universe.rs",
+      "crates/chess-bot/tests/task13_review.rs",
+      "crates/chess-bot/tests/task14_training.rs",
+      "crates/chess-bot/tests/task5_matchmaking.rs",
+      "crates/chess-bot/tests/task6_search.rs",
+      "crates/chess-bot/tests/task8_evaluation.rs",
+      "crates/chess-connect/Cargo.toml",
+      "crates/chess-connect/src/browser.rs",
+      "crates/chess-connect/src/lib.rs",
+      "crates/chess-core/Cargo.toml",
+      "crates/chess-core/examples/task14_trainer.rs",
+      "crates/chess-core/src/adjudication.rs",
+      "crates/chess-core/src/clock.rs",
+      "crates/chess-core/src/corpus.rs",
+      "crates/chess-core/src/game.rs",
+      "crates/chess-core/src/lib.rs",
+      "crates/chess-core/src/pgn/lexer.rs",
+      "crates/chess-core/src/pgn/mod.rs",
+      "crates/chess-core/src/pgn/write.rs",
+      "crates/chess-core/src/position.rs",
+      "crates/chess-core/src/queue.rs",
+      "crates/chess-core/src/rating.rs",
+      "crates/chess-core/src/record.rs",
+      "crates/chess-core/src/review_data.rs",
+      "crates/chess-core/src/search_position.rs",
+      "crates/chess-core/src/trainer/attempt.rs",
+      "crates/chess-core/src/trainer/log.rs",
+      "crates/chess-core/src/trainer/mod.rs",
+      "crates/chess-core/src/trainer/queue.rs",
+      "crates/chess-core/src/trainer/scheduler.rs",
+      "crates/chess-core/src/tree.rs",
+      "crates/chess-core/src/universe.rs",
+      "crates/chess-core/src/variant.rs",
+      "crates/chess-core/src/worker.rs",
+      "crates/chess-core/tests/chess960.rs",
+      "crates/chess-core/tests/claims.rs",
+      "crates/chess-core/tests/records.rs",
+      "crates/chess-core/tests/standard.rs",
+      "crates/chess-core/tests/support/task14.rs",
+      "crates/chess-core/tests/task12_corpus.rs",
+      "crates/chess-core/tests/task14_trainer.rs",
+      "crates/chess-core/tests/task5_policy.rs",
+      "crates/chess-server/Cargo.toml",
+      "crates/chess-server/migrations/0001_foundation.down.sql",
+      "crates/chess-server/migrations/0001_foundation.up.sql",
+      "crates/chess-server/migrations/0002_live_authority.down.sql",
+      "crates/chess-server/migrations/0002_live_authority.up.sql",
+      "crates/chess-server/migrations/0003_pools.down.sql",
+      "crates/chess-server/migrations/0003_pools.up.sql",
+      "crates/chess-server/migrations/0004_lobby.down.sql",
+      "crates/chess-server/migrations/0004_lobby.up.sql",
+      "crates/chess-server/migrations/match-grants.psql",
+      "crates/chess-server/migrations/runtime-grants.psql",
+      "crates/chess-server/src/auth.rs",
+      "crates/chess-server/src/db.rs",
+      "crates/chess-server/src/game_wire.rs",
+      "crates/chess-server/src/main.rs",
+      "crates/chess-server/src/match_game.rs",
+      "crates/chess-server/src/match_rating.rs",
+      "crates/chess-server/src/match_service.rs",
+      "crates/chess-server/src/match_service/deadlines.rs",
+      "crates/chess-server/src/match_service/lobby.rs",
+      "crates/chess-server/src/protocol.rs",
+      "crates/chess-server/src/site.rs",
+      "crates/chess-server/tests/bot_policy.rs",
+      "crates/chess-server/tests/postgres.rs",
+      "crates/chess-store/Cargo.toml",
+      "crates/chess-store/examples/task15_repository.rs",
+      "crates/chess-store/src/backup.rs",
+      "crates/chess-store/src/backup/copy.rs",
+      "crates/chess-store/src/ipc.rs",
+      "crates/chess-store/src/lib.rs",
+      "crates/chess-store/src/native.rs",
+      "crates/chess-store/src/native/tests.rs",
+      "crates/chess-store/src/opening.rs",
+      "crates/chess-store/src/personal.rs",
+      "crates/chess-store/src/receipt.rs",
+      "crates/chess-store/src/receipt/transcript.rs",
+      "crates/chess-store/src/records.rs",
+      "crates/chess-store/src/repository.rs",
+      "crates/chess-store/src/web.rs",
+      "crates/chess-store/tests/process_kill.rs",
+      "crates/chess-store/tests/task11_profiles.rs",
+      "crates/chess-store/tests/task17_study.rs",
+      "crates/chess-store/tests/task18_gameplay.rs",
+      "crates/chess-store/tests/task21_opening.rs",
+      "crates/chess-store/tests/task21_study.rs",
+      "crates/chess-store/tests/ux_display.rs",
+      "crates/chess-ui/Cargo.toml",
+      "crates/chess-ui/examples/task16_transitions.rs",
+      "crates/chess-ui/examples/task17_trace.rs",
+      "crates/chess-ui/src/account.rs",
+      "crates/chess-ui/src/analysis.rs",
+      "crates/chess-ui/src/audio.rs",
+      "crates/chess-ui/src/bin/account.rs",
+      "crates/chess-ui/src/bin/multiplayer.rs",
+      "crates/chess-ui/src/board.rs",
+      "crates/chess-ui/src/board_model.rs",
+      "crates/chess-ui/src/explorer.rs",
+      "crates/chess-ui/src/game_lease.rs",
+      "crates/chess-ui/src/history.rs",
+      "crates/chess-ui/src/home.rs",
+      "crates/chess-ui/src/interaction.rs",
+      "crates/chess-ui/src/lib.rs",
+      "crates/chess-ui/src/library.rs",
+      "crates/chess-ui/src/local_game.rs",
+      "crates/chess-ui/src/local_review.rs",
+      "crates/chess-ui/src/main.rs",
+      "crates/chess-ui/src/online/mod.rs",
+      "crates/chess-ui/src/online/record.rs",
+      "crates/chess-ui/src/online/view.rs",
+      "crates/chess-ui/src/opponents/game_view.rs",
+      "crates/chess-ui/src/opponents/mod.rs",
+      "crates/chess-ui/src/opponents/persistence.rs",
+      "crates/chess-ui/src/opponents/roster.rs",
+      "crates/chess-ui/src/opponents/session.rs",
+      "crates/chess-ui/src/personal_stats.rs",
+      "crates/chess-ui/src/router.rs",
+      "crates/chess-ui/src/settings.rs",
+      "crates/chess-ui/src/study.rs",
+      "crates/chess-ui/src/study_marks.rs",
+      "crates/chess-ui/src/study_workspace.rs",
+      "crates/chess-ui/src/trainer.rs",
+      "crates/chess-ui/src/ui.rs",
+      "crates/chess-ui/src/update.rs",
+      "crates/chess-ui/src/web.rs",
+      "crates/chess-ui/src/worker_client.rs",
+      "crates/chess-ui/tests/support/interaction_trace.rs",
+      "crates/chess-ui/tests/task17.rs",
+      "docs.md",
+      "docs/AGENTS.md",
+      "docs/audits/principal-review-implementation/README.md",
+      "docs/audits/principal-review-implementation/architecture-decisions.md",
+      "docs/audits/principal-review-implementation/evidence/960-claim.png",
+      "docs/audits/principal-review-implementation/evidence/SHA256SUMS",
+      "docs/audits/principal-review-implementation/evidence/arena7.log",
+      "docs/audits/principal-review-implementation/evidence/artifacts.json",
+      "docs/audits/principal-review-implementation/evidence/baseperf.log",
+      "docs/audits/principal-review-implementation/evidence/before-960.png",
+      "docs/audits/principal-review-implementation/evidence/before-standard.png",
+      "docs/audits/principal-review-implementation/evidence/changes.json",
+      "docs/audits/principal-review-implementation/evidence/claims.rs",
+      "docs/audits/principal-review-implementation/evidence/commands.md",
+      "docs/audits/principal-review-implementation/evidence/compare.png",
+      "docs/audits/principal-review-implementation/evidence/conflict.png",
+      "docs/audits/principal-review-implementation/evidence/exe.log",
+      "docs/audits/principal-review-implementation/evidence/exit-codes.json",
+      "docs/audits/principal-review-implementation/evidence/full18b.log",
+      "docs/audits/principal-review-implementation/evidence/lastg1.log",
+      "docs/audits/principal-review-implementation/evidence/lastg10.log",
+      "docs/audits/principal-review-implementation/evidence/lastg11.log",
+      "docs/audits/principal-review-implementation/evidence/lastg12.log",
+      "docs/audits/principal-review-implementation/evidence/lastg2.log",
+      "docs/audits/principal-review-implementation/evidence/lastg3.log",
+      "docs/audits/principal-review-implementation/evidence/lastg4.log",
+      "docs/audits/principal-review-implementation/evidence/lastg5.log",
+      "docs/audits/principal-review-implementation/evidence/lastg6.log",
+      "docs/audits/principal-review-implementation/evidence/lastg7.log",
+      "docs/audits/principal-review-implementation/evidence/lastg8.log",
+      "docs/audits/principal-review-implementation/evidence/lastg9.log",
+      "docs/audits/principal-review-implementation/evidence/lastgates.log",
+      "docs/audits/principal-review-implementation/evidence/load2.log",
+      "docs/audits/principal-review-implementation/evidence/measure.log",
+      "docs/audits/principal-review-implementation/evidence/neg.log",
+      "docs/audits/principal-review-implementation/evidence/paired.py",
+      "docs/audits/principal-review-implementation/evidence/paired6.log",
+      "docs/audits/principal-review-implementation/evidence/paired7.log",
+      "docs/audits/principal-review-implementation/evidence/paired8.log",
+      "docs/audits/principal-review-implementation/evidence/paired9.log",
+      "docs/audits/principal-review-implementation/evidence/perf5.log",
+      "docs/audits/principal-review-implementation/evidence/play.log",
+      "docs/audits/principal-review-implementation/evidence/prerequisites.json",
+      "docs/audits/principal-review-implementation/evidence/purity5.log",
+      "docs/audits/principal-review-implementation/evidence/red.log",
+      "docs/audits/principal-review-implementation/evidence/review5.log",
+      "docs/audits/principal-review-implementation/evidence/security2.log",
+      "docs/audits/principal-review-implementation/evidence/shelltest.py",
+      "docs/audits/principal-review-implementation/evidence/size.log",
+      "docs/audits/principal-review-implementation/evidence/size5.log",
+      "docs/audits/principal-review-implementation/evidence/standard-claim.png",
+      "docs/audits/principal-review-implementation/evidence/temporary.png",
+      "docs/audits/principal-review-implementation/evidence/v07-plan.txt",
+      "docs/audits/principal-review-implementation/evidence/v07-plan2.txt",
+      "docs/audits/principal-review-implementation/evidence/vboard.log",
+      "docs/audits/principal-review-implementation/evidence/verifiedbuild.log",
+      "docs/audits/principal-review-implementation/evidence/vi-claim.png",
+      "docs/audits/principal-review-implementation/evidence/vi.png",
+      "docs/audits/principal-review-implementation/evidence/vinstall.log",
+      "docs/audits/principal-review-implementation/evidence/vlayout.log",
+      "docs/audits/principal-review-implementation/evidence/vnative.log",
+      "docs/audits/principal-review-implementation/evidence/vnclippy.log",
+      "docs/audits/principal-review-implementation/evidence/vntest.log",
+      "docs/audits/principal-review-implementation/evidence/vshell.log",
+      "docs/audits/principal-review-implementation/evidence/vstudy.log",
+      "docs/audits/principal-review-implementation/evidence/wss.log",
+      "docs/audits/principal-review-implementation/execution-plan.md",
+      "docs/audits/principal-review-implementation/final-verdict.md",
+      "docs/audits/principal-review-implementation/implementation-report.md",
+      "docs/audits/principal-review-implementation/performance-comparison.md",
+      "docs/audits/principal-review-implementation/platform-qualification.md",
+      "docs/audits/principal-review-implementation/regression-report.md",
+      "docs/audits/principal-review-implementation/release-readiness.md",
+      "docs/audits/principal-review-implementation/source-review-coverage.json",
+      "docs/audits/principal-review-implementation/task-status.json",
+      "docs/audits/principal-review-validation/00-validation-summary.md",
+      "docs/audits/principal-review-validation/01-original-audit-coverage.md",
+      "docs/audits/principal-review-validation/02-findings-validation.md",
+      "docs/audits/principal-review-validation/03-state-ownership.md",
+      "docs/audits/principal-review-validation/04-chess-correctness-design.md",
+      "docs/audits/principal-review-validation/05-persistence-conflict-design.md",
+      "docs/audits/principal-review-validation/06-persistence-contract-design.md",
+      "docs/audits/principal-review-validation/07-rust-frontend-solution-review.md",
+      "docs/audits/principal-review-validation/08-ui-ux-solution-design.md",
+      "docs/audits/principal-review-validation/09-platform-qualification.md",
+      "docs/audits/principal-review-validation/10-revised-scorecard.md",
+      "docs/audits/principal-review-validation/11-final-architecture-decisions.md",
+      "docs/audits/principal-review-validation/12-final-implementation-roadmap.md",
+      "docs/audits/principal-review-validation/13-release-gates.md",
+      "docs/audits/principal-review-validation/14-final-verdict.md",
+      "docs/audits/principal-review-validation/README.md",
+      "docs/audits/principal-review-validation/SHA256SUMS",
+      "docs/audits/principal-review-validation/coverage-validated.json",
+      "docs/audits/principal-review-validation/evidence/960-five.png",
+      "docs/audits/principal-review-validation/evidence/auto.log",
+      "docs/audits/principal-review-validation/evidence/automatic.py",
+      "docs/audits/principal-review-validation/evidence/claims.log",
+      "docs/audits/principal-review-validation/evidence/claims.py",
+      "docs/audits/principal-review-validation/evidence/claims.rs",
+      "docs/audits/principal-review-validation/evidence/claims2.log",
+      "docs/audits/principal-review-validation/evidence/core.log",
+      "docs/audits/principal-review-validation/evidence/en/1024-dark.png",
+      "docs/audits/principal-review-validation/evidence/en/1024-light.png",
+      "docs/audits/principal-review-validation/evidence/en/1440-dark.png",
+      "docs/audits/principal-review-validation/evidence/en/1440-light.png",
+      "docs/audits/principal-review-validation/evidence/en/320-dark.png",
+      "docs/audits/principal-review-validation/evidence/en/320-light.png",
+      "docs/audits/principal-review-validation/evidence/en/360-dark.png",
+      "docs/audits/principal-review-validation/evidence/en/360-light.png",
+      "docs/audits/principal-review-validation/evidence/en/390-dark.png",
+      "docs/audits/principal-review-validation/evidence/en/390-light.png",
+      "docs/audits/principal-review-validation/evidence/en/768-dark.png",
+      "docs/audits/principal-review-validation/evidence/en/768-light.png",
+      "docs/audits/principal-review-validation/evidence/en/keyboard.png",
+      "docs/audits/principal-review-validation/evidence/en/landscape-dark.png",
+      "docs/audits/principal-review-validation/evidence/en/landscape-light.png",
+      "docs/audits/principal-review-validation/evidence/en/shell-desktop.png",
+      "docs/audits/principal-review-validation/evidence/en/touch-pen-reduced-motion.png",
+      "docs/audits/principal-review-validation/evidence/en/zoom-200-controls.png",
+      "docs/audits/principal-review-validation/evidence/en/zoom-200.png",
+      "docs/audits/principal-review-validation/evidence/fault.log",
+      "docs/audits/principal-review-validation/evidence/fault.py",
+      "docs/audits/principal-review-validation/evidence/installEN.log",
+      "docs/audits/principal-review-validation/evidence/installVI.log",
+      "docs/audits/principal-review-validation/evidence/layout/1024-dark.png",
+      "docs/audits/principal-review-validation/evidence/layout/1024-light.png",
+      "docs/audits/principal-review-validation/evidence/layout/1440-dark.png",
+      "docs/audits/principal-review-validation/evidence/layout/1440-light.png",
+      "docs/audits/principal-review-validation/evidence/layout/320-dark.png",
+      "docs/audits/principal-review-validation/evidence/layout/320-light.png",
+      "docs/audits/principal-review-validation/evidence/layout/360-dark.png",
+      "docs/audits/principal-review-validation/evidence/layout/360-light.png",
+      "docs/audits/principal-review-validation/evidence/layout/390-dark.png",
+      "docs/audits/principal-review-validation/evidence/layout/390-light.png",
+      "docs/audits/principal-review-validation/evidence/layout/768-dark.png",
+      "docs/audits/principal-review-validation/evidence/layout/768-light.png",
+      "docs/audits/principal-review-validation/evidence/layout/keyboard.png",
+      "docs/audits/principal-review-validation/evidence/layout/landscape-dark.png",
+      "docs/audits/principal-review-validation/evidence/layout/landscape-light.png",
+      "docs/audits/principal-review-validation/evidence/layout/shell-desktop.png",
+      "docs/audits/principal-review-validation/evidence/layout/touch-pen-reduced-motion.png",
+      "docs/audits/principal-review-validation/evidence/layout/zoom-200.png",
+      "docs/audits/principal-review-validation/evidence/layoutEN.log",
+      "docs/audits/principal-review-validation/evidence/layoutVI.log",
+      "docs/audits/principal-review-validation/evidence/measure.log",
+      "docs/audits/principal-review-validation/evidence/measure.py",
+      "docs/audits/principal-review-validation/evidence/native.log",
+      "docs/audits/principal-review-validation/evidence/permission.png",
+      "docs/audits/principal-review-validation/evidence/play.log",
+      "docs/audits/principal-review-validation/evidence/play.py",
+      "docs/audits/principal-review-validation/evidence/play2.log",
+      "docs/audits/principal-review-validation/evidence/play2.py",
+      "docs/audits/principal-review-validation/evidence/recovery-paused.png",
+      "docs/audits/principal-review-validation/evidence/recovery.log",
+      "docs/audits/principal-review-validation/evidence/review.log",
+      "docs/audits/principal-review-validation/evidence/run.py",
+      "docs/audits/principal-review-validation/evidence/runs.ndjson",
+      "docs/audits/principal-review-validation/evidence/scope.log",
+      "docs/audits/principal-review-validation/evidence/scope.py",
+      "docs/audits/principal-review-validation/evidence/server.log",
+      "docs/audits/principal-review-validation/evidence/server.py",
+      "docs/audits/principal-review-validation/evidence/sheet0.png",
+      "docs/audits/principal-review-validation/evidence/sheet12.png",
+      "docs/audits/principal-review-validation/evidence/sheet24.png",
+      "docs/audits/principal-review-validation/evidence/shellgraph.log",
+      "docs/audits/principal-review-validation/evidence/standard-five.png",
+      "docs/audits/principal-review-validation/evidence/tracker.md",
+      "docs/audits/principal-review-validation/evidence/verify.log",
+      "docs/audits/principal-review-validation/evidence/verify.py",
+      "docs/audits/principal-review-validation/evidence/version.png",
+      "docs/audits/principal-review-validation/evidence/vi.png",
+      "docs/audits/principal-review-validation/findings-validated.json",
+      "docs/audits/principal-review-validation/tasks/V01.md",
+      "docs/audits/principal-review-validation/tasks/V02.md",
+      "docs/audits/principal-review-validation/tasks/V03.md",
+      "docs/audits/principal-review-validation/tasks/V04.md",
+      "docs/audits/principal-review-validation/tasks/V05.md",
+      "docs/audits/principal-review-validation/tasks/V06.md",
+      "docs/audits/principal-review-validation/tasks/V07.md",
+      "docs/audits/principal-review-validation/tasks/V08.md",
+      "docs/audits/principal-review-validation/tasks/V09.md",
+      "docs/audits/principal-review-validation/tasks/V10.md",
+      "docs/audits/principal-review/00-executive-summary.md",
+      "docs/audits/principal-review/01-repository-inventory.md",
+      "docs/audits/principal-review/02-architecture-audit.md",
+      "docs/audits/principal-review/03-rust-engineering-audit.md",
+      "docs/audits/principal-review/04-frontend-engineering-audit.md",
+      "docs/audits/principal-review/05-ui-ux-product-design-audit.md",
+      "docs/audits/principal-review/06-chess-correctness-audit.md",
+      "docs/audits/principal-review/07-performance-audit.md",
+      "docs/audits/principal-review/08-security-reliability-audit.md",
+      "docs/audits/principal-review/09-cross-platform-audit.md",
+      "docs/audits/principal-review/10-open-source-sustainability.md",
+      "docs/audits/principal-review/11-technical-debt-simplification.md",
+      "docs/audits/principal-review/12-quality-scorecard.md",
+      "docs/audits/principal-review/13-target-architecture.md",
+      "docs/audits/principal-review/14-master-roadmap.md",
+      "docs/audits/principal-review/15-final-verdict.md",
+      "docs/audits/principal-review/README.md",
+      "docs/audits/principal-review/SHA256SUMS",
+      "docs/audits/principal-review/coverage.json",
+      "docs/audits/principal-review/evidence/02-architecture-audit.mmd",
+      "docs/audits/principal-review/evidence/13-target-architecture.mmd",
+      "docs/audits/principal-review/evidence/arena.log",
+      "docs/audits/principal-review/evidence/arena2.log",
+      "docs/audits/principal-review/evidence/baseline.log",
+      "docs/audits/principal-review/evidence/board.log",
+      "docs/audits/principal-review/evidence/branch.log",
+      "docs/audits/principal-review/evidence/bundle.log",
+      "docs/audits/principal-review/evidence/check.log",
+      "docs/audits/principal-review/evidence/clippy.log",
+      "docs/audits/principal-review/evidence/counts.log",
+      "docs/audits/principal-review/evidence/db22.log",
+      "docs/audits/principal-review/evidence/db23.log",
+      "docs/audits/principal-review/evidence/english.py",
+      "docs/audits/principal-review/evidence/features.log",
+      "docs/audits/principal-review/evidence/flag.log",
+      "docs/audits/principal-review/evidence/fmt.log",
+      "docs/audits/principal-review/evidence/gestures.log",
+      "docs/audits/principal-review/evidence/graph.log",
+      "docs/audits/principal-review/evidence/install.log",
+      "docs/audits/principal-review/evidence/installEN.log",
+      "docs/audits/principal-review/evidence/inventory.py",
+      "docs/audits/principal-review/evidence/journey.log",
+      "docs/audits/principal-review/evidence/layout.log",
+      "docs/audits/principal-review/evidence/layoutEN.log",
+      "docs/audits/principal-review/evidence/nav.log",
+      "docs/audits/principal-review/evidence/pack.log",
+      "docs/audits/principal-review/evidence/prefs.log",
+      "docs/audits/principal-review/evidence/probe.log",
+      "docs/audits/principal-review/evidence/probe.py",
+      "docs/audits/principal-review/evidence/progress.md",
+      "docs/audits/principal-review/evidence/purity.log",
+      "docs/audits/principal-review/evidence/pwa.log",
+      "docs/audits/principal-review/evidence/pwa2.log",
+      "docs/audits/principal-review/evidence/recovery.log",
+      "docs/audits/principal-review/evidence/redb.log",
+      "docs/audits/principal-review/evidence/review.log",
+      "docs/audits/principal-review/evidence/run.py",
+      "docs/audits/principal-review/evidence/runs.ndjson",
+      "docs/audits/principal-review/evidence/screens.log",
+      "docs/audits/principal-review/evidence/server.log",
+      "docs/audits/principal-review/evidence/shell.log",
+      "docs/audits/principal-review/evidence/shell2.log",
+      "docs/audits/principal-review/evidence/shellfmt.log",
+      "docs/audits/principal-review/evidence/shelllint.log",
+      "docs/audits/principal-review/evidence/shelltest.log",
+      "docs/audits/principal-review/evidence/spec-root.log",
+      "docs/audits/principal-review/evidence/spec.log",
+      "docs/audits/principal-review/evidence/storage.log",
+      "docs/audits/principal-review/evidence/storage.py",
+      "docs/audits/principal-review/evidence/study.log",
+      "docs/audits/principal-review/evidence/test.log",
+      "docs/audits/principal-review/evidence/train.log",
+      "docs/audits/principal-review/evidence/tree.log",
+      "docs/audits/principal-review/evidence/trunk.log",
+      "docs/audits/principal-review/evidence/ux.log",
+      "docs/audits/principal-review/evidence/verify.log",
+      "docs/audits/principal-review/evidence/verify.py",
+      "docs/audits/principal-review/evidence/views/claim7.png",
+      "docs/audits/principal-review/evidence/views/claim8.png",
+      "docs/audits/principal-review/evidence/views/conflict.png",
+      "docs/audits/principal-review/evidence/views/dark-1024.png",
+      "docs/audits/principal-review/evidence/views/dark-1440.png",
+      "docs/audits/principal-review/evidence/views/dark-320.png",
+      "docs/audits/principal-review/evidence/views/dark-360.png",
+      "docs/audits/principal-review/evidence/views/dark-390.png",
+      "docs/audits/principal-review/evidence/views/dark-768.png",
+      "docs/audits/principal-review/evidence/views/dark-844.png",
+      "docs/audits/principal-review/evidence/views/hot.png",
+      "docs/audits/principal-review/evidence/views/library-1440.png",
+      "docs/audits/principal-review/evidence/views/library-320.png",
+      "docs/audits/principal-review/evidence/views/library-390.png",
+      "docs/audits/principal-review/evidence/views/library-844.png",
+      "docs/audits/principal-review/evidence/views/light-1024.png",
+      "docs/audits/principal-review/evidence/views/light-1440.png",
+      "docs/audits/principal-review/evidence/views/light-320.png",
+      "docs/audits/principal-review/evidence/views/light-360.png",
+      "docs/audits/principal-review/evidence/views/light-390.png",
+      "docs/audits/principal-review/evidence/views/light-768.png",
+      "docs/audits/principal-review/evidence/views/light-844.png",
+      "docs/audits/principal-review/evidence/views/modal.png",
+      "docs/audits/principal-review/evidence/views/status.png",
+      "docs/audits/principal-review/evidence/views/study-1440.png",
+      "docs/audits/principal-review/evidence/views/study-320.png",
+      "docs/audits/principal-review/evidence/views/study-390.png",
+      "docs/audits/principal-review/evidence/views/study-844.png",
+      "docs/audits/principal-review/evidence/views/trainer-1440.png",
+      "docs/audits/principal-review/evidence/views/trainer-320.png",
+      "docs/audits/principal-review/evidence/views/trainer-390.png",
+      "docs/audits/principal-review/evidence/views/trainer-844.png",
+      "docs/audits/principal-review/evidence/views/vi.png",
+      "docs/audits/principal-review/evidence/wasm.log",
+      "docs/audits/principal-review/evidence/wasmlint.log",
+      "docs/audits/principal-review/findings.json",
+      "docs/audits/principal-review/tasks/R01.md",
+      "docs/audits/principal-review/tasks/R02.md",
+      "docs/audits/principal-review/tasks/R03.md",
+      "docs/audits/principal-review/tasks/R04.md",
+      "docs/audits/principal-review/tasks/R05.md",
+      "docs/audits/principal-review/tasks/R06.md",
+      "docs/audits/principal-review/tasks/R07.md",
+      "docs/audits/principal-review/tasks/R08.md",
+      "docs/design/README.md",
+      "docs/design/UX-01.md",
+      "docs/design/UX-02.md",
+      "docs/design/UX-03.md",
+      "docs/design/UX-04.md",
+      "docs/design/UX-05.md",
+      "docs/design/UX-06.md",
+      "docs/design/UX-07.md",
+      "docs/design/UX-08.md",
+      "docs/design/UX-09.md",
+      "docs/design/UX-10.md",
+      "docs/design/brand-identity.md",
+      "docs/design/design-system.md",
+      "docs/design/implementation-roadmap.md",
+      "docs/design/interaction-design.md",
+      "docs/design/references/brand-concept.png",
+      "docs/design/references/lockup-detail.png",
+      "docs/design/responsive-layout.md",
+      "docs/design/sources.md",
+      "docs/design/states.md",
+      "docs/design/workspaces.md",
+      "docs/development-status.md",
+      "docs/offline-milestone.md",
+      "docs/offline-preview.md",
+      "docs/product-transformation/README.md",
+      "docs/product-transformation/design-system.md",
+      "docs/product-transformation/experience.md",
+      "docs/product-transformation/handover.md",
+      "docs/product-transformation/implementation-roadmap.md",
+      "docs/product-transformation/interaction-design.md",
+      "docs/product-transformation/migration-strategy.md",
+      "docs/product-transformation/performance.md",
+      "docs/product-transformation/product-architecture.md",
+      "docs/product-transformation/pt07.md",
+      "docs/product-transformation/qualification.md",
+      "docs/product-transformation/research.md",
+      "docs/purity-exceptions.md",
+      "docs/release-v0.0.1.md",
+      "docs/task-1-adr.md",
+      "docs/task-1-reproduction.md",
+      "docs/task-16-design.md",
+      "docs/task-22-server.md",
+      "docs/testing-release.md",
+      "docs/workflow.md",
+      "index.html",
+      "online.html",
+      "pwa/sw.js",
+      "rust-toolchain.toml",
+      "scripts/brand.py",
+      "scripts/deadline-load.py",
+      "scripts/game_fixture.py",
+      "scripts/milestone-audit.py",
+      "scripts/milestone-browser.py",
+      "scripts/package-pwa.py",
+      "scripts/principal-browser.py",
+      "scripts/product-browser.py",
+      "scripts/product-geometry.py",
+      "scripts/product-impact.py",
+      "scripts/product-perf.py",
+      "scripts/product-qualify.py",
+      "scripts/production_graph.py",
+      "scripts/pt07-browser.py",
+      "scripts/pt07-cost.py",
+      "scripts/pt07-graph.py",
+      "scripts/pt07-scope.py",
+      "scripts/pt07-startup.py",
+      "scripts/pt07-verify.py",
+      "scripts/pt07-worker.py",
+      "scripts/pt08-browser.py",
+      "scripts/task1-ablation.sh",
+      "scripts/task1-browser.py",
+      "scripts/task1-bundles.mjs",
+      "scripts/task1-deps.py",
+      "scripts/task1-diff.py",
+      "scripts/task1-env.sh",
+      "scripts/task1-evidence.py",
+      "scripts/task1-gates.sh",
+      "scripts/task1-postgres.sh",
+      "scripts/task1-purity.py",
+      "scripts/task1-record.py",
+      "scripts/task1-server.py",
+      "scripts/task10-browser.py",
+      "scripts/task10-calibrate.py",
+      "scripts/task10-evidence.py",
+      "scripts/task10-gates.sh",
+      "scripts/task10-platform.py",
+      "scripts/task10-prerequisite.py",
+      "scripts/task10-record.py",
+      "scripts/task10-wire.py",
+      "scripts/task11-assets.mjs",
+      "scripts/task11-browser.py",
+      "scripts/task11-evidence.py",
+      "scripts/task11-gates.sh",
+      "scripts/task11-platform.py",
+      "scripts/task11-prerequisite.py",
+      "scripts/task12-assets.mjs",
+      "scripts/task12-browser.py",
+      "scripts/task12-evidence.py",
+      "scripts/task12-gates.sh",
+      "scripts/task12-generate.sh",
+      "scripts/task12-prerequisite.py",
+      "scripts/task13-browser.py",
+      "scripts/task13-evidence.py",
+      "scripts/task13-gates.sh",
+      "scripts/task13-prerequisite.py",
+      "scripts/task13-reference.py",
+      "scripts/task14-browser.py",
+      "scripts/task14-evidence.py",
+      "scripts/task14-gates.sh",
+      "scripts/task14-native-metrics.py",
+      "scripts/task14-reference.py",
+      "scripts/task15-browser.py",
+      "scripts/task15-disk-full.sh",
+      "scripts/task15-evidence.py",
+      "scripts/task15-gates.sh",
+      "scripts/task15-ipc.sh",
+      "scripts/task15-schema-parity.py",
+      "scripts/task16-browser.py",
+      "scripts/task16-evidence.py",
+      "scripts/task16-gates.sh",
+      "scripts/task17-browser.py",
+      "scripts/task17-evidence.py",
+      "scripts/task17-gates.sh",
+      "scripts/task18-browser.py",
+      "scripts/task18-evidence.py",
+      "scripts/task18-gates.sh",
+      "scripts/task18-prerequisite.py",
+      "scripts/task19-browser.py",
+      "scripts/task19-evidence.py",
+      "scripts/task19-gates.ps1",
+      "scripts/task2-evidence.py",
+      "scripts/task2-parity.py",
+      "scripts/task2-reference.py",
+      "scripts/task20-browser.py",
+      "scripts/task20-evidence.py",
+      "scripts/task20-gates.ps1",
+      "scripts/task21-browser.py",
+      "scripts/task21-evidence.py",
+      "scripts/task21-gates.ps1",
+      "scripts/task21-prerequisite.py",
+      "scripts/task22-evidence.py",
+      "scripts/task22-gates.ps1",
+      "scripts/task22-graph.py",
+      "scripts/task22-server.py",
+      "scripts/task23-evidence.py",
+      "scripts/task23-prerequisite.py",
+      "scripts/task23-server.py",
+      "scripts/task27-audit.py",
+      "scripts/task27-browser.py",
+      "scripts/task27-evidence.py",
+      "scripts/task27-gates.ps1",
+      "scripts/task29-audit.py",
+      "scripts/task29-evidence.py",
+      "scripts/task29-gates.ps1",
+      "scripts/task29-graph.py",
+      "scripts/task29-package.ps1",
+      "scripts/task29-windows.py",
+      "scripts/task3-evidence.py",
+      "scripts/task3-parity.py",
+      "scripts/task3-reference.py",
+      "scripts/task4-evidence.py",
+      "scripts/task4-parity.py",
+      "scripts/task4-reference.py",
+      "scripts/task5-evidence.py",
+      "scripts/task5-parity.py",
+      "scripts/task5-reference.py",
+      "scripts/task6-browser.py",
+      "scripts/task6-evidence.py",
+      "scripts/task6-prerequisite.py",
+      "scripts/task6-reference.py",
+      "scripts/task6-size.mjs",
+      "scripts/task7-replay.sh",
+      "scripts/task7-summary.py",
+      "scripts/task8-evidence.py",
+      "scripts/task8-gates.sh",
+      "scripts/task8-prerequisite.py",
+      "scripts/task8-reference.py",
+      "scripts/task9-browser.py",
+      "scripts/task9-evidence.py",
+      "scripts/task9-gates.sh",
+      "scripts/task9-prerequisite.py",
+      "scripts/task9-wire.py",
+      "scripts/test_production_graph.py",
+      "scripts/testing-release.py",
+      "scripts/testing-windows.ps1",
+      "scripts/ux-audit.py",
+      "scripts/ux-availability.py",
+      "scripts/ux-board.py",
+      "scripts/ux-cancel.py",
+      "scripts/ux-icons.py",
+      "scripts/ux-journey.py",
+      "scripts/ux-layout.py",
+      "scripts/ux-motion.py",
+      "scripts/ux-navigation.py",
+      "scripts/ux-preferences.py",
+      "scripts/ux-qualify.py",
+      "scripts/ux-recovery.py",
+      "scripts/ux-review.py",
+      "scripts/ux-screens.py",
+      "scripts/ux-study.py",
+      "scripts/wasm-budget.mjs",
+      "scripts/wasm-budget.test.mjs",
+      "src-tauri/Cargo.lock",
+      "src-tauri/Cargo.toml",
+      "src-tauri/build.rs",
+      "src-tauri/capabilities/offline.json",
+      "src-tauri/icons/128x128.png",
+      "src-tauri/icons/icon.ico",
+      "src-tauri/src/lib.rs",
+      "src-tauri/src/main.rs",
+      "src-tauri/tauri.conf.json",
+      "src-tauri/testing.json",
+      "tests/fixtures/fsrs6.json",
+      "tools/README.md",
+      "tools/check_spec.py"
+    ]
+  },
+  "prerequisite_evidence": [
+    {
+      "task_id": 22,
+      "path": "evidence/task_22/result.json",
+      "sha256": "8efb10e55d0b81eb02ec873e516203918ef8da3fb86c5cbdf84531f683e3809f"
+    },
+    {
+      "task_id": 23,
+      "path": "evidence/task_23/result.json",
+      "sha256": "6258d53d52636e8c7cce7716beb931b952b0ca6d403cfc768030e43f8df40fe6"
+    }
+  ],
+  "commands": [
+    {
+      "exit_code": 0,
+      "duration_ms": 25000,
+      "command": "python -B scripts/pt07-scope.py target/mpscope.json",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpscope.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 6000,
+      "command": "python tools/check_spec.py",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpspec.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 21000,
+      "command": "cargo test --workspace --locked",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpcore.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 41000,
+      "command": "python -B -u scripts/task22-server.py target/release/chess-server.exe C:/Program Files/PostgreSQL/16/bin C:/Program Files/Git/usr/bin/openssl.exe",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mp22.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 78000,
+      "command": "python -B -u scripts/task23-server.py target/release/chess-server.exe C:/Program Files/PostgreSQL/16/bin C:/Program Files/Git/usr/bin/openssl.exe",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mp23.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 42000,
+      "command": "python -B -u scripts/pt07-browser.py target/release/chess-server.exe C:/Program Files/PostgreSQL/16/bin C:/Program Files/Git/usr/bin/openssl.exe target/bdafter-dist target/bdafter-account target/mpauth",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpauth.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 2000,
+      "command": "cargo fmt --all",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpfmt.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 30000,
+      "command": "cargo build -p chess-server --release --locked",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpserver.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 4000,
+      "command": "cargo clippy -p chess-server --all-targets --locked -- -D warnings",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpcli.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 33000,
+      "command": "python -B -u scripts/task22-server.py target/release/chess-server.exe C:/Program Files/PostgreSQL/16/bin C:/Program Files/Git/usr/bin/openssl.exe",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/m22.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 76000,
+      "command": "python -B -u scripts/task23-server.py target/release/chess-server.exe C:/Program Files/PostgreSQL/16/bin C:/Program Files/Git/usr/bin/openssl.exe",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/m23.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 128000,
+      "command": "cargo build -p chess-server --locked --release",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpnewserver.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 2000,
+      "command": "cargo fmt --all",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpfmt2.log.gz"
+    },
+    {
+      "exit_code": 101,
+      "duration_ms": 25000,
+      "command": "cargo clippy -p chess-ui --features multiplayer --target wasm32-unknown-unknown --bin multiplayer --locked -- -D warnings",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "fail",
+      "reason": "Retained attempt. See PT-08 report and subsequent logs.",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpcon.log.gz"
+    },
+    {
+      "exit_code": 101,
+      "duration_ms": 7000,
+      "command": "cargo clippy -p chess-ui --features multiplayer --target wasm32-unknown-unknown --bin multiplayer --locked -- -D warnings",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "fail",
+      "reason": "Retained attempt. See PT-08 report and subsequent logs.",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpcon2.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 16000,
+      "command": "PT08_API_ONLY=1 python -B -u scripts/pt08-browser.py target/release/chess-server.exe C:/Program Files/PostgreSQL/16/bin C:/Program Files/Git/usr/bin/openssl.exe target/mp-dist target/mp-account target/mp-online target/mpapi",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpapi.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 3000,
+      "command": "cargo clippy -p chess-ui --features multiplayer --target wasm32-unknown-unknown --bin multiplayer --locked -- -D warnings",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpcon3.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 27000,
+      "command": "cargo check --workspace --all-targets --locked",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpcheck.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 201000,
+      "command": "trunk build online.html --release --locked --dist target/mp-online",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpon.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 37000,
+      "command": "cargo clippy --workspace --all-targets --locked -- -D warnings",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mplint.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 21000,
+      "command": "node -e \"const fs=require('fs'),z=require('zlib');let a=fs.readFileSync('target/mp-online/'+fs.readdirSync('target/mp-online').find(x=>x.endsWith('.wasm')));console.log(a.length,z.brotliCompressSync(a).length)\"",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpbrotli.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 441000,
+      "command": "trunk build --release --locked --dist target/mp-dist",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpui.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 79000,
+      "command": "trunk build account.html --release --locked --dist target/mp-account",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpac.log.gz"
+    },
+    {
+      "exit_code": 1,
+      "duration_ms": 40000,
+      "command": "python -B -u scripts/pt08-browser.py target/release/chess-server.exe C:/Program Files/PostgreSQL/16/bin C:/Program Files/Git/usr/bin/openssl.exe target/mp-dist target/mp-account target/mp-online target/mpjourney1",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "fail",
+      "reason": "Retained attempt. See PT-08 report and subsequent logs.",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpjourney1.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 168000,
+      "command": "cargo test --workspace --locked",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mptest.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 5000,
+      "command": "cargo check -p chess-core -p chess-bot -p chess-store -p chess-connect -p chess-ui --target wasm32-unknown-unknown --locked",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpwasm.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 3000,
+      "command": "trunk build online.html --release --locked --dist target/mp-online",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpon2.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 25000,
+      "command": "cargo check -p chess-ui --features web -p chess-bot --features web-worker --target wasm32-unknown-unknown --locked",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpweb.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 1000,
+      "command": "cargo clippy -p chess-ui --features account --target wasm32-unknown-unknown --locked -- -D warnings",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpaccount.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 3000,
+      "command": "python -B scripts/pt07-graph.py --account",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpgraph.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 0,
+      "command": "python -B scripts/test_production_graph.py",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpgraphtest.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 7000,
+      "command": "python -B scripts/production_graph.py",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpprod.log.gz"
+    },
+    {
+      "exit_code": 1,
+      "duration_ms": 28000,
+      "command": "python -B -u scripts/pt08-browser.py target/release/chess-server.exe C:/Program Files/PostgreSQL/16/bin C:/Program Files/Git/usr/bin/openssl.exe target/mp-dist target/mp-account target/mp-online target/mpjourney2",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "fail",
+      "reason": "Retained attempt. See PT-08 report and subsequent logs.",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpjourney2.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 4000,
+      "command": "trunk build --release --locked --dist target/mp-dist",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpui2.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 2000,
+      "command": "trunk build account.html --release --locked --dist target/mp-account",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpac2.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 1000,
+      "command": "trunk build online.html --release --locked --dist target/mp-online",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpon3.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 33000,
+      "command": "cargo test -p chess-store --features native --locked",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpnative.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 1000,
+      "command": "python -B scripts/task22-graph.py",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mprustgraph.log.gz"
+    },
+    {
+      "exit_code": 101,
+      "duration_ms": 0,
+      "command": "cargo audit --json -f Cargo.lock",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "fail",
+      "reason": "Retained attempt. See PT-08 report and subsequent logs.",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpaudit.log.gz"
+    },
+    {
+      "exit_code": 101,
+      "duration_ms": 0,
+      "command": "cargo audit --json -f src-tauri/Cargo.lock --no-fetch",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "fail",
+      "reason": "Retained attempt. See PT-08 report and subsequent logs.",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpnativeaudit.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 18000,
+      "command": "python -B -u scripts/pt08-browser.py target/release/chess-server.exe C:/Program Files/PostgreSQL/16/bin C:/Program Files/Git/usr/bin/openssl.exe target/mp-dist target/mp-account target/mp-online target/mpjourney3",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpjourney3.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 0,
+      "command": "python -B scripts/task1-purity.py --dist target/mp-dist",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mppurity.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 0,
+      "command": "python -B scripts/package-pwa.py target/mp-dist target/mp-site",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpoff.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 0,
+      "command": "python -B scripts/package-pwa.py target/mp-dist target/mp-connected --account target/mp-account --origin https://127.0.0.1:8443 --multiplayer target/mp-online",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpconn.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 1000,
+      "command": "node --test scripts/wasm-budget.test.mjs",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpbudget.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 14000,
+      "command": "node scripts/task1-bundles.mjs --profile=offline target/mp-site",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpoffsize.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 18000,
+      "command": "node scripts/task1-bundles.mjs --profile=connected target/mp-connected",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpconnsize.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 8000,
+      "command": "python -B -u scripts/product-geometry.py target/mp-dist target/mpgeometry",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpgeometry.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 21000,
+      "command": "python -B -u scripts/principal-browser.py target/mp-dist target/mpreview",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpreview.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 20000,
+      "command": "python -B -u scripts/product-qualify.py target/mp-dist target/mpqual",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpqual.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 9000,
+      "command": "python -B -u scripts/task21-browser.py target/mp-dist target/mpstudy",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpstudy.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 13000,
+      "command": "python -B -u scripts/ux-review.py target/mp-dist target/mpsoak",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpsoak.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 2000,
+      "command": "cargo fmt --all",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpfmt3.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 15000,
+      "command": "python -B -u scripts/milestone-browser.py board target/mp-dist target/mpboard",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpboard.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 3000,
+      "command": "cargo fmt --all",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpfmt4.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 7000,
+      "command": "cargo clippy -p chess-ui --features multiplayer --target wasm32-unknown-unknown --bin multiplayer --locked -- -D warnings",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpclm.log.gz"
+    },
+    {
+      "exit_code": 1,
+      "duration_ms": 86000,
+      "command": "python -B -u scripts/task27-browser.py target/mp-site",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "fail",
+      "reason": "Retained attempt. See PT-08 report and subsequent logs.",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mppwa.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 1000,
+      "command": "python -B scripts/package-pwa.py target/mp-dist target/mp/site",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpfixsite.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 117000,
+      "command": "python -B -u scripts/task27-browser.py target/mp-site installed",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpinstalled.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 241000,
+      "command": "cargo build --release --locked -p chess-server --features lobby-timing",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mptimebuild.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 0,
+      "command": "Copy-Item target/release/chess-server.exe target/mp-timed.exe",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mptimecopy.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 163000,
+      "command": "trunk build online.html --locked --release --dist target/mp-online",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpon4.log.gz"
+    },
+    {
+      "exit_code": 1,
+      "duration_ms": 9000,
+      "command": "python tools/check_spec.py",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "fail",
+      "reason": "Retained attempt. See PT-08 report and subsequent logs.",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpcheckspec.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 67000,
+      "command": "python -B -u scripts/pt07-browser.py target/release/chess-server.exe C:/Program Files/PostgreSQL/16/bin C:/Program Files/Git/usr/bin/openssl.exe target/mp-dist target/mp-account target/mpauth2",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpauth2.log.gz"
+    },
+    {
+      "exit_code": 1,
+      "duration_ms": 3000,
+      "command": "python -B -u scripts/milestone-browser.py arena target/mp-dist target/mparena",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "fail",
+      "reason": "Retained attempt. See PT-08 report and subsequent logs.",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mparena.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 20000,
+      "command": "PT08_TIMING=1 python -B -u scripts/pt08-browser.py target/mp-timed.exe C:/Program Files/PostgreSQL/16/bin C:/Program Files/Git/usr/bin/openssl.exe target/mp-dist target/mp-account target/mp-online target/mpstress",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpstress.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 475000,
+      "command": "& <home>\\AppData\\Local\\Temp/chessrust-task29-cli/node_modules/.bin/tauri.cmd build --ci --bundles nsis --target x86_64-pc-windows-msvc --config (Resolve-Path target/mpnsis.json).Path -- --locked",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpnsis.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 7000,
+      "command": "python tools/check_spec.py",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpspec2.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 12000,
+      "command": "pwsh -NoProfile -File scripts/testing-windows.ps1 -Installer src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/ChessRust Testing_0.0.1_x64-setup.exe",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpwin.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 233000,
+      "command": "python -B -u scripts/task27-browser.py target/mp/site",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mppwa2.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 210000,
+      "command": "cargo build --release --locked -p chess-server",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpserver2.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 1000,
+      "command": "python -B scripts/package-pwa.py target/mp-dist target/mp/connected --account target/mp-account --origin https://127.0.0.1:8443 --multiplayer target/mp-online",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpc2.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 10000,
+      "command": "cargo clippy -p chess-server --locked --all-targets --all-features -- -D warnings",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpclis.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 58000,
+      "command": "python -B -u scripts/task27-browser.py target/mp/site installed",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpinst2.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 0,
+      "command": "python -B scripts/ux-qualify.py target/mp/site target/mppwa2.log target/mpoffsize.log",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpux.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 111000,
+      "command": "python -B -u scripts/milestone-browser.py arena target/mp-dist target/mparena2",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mparena2.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 38000,
+      "command": "node scripts/task1-bundles.mjs --profile=connected target/mp/connected",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpcsize.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 74000,
+      "command": "python -B scripts/testing-release.py target/mp/site target/mp/connected target/mp-stage1 --preview",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpstage1.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 2000,
+      "command": "cargo fmt --all -- --check",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpwasmf.log.gz"
+    },
+    {
+      "exit_code": 1,
+      "duration_ms": 59000,
+      "command": "python -B -u scripts/pt08-browser.py target/release/chess-server.exe C:/Program Files/PostgreSQL/16/bin C:/Program Files/Git/usr/bin/openssl.exe target/mp-dist target/mp-account target/mp-online target/mpjourney4",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "fail",
+      "reason": "Retained attempt. See PT-08 report and subsequent logs.",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpjourney4.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 30000,
+      "command": "cargo check --workspace --all-targets --locked",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpcheck2.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 3000,
+      "command": "cargo clippy --workspace --all-targets --locked -- -D warnings",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mplint2.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 113000,
+      "command": "python -B -u scripts/deadline-load.py target/release/chess-server.exe C:/Program Files/PostgreSQL/16/bin 1",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpdeadline.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 34000,
+      "command": "python -B -u scripts/pt08-browser.py target/release/chess-server.exe C:/Program Files/PostgreSQL/16/bin C:/Program Files/Git/usr/bin/openssl.exe target/mp-dist target/mp-account target/mp-online target/mpjourney5",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpjourney5.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 29000,
+      "command": "cargo test --workspace --locked",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mptest2.log.gz"
+    },
+    {
+      "exit_code": 1,
+      "duration_ms": 13000,
+      "command": "python -B -u scripts/pt08-browser.py target/release/chess-server.exe C:/Program Files/PostgreSQL/16/bin C:/Program Files/Git/usr/bin/openssl.exe target/mp-dist target/mp-account target/mp-online target/mpjourney6",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "fail",
+      "reason": "Retained attempt. See PT-08 report and subsequent logs.",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpjourney6.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 35000,
+      "command": "python -B -u scripts/task22-server.py target/release/chess-server.exe C:/Program Files/PostgreSQL/16/bin C:/Program Files/Git/usr/bin/openssl.exe",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mp22f.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 15000,
+      "command": "python -B -u scripts/product-perf.py target/bdafter-dist target/mp-dist",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpperf.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 16000,
+      "command": "python -B -u scripts/product-perf.py target/mp-dist target/bdafter-dist",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpperf2.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 35000,
+      "command": "python -B -u scripts/pt08-browser.py target/release/chess-server.exe C:/Program Files/PostgreSQL/16/bin C:/Program Files/Git/usr/bin/openssl.exe target/mp-dist target/mp-account target/mp-online target/mpjourney7",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpjourney7.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 12000,
+      "command": "PT08_TIMING=1 python -B -u scripts/pt08-browser.py target/mp-timed.exe C:/Program Files/PostgreSQL/16/bin C:/Program Files/Git/usr/bin/openssl.exe target/mp-dist target/mp-account target/mp-online target/mpstress2",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpstress2.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 77000,
+      "command": "python -B -u scripts/task23-server.py target/release/chess-server.exe C:/Program Files/PostgreSQL/16/bin C:/Program Files/Git/usr/bin/openssl.exe",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mp23f.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 8000,
+      "command": "python -B scripts/pt07-scope.py target/mprescope.json",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mprescope.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 14000,
+      "command": "python -B -u scripts/product-perf.py target/bdafter-dist target/mp-dist",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpquiet.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 14000,
+      "command": "python -B -u scripts/product-perf.py target/mp-dist target/bdafter-dist",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpquiet2.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 19000,
+      "command": "python -B -u scripts/deadline-load.py target/release/chess-server.exe C:/Program Files/PostgreSQL/16/bin 1",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpdeadline2.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 1000,
+      "command": "cargo fmt --all",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpfmt5.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 43000,
+      "command": "cargo build --release --locked -p chess-server --features lobby-timing",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mptrace.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 0,
+      "command": "Copy-Item target/release/chess-server.exe target/mp-timed2.exe",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mptracecopy.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 12000,
+      "command": "PT08_TIMING=1 python -B -u scripts/pt08-browser.py target/mp-timed2.exe C:/Program Files/PostgreSQL/16/bin C:/Program Files/Git/usr/bin/openssl.exe target/mp-dist target/mp-account target/mp-online target/mptraceidle",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mptraceidle.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 132000,
+      "command": "python -B -u evidence/product-transformation/pt08/deadlines.py target/release/chess-server.exe C:/Program Files/PostgreSQL/16/bin C:/Program Files/Git/usr/bin/openssl.exe",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpadverse.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 49000,
+      "command": "cargo build --release --locked -p chess-server",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpdefault.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 2000,
+      "command": "cargo clippy --workspace --all-targets --locked -- -D warnings",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpclippy3.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 2000,
+      "command": "cargo clippy --locked --all-targets -p chess-server --all-features -- -D warnings",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpct.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 20000,
+      "command": "cargo test --workspace --locked",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mptest3.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 4000,
+      "command": "cargo fmt --all -- --check",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpformat.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 12000,
+      "command": "cargo check --workspace --all-targets --locked",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpcheckfinal.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 1000,
+      "command": "cargo check -p chess-core -p chess-bot -p chess-store -p chess-connect -p chess-ui --target wasm32-unknown-unknown --locked",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpwasmfinal.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 38000,
+      "command": "python -B -u scripts/pt08-browser.py target/release/chess-server.exe C:/Program Files/PostgreSQL/16/bin C:/Program Files/Git/usr/bin/openssl.exe target/mp-dist target/mp-account target/mp-online target/mpfinal",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpfinal.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 36000,
+      "command": "python -B scripts/testing-release.py target/mp/site target/mp/connected target/mp-stage2 --preview",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpstage2.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 4000,
+      "command": "python tools/check_spec.py",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpspecfinal.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 0,
+      "command": "git diff --check",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpdifffinal.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 14000,
+      "command": "python -B scripts/pt07-scope.py target/mpfinalscope.json",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpfinalscope.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 0,
+      "command": "git diff --check 0043176 HEAD",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpclean.log.gz"
+    },
+    {
+      "exit_code": 0,
+      "duration_ms": 2000,
+      "command": "python tools/check_spec.py",
+      "environment": "Windows-11-10.0.26300-SP0 | stable Rust 1.100.1 MSVC | Python 3.12.10 | whole-second durations",
+      "status": "pass",
+      "reason": "",
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpcleanlinks.log.gz"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "24-A",
+      "status": "pass",
+      "reason": "Human sessions, wait bands, assignment versus cancellation, expiry and requeue.",
+      "evidence_paths": [
+        "evidence/product-transformation/pt08/logs/mpfinal.log.gz",
+        "evidence/product-transformation/pt08/logs/mpadverse.log.gz",
+        "evidence/product-transformation/pt08/logs/mptest3.log.gz"
+      ]
+    },
+    {
+      "id": "24-B",
+      "status": "pass",
+      "reason": "Revocation, expiry, match eligibility, duplicates and ranked Chess960.",
+      "evidence_paths": [
+        "evidence/product-transformation/pt08/logs/mpfinal.log.gz",
+        "evidence/product-transformation/pt08/logs/mp23f.log.gz"
+      ]
+    },
+    {
+      "id": "24-C",
+      "status": "pass",
+      "reason": "Ranked AI and pool overrides rejected. Casual results left ratings untouched.",
+      "evidence_paths": [
+        "evidence/product-transformation/pt08/logs/mpfinal.log.gz",
+        "evidence/product-transformation/pt08/logs/mp22f.log.gz",
+        "evidence/product-transformation/pt08/logs/mp23f.log.gz"
+      ]
+    },
+    {
+      "id": "24-D",
+      "status": "pass",
+      "reason": "Global seats, pair caps, fairness signals and local saturation tests. No public load qualification.",
+      "evidence_paths": [
+        "evidence/product-transformation/pt08/logs/mpfinal.log.gz",
+        "evidence/product-transformation/pt08/logs/mptraceidle.log.gz",
+        "evidence/product-transformation/pt08/logs/mpadverse.log.gz",
+        "evidence/product-transformation/pt08/logs/mpdeadline.log.gz",
+        "evidence/product-transformation/pt08/logs/mpdeadline2.log.gz"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "human-queue",
+      "tier": "Core",
+      "status": "verified",
+      "reason": "Human sessions, wait bands, assignment versus cancellation, expiry and requeue.",
+      "evidence_paths": [
+        "evidence/product-transformation/pt08/logs/mpfinal.log.gz",
+        "evidence/product-transformation/pt08/logs/mpadverse.log.gz",
+        "evidence/product-transformation/pt08/logs/mptest3.log.gz"
+      ]
+    },
+    {
+      "id": "friend-rooms",
+      "tier": "Core",
+      "status": "verified",
+      "reason": "Revocation, expiry, match eligibility, duplicates and ranked Chess960.",
+      "evidence_paths": [
+        "evidence/product-transformation/pt08/logs/mpfinal.log.gz",
+        "evidence/product-transformation/pt08/logs/mp23f.log.gz"
+      ]
+    },
+    {
+      "id": "human-only-rating",
+      "tier": "Core",
+      "status": "verified",
+      "reason": "Ranked AI and pool overrides rejected. Casual results left ratings untouched.",
+      "evidence_paths": [
+        "evidence/product-transformation/pt08/logs/mpfinal.log.gz",
+        "evidence/product-transformation/pt08/logs/mp22f.log.gz",
+        "evidence/product-transformation/pt08/logs/mp23f.log.gz"
+      ]
+    },
+    {
+      "id": "admission-limits",
+      "tier": "Core",
+      "status": "verified",
+      "reason": "Global seats, pair caps, fairness signals and local saturation tests. No public load qualification.",
+      "evidence_paths": [
+        "evidence/product-transformation/pt08/logs/mpfinal.log.gz",
+        "evidence/product-transformation/pt08/logs/mptraceidle.log.gz",
+        "evidence/product-transformation/pt08/logs/mpadverse.log.gz",
+        "evidence/product-transformation/pt08/logs/mpdeadline.log.gz",
+        "evidence/product-transformation/pt08/logs/mpdeadline2.log.gz"
+      ]
+    }
+  ],
+  "blockers": [],
+  "branch_blockers": [],
+  "rollback": "Stop admissions, preserve databases and keys, drain games and restore a compatible isolated build per report.",
+  "purity": {
+    "status": "pass",
+    "reason": "Rust source, shipped profile, feature and package closure checks.",
+    "evidence_path": "evidence/product-transformation/pt08/logs/mppurity.log.gz"
+  },
+  "offline_egress": {
+    "status": "pass",
+    "reason": "Static-only PWA cache and loopback observations.",
+    "evidence_path": "evidence/product-transformation/pt08/logs/mppwa2.log.gz"
+  },
+  "artifacts": [
+    {
+      "path": "evidence/product-transformation/pt08/actions.json",
+      "sha256": "0a28f22274c7afc8dd40fb7f14f074fa77ba801ef8db6a5376e347cb6d5ce440",
+      "bytes": 1036
+    },
+    {
+      "path": "evidence/product-transformation/pt08/bundles.json",
+      "sha256": "1ee6418d943bc6046130bfa0613c9188222e92ae2b8c3b519be2ff35c6277c68",
+      "bytes": 8302
+    },
+    {
+      "path": "evidence/product-transformation/pt08/deadlines.py",
+      "sha256": "b9d820f177c66b774dd39cce9191331f5b20bda20df2facf58b827647ee67cb5",
+      "bytes": 5337
+    },
+    {
+      "path": "evidence/product-transformation/pt08/desktop-game.png",
+      "sha256": "0c9ed63a020aa36ce8f1771d60e1a9ee17d5253a2608570b5c987115f681b3c3",
+      "bytes": 75975
+    },
+    {
+      "path": "evidence/product-transformation/pt08/desktop-result.png",
+      "sha256": "c41bb1648060cb948db2bbec6b842012bde05c8abf70da3bbb4345670a511cd0",
+      "bytes": 92481
+    },
+    {
+      "path": "evidence/product-transformation/pt08/desktop.webm",
+      "sha256": "8c7fc4cbbe19f6abefa369c8837f8806190e00a69be5df0afa20aaa915c30aa6",
+      "bytes": 1446509
+    },
+    {
+      "path": "evidence/product-transformation/pt08/en-US-queue.png",
+      "sha256": "fe295208152b251526c74a25d6ec4a247c543bcfce11582432631384b9d8dd14",
+      "bytes": 82449
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/m22.log.gz",
+      "sha256": "d1d399cb7ba0060b542c39306c3667409120e4a1360b003253600e120c26a540",
+      "bytes": 348
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/m23.log.gz",
+      "sha256": "df18a48453cecd8afb6bb58e31fe602402dab1a9be232c473db8aca9fe585508",
+      "bytes": 598
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mp22.log.gz",
+      "sha256": "d1d399cb7ba0060b542c39306c3667409120e4a1360b003253600e120c26a540",
+      "bytes": 348
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mp22f.log.gz",
+      "sha256": "d1d399cb7ba0060b542c39306c3667409120e4a1360b003253600e120c26a540",
+      "bytes": 348
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mp23.log.gz",
+      "sha256": "16c625c56e14eecc575499bb17a5414e82cf7a77c67831c3ecd009a45ae43fa1",
+      "bytes": 598
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mp23f.log.gz",
+      "sha256": "43dcd9f7d77917a7dbb874ef8868662af96e1f0eade9de95152561d337a2687f",
+      "bytes": 597
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpac.log.gz",
+      "sha256": "601acd11d5811743c09663417db934594684650d62372fdacafcecad6e178dc2",
+      "bytes": 274
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpac2.log.gz",
+      "sha256": "453be03cdea5c9059dfa900cf09f9b5873564509cd42514dbf82fefd86556fa4",
+      "bytes": 79
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpaccount.log.gz",
+      "sha256": "3f06339d777460f339d554f2391c5f9bc9fe54d31adcfec0ea83b4898c2dac26",
+      "bytes": 156
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpadverse.log.gz",
+      "sha256": "81cd7ea7270d71abcfdcf719ba1badd6e757ce940d6cfc27b2a6a3f4cc0a4852",
+      "bytes": 321
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpapi.log.gz",
+      "sha256": "8d18925e9e5153927bfa928488edb72fefc56082fd9f2c39ac17bcc2e4f626e0",
+      "bytes": 237
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mparena.log.gz",
+      "sha256": "2a4bbcabde6de2d39f0d8be99f4740a7a5c4b1df79317f96ed8ec195a892d8c9",
+      "bytes": 430
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mparena2.log.gz",
+      "sha256": "9691239ba7a822ebcbc624e26fc9795469438fd559d9a4a00d7652e4e637f7f8",
+      "bytes": 806
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpaudit.log.gz",
+      "sha256": "06e34c76f87aaa71849588fa8fa598157330ff880f0c76b0350ed202d5021de6",
+      "bytes": 146
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpauth.log.gz",
+      "sha256": "cd18d54df98d124e6563c2c48fdfa68d356fddbfdcb48baa8eb99340bcff193d",
+      "bytes": 275
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpauth2.log.gz",
+      "sha256": "cd18d54df98d124e6563c2c48fdfa68d356fddbfdcb48baa8eb99340bcff193d",
+      "bytes": 275
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpboard.log.gz",
+      "sha256": "f24bc5420be75542d462404267a3bb2e5c909f7fd9a0f213851c1c7e094b19d9",
+      "bytes": 437
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpbrotli.log.gz",
+      "sha256": "79969f9742b8949e03f22b0fa7f1252b627add15be373fb6bdbde4646fac8d84",
+      "bytes": 36
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpbudget.log.gz",
+      "sha256": "3e2119d2a912fc666f9b1c1430ae0d813d086c74f515cecd6824f6ae9b129f5b",
+      "bytes": 379
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpc2.log.gz",
+      "sha256": "09181e56a81d105b7197d771ee30c0f3bca4ee7aca33e1f352273ef82371e0ee",
+      "bytes": 1590
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpcheck.log.gz",
+      "sha256": "37ae5dbd5f425ced4dc90e929c8552ed747c1ce89c10943d89b200b0fed99ac3",
+      "bytes": 190
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpcheck2.log.gz",
+      "sha256": "a2e0a7f0c0e3e192720ee4aaa935ff2bf08615ff73c5ad56b0238ff964927630",
+      "bytes": 178
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpcheckfinal.log.gz",
+      "sha256": "95e5278178e5a6ce0056438cc9999032a014fef1387378b150c0487f0db500ec",
+      "bytes": 147
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpcheckspec.log.gz",
+      "sha256": "a54f9b00c39069066c952410548f91a0b9278909d988a0b5f2f0b000063faff1",
+      "bytes": 262
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpclean.log.gz",
+      "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpcleanlinks.log.gz",
+      "sha256": "1fbbca05e3c81e463acee45a2501e6961e00790287ef87e6f50529844de85c3d",
+      "bytes": 244
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpcli.log.gz",
+      "sha256": "992fd3f900b7da69a092cd4346c9d7902de52caeeb0c08e7aaa86052b7e94f3e",
+      "bytes": 146
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpclippy3.log.gz",
+      "sha256": "7df76eb1715ece089a309460cbbe4b1e7be0c3b5ff033b210cd48b504091d8c9",
+      "bytes": 146
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpclis.log.gz",
+      "sha256": "51c73531e3b2addd94feba86cccd7044530bf4a40250291073d36055f3e533b1",
+      "bytes": 146
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpclm.log.gz",
+      "sha256": "49e567917f2033bc662e06a61d10fadef4f74268698a1d1d570fa30b24bb1c6d",
+      "bytes": 144
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpcon.log.gz",
+      "sha256": "5286db0be38c9131250c6480c187e13fc8970a55189232ca6393a94763fc141a",
+      "bytes": 643
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpcon2.log.gz",
+      "sha256": "1a1313e278b56d195d4ff3d7022e3070e4c6fc35fbdb2e186a8f1e2a0eaff545",
+      "bytes": 331
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpcon3.log.gz",
+      "sha256": "ab8917dd1a49b39d6bd0fbc139ddc741b6486dd8e3d0ac978df0ee1a99b0df81",
+      "bytes": 144
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpconn.log.gz",
+      "sha256": "530b38aca7d42671ef074d47435734de85deb16d7a58e4009d506aae7ccc8892",
+      "bytes": 1587
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpconnsize.log.gz",
+      "sha256": "fa23b09c76dec4bf76f9d56936b5c9b0683ac7e36db0e0edcc63db11f2eab7b3",
+      "bytes": 2394
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpcore.log.gz",
+      "sha256": "3eb89fca2bfd4d05e83e87116ac3cc521dec1a42880deca636c811733bf403d2",
+      "bytes": 3676
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpcsize.log.gz",
+      "sha256": "ed1db7efb4cce72fcdc1c96bcd468faf2c6868e0728daacc2286bfbf8b942201",
+      "bytes": 2400
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpct.log.gz",
+      "sha256": "dad97725ddad4ea8eb7465ed510b13788790c79515f2097996ecba37631231a6",
+      "bytes": 145
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpdeadline.log.gz",
+      "sha256": "954fe1c3ab4a4a9103c454d1c9e322b1710f51998a7e81571eb05ba339478884",
+      "bytes": 2141
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpdeadline2.log.gz",
+      "sha256": "00e548fd6d1a45f33f70a6d9c7c3e43ee75cebc0ae9f5c0604d633535c603ca7",
+      "bytes": 1976
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpdefault.log.gz",
+      "sha256": "6224d7ed83fc3f488c621579594624abf9b5f78637604dedffb2c6435449d6f8",
+      "bytes": 140
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpdifffinal.log.gz",
+      "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpfinal.log.gz",
+      "sha256": "2ce892f2b5876fdecbb7677cd2f80edd38f060f5f8c59d7345ef800ed34e2ab3",
+      "bytes": 478
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpfinalscope.json.gz",
+      "sha256": "85120482fae02e76cd6ecf42e586ffebadc148c093dba1227e1039765c095742",
+      "bytes": 119437
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpfinalscope.log.gz",
+      "sha256": "535ae53810e4119230c1600e105ed161d84e34f710cb96d3419427cf59bc7bd0",
+      "bytes": 311
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpfixsite.log.gz",
+      "sha256": "94b304c07a29e28f4b4fdeb3db1cbe7982a552507477e8aaf56fca93161983f2",
+      "bytes": 1010
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpfmt.log.gz",
+      "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpfmt2.log.gz",
+      "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpfmt3.log.gz",
+      "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpfmt4.log.gz",
+      "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpfmt5.log.gz",
+      "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpformat.log.gz",
+      "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpgeometry.log.gz",
+      "sha256": "9cfb8814f48d4f7a92ddacd47cdc03e6b75a5fbdeca2519f4aee753a5e2ad8b4",
+      "bytes": 625
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpgraph.log.gz",
+      "sha256": "533903b36965b684b1f1c71167389f506a2e87e1b04204cef0378ac4c035e9e6",
+      "bytes": 783
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpgraphtest.log.gz",
+      "sha256": "4fb63ee294252271cb89414bc3ad75379294a0dd2b010749f9b3d686281166a5",
+      "bytes": 106
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpinst2.log.gz",
+      "sha256": "4c983f99885e6e3d481d78798e3e14331cde6f9db81d5cc4aa27ae22e85716c8",
+      "bytes": 249
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpinstalled.log.gz",
+      "sha256": "701808a6a16e47fa7861c4f9e6a097697dcf403291424047c9a3cf63287b5851",
+      "bytes": 246
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpjourney1.log.gz",
+      "sha256": "fcfa41435ab774ea1e95f1df614280b42d817b0b5ae583f8f6fea566d65bcc23",
+      "bytes": 966
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpjourney2.log.gz",
+      "sha256": "f2cab37752e4ff501abf31c0cf280ed4dc64a0e6dd058c9c71eff0bb62d6ec56",
+      "bytes": 926
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpjourney3.log.gz",
+      "sha256": "18b6f2fd649c35f1a31fbc658cd69dee47ddbddafc6b2caecf019bbe3b3b25f3",
+      "bytes": 332
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpjourney4.log.gz",
+      "sha256": "de58f3be7b7d035d67e0ebb924e277f90a9005d3d5230bb6178290d70727b816",
+      "bytes": 862
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpjourney5.log.gz",
+      "sha256": "593638927aac420c9fb31f1f69e58cfc9736269d4f4a9e1f7e5cd86f20610451",
+      "bytes": 381
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpjourney6.log.gz",
+      "sha256": "7eb21b0e19549ea265a8c1050e03acb16dd4e2dc5e771fcec72debb00eb93953",
+      "bytes": 421
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpjourney7.log.gz",
+      "sha256": "0a9ace0bd5783c544b9492b48f3a04a7ff645ce701973a65e52274419b8d231d",
+      "bytes": 478
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mplint.log.gz",
+      "sha256": "885beb5ff21c941e00b7b5cb923a7b750b2cfecc13abd486475b5b687a452075",
+      "bytes": 190
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mplint2.log.gz",
+      "sha256": "8d7c322f076f121a42603197e596f340a2fa327127691afc854f66a0660a1f33",
+      "bytes": 145
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpnative.log.gz",
+      "sha256": "bbd1ad19ab6511fd31f6545a7508bca328020f0b16756893b0feb68de66ebc47",
+      "bytes": 984
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpnativeaudit.log.gz",
+      "sha256": "06e34c76f87aaa71849588fa8fa598157330ff880f0c76b0350ed202d5021de6",
+      "bytes": 146
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpnewserver.log.gz",
+      "sha256": "874dee804b944771a5a98aa55f9c70599a85c89c14bd592706465e614f4ba043",
+      "bytes": 157
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpnsis.log.gz",
+      "sha256": "f2b8c0a2c5d9b2e19c50db5a71330356cec47bb1c32e9ab28cb078e800a6481f",
+      "bytes": 381
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpoff.log.gz",
+      "sha256": "94b304c07a29e28f4b4fdeb3db1cbe7982a552507477e8aaf56fca93161983f2",
+      "bytes": 1010
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpoffsize.log.gz",
+      "sha256": "13f0471d4742690771de28964ba90677617f320f75cc206c39861ee05333ee96",
+      "bytes": 1520
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpon.log.gz",
+      "sha256": "926941b928355691a9953e6f539708a99152904adbb8be3cacea7f4fe85ff662",
+      "bytes": 275
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpon2.log.gz",
+      "sha256": "e59f7d3aaadcae7ddaccbe3f4d28bfecd8d3181f03addd6588b8c72c63a5af89",
+      "bytes": 79
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpon3.log.gz",
+      "sha256": "f4a0663713aa2d76307c9dceaa8f9f3957180bc8fad0745c286fe5582eff5e1d",
+      "bytes": 79
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpon4.log.gz",
+      "sha256": "e8fedf89adac127760e6ede2b5b6211231034f9e0982330f82236a980d28fc99",
+      "bytes": 264
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpperf.log.gz",
+      "sha256": "c86ccc907f5722ea3952fb4cb40887343edd3680637aefb0de979fd83b9c8848",
+      "bytes": 744
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpperf2.log.gz",
+      "sha256": "8b63353d2f496b4d3776e96a9c194feca958968b602d524024e916d01122896f",
+      "bytes": 776
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpprod.log.gz",
+      "sha256": "3927e46597278898a3c1a646183d0ac62a2f209d505bf9b3a979879b561c8e1d",
+      "bytes": 239
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mppurity.log.gz",
+      "sha256": "3d24834fdb2c3b81f1e115f1e7afdfc0663929af58e0215b7584163b7a1a87b9",
+      "bytes": 209
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mppwa.log.gz",
+      "sha256": "a9f1a27eb4d231c02bf062555fad6f7e578d9040da5bdf5b801987f866a20b7c",
+      "bytes": 1195
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mppwa2.log.gz",
+      "sha256": "05c162379ba67007e93b9c6830c76f002e5f95282390e2a54cb2b615c0f2bab0",
+      "bytes": 2517
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpqual.log.gz",
+      "sha256": "57063a1abf3eafca93d9664909f407d72ec18a0956231bafc476915cb5a725d0",
+      "bytes": 326
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpquiet.log.gz",
+      "sha256": "c4e25e1f50d2cc742b442a591f22f7e162e471189afc3b841db26fafa16d091f",
+      "bytes": 729
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpquiet2.log.gz",
+      "sha256": "3febb2f948e6fc1ece6f71145b796bd7222a7805b0146d2ee8db256fd63b102c",
+      "bytes": 702
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mprescope.json.gz",
+      "sha256": "dc4de4c2e2e3d47d0309d3ab1c4056eb4eea37f8aef138e28831a515de2f73f2",
+      "bytes": 119155
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mprescope.log.gz",
+      "sha256": "535ae53810e4119230c1600e105ed161d84e34f710cb96d3419427cf59bc7bd0",
+      "bytes": 311
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpreview.log.gz",
+      "sha256": "cc490ec0056226fade4e06d8b204acfbc35c61e1ce49e5e29012f11cb29de30e",
+      "bytes": 453
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mprustgraph.log.gz",
+      "sha256": "7fa8e09f4b19a426c68f6c49c0825ec59c7b6723731f929f8a020da292c0d492",
+      "bytes": 2160
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpscope.json.gz",
+      "sha256": "0c50aa0085b2923f12465bdaa973d5d86e28b67798648ea46b6cf03d7ae7230a",
+      "bytes": 116601
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpscope.log.gz",
+      "sha256": "535ae53810e4119230c1600e105ed161d84e34f710cb96d3419427cf59bc7bd0",
+      "bytes": 311
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpserver.log.gz",
+      "sha256": "f836df78e3cc7fe9d3a98a73a6e90a866b6f4e555059f989b1e46c72299f2ca4",
+      "bytes": 139
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpserver2.log.gz",
+      "sha256": "860e8372d8eba23c1b2d87fb014eadde90510a9f8834c5837039dde6a0c5cc5b",
+      "bytes": 172
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpsoak.log.gz",
+      "sha256": "a456173b18eb532e66514497033315ced5f734aab143c80d3daa8b99240b1216",
+      "bytes": 237
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpspec.log.gz",
+      "sha256": "00809608208cdedf57b9e59f6c2e865ecf4deb182852bf198b5da20ffeba5b86",
+      "bytes": 243
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpspec2.log.gz",
+      "sha256": "0ccc63b877c78c450bc5b2417a9f1d5ca0bbab6cbb1ca74351a5d4472a027b8c",
+      "bytes": 242
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpspecfinal.log.gz",
+      "sha256": "1fbbca05e3c81e463acee45a2501e6961e00790287ef87e6f50529844de85c3d",
+      "bytes": 244
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpstage1.log.gz",
+      "sha256": "60146e6a2e796bf788a7380cbc66c0e421bdafc3d1142d848191308e3afcf90e",
+      "bytes": 2693
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpstage2.log.gz",
+      "sha256": "60146e6a2e796bf788a7380cbc66c0e421bdafc3d1142d848191308e3afcf90e",
+      "bytes": 2693
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpstress.log.gz",
+      "sha256": "0eab0658f6f8c89be4009ee04076adce009fd663f202fb5eb949bf497d7dd47f",
+      "bytes": 344
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpstress2.log.gz",
+      "sha256": "8cd96528d893da84a95b1cee1bf0a0da1c185975617d640b4b80d60a2c7fabde",
+      "bytes": 340
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpstudy.log.gz",
+      "sha256": "7f4cf12eae399d4b0d83300102c7df67850af86bce1e5febc29ede03a21f6529",
+      "bytes": 219
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mptest.log.gz",
+      "sha256": "e243d9b95011b36c9085064bf0aa0ffd3f543bff54697198ddceb68728a32df6",
+      "bytes": 3772
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mptest2.log.gz",
+      "sha256": "3b8f157f5b5a5073ec8d27805805400bd8742355ccff82a21c108061f47b0725",
+      "bytes": 3721
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mptest3.log.gz",
+      "sha256": "4c37c48e84379fd4da7e9847af58804b35be821d2dcbaa5a9f483c7edb2aabfa",
+      "bytes": 3723
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mptimebuild.log.gz",
+      "sha256": "48cf9ce3e7f5f3c570bf74e686d90575baf7fd0762b02bce9036e89007f99f4b",
+      "bytes": 139
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mptimecopy.log.gz",
+      "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mptrace.log.gz",
+      "sha256": "315a2818bdfdf1a776348b72e25d04ab41231f424758ce08fd8df932ac86a746",
+      "bytes": 141
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mptracecopy.log.gz",
+      "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mptraceidle.log.gz",
+      "sha256": "7327b29d7d0eebe9394bb0b257665f991e6f011794a7ebc9335d5cfd97c3aa3f",
+      "bytes": 370
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpui.log.gz",
+      "sha256": "f6e1406c9b79ee3bb8d7fab764c9c7e0ad6822b426cb86335aee642f37ad6be9",
+      "bytes": 313
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpui2.log.gz",
+      "sha256": "0012da814c7b1f1d8f4075aaab89175f0212e54b50cf3705625448e83e6dd2ba",
+      "bytes": 96
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpux.log.gz",
+      "sha256": "a6d63e646e236a9dc5b6023fb383da5963153aa1e8b40f4f64cef977ea03dbff",
+      "bytes": 351
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpwasm.log.gz",
+      "sha256": "3bfff7ea6a7e3752a42310ef9e249c40661a0d3974ed743f6b0679a5119fd0d2",
+      "bytes": 195
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpwasmf.log.gz",
+      "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpwasmfinal.log.gz",
+      "sha256": "9fe54acacde1454c5ee64c1fd3e4b99d10a67a83b456a8c09bb69c3689d101e2",
+      "bytes": 92
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpweb.log.gz",
+      "sha256": "c43cf14bf2c8e49e3adf68eb53f67784c7feb3dca09c9a1bf8d13556e5e885f4",
+      "bytes": 173
+    },
+    {
+      "path": "evidence/product-transformation/pt08/logs/mpwin.log.gz",
+      "sha256": "ff89cff59d83a3d94267f5f5bd347f80cc5821c6deed1e48ead84af5c077e72d",
+      "bytes": 602
+    },
+    {
+      "path": "evidence/product-transformation/pt08/mobile-game.png",
+      "sha256": "8963850b0c807dc25b53f6b3ed68c811354100dccf0b5edf51b4d69fce22459a",
+      "bytes": 48220
+    },
+    {
+      "path": "evidence/product-transformation/pt08/mobile-result.png",
+      "sha256": "c06c6136430c6830d572f4650fa96051a03bc3be68b1f3ade679606daa2cb683",
+      "bytes": 50087
+    },
+    {
+      "path": "evidence/product-transformation/pt08/mobile.webm",
+      "sha256": "c19a456183df16225714fd8943e6c44627ec683459b8182b7941accad0b2a5a6",
+      "bytes": 584314
+    },
+    {
+      "path": "evidence/product-transformation/pt08/report.md",
+      "sha256": "c0ab22b6915658ad374789a20bce7f108e234a34968ef791d24d5200de357b27",
+      "bytes": 9811
+    },
+    {
+      "path": "evidence/product-transformation/pt08/vi-VN-queue.png",
+      "sha256": "727cca3518823f4e5fc9c3b2396400d073b612424edd1903435744134803285a",
+      "bytes": 28330
+    },
+    {
+      "path": "evidence/task_24/report.md",
+      "sha256": "e39afeab1e852f81e9db7ba89468397ffa4eded6143adafc11b559c1b8704d21",
+      "bytes": 2820
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "WSS latency",
+      "configuration": {
+        "profile": "release lobby-timing"
+      },
+      "evidence_path": "evidence/product-transformation/pt08/logs/mptraceidle.log.gz",
+      "summary": "Idle and saturated p95 4.508 and 13.006 ms. Saturated p99 137.331 ms."
+    },
+    {
+      "name": "Disconnected flag",
+      "configuration": {
+        "profile": "release"
+      },
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpadverse.log.gz",
+      "summary": "Overshoot upper bounds 81.46 and 101.25 ms."
+    },
+    {
+      "name": "Loopback recovery",
+      "configuration": {
+        "profile": "release"
+      },
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpfinal.log.gz",
+      "summary": "828 ms after simulated disconnection."
+    },
+    {
+      "name": "Offline readiness",
+      "configuration": {
+        "profile": "release compat"
+      },
+      "evidence_path": "evidence/product-transformation/pt08/logs/mppwa2.log.gz",
+      "summary": "435.80 ms p95."
+    },
+    {
+      "name": "Connected Brotli",
+      "configuration": {
+        "profile": "release"
+      },
+      "evidence_path": "evidence/product-transformation/pt08/logs/mpcsize.log.gz",
+      "summary": "1707762 bytes total. Multiplayer Warning."
+    }
+  ]
+}
