@@ -1,0 +1,652 @@
+{
+  "working_tree": {
+    "git_commit": "9c5db7a8ac590b254e6ffb9da34d16ac88369e68390bbcbf45eb5634b3636380",
+    "tree_sha256": "f1382985b7e8f922dc295fb1e8399ca9e814d80fabe2b6d5e1bfa7f0a9556477",
+    "diff_sha256": "587dd4182c009073807b9bbbc4af8a4dab04b5ae443bcc6eecea4bad9c36844c",
+    "spec_sha256": "5ec15d3d1d629b2c009da1ae2ab5986cabb69a59c2276b162999c8f82324e70f",
+    "scope_sha256": "625bb975fd26616998ba2d95da0316f77f1d394b0c137d470bcd960741b619ad"
+  },
+  "tasks": {
+    "1": {
+      "status": "verified-local",
+      "schema_errors": [],
+      "ids_match": true,
+      "dependencies_match": true,
+      "broken_dependencies": [],
+      "groups": {
+        "01-A": "pass",
+        "01-B": "pass",
+        "01-C": "pass",
+        "01-D": "pass"
+      },
+      "artifacts": 36,
+      "missing_artifacts": 7,
+      "changed_artifacts": [],
+      "scope_intersection": [
+        "crates/chess-ui/src/web.rs"
+      ],
+      "missing_scope_files": 3,
+      "current_retained_subset": "190d9efd3d01d570e8783186d420028c61fdd1ab0cdba90f6f711b7cd4db9950",
+      "original_scope": "62fc56f3616ffb40454c309f3cf583a94b0fbf586bd974d9a68e0332ac87e886",
+      "reusable_scope": false
+    },
+    "2": {
+      "status": "verified-local",
+      "schema_errors": [],
+      "ids_match": true,
+      "dependencies_match": true,
+      "broken_dependencies": [],
+      "groups": {
+        "02-A": "pass",
+        "02-B": "pass",
+        "02-C": "pass",
+        "02-D": "pass"
+      },
+      "artifacts": 102,
+      "missing_artifacts": 11,
+      "changed_artifacts": [],
+      "scope_intersection": [
+        "crates/chess-ui/src/web.rs"
+      ],
+      "missing_scope_files": 3,
+      "current_retained_subset": "0dece8bdad6e1b6173764a22f44e91063df091fdddc60557b074a068551259e7",
+      "original_scope": "ce96dfb39032465320abed189f8ef1de4c5176f185752a7608f6226015a993d1",
+      "reusable_scope": false
+    },
+    "3": {
+      "status": "verified-local",
+      "schema_errors": [],
+      "ids_match": true,
+      "dependencies_match": true,
+      "broken_dependencies": [],
+      "groups": {
+        "03-A": "pass",
+        "03-B": "pass",
+        "03-C": "pass",
+        "03-D": "pass"
+      },
+      "artifacts": 82,
+      "missing_artifacts": 16,
+      "changed_artifacts": [],
+      "scope_intersection": [
+        "crates/chess-ui/src/web.rs"
+      ],
+      "missing_scope_files": 3,
+      "current_retained_subset": "d0432ce49e1b98f6e89344f82121df42e7e4392023c4e87c6279f6002251fc57",
+      "original_scope": "799dc6c70e5a755b8b609c2d054b6a170beaf9a41d40826ff63292fcf29b80e3",
+      "reusable_scope": false
+    },
+    "4": {
+      "status": "verified-local",
+      "schema_errors": [],
+      "ids_match": true,
+      "dependencies_match": true,
+      "broken_dependencies": [],
+      "groups": {
+        "04-A": "pass",
+        "04-B": "pass",
+        "04-C": "pass",
+        "04-D": "pass"
+      },
+      "artifacts": 89,
+      "missing_artifacts": 16,
+      "changed_artifacts": [],
+      "scope_intersection": [
+        "crates/chess-ui/src/web.rs"
+      ],
+      "missing_scope_files": 3,
+      "current_retained_subset": "05d21762f139523be23aaa2e5554db0eec16ec88add889f0adcee005234b5349",
+      "original_scope": "20dfba20757e50f47a831d5876e254af40535f90855dce64add2b38b4d06d167",
+      "reusable_scope": false
+    },
+    "5": {
+      "status": "verified-local",
+      "schema_errors": [],
+      "ids_match": true,
+      "dependencies_match": true,
+      "broken_dependencies": [],
+      "groups": {
+        "05-A": "pass",
+        "05-B": "pass",
+        "05-C": "pass",
+        "05-D": "pass"
+      },
+      "artifacts": 162,
+      "missing_artifacts": 26,
+      "changed_artifacts": [],
+      "scope_intersection": [
+        "crates/chess-ui/src/web.rs"
+      ],
+      "missing_scope_files": 3,
+      "current_retained_subset": "a5c3488998fddded1bdb62baf0d4b27831a78fb85784e99b85e908689c6aaa2e",
+      "original_scope": "4c6cccce0fd695e817c47aaf1ade6615ad0200998fd1766a95299abf978387bc",
+      "reusable_scope": false
+    },
+    "6": {
+      "status": "verified-local",
+      "schema_errors": [],
+      "ids_match": true,
+      "dependencies_match": true,
+      "broken_dependencies": [],
+      "groups": {
+        "06-A": "pass",
+        "06-B": "pass",
+        "06-C": "pass",
+        "06-D": "pass"
+      },
+      "artifacts": 118,
+      "missing_artifacts": 0,
+      "changed_artifacts": [],
+      "scope_intersection": [
+        "crates/chess-ui/src/web.rs"
+      ],
+      "missing_scope_files": 3,
+      "current_retained_subset": "8fc3f064dc4eef9066de19eb513b0c113043a5d938c5abd450e918cdf3c48485",
+      "original_scope": "d687c9a134a34efecbc5f67c8b00d2acf967120f8bbd371217736b2971132d02",
+      "reusable_scope": false
+    },
+    "7": {
+      "status": "accepted-with-disabled-capabilities",
+      "schema_errors": [],
+      "ids_match": true,
+      "dependencies_match": true,
+      "broken_dependencies": [],
+      "groups": {
+        "07-A": "pass",
+        "07-B": "pass",
+        "07-C": "pass",
+        "07-D": "pass"
+      },
+      "artifacts": 66,
+      "missing_artifacts": 0,
+      "changed_artifacts": [],
+      "scope_intersection": [
+        "crates/chess-ui/src/web.rs"
+      ],
+      "missing_scope_files": 3,
+      "current_retained_subset": "d46da395c16c0f3bbe0fcf054bd4eb35b38c3af417d6a108b1947a7bb741d680",
+      "original_scope": "519844cc49aad4c91cab18610bbd29d2288cb45c35c54f56316ea7565e98e991",
+      "reusable_scope": false
+    },
+    "8": {
+      "status": "accepted-with-disabled-capabilities",
+      "schema_errors": [],
+      "ids_match": true,
+      "dependencies_match": true,
+      "broken_dependencies": [],
+      "groups": {
+        "08-A": "pass",
+        "08-B": "pass",
+        "08-C": "pass",
+        "08-D": "pass"
+      },
+      "artifacts": 45,
+      "missing_artifacts": 0,
+      "changed_artifacts": [],
+      "scope_intersection": [
+        "crates/chess-ui/src/web.rs"
+      ],
+      "missing_scope_files": 3,
+      "current_retained_subset": "194943512e960ef61f2212044728159bf038db61b637be7db8f7455c78191a46",
+      "original_scope": "a57ad77ee21d6e538bbf76da4c08156a1308c7915f2bbb06d28c12a9f54d1b8f",
+      "reusable_scope": false
+    },
+    "9": {
+      "status": "accepted-with-disabled-capabilities",
+      "schema_errors": [],
+      "ids_match": true,
+      "dependencies_match": true,
+      "broken_dependencies": [],
+      "groups": {
+        "09-A": "pass",
+        "09-B": "pass",
+        "09-C": "pass",
+        "09-D": "pass"
+      },
+      "artifacts": 36,
+      "missing_artifacts": 0,
+      "changed_artifacts": [],
+      "scope_intersection": [
+        "crates/chess-ui/src/web.rs"
+      ],
+      "missing_scope_files": 3,
+      "current_retained_subset": "de35db9638229fdb213ae7cac2077aef19c5a59e82f07c6cb53f92ca1a7c169e",
+      "original_scope": "0583ddb2d64751ee0f9db2e58d2a64fb611416ca613651d9c32f0de5b0ebd10b",
+      "reusable_scope": false
+    },
+    "10": {
+      "status": "accepted-with-disabled-capabilities",
+      "schema_errors": [],
+      "ids_match": true,
+      "dependencies_match": true,
+      "broken_dependencies": [],
+      "groups": {
+        "10-A": "pass",
+        "10-B": "pass",
+        "10-C": "pass",
+        "10-D": "pass"
+      },
+      "artifacts": 45,
+      "missing_artifacts": 0,
+      "changed_artifacts": [],
+      "scope_intersection": [
+        "crates/chess-ui/src/web.rs"
+      ],
+      "missing_scope_files": 3,
+      "current_retained_subset": "c1533281d981ade510016c54cedde39f36e3351153a69a1962ac588389ad25bc",
+      "original_scope": "08e4faae228eff2ff2411dcb1aaf2afea0307a53633b355123c5eeda304a5647",
+      "reusable_scope": false
+    },
+    "11": {
+      "status": "verified-local",
+      "schema_errors": [],
+      "ids_match": true,
+      "dependencies_match": true,
+      "broken_dependencies": [],
+      "groups": {
+        "11-A": "pass",
+        "11-B": "pass",
+        "11-C": "pass",
+        "11-D": "pass"
+      },
+      "artifacts": 69,
+      "missing_artifacts": 0,
+      "changed_artifacts": [],
+      "scope_intersection": [
+        "assets/opponents.css",
+        "crates/chess-ui/src/web.rs"
+      ],
+      "missing_scope_files": 4,
+      "current_retained_subset": "ffa2f8f44705715ef333e55e1a87fda8afb78aa2de08188390ef0f73120d8853",
+      "original_scope": "6db02f7e37868f09b4530a89a67d762f1f97ebb64ca506bc6e19f12bccfcf069",
+      "reusable_scope": false
+    },
+    "12": {
+      "status": "accepted-with-disabled-capabilities",
+      "schema_errors": [],
+      "ids_match": true,
+      "dependencies_match": true,
+      "broken_dependencies": [],
+      "groups": {
+        "12-A": "pass",
+        "12-B": "pass",
+        "12-C": "pass",
+        "12-D": "pass"
+      },
+      "artifacts": 54,
+      "missing_artifacts": 7,
+      "changed_artifacts": [],
+      "scope_intersection": [
+        "assets/opponents.css",
+        "crates/chess-ui/src/history.rs",
+        "crates/chess-ui/src/web.rs"
+      ],
+      "missing_scope_files": 4,
+      "current_retained_subset": "2e45e210fff40f91f1a85b5391dd8ab6685cc5ffb89c3d09d458da03bebc0b7d",
+      "original_scope": "96ecc679b90d2ccb96704dbb51f0eb8fa1bf1a8d2a2439ed64beaaf560ca39ca",
+      "reusable_scope": false
+    },
+    "13": {
+      "status": "accepted-with-disabled-capabilities",
+      "schema_errors": [],
+      "ids_match": true,
+      "dependencies_match": true,
+      "broken_dependencies": [],
+      "groups": {
+        "13-A": "pass",
+        "13-B": "pass",
+        "13-C": "pass",
+        "13-D": "pass"
+      },
+      "artifacts": 61,
+      "missing_artifacts": 7,
+      "changed_artifacts": [],
+      "scope_intersection": [
+        "assets/opponents.css",
+        "crates/chess-ui/src/history.rs",
+        "crates/chess-ui/src/web.rs"
+      ],
+      "missing_scope_files": 4,
+      "current_retained_subset": "bfb5959504aa5dccfe56c41285703d7289c032163dcd3bdaff93a4997db94fe2",
+      "original_scope": "ba4d3b3bbac8ad511731a2d9962c62b8fd27691ce55865c731f7f28b81f00281",
+      "reusable_scope": false
+    },
+    "14": {
+      "status": "verified-local",
+      "schema_errors": [],
+      "ids_match": true,
+      "dependencies_match": true,
+      "broken_dependencies": [],
+      "groups": {
+        "14-A": "pass",
+        "14-B": "pass",
+        "14-C": "pass",
+        "14-D": "pass"
+      },
+      "artifacts": 66,
+      "missing_artifacts": 9,
+      "changed_artifacts": [],
+      "scope_intersection": [
+        "assets/opponents.css",
+        "crates/chess-ui/src/history.rs",
+        "crates/chess-ui/src/web.rs"
+      ],
+      "missing_scope_files": 4,
+      "current_retained_subset": "d3670a6546af05267228b961790b3a0c86ccb5481f7451904794cb7182d0c999",
+      "original_scope": "fdb39a905879104154ee670218e798a55893b43570f9702327f5223b73dde4c8",
+      "reusable_scope": false
+    },
+    "15": {
+      "status": "accepted-with-disabled-capabilities",
+      "schema_errors": [],
+      "ids_match": true,
+      "dependencies_match": true,
+      "broken_dependencies": [],
+      "groups": {
+        "15-A": "pass",
+        "15-B": "pass",
+        "15-C": "pass",
+        "15-D": "pass"
+      },
+      "artifacts": 42,
+      "missing_artifacts": 2,
+      "changed_artifacts": [
+        "target/wasm32-unknown-unknown/release/examples/task15_repository.wasm"
+      ],
+      "scope_intersection": [
+        "assets/opponents.css",
+        "crates/chess-ui/src/history.rs",
+        "crates/chess-ui/src/web.rs"
+      ],
+      "missing_scope_files": 4,
+      "current_retained_subset": "3d6787c09e7c0534be0ee516ec49eacbba62aad832713a2fe1a741dee2a1e8ae",
+      "original_scope": "52e128f6e80c05557c2ecd6c4b98931496afaedeabfec41c35f633e1c363ba7d",
+      "reusable_scope": false
+    },
+    "16": {
+      "status": "verified-local",
+      "schema_errors": [],
+      "ids_match": true,
+      "dependencies_match": true,
+      "broken_dependencies": [],
+      "groups": {
+        "16-A": "pass",
+        "16-B": "pass",
+        "16-C": "pass",
+        "16-D": "pass"
+      },
+      "artifacts": 66,
+      "missing_artifacts": 7,
+      "changed_artifacts": [],
+      "scope_intersection": [
+        "assets/opponents.css",
+        "crates/chess-ui/src/history.rs",
+        "crates/chess-ui/src/web.rs",
+        "scripts/task16-browser.py"
+      ],
+      "missing_scope_files": 4,
+      "current_retained_subset": "25a8ca26f676d5d8b3921e4f6af9f3c3288585cc348bc7b21c08f891a013a614",
+      "original_scope": "98f72a2407e4e84ee5d2f5ad599d7bb2a391f56016af3f1b55af3dfcfb13a52b",
+      "reusable_scope": false
+    },
+    "17": {
+      "status": "verified-local",
+      "schema_errors": [],
+      "ids_match": true,
+      "dependencies_match": true,
+      "broken_dependencies": [],
+      "groups": {
+        "17-A": "pass",
+        "17-B": "pass",
+        "17-C": "pass",
+        "17-D": "pass"
+      },
+      "artifacts": 47,
+      "missing_artifacts": 7,
+      "changed_artifacts": [],
+      "scope_intersection": [
+        "assets/opponents.css",
+        "crates/chess-ui/src/history.rs",
+        "crates/chess-ui/src/web.rs",
+        "scripts/task16-browser.py"
+      ],
+      "missing_scope_files": 4,
+      "current_retained_subset": "4352a6346dd15c82bd37563fb01ad7c5050f9e24e7f301d776abf6778dfaada8",
+      "original_scope": "5f56a8417413c854e7f765b6900a4bb8d7361a19b943975b4f8ad095b137e808",
+      "reusable_scope": false
+    },
+    "18": {
+      "status": "verified-local",
+      "schema_errors": [],
+      "ids_match": true,
+      "dependencies_match": true,
+      "broken_dependencies": [],
+      "groups": {
+        "18-A": "pass",
+        "18-B": "pass",
+        "18-C": "pass",
+        "18-D": "pass"
+      },
+      "artifacts": 47,
+      "missing_artifacts": 7,
+      "changed_artifacts": [],
+      "scope_intersection": [
+        "assets/opponents.css",
+        "crates/chess-ui/src/history.rs",
+        "crates/chess-ui/src/local_review.rs",
+        "crates/chess-ui/src/web.rs",
+        "scripts/task16-browser.py",
+        "scripts/task18-browser.py"
+      ],
+      "missing_scope_files": 4,
+      "current_retained_subset": "2857863b1ec24c7df094048ea6cebaa897f4bb7792b3ee8ce6c8ffaf90169ee4",
+      "original_scope": "a8b866d5d910f9bc565768b7fc864e293c905674ff623efe4908ab5f2fae696d",
+      "reusable_scope": false
+    },
+    "19": {
+      "status": "verified-local",
+      "schema_errors": [],
+      "ids_match": true,
+      "dependencies_match": true,
+      "broken_dependencies": [],
+      "groups": {
+        "19-A": "pass",
+        "19-B": "pass",
+        "19-C": "pass",
+        "19-D": "pass"
+      },
+      "artifacts": 32,
+      "missing_artifacts": 8,
+      "changed_artifacts": [],
+      "scope_intersection": [
+        "assets/opponents.css",
+        "crates/chess-ui/src/history.rs",
+        "crates/chess-ui/src/local_review.rs",
+        "crates/chess-ui/src/web.rs",
+        "scripts/task16-browser.py",
+        "scripts/task18-browser.py",
+        "scripts/task19-browser.py"
+      ],
+      "missing_scope_files": 4,
+      "current_retained_subset": "24829a0424a332f5fff0f87405104d9480958c76ebec8544e60eb90852b90fa8",
+      "original_scope": "844b5c86baacded491bde1154a994f8ad623937ee387d11f721683ebd691a656",
+      "reusable_scope": false
+    },
+    "20": {
+      "status": "accepted-with-disabled-capabilities",
+      "schema_errors": [],
+      "ids_match": true,
+      "dependencies_match": true,
+      "broken_dependencies": [],
+      "groups": {
+        "20-A": "pass",
+        "20-B": "pass",
+        "20-C": "pass",
+        "20-D": "pass"
+      },
+      "artifacts": 40,
+      "missing_artifacts": 12,
+      "changed_artifacts": [],
+      "scope_intersection": [
+        "assets/opponents.css",
+        "crates/chess-ui/src/history.rs",
+        "crates/chess-ui/src/local_review.rs",
+        "crates/chess-ui/src/web.rs",
+        "scripts/task16-browser.py",
+        "scripts/task18-browser.py",
+        "scripts/task19-browser.py"
+      ],
+      "missing_scope_files": 4,
+      "current_retained_subset": "ff0a3b44180f03243e361625985800b8b82e3aebdcdae01377213d0952885cc8",
+      "original_scope": "573cbbe8a90cc7068d5f7b700cf5ac5085141cc59dabef185f8fd2faf0ead251",
+      "reusable_scope": false
+    },
+    "21": {
+      "status": "accepted-with-disabled-capabilities",
+      "schema_errors": [],
+      "ids_match": true,
+      "dependencies_match": true,
+      "broken_dependencies": [],
+      "groups": {
+        "21-A": "pass",
+        "21-B": "pass",
+        "21-C": "pass",
+        "21-D": "pass"
+      },
+      "artifacts": 39,
+      "missing_artifacts": 11,
+      "changed_artifacts": [],
+      "scope_intersection": [
+        "assets/opponents.css",
+        "crates/chess-ui/src/history.rs",
+        "crates/chess-ui/src/local_review.rs",
+        "crates/chess-ui/src/web.rs",
+        "scripts/task16-browser.py",
+        "scripts/task18-browser.py",
+        "scripts/task19-browser.py"
+      ],
+      "missing_scope_files": 4,
+      "current_retained_subset": "baf7181606b4d8e723dcb6bce87232f3e4d8695e74c32e6c64cd65f85af1981f",
+      "original_scope": "2ac7b3f0bc2032308e5c769d78701fe33b747dea1138faaa6d6ee30759ce29b0",
+      "reusable_scope": false
+    },
+    "22": {
+      "status": "verified-local",
+      "schema_errors": [],
+      "ids_match": true,
+      "dependencies_match": true,
+      "broken_dependencies": [],
+      "groups": {
+        "22-A": "pass",
+        "22-B": "pass",
+        "22-C": "pass",
+        "22-D": "pass"
+      },
+      "artifacts": 36,
+      "missing_artifacts": 8,
+      "changed_artifacts": [],
+      "scope_intersection": [
+        "assets/opponents.css",
+        "crates/chess-ui/src/history.rs",
+        "crates/chess-ui/src/local_review.rs",
+        "crates/chess-ui/src/web.rs",
+        "scripts/task16-browser.py",
+        "scripts/task18-browser.py",
+        "scripts/task19-browser.py"
+      ],
+      "missing_scope_files": 4,
+      "current_retained_subset": "45997bf716c56b1485b7ad2413c57b50561bd0696c33b81ff4d406ab6c5489b9",
+      "original_scope": "0cd75668d4644a05636f36cf7c411902bdce113cb71501897aca37d2aa2c5b3a",
+      "reusable_scope": false
+    },
+    "23": {
+      "status": "verified-local",
+      "schema_errors": [],
+      "ids_match": true,
+      "dependencies_match": true,
+      "broken_dependencies": [],
+      "groups": {
+        "23-A": "pass",
+        "23-B": "pass",
+        "23-C": "pass",
+        "23-D": "pass"
+      },
+      "artifacts": 37,
+      "missing_artifacts": 8,
+      "changed_artifacts": [],
+      "scope_intersection": [
+        "assets/opponents.css",
+        "crates/chess-ui/src/history.rs",
+        "crates/chess-ui/src/local_review.rs",
+        "crates/chess-ui/src/web.rs",
+        "scripts/task16-browser.py",
+        "scripts/task18-browser.py",
+        "scripts/task19-browser.py"
+      ],
+      "missing_scope_files": 4,
+      "current_retained_subset": "cc0dfa5255613812e2d5b12d000b6c70d83a5b5b7b5d36374c6c3852f6857533",
+      "original_scope": "3fd7a5bfb81454b9193640f5d774a2b8fa2b7a2cf5d53f9a38944e952e5b2d1b",
+      "reusable_scope": false
+    },
+    "27": {
+      "status": "accepted-with-disabled-capabilities",
+      "schema_errors": [],
+      "ids_match": true,
+      "dependencies_match": true,
+      "broken_dependencies": [],
+      "groups": {
+        "27-A": "pass",
+        "27-B": "pass",
+        "27-C": "pass",
+        "27-D": "pass"
+      },
+      "artifacts": 39,
+      "missing_artifacts": 12,
+      "changed_artifacts": [],
+      "scope_intersection": [
+        "assets/opponents.css",
+        "crates/chess-ui/src/history.rs",
+        "crates/chess-ui/src/local_review.rs",
+        "crates/chess-ui/src/web.rs",
+        "scripts/task16-browser.py",
+        "scripts/task18-browser.py",
+        "scripts/task19-browser.py"
+      ],
+      "missing_scope_files": 4,
+      "current_retained_subset": "3206469e092b23d8416e3178cc7e0cb8eacbdd316fc64b2437b85e6eb53b1f3b",
+      "original_scope": "bc2c7936dbdcd8d6de3ea6997f01802ce626937263ef37f6a5c72ab52f157c97",
+      "reusable_scope": false
+    },
+    "29": {
+      "status": "blocked",
+      "schema_errors": [],
+      "ids_match": true,
+      "dependencies_match": true,
+      "broken_dependencies": [],
+      "groups": {
+        "29-A": "not-run",
+        "29-B": "not-run",
+        "29-C": "not-run",
+        "29-D": "not-run"
+      },
+      "artifacts": 87,
+      "missing_artifacts": 17,
+      "changed_artifacts": [],
+      "scope_intersection": [
+        ".github/workflows/web.yml",
+        "assets/opponents.css",
+        "crates/chess-ui/src/history.rs",
+        "crates/chess-ui/src/local_review.rs",
+        "crates/chess-ui/src/web.rs",
+        "scripts/task16-browser.py",
+        "scripts/task18-browser.py",
+        "scripts/task19-browser.py",
+        "scripts/task29-windows.py"
+      ],
+      "missing_scope_files": 2,
+      "current_retained_subset": "009ff0660f8f2738a1ab6d0cd1172a0d15e4a9be04a2561975929aaa75685069",
+      "original_scope": "0303b4f7b317ad3778e05fc26ff688b62b159d15a50b9ad2b81b54ea2e4f2f18",
+      "reusable_scope": false
+    }
+  }
+}

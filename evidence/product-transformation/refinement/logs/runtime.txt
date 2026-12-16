@@ -1,0 +1,277 @@
+## shipchecks
+Qualification completed: {"viewports_checked": 150, "themes_and_locales": 2, "dpr_2": {"viewport": "720x450@2x", "routes_checked": 10, "overflow": false}, "keyboard_and_focus": {"mobile_more_sheet_escape_restores_focus": true, "keyboard_move_and_resign_cancel": true}, "review_36_ply": {"plies": 36, "key_moments": 3, "accuracy_visible": true, "eval_graph_visible": true, "retry_triggered": true}, "midgame_captures": {"plies": 8, "verdict_visible": true}, "analysis_branching": {"variation_branch_created": true, "engine_status": "Analysis complete"}}
+
+## shipbrowser
+160.0.8195.19
+390 navigation to worker ready ms 407
+390 offline game completed
+390 matching review completed, archive, navigation, analysis and settings
+1440 navigation to worker ready ms 422
+1440 offline game completed
+1440 matching review completed, archive, navigation, analysis and settings
+
+## shiplayout
+light/sage minimum text / nontext contrast (5.29, 3.29)
+320x900 light {"width": 320, "scroll": 320, "board": [308.8125, 308.8125], "geometry": true, "sizing": [], "clipped": []}
+360x900 light {"width": 360, "scroll": 360, "board": [348.8125, 348.8125], "geometry": true, "sizing": [], "clipped": []}
+390x900 light {"width": 390, "scroll": 390, "board": [378.8125, 378.8125], "geometry": true, "sizing": [], "clipped": []}
+768x1000 light {"width": 768, "scroll": 768, "board": [456, 456], "geometry": true, "sizing": [], "clipped": []}
+1024x1000 light {"width": 1024, "scroll": 1024, "board": [519.0625, 519.0625], "geometry": true, "sizing": [], "clipped": []}
+1440x1000 light {"width": 1440, "scroll": 1440, "board": [775.15625, 775.15625], "geometry": true, "sizing": [], "clipped": []}
+667x375 short landscape light {"width": 667, "scroll": 667, "board": [234, 234], "geometry": true, "sizing": [], "clipped": []}
+dark/clay minimum text / nontext contrast (5.36, 3.62)
+320x900 dark {"width": 320, "scroll": 320, "board": [308.8125, 308.8125], "geometry": true, "sizing": [], "clipped": []}
+360x900 dark {"width": 360, "scroll": 360, "board": [348.8125, 348.8125], "geometry": true, "sizing": [], "clipped": []}
+390x900 dark {"width": 390, "scroll": 390, "board": [378.8125, 378.8125], "geometry": true, "sizing": [], "clipped": []}
+768x1000 dark {"width": 768, "scroll": 768, "board": [456, 456], "geometry": true, "sizing": [], "clipped": []}
+1024x1000 dark {"width": 1024, "scroll": 1024, "board": [519.0625, 519.0625], "geometry": true, "sizing": [], "clipped": []}
+1440x1000 dark {"width": 1440, "scroll": 1440, "board": [775.15625, 775.15625], "geometry": true, "sizing": [], "clipped": []}
+667x375 short landscape dark {"width": 667, "scroll": 667, "board": [234, 234], "geometry": true, "sizing": [], "clipped": []}
+Roving focus/AX tree, live selection, canonical flip, editable FEN, persistent preferences, system theme and zero offline requests
+200% Chromium tab zoom {"width": 640, "scroll": 640, "board": [293, 293], "geometry": true, "sizing": [], "clipped": []}
+200% Chromium tab zoom {"width": 640, "scroll": 640, "board": [293, 293], "geometry": true, "sizing": [], "clipped": []}
+Task 16 layout, touch, pen and 200% tab zoom passed
+
+## shiparena
+PASS: 7 Draft 2020-12 schemas; local reference closure; 30 tasks; 120 acceptance IDs; 1728 Markdown links; DAG and independent preview branch; 189 positive/negative structural fixtures.
+This is specification QA only. No Rust implementation, build, signature, runtime or performance has been verified.
+Chromium 160.0.8195.19
+18-A/B/D: Standard mate; Chess960 draw and fresh-ID abort; actual atomic IDB abort/retry; history, no hotseat assistance, gesture audio and cleanup, opt-in vibration available=True, Zen clocks.
+Hotseat sample: input to observed move 126.7 ms, main-thread task CPU 1312.2 ms, JS heap sample 4305920 bytes from Chromium CDP.
+18-A/C: standard practice as white, real worker and timed delay 879.7 ms, stale reply ignored, immutable unrated finish and exact Review.
+18-A/C: standard practice as black, real worker and timed delay 1407.1 ms, stale reply ignored, immutable unrated finish and exact Review.
+18-A/C: 960 practice as white, real worker and timed delay 1398.8 ms, stale reply ignored, immutable unrated finish and exact Review.
+18-A/C: 960 practice as black, real worker and timed delay 1393.0 ms, stale reply ignored, immutable unrated finish and exact Review.
+18-B/C: background freeze charges real elapsed time; two tabs contend and release offline; the same saved ID returns paused after close and reload.
+18-B/D: one-minute real elapsed Chromium flag while in Zen, 60.25s from click.
+18-C/D: real failure loading /compat-worker_loader.js; explicit failure and working hotseat fallback.
+18-C/D: real failure loading /compat-worker_bg.wasm; explicit failure and working hotseat fallback.
+All exercised paths completed with zero unauthorized browser requests.
+
+## shipboard
+Chromium 160.0.8195.19
+17-A production mouse click/double-click, captured drag, outside/lost capture/blur/cancel, keyboard, promotion focus, en passant, and three Chess960 castles
+17-B production right mark/arrow, Alt draw, color control, keyboard draw, flip, zoom, toggle, clear
+17-C production timed AI practice queued a mouse move, then played it once after the worker reply
+17-B/D explicit study save, canonical squares bound to the replay node, offline IndexedDB, reload, clear and resave; transient marks disappeared on reload
+17-A/B real Chromium touch taps and CDP touch drag, distinct Draw arrow and Mark square modes
+Board interaction passed with zero requests in disconnected play.
+
+## shipprincipal
+standard 7 Draw
+Threefold repetition · Unrated
+Isolated legacy claim, export retained original, clean import rejected
+standard 8 Draw
+Threefold repetition · Unrated
+standard 16 Draw
+Fivefold repetition · Unrated
+960 7 Draw
+Threefold repetition · Unrated
+960 8 Draw
+Threefold repetition · Unrated
+960 16 Draw
+Fivefold repetition · Unrated
+Clean import conflict c7c5
+Confirmed recovery retained e5
+Stale finalization, winner changed during confirmation, final reloaded
+Clean import active e2e4
+Clean import final e2e4
+Empty trainer opens Library
+Both transaction completions required for Saved
+Preserved saved game abort
+Preserved saved game capacity
+Preserved saved game permission
+Version 2 refused without fallback
+Temporary AI, permissions restored, across routes, no game/profile writes
+Vietnamese touch claim, 320x640 dark
+
+## archive
+Chromium 160.0.8195.19
+19-A/B/C/D: 20+4 corpus and 20+1 practice pages, Marble Finch → game → Cinder Kite → game → Orbit Wren, cursor/orientation/back/forward, saved practice replay, persistence, challenge, running clock, keyboard, 320px mobile, missing routes and zero offline requests.
+
+## shipreview
+Chromium 160.0.8195.19
+Quick resumed from 3/20. Resume to completion 936 ms.
+20-A/B/C/D: review worker and checkpoint, tree round trip, equivalent mates, FSRS correction and recovery, offline with zero outbound requests.
+
+## shipstudy
+Chromium 160.0.8195.19
+Explorer move input to rendered next position and paint checkpoint 68 ms.
+21-A/B/C/D: Study and IndexedDB reopen, exact source/variant counts, cancel and rebuild, disabled World Explorer, keyboard and six widths, zero offline requests.
+
+## rcjourney
+320 Games one tap to paint checkpoint, ms 157 y 65
+320 Puzzles one tap to paint checkpoint, ms 141 y 65
+320 Learn · Studies one tap to paint checkpoint, ms 328 y 65
+390 Games one tap to paint checkpoint, ms 125 y 65
+390 Puzzles one tap to paint checkpoint, ms 156 y 65
+390 Learn · Studies one tap to paint checkpoint, ms 344 y 65
+844 Games one tap to paint checkpoint, ms 110 y 57
+844 Puzzles one tap to paint checkpoint, ms 140 y 57
+844 Learn · Studies one tap to paint checkpoint, ms 328 y 57
+1440 Games one tap to paint checkpoint, ms 109 y 16
+1440 Puzzles one tap to paint checkpoint, ms 140 y 16
+1440 Learn one tap to paint checkpoint, ms 110 y 16
+
+## rcpreferences
+link ['rgb(85, 92, 101)', 'rgb(250, 248, 244)'] 6.38
+word ['rgb(166, 61, 0)', 'rgb(250, 248, 244)'] 6.02
+action ['rgb(17, 18, 20)', 'rgb(236, 232, 223)'] 15.33
+field ['rgb(17, 18, 20)', 'rgb(255, 255, 255)'] 18.74
+border ['rgb(17, 18, 20)', 'rgb(250, 248, 244)'] 17.67
+focus ['rgb(85, 92, 101)', 'rgb(250, 248, 244)'] 6.38
+danger ['rgb(180, 35, 45)', 'rgb(250, 248, 244)'] 6.15
+info ['rgb(29, 85, 183)', 'rgb(250, 248, 244)'] 6.52
+success ['rgb(21, 107, 54)', 'rgb(250, 248, 244)'] 6.21
+warning ['rgb(133, 89, 0)', 'rgb(250, 248, 244)'] 5.78
+muted ['rgb(85, 92, 101)', 'rgb(250, 248, 244)'] 6.38
+en-US abort, retry, rotate, reload and preference reset passed
+link ['rgb(166, 173, 184)', 'rgb(21, 23, 27)'] 7.94
+word ['rgb(255, 118, 0)', 'rgb(21, 23, 27)'] 6.7
+action ['rgb(250, 247, 240)', 'rgb(35, 40, 48)'] 13.84
+field ['rgb(250, 247, 240)', 'rgb(27, 30, 35)'] 15.62
+border ['rgb(250, 247, 240)', 'rgb(21, 23, 27)'] 16.77
+focus ['rgb(166, 173, 184)', 'rgb(21, 23, 27)'] 7.94
+danger ['rgb(248, 113, 113)', 'rgb(21, 23, 27)'] 6.49
+info ['rgb(120, 170, 255)', 'rgb(21, 23, 27)'] 7.68
+success ['rgb(34, 197, 94)', 'rgb(21, 23, 27)'] 7.88
+warning ['rgb(245, 158, 11)', 'rgb(21, 23, 27)'] 8.36
+muted ['rgb(166, 173, 184)', 'rgb(21, 23, 27)'] 7.94
+vi-VN abort, retry, rotate, reload and preference reset passed
+
+## rcrecovery
+Restore aborted at write 1 original keys preserved
+Restore aborted at write 2 original keys preserved
+Restore aborted at write 3 original keys preserved
+Restore aborted at write 4 original keys preserved
+Restore aborted at write 5 original keys preserved
+Restore aborted at write 6 original keys preserved
+Restore aborted at write 7 original keys preserved
+Restore aborted at write 8 original keys preserved
+Restore aborted at write 9 original keys preserved
+Restore aborted at write 10 original keys preserved
+Grade and correction 1 7
+Grade and correction 2 9
+Grade and correction 3 11
+Grade and correction 4 13
+Grade and correction 5 15
+Grade and correction 6 17
+Grade and correction 7 19
+Grade and correction 8 21
+Grade and correction 9 23
+Grade and correction 10 25
+Grade and correction 11 27
+Grade and correction 12 29
+Grade and correction 13 31
+Grade and correction 14 33
+Grade and correction 15 35
+Grade and correction 16 37
+Grade and correction 17 39
+Grade and correction 18 41
+Grade and correction 19 43
+Grade and correction 20 45
+
+## rcreview
+1 1 2 85.9 ms to saved partial
+2 1 2 77.6 ms to saved partial
+3 1 2 110.1 ms to saved partial
+4 1 2 107.5 ms to saved partial
+5 1 2 93.3 ms to saved partial
+6 1 2 84.0 ms to saved partial
+7 1 2 77.7 ms to saved partial
+8 1 2 77.8 ms to saved partial
+9 1 2 95.7 ms to saved partial
+10 1 2 87.5 ms to saved partial
+11 1 2 72.7 ms to saved partial
+12 1 2 91.6 ms to saved partial
+13 1 2 80.5 ms to saved partial
+14 1 2 94.0 ms to saved partial
+15 1 2 98.1 ms to saved partial
+16 1 2 73.1 ms to saved partial
+17 1 2 62.1 ms to saved partial
+18 1 2 62.9 ms to saved partial
+19 1 2 75.8 ms to saved partial
+20 1 2 64.2 ms to saved partial
+20 cycles, both movers, line reset, Quick/Deep/Quick, graph seek, accuracy and stored rows preserved
+
+## rcboard
+Real modal, Escape, focus, four choices, tap auto-queen, two Shift overrides and reload passed
+
+## rcstudy
+Chess960 legal branch, ancestor focus, collapse, original preserved, annotated reimport, no egress
+
+## db
+Quota override: {'usage': 2408969, 'quota': 3145728, 'overrideActive': True, 'usageBreakdown': [{'storageType': 'file_systems', 'usage': 0}, {'storageType': 'indexeddb', 'usage': 2408969}, {'storageType': 'cache_storage', 'usage': 0}, {'storageType': 'service_workers', 'usage': 0}]}
+{"chromium": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36", "suite_ms": 1656.14, "reopened_games": 1005, "indexed_db": [{"name": "chess_rust_db", "version": 1}], "quota": "Capacity", "migration_abort": "schema 1 reopened", "egress": 0}
+
+## winjourney
+159.0.4402.55 about:blank
+warning The `integrity` attribute is currently ignored for preload destinations that do not support subresource integrity. See https://crbug.com/981419 for more information
+Ready including harness ms 921.0
+Removed probe, malformed request and filesystem IPC rejected
+window bounds {'bounds': {'left': 220, 'top': 266, 'width': 1280, 'height': 721, 'windowState': 'normal'}} [1280, 720]
+window bounds {'bounds': {'left': 330, 'top': 399, 'width': 901, 'height': 901, 'windowState': 'normal'}} [900, 900]
+info Autofocus processing was blocked because a document already has a focused element.
+Windows WebView2 local game, captures, resizing viewport, redb review passed
+Prelaunch proxy verified, WebView TCP attempts outside reserved port: 0, blocked: 0
+
+## wintouch
+159.0.4402.55 about:blank
+warning The `integrity` attribute is currently ignored for preload destinations that do not support subresource integrity. See https://crbug.com/981419 for more information
+Ready including harness ms 859.0
+Removed probe, malformed request and filesystem IPC rejected
+17-A production mouse click/double-click, captured drag, outside/lost capture/blur/cancel, keyboard, promotion focus, en passant, and three Chess960 castles
+17-B production right mark/arrow, Alt draw, color control, keyboard draw, flip, zoom, toggle, clear
+Prelaunch proxy verified, WebView TCP attempts outside reserved port: 0, blocked: 0
+
+## winhash
+ED401F453A79FA99FEA550A4938D91EB6C0E6A4C2CB30160BAF5C7F1D815A301
+
+## rcpurity
+Reviewed 131 owned Rust probes and the local Tauri capability declaration.
+Owned HTML has no script or external URL. Worker bootstrap is a wasm-bindgen initialization.
+Cargo profile audit and bundle manifest cover actual graph, import and distribution inputs.
+
+## brand
+34 files verified
+
+## iconsrc
+Hashes, SVG allowlist, XML, sizes, ICO directory, circle masks and packaged PNGs passed
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.13s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.94s
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.19s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.90s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.69s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.00s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.09s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+PASS: 7 Draft 2020-12 schemas; local reference closure; 30 tasks; 120 acceptance IDs; 1774 Markdown links; DAG and independent preview branch; 189 positive/negative structural fixtures.
+This is specification QA only. No Rust implementation, build, signature, runtime or performance has been verified.

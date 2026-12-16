@@ -1,0 +1,1243 @@
+{
+  "chromium": "160.0.8195.19",
+  "viewport_matrix": [
+    {
+      "width": 320,
+      "height": 640,
+      "route": "home",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "ok": true
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "route": "play",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "ok": true
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "route": "play/local",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "ok": true
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "route": "train/mate",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "ok": true
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "route": "study",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "ok": true
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "route": "explorer",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "ok": true
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "route": "analysis",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "ok": true
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "route": "games",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "ok": true
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "route": "profile",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "ok": true
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "route": "settings",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "ok": true
+    },
+    {
+      "width": 360,
+      "height": 740,
+      "route": "home",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "ok": true
+    },
+    {
+      "width": 360,
+      "height": 740,
+      "route": "play",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "ok": true
+    },
+    {
+      "width": 360,
+      "height": 740,
+      "route": "play/local",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "ok": true
+    },
+    {
+      "width": 360,
+      "height": 740,
+      "route": "train/mate",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "ok": true
+    },
+    {
+      "width": 360,
+      "height": 740,
+      "route": "study",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "ok": true
+    },
+    {
+      "width": 360,
+      "height": 740,
+      "route": "explorer",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "ok": true
+    },
+    {
+      "width": 360,
+      "height": 740,
+      "route": "analysis",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "ok": true
+    },
+    {
+      "width": 360,
+      "height": 740,
+      "route": "games",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "ok": true
+    },
+    {
+      "width": 360,
+      "height": 740,
+      "route": "profile",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "ok": true
+    },
+    {
+      "width": 360,
+      "height": 740,
+      "route": "settings",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "ok": true
+    },
+    {
+      "width": 360,
+      "height": 780,
+      "route": "home",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "ok": true
+    },
+    {
+      "width": 360,
+      "height": 780,
+      "route": "play",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "ok": true
+    },
+    {
+      "width": 360,
+      "height": 780,
+      "route": "play/local",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "ok": true
+    },
+    {
+      "width": 360,
+      "height": 780,
+      "route": "train/mate",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "ok": true
+    },
+    {
+      "width": 360,
+      "height": 780,
+      "route": "study",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "ok": true
+    },
+    {
+      "width": 360,
+      "height": 780,
+      "route": "explorer",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "ok": true
+    },
+    {
+      "width": 360,
+      "height": 780,
+      "route": "analysis",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "ok": true
+    },
+    {
+      "width": 360,
+      "height": 780,
+      "route": "games",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "ok": true
+    },
+    {
+      "width": 360,
+      "height": 780,
+      "route": "profile",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "ok": true
+    },
+    {
+      "width": 360,
+      "height": 780,
+      "route": "settings",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "ok": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "route": "home",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "ok": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "route": "play",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "ok": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "route": "play/local",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "ok": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "route": "train/mate",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "ok": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "route": "study",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "ok": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "route": "explorer",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "ok": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "route": "analysis",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "ok": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "route": "games",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "ok": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "route": "profile",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "ok": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "route": "settings",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "ok": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "route": "home",
+      "scrollWidth": 430,
+      "innerWidth": 430,
+      "ok": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "route": "play",
+      "scrollWidth": 430,
+      "innerWidth": 430,
+      "ok": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "route": "play/local",
+      "scrollWidth": 430,
+      "innerWidth": 430,
+      "ok": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "route": "train/mate",
+      "scrollWidth": 430,
+      "innerWidth": 430,
+      "ok": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "route": "study",
+      "scrollWidth": 430,
+      "innerWidth": 430,
+      "ok": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "route": "explorer",
+      "scrollWidth": 430,
+      "innerWidth": 430,
+      "ok": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "route": "analysis",
+      "scrollWidth": 430,
+      "innerWidth": 430,
+      "ok": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "route": "games",
+      "scrollWidth": 430,
+      "innerWidth": 430,
+      "ok": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "route": "profile",
+      "scrollWidth": 430,
+      "innerWidth": 430,
+      "ok": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "route": "settings",
+      "scrollWidth": 430,
+      "innerWidth": 430,
+      "ok": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "route": "home",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "route": "play",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "route": "play/local",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "route": "train/mate",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "route": "study",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "route": "explorer",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "route": "analysis",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "route": "games",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "route": "profile",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "route": "settings",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "route": "home",
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "route": "play",
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "route": "play/local",
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "route": "train/mate",
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "route": "study",
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "route": "explorer",
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "route": "analysis",
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "route": "games",
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "route": "profile",
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "route": "settings",
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "home",
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "play",
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "play/local",
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "train/mate",
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "study",
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "explorer",
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "analysis",
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "games",
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "profile",
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "settings",
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "route": "home",
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "route": "play",
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "route": "play/local",
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "route": "train/mate",
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "route": "study",
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "route": "explorer",
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "route": "analysis",
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "route": "games",
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "route": "profile",
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "route": "settings",
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "route": "home",
+      "scrollWidth": 1366,
+      "innerWidth": 1366,
+      "ok": true
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "route": "play",
+      "scrollWidth": 1366,
+      "innerWidth": 1366,
+      "ok": true
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "route": "play/local",
+      "scrollWidth": 1366,
+      "innerWidth": 1366,
+      "ok": true
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "route": "train/mate",
+      "scrollWidth": 1366,
+      "innerWidth": 1366,
+      "ok": true
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "route": "study",
+      "scrollWidth": 1366,
+      "innerWidth": 1366,
+      "ok": true
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "route": "explorer",
+      "scrollWidth": 1366,
+      "innerWidth": 1366,
+      "ok": true
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "route": "analysis",
+      "scrollWidth": 1366,
+      "innerWidth": 1366,
+      "ok": true
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "route": "games",
+      "scrollWidth": 1366,
+      "innerWidth": 1366,
+      "ok": true
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "route": "profile",
+      "scrollWidth": 1366,
+      "innerWidth": 1366,
+      "ok": true
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "route": "settings",
+      "scrollWidth": 1366,
+      "innerWidth": 1366,
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "home",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "play",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "play/local",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "train/mate",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "study",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "explorer",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "analysis",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "games",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "profile",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "settings",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "ok": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "home",
+      "scrollWidth": 1920,
+      "innerWidth": 1920,
+      "ok": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "play",
+      "scrollWidth": 1920,
+      "innerWidth": 1920,
+      "ok": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "play/local",
+      "scrollWidth": 1920,
+      "innerWidth": 1920,
+      "ok": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "train/mate",
+      "scrollWidth": 1920,
+      "innerWidth": 1920,
+      "ok": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "study",
+      "scrollWidth": 1920,
+      "innerWidth": 1920,
+      "ok": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "explorer",
+      "scrollWidth": 1920,
+      "innerWidth": 1920,
+      "ok": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "analysis",
+      "scrollWidth": 1920,
+      "innerWidth": 1920,
+      "ok": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "games",
+      "scrollWidth": 1920,
+      "innerWidth": 1920,
+      "ok": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "profile",
+      "scrollWidth": 1920,
+      "innerWidth": 1920,
+      "ok": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "settings",
+      "scrollWidth": 1920,
+      "innerWidth": 1920,
+      "ok": true
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "route": "home",
+      "scrollWidth": 2560,
+      "innerWidth": 2560,
+      "ok": true
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "route": "play",
+      "scrollWidth": 2560,
+      "innerWidth": 2560,
+      "ok": true
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "route": "play/local",
+      "scrollWidth": 2560,
+      "innerWidth": 2560,
+      "ok": true
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "route": "train/mate",
+      "scrollWidth": 2560,
+      "innerWidth": 2560,
+      "ok": true
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "route": "study",
+      "scrollWidth": 2560,
+      "innerWidth": 2560,
+      "ok": true
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "route": "explorer",
+      "scrollWidth": 2560,
+      "innerWidth": 2560,
+      "ok": true
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "route": "analysis",
+      "scrollWidth": 2560,
+      "innerWidth": 2560,
+      "ok": true
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "route": "games",
+      "scrollWidth": 2560,
+      "innerWidth": 2560,
+      "ok": true
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "route": "profile",
+      "scrollWidth": 2560,
+      "innerWidth": 2560,
+      "ok": true
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "route": "settings",
+      "scrollWidth": 2560,
+      "innerWidth": 2560,
+      "ok": true
+    },
+    {
+      "width": 640,
+      "height": 320,
+      "route": "home",
+      "scrollWidth": 640,
+      "innerWidth": 640,
+      "ok": true
+    },
+    {
+      "width": 640,
+      "height": 320,
+      "route": "play",
+      "scrollWidth": 640,
+      "innerWidth": 640,
+      "ok": true
+    },
+    {
+      "width": 640,
+      "height": 320,
+      "route": "play/local",
+      "scrollWidth": 640,
+      "innerWidth": 640,
+      "ok": true
+    },
+    {
+      "width": 640,
+      "height": 320,
+      "route": "train/mate",
+      "scrollWidth": 640,
+      "innerWidth": 640,
+      "ok": true
+    },
+    {
+      "width": 640,
+      "height": 320,
+      "route": "study",
+      "scrollWidth": 640,
+      "innerWidth": 640,
+      "ok": true
+    },
+    {
+      "width": 640,
+      "height": 320,
+      "route": "explorer",
+      "scrollWidth": 640,
+      "innerWidth": 640,
+      "ok": true
+    },
+    {
+      "width": 640,
+      "height": 320,
+      "route": "analysis",
+      "scrollWidth": 640,
+      "innerWidth": 640,
+      "ok": true
+    },
+    {
+      "width": 640,
+      "height": 320,
+      "route": "games",
+      "scrollWidth": 640,
+      "innerWidth": 640,
+      "ok": true
+    },
+    {
+      "width": 640,
+      "height": 320,
+      "route": "profile",
+      "scrollWidth": 640,
+      "innerWidth": 640,
+      "ok": true
+    },
+    {
+      "width": 640,
+      "height": 320,
+      "route": "settings",
+      "scrollWidth": 640,
+      "innerWidth": 640,
+      "ok": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "route": "home",
+      "scrollWidth": 844,
+      "innerWidth": 844,
+      "ok": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "route": "play",
+      "scrollWidth": 844,
+      "innerWidth": 844,
+      "ok": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "route": "play/local",
+      "scrollWidth": 844,
+      "innerWidth": 844,
+      "ok": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "route": "train/mate",
+      "scrollWidth": 844,
+      "innerWidth": 844,
+      "ok": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "route": "study",
+      "scrollWidth": 844,
+      "innerWidth": 844,
+      "ok": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "route": "explorer",
+      "scrollWidth": 844,
+      "innerWidth": 844,
+      "ok": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "route": "analysis",
+      "scrollWidth": 844,
+      "innerWidth": 844,
+      "ok": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "route": "games",
+      "scrollWidth": 844,
+      "innerWidth": 844,
+      "ok": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "route": "profile",
+      "scrollWidth": 844,
+      "innerWidth": 844,
+      "ok": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "route": "settings",
+      "scrollWidth": 844,
+      "innerWidth": 844,
+      "ok": true
+    }
+  ],
+  "themes_and_locales": [
+    {
+      "locale": "en-US",
+      "color_scheme": "light",
+      "routes_checked": 10,
+      "errors": 0
+    },
+    {
+      "locale": "vi-VN",
+      "color_scheme": "dark",
+      "routes_checked": 10,
+      "errors": 0
+    }
+  ],
+  "dpr_2": {
+    "viewport": "720x450@2x",
+    "routes_checked": 10,
+    "overflow": false
+  },
+  "keyboard_and_focus": {
+    "mobile_more_sheet_escape_restores_focus": true,
+    "keyboard_move_and_resign_cancel": true
+  },
+  "review_36_ply": {
+    "plies": 36,
+    "key_moments": 3,
+    "accuracy_visible": true,
+    "eval_graph_visible": true,
+    "retry_triggered": true
+  },
+  "midgame_captures": {
+    "plies": 8,
+    "verdict_visible": true
+  },
+  "analysis_branching": {
+    "variation_branch_created": true,
+    "engine_status": "Analysis complete"
+  }
+}

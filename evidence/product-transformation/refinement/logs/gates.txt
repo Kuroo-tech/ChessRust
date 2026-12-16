@@ -1,0 +1,65 @@
+Local verification ledger. Run names correspond to target/<name>.log on the build host.
+The two wasm-bindgen paths are relative to the local Trunk cache.
+For winrelease the environment included TAURI_CONFIG={"identifier":"dev.chessrust.geometryship","build":{"frontendDist":"../target/ship-dist"}}.
+The concurrent shippwa latency failure and repeat rcpwa both appear below.
+Exit | Wall time | Run | Command
+0 | 12s | worker | cargo check -p chess-bot --features web-worker --target wasm32-unknown-unknown --locked
+0 | 55s | storage | cargo build -j 4 --release -p chess-store --example task15_repository --features web --target wasm32-unknown-unknown --locked
+0 | 1s | bindings | & %LOCALAPPDATA%/trunkrs/trunk/cache/wasm-bindgen-0.2.130/wasm-bindgen.exe --target web --out-dir target/db-fixture target/wasm32-unknown-unknown/release/examples/task15_repository.wasm
+0 | 43s | db | python -B scripts/task15-browser.py target/db-fixture
+0 | 64s | redb | cargo test -p chess-store --features native --locked
+0 | 194s | motionbuild | cargo build -j 3 -p chess-ui --example task16_transitions --features web --target wasm32-unknown-unknown --release --locked
+0 | 1s | motionbind | & %LOCALAPPDATA%/trunkrs/trunk/cache/wasm-bindgen-0.2.130/wasm-bindgen.exe --target web --out-dir target/transitions target/wasm32-unknown-unknown/release/examples/task16_transitions.wasm
+0 | 0s | brand | python -B scripts/brand.py --check
+0 | 0s | nativefmt | cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+0 | 129s | nativetest | cargo test --manifest-path src-tauri/Cargo.toml -j 3 --target x86_64-pc-windows-msvc --locked --release --lib
+0 | 5s | nativelint | cargo clippy --manifest-path src-tauri/Cargo.toml --target x86_64-pc-windows-msvc --locked --release -- -D warnings
+0 | 3s | rclint | cargo clippy -p chess-ui --features web --target wasm32-unknown-unknown --locked -- -D warnings
+0 | 3s | rcweb | cargo check -p chess-ui --features web --target wasm32-unknown-unknown --locked
+0 | 1s | rccheck | cargo check --workspace --all-targets --locked
+0 | 1s | rcclippy | cargo clippy --workspace --all-targets --locked -- -D warnings
+0 | 1s | rcwasm | cargo check -p chess-core -p chess-bot -p chess-store -p chess-connect -p chess-ui --target wasm32-unknown-unknown --locked
+0 | 337s | ship | trunk build --release --locked --dist target/ship-dist
+0 | 0s | shippkg | python -B scripts/package-pwa.py target/ship-dist target/ship/site
+0 | 5s | rc | trunk build --release --locked --dist target/rc-dist
+0 | 0s | rcpkg | python -B scripts/package-pwa.py target/rc-dist target/rc/site
+0 | 13s | shipboard | python -B -u scripts/milestone-browser.py board target/ship-dist target/shipboard
+0 | 20s | rctest | cargo test --workspace --locked
+0 | 2s | rcfmt | cargo fmt --all -- --check
+0 | 1s | iconsrc | python -B scripts/ux-icons.py target/rc/site
+0 | 27s | shipsize | node scripts/task1-bundles.mjs target/ship/site
+0 | 27s | rcsize | node scripts/task1-bundles.mjs target/rc/site
+0 | 0s | rcpurity | python -B scripts/task1-purity.py --dist target/rc-dist
+0 | 7s | rcscreens | python -B -u scripts/ux-screens.py target/rc-dist target/rcscreens
+0 | 30s | shipprincipal | python -B -u scripts/principal-browser.py target/ship-dist target/shipprincipal
+0 | 18s | shipinstall | python -B -u scripts/task27-browser.py target/ship/site installed
+0 | 14s | rcnavigation | python -B -u scripts/ux-navigation.py target/rc-dist target/rcnavigation
+0 | 13s | rcreview | python -B -u scripts/ux-review.py target/rc-dist target/rcreview
+0 | 6s | rcboard | python -B -u scripts/ux-board.py target/rc-dist target/rcboard
+0 | 19s | shipchecks | python -B -u scripts/product-qualify.py target/ship-dist target/shipchecks
+0 | 5s | rcstudy | python -B -u scripts/ux-study.py target/rc-dist target/rcstudy
+0 | 7s | rcpreferences | python -B -u scripts/ux-preferences.py target/rc-dist target/rcpreferences
+0 | 5s | rcavailability | python -B -u scripts/ux-availability.py target/rc-dist target/rcavailability
+0 | 22s | shipbrowser | python -B -u scripts/product-browser.py target/ship-dist target/shipbrowser
+0 | 7s | rcjourney | python -B -u scripts/ux-journey.py target/rc-dist target/rcjourney
+0 | 106s | shiparena | python -B -u scripts/milestone-browser.py arena target/ship-dist target/shiparena
+0 | 12s | shipreview | python -B -u scripts/task20-browser.py target/ship-dist target/shipreview
+0 | 12s | shipmotion | python -B scripts/ux-motion.py target/ship-dist target/transitions target/shipmotion
+0 | 11s | shipstudy | python -B -u scripts/task21-browser.py target/ship-dist target/shipstudy
+0 | 13s | rcgeo | python -B -u scripts/product-geometry.py target/rc-dist target/rcgeo
+1 | 87s | shippwa | python -B -u scripts/task27-browser.py target/ship/site
+0 | 20s | shipcancel | python -B scripts/ux-cancel.py target/ship-dist
+0 | 23s | shiplayout | python -B -u scripts/ux-layout.py target/ship-dist target/shiplayout
+0 | 23s | rcrecovery | python -B -u scripts/ux-recovery.py target/rc-dist target/rcrecovery target/shipreview/fixture-backup.json
+0 | 21s | shipperf | python -B scripts/product-perf.py target/before target/ship-dist
+0 | 225s | winrelease | cargo build --manifest-path src-tauri/Cargo.toml -j 3 --target x86_64-pc-windows-msvc --locked --release
+0 | 5s | wintouch | python -B -u scripts/task29-windows.py src-tauri/target/x86_64-pc-windows-msvc/release/chessrust-native.exe board
+0 | 76s | rcpwa | python -B -u scripts/task27-browser.py target/rc/site
+0 | 0s | rcqual | python -B scripts/ux-qualify.py target/rc/site target/rcpwa.log target/rcsize.log
+0 | 5s | winjourney | python -B -u scripts/task29-windows.py src-tauri/target/x86_64-pc-windows-msvc/release/chessrust-native.exe journey
+0 | 0s | winhash | Get-FileHash src-tauri/target/x86_64-pc-windows-msvc/release/chessrust-native.exe | Select-Object -ExpandProperty Hash
+0 | 17s | rcperf | python -B -u scripts/product-perf.py target/before target/rc-dist
+0 | 27s | archive | python -B -u scripts/task19-browser.py target/rc-dist target/rchistory
+0 | 2s | fingerprints | python -B scripts/product-impact.py 0b44d2f target/impact.json
+0 | 0s | cleancheck | git diff --cached --check
+0 | 2s | specfinal | python tools/check_spec.py

@@ -1,6 +1,14 @@
 # Agent handover
 
-## 1. Current checkpoint & commit inventory
+## Current checkpoint on 16 December 2026
+
+The starting checkout and remote were clean at `0b44d2f` after the PT-01 through PT-06B rebuild. [9c5db7a](https://github.com/Kuroo-tech/ChessRust/commit/9c5db7a8ac590b254e6ffb9da34d16ac88369e68390bbcbf45eb5634b3636380) implements the refinement and its regression checks. The following documentation commit contains this handover, the [reference comparison and feature inventory](experience.md) and the [local qualification record](../../evidence/product-transformation/refinement/report.md). Verify the pushed documentation commit in [GitHub Actions](https://github.com/Kuroo-tech/ChessRust/actions). The previous checkpoint below is historical.
+
+The game now reserves space for both players and clocks, keeps the position steady on capture and restores keyboard controls across plies. Check the critical clock and short landscape captures, a saved game through guided review, retry, analysis branches and a flipped replay through a player profile. Both desktop and phone recordings use the local product. The measured UI has 4,946 bytes left in its Brotli budget. Recheck this margin and offline startup after any UI or toolchain change.
+
+Continue only with the next owner-authorized package. PT-07 was neither present nor started. Review the affected evidence before relying on any earlier task result. Windows WebView2 passed the scoped journey, while Linux packaging, Android devices and native release qualification remain outstanding. Preserve the offline path, original artwork, engine limits and human rating boundaries. No server rollout or release was authorized.
+
+## Historical rebuild checkpoint and commit inventory
 
 - **Branch**: `main` (single-branch workflow enforced throughout; zero auxiliary branches created)
 - **Baseline commit**: `54254dc` (`HEAD` prior to rebuild)
