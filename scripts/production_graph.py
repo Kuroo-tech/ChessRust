@@ -41,7 +41,7 @@ def graph(manifest, target, package, features=""):
     print(package, target, "metadata", len(ids), "normal", len(runtime), "additional build", len(full-runtime))
     directory = Path("target/security-ci")
     directory.mkdir(parents=True, exist_ok=True)
-    (directory / f"{package}-{target}.json").write_text(json.dumps({
+    (directory / f"{package}-{target}-{features or 'default'}.json").write_text(json.dumps({
         "normal": sorted(runtime), "build_only": sorted(full-runtime),
         "metadata": sorted(p["id"] for p in metadata["packages"])
     }, indent=2))
@@ -53,12 +53,16 @@ def production():
     for target in ("x86_64-pc-windows-msvc", "x86_64-unknown-linux-gnu", "aarch64-linux-android", "x86_64-linux-android"):
         shell |= graph("src-tauri/Cargo.toml", target, "chessrust-native")
     ui = graph("Cargo.toml", "wasm32-unknown-unknown", "chess-ui", "web")
+    account = graph("Cargo.toml", "wasm32-unknown-unknown", "chess-ui", "account")
+    assert "chess-connect" in {p[0] for p in account}
+    assert not {p[0] for p in account} & {"chess-store", "chess-bot"}
+    assert "chess-connect" not in {p[0] for p in ui}
     worker = graph("Cargo.toml", "wasm32-unknown-unknown", "chess-bot", "web-worker")
     server = graph("Cargo.toml", "x86_64-unknown-linux-gnu", "chess-server")
     server |= graph("Cargo.toml", "x86_64-pc-windows-msvc", "chess-server")
-    assert not {p[0] for p in ui | worker} & {"chess-server", "sqlx", "sqlx-postgres", "argon2", "redb", "tauri", "ring"}
+    assert not {p[0] for p in ui | account | worker} & {"chess-server", "sqlx", "sqlx-postgres", "argon2", "redb", "tauri", "ring"}
     assert not {p[0] for p in server} & {"leptos", "tauri", "sqlx-sqlite", "libsqlite3-sys", "sqlx-mysql", "rsa", "aws-lc-rs"}
-    return shell | ui | worker | server
+    return shell | ui | account | worker | server
 
 
 def in_production(package, reachable):

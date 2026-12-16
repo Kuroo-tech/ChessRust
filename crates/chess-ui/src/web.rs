@@ -177,6 +177,26 @@ fn active_game_guard(arena: Arena, msg: &'static str) -> impl IntoView {
     }
 }
 
+fn account_link() -> Option<impl IntoView> {
+    let origin = window().location().origin().ok()?;
+    let pin = document()
+        .get_element_by_id("account-origin")?
+        .get_attribute("content")?;
+    if origin != pin || !pin.starts_with("https://") {
+        return None;
+    }
+    let lang = display_language();
+    Some(view! {
+        <section class="card settings-card">
+            <h3>{lang.label("ChessRust account", "Tài khoản ChessRust")}</h3>
+            <p>{lang.label("Local games stay on this device.", "Ván ngoại tuyến vẫn ở trên thiết bị này.")}</p>
+            <a href="/account.html" target="_blank" rel="noopener noreferrer">
+                {lang.label("Sign in or manage account ↗", "Đăng nhập hoặc quản lý tài khoản ↗")}
+            </a>
+        </section>
+    })
+}
+
 fn profile_workspace(
     arena: Arena,
     router: Router,
@@ -194,6 +214,7 @@ fn profile_workspace(
                     "Lịch sử đấu tập cá nhân ngoại tuyến, đối đầu và kho ván mô phỏng đã xác minh.",
                 ),
             )}
+            {account_link()}
             <div class="card">
                 {crate::history::view(history, bot_slug, arena.profiles, move |slug| router.open_bot(slug))}
             </div>
@@ -221,6 +242,7 @@ fn settings_workspace(settings: Settings, audio: crate::audio::Audio) -> impl In
                     "Giao diện, bàn cờ và quân cờ, âm thanh, trợ năng và quyền riêng tư cục bộ.",
                 ),
             )}
+            {account_link()}
             {settings.controls()}
             <section class="card settings-card" id="game-audio" aria-labelledby="audio-settings-title">
                 <h3 id="audio-settings-title">{lang.label("Sound and haptics", "Âm thanh và rung")}</h3>

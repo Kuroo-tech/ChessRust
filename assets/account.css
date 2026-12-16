@@ -1,0 +1,51 @@
+.app.account {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  padding: clamp(.75rem, 4vw, 2rem);
+  text-align: center;
+}
+.account .wordmark {
+  display: block;
+  color: var(--text);
+  font-size: 2rem;
+  letter-spacing: -.045em;
+  font-weight: 850;
+  text-decoration: none;
+  margin: 0 0 1rem;
+}
+.account .wordmark span, .account #recover { color: var(--accent); }
+.account .card {
+  inline-size: min(100%, 25rem);
+  padding: clamp(1rem, 5vw, 2rem);
+}
+.account h1 { font-size: 1.55rem; overflow-wrap: anywhere; margin: 0 0 .75rem; }
+.account fieldset, .account form {
+  display: grid;
+  gap: .6rem;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-inline-size: 0;
+}
+.account form { text-align: start; }
+.account label { font-weight: 600; font-size: .93rem; }
+.account #recover { justify-self: end; padding-inline: 0; }
+.account small, .account > p { color: var(--muted); font-size: .9rem; }
+.account > p { margin: 1rem 0 0; }
+.account .password-field { position: relative; }
+.account input { width: 100%; min-inline-size: 0; }
+.account #password { padding-inline-end: 5rem; }
+.account #show { position: absolute; inset: 0 0 auto auto; }
+.account code {
+  background: var(--surface-2);
+  padding: .8rem;
+  user-select: all;
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+}
+.account #message:not(:empty) { margin-block-start: .85rem; }
+.account #connection { color: var(--warning); }
+.account #connection[data-live="true"] { color: var(--success); }
+.account #connection::before { content: "●"; margin-inline-end: .4rem; }

@@ -3,7 +3,8 @@ import hashlib
 import json
 from pathlib import Path
 import re
-import sys
+import argparse
+from urllib.parse import urlsplit
 
 MIME = {".html": "text/html", ".css": "text/css", ".js": "text/javascript",
         ".wasm": "application/wasm", ".webmanifest": "application/manifest+json", ".png": "image/png"}
@@ -13,7 +14,9 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def package(dist, output):
+def package(dist, output, account=None, origin=None):
+    if (account is None) != (origin is None):
+        raise ValueError("Specify both account and origin, or neither")
     files = {}
 
     def asset(name, extension, data):
@@ -48,6 +51,27 @@ def package(dist, output):
     module, = re.findall('<script type="module">(.*?)</script>', index, re.S)
     start = asset("start", "js", module.encode())
     shell = index.replace(f'<script type="module">{module}</script>', f'<script type="module" src="{start}"></script>')
+    if account is not None:
+        parsed = urlsplit(origin)
+        if (not parsed.hostname or not re.fullmatch(r"[a-z0-9.-]+", parsed.hostname)
+                or origin != "https://" + parsed.hostname + (f":{parsed.port}" if parsed.port else "")
+                or parsed.port == 443):
+            raise ValueError("Expected a canonical HTTPS origin")
+        pin = f'<meta id="account-origin" content="{origin}">'
+        shell = shell.replace("</head>", pin + "</head>")
+        for pattern in ("account-*.js", "account-*.wasm", "account-*.css", "opponents-*.css"):
+            source, = account.glob(pattern)
+            path = "/" + source.name
+            data = source.read_bytes()
+            if pattern.startswith("opponents") and files.get(path) != data:
+                raise ValueError("Account and offline client must share the same design system")
+            files[path] = data
+        page = (account / "index.html").read_text()
+        boot, = re.findall('<script type="module">(.*?)</script>', page, re.S)
+        path = asset("account-start", "js", boot.encode())
+        page = page.replace(f'<script type="module">{boot}</script>',
+                            f'<script type="module" src="{path}"></script>')
+        files["/account.html"] = page.replace("</head>", pin + "</head>").encode()
     files["/index.html"] = shell.replace("</head>",
         f'<link rel="manifest" href="{manifest}">'
         f'<meta id="offline-preview" content="{loader}"></head>').encode()
@@ -69,4 +93,9 @@ def package(dist, output):
 
 
 if __name__ == "__main__":
-    print(json.dumps(package(*map(Path, sys.argv[1:]))))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("dist", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--account", type=Path)
+    parser.add_argument("--origin")
+    print(json.dumps(package(**vars(parser.parse_args()))))

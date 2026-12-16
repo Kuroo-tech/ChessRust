@@ -308,6 +308,13 @@ dependencies = [
 [[package]]
 name = "chess-connect"
 version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
+]
 
 [[package]]
 name = "chess-core"
@@ -375,6 +382,7 @@ name = "chess-ui"
 version = "0.1.0"
 dependencies = [
  "chess-bot",
+ "chess-connect",
  "chess-core",
  "chess-store",
  "js-sys",

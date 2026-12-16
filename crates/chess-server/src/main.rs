@@ -5,6 +5,7 @@ mod match_game;
 mod match_rating;
 mod match_service;
 mod protocol;
+mod site;
 
 use std::{
     env,
@@ -113,6 +114,7 @@ fn router(app: App) -> Router {
     Router::new()
         .route("/health", get(|| async { StatusCode::NO_CONTENT }))
         .route("/ready", get(readiness))
+        .route("/v1/session", post(auth::current))
         .route("/v1/signup", post(auth::signup))
         .route("/v1/login", post(auth::login))
         .route("/v1/recover", post(auth::recover))
@@ -279,13 +281,18 @@ async fn run() -> Result<(), &'static str> {
     };
     let app = router(App {
         db: pool.clone(),
-        origin,
+        origin: origin.clone(),
         passwords: Arc::new(Semaphore::new(4)),
         sockets: Arc::new(Semaphore::new(100)),
         limiter: Arc::default(),
         dummy_hash: dummy_hash.into(),
         games,
     });
+    let app = match env::var_os("CHESSRUST_SITE") {
+        Some(root) => site::mount(app, std::path::Path::new(&root), &origin)
+            .ok_or("invalid staging package or origin")?,
+        None => app,
+    };
     let listener = TcpListener::bind(listen).map_err(|_| "listen failed")?;
     let address = listener
         .local_addr()

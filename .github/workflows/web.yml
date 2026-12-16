@@ -112,3 +112,21 @@ jobs:
           node scripts/task1-bundles.mjs target/web-ci/site
           "$PY" -B -u scripts/task27-browser.py target/web-ci/site
           "$PY" -B -u scripts/task27-browser.py target/web-ci/site installed
+
+      - name: Verify separate Rust account client with loopback HTTPS and PostgreSQL
+        shell: bash
+        run: |
+          set -euo pipefail
+          PY="$RUNNER_TEMP/chessrust-web/bin/python"
+          "$PY" -m pip install --quiet websockets
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql openssl
+          PG_BIN=$(dirname "$(find /usr/lib/postgresql -name initdb | sort -V | tail -n 1)")
+          cargo clippy -p chess-ui --features account --target wasm32-unknown-unknown --locked -- -D warnings
+          trunk build account.html --release --locked --dist target/web-ci-account
+          "$PY" -B scripts/package-pwa.py target/web-ci-dist target/web-ci-auth \
+            --account target/web-ci-account --origin https://127.0.0.1:8443
+          node scripts/task1-bundles.mjs target/web-ci-auth
+          cargo build --release --locked -p chess-server
+          "$PY" -B -u scripts/pt07-browser.py target/release/chess-server "$PG_BIN" "$(command -v openssl)" \
+            target/web-ci-dist target/web-ci-account target/web-ci-journey

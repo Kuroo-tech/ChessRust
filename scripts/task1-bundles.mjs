@@ -42,7 +42,12 @@ function measure(directory) {
     return result;
   });
   const wasm = measurements.filter(file => file.name.endsWith('.wasm'));
-  assert.equal(wasm.length, 2);
+  const connected = packaged && files.includes('account.html');
+  assert.equal(wasm.length, connected ? 3 : 2);
+  if (connected) {
+    const account = wasm.find(file => file.name.startsWith('account-'));
+    assert(account && account.brotli <= 448 * 1024);
+  }
   const ui = wasm.find(file => file.name.startsWith('chess-ui'));
   const worker = wasm.find(file => file.name.startsWith(workerName));
   assert(ui && worker);

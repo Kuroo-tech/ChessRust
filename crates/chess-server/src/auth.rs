@@ -173,7 +173,7 @@ enum Transport {
     Bearer,
 }
 
-fn credential(headers: &HeaderMap) -> Option<(Transport, [u8; 32])> {
+fn raw_credential(headers: &HeaderMap) -> Option<(Transport, &str)> {
     let mut cookies = headers
         .get_all(header::COOKIE)
         .iter()
@@ -188,9 +188,66 @@ fn credential(headers: &HeaderMap) -> Option<(Transport, [u8; 32])> {
             return None;
         }
         let token = single_header(headers, header::AUTHORIZATION)?.strip_prefix("Bearer ")?;
-        return Some((Transport::Bearer, hash(token)?));
+        return Some((Transport::Bearer, token));
     }
-    Some((Transport::Cookie, hash(cookie?)?))
+    Some((Transport::Cookie, cookie?))
+}
+
+fn credential(headers: &HeaderMap) -> Option<(Transport, [u8; 32])> {
+    let (transport, token) = raw_credential(headers)?;
+    Some((transport, hash(token)?))
+}
+
+// A domain-separated digest of a random 256-bit cookie allows multiple tabs to
+// resume without persisting a readable CSRF secret or rotating other tabs' proofs.
+fn browser_csrf(token: &str) -> String {
+    URL_SAFE_NO_PAD.encode(
+        Sha256::new()
+            .chain_update(b"chessrust/browser/csrf/v1\0")
+            .chain_update(token.as_bytes())
+            .finalize(),
+    )
+}
+
+#[derive(Serialize)]
+pub struct Current {
+    handle: Option<String>,
+    csrf_token: String,
+    expires_in: i64,
+}
+
+pub async fn current(
+    State(app): State<App>,
+    ConnectInfo(peer): ConnectInfo<SocketAddr>,
+    headers: HeaderMap,
+    input: Result<Json<Empty>, JsonRejection>,
+) -> Api<Json<Current>> {
+    app.check_origin(&headers)?;
+    app.limiter.take(format!("session:{}", ip(peer)), 60)?;
+    json(input)?;
+    let Some((Transport::Cookie, token)) = raw_credential(&headers) else {
+        return Err(Error::Unauthorized);
+    };
+    let csrf_token = browser_csrf(token);
+    let (handle, expires_in, stored): (Option<String>, i64, Vec<u8>) = sqlx::query_as(
+        "SELECT a.handle, ceil(extract(epoch FROM s.expires_at-now()))::bigint, s.csrf_hash
+         FROM chess.sessions s LEFT JOIN chess.accounts a ON a.id=s.account_id
+         WHERE s.token_hash=$1 AND s.csrf_hash IS NOT NULL AND s.expires_at>now()
+         AND (s.guest_id IS NOT NULL OR (a.id IS NOT NULL AND a.deleted_at IS NULL))",
+    )
+    .bind(hash(token).ok_or(Error::Unauthorized)?.as_slice())
+    .fetch_optional(&app.db)
+    .await?
+    .ok_or(Error::Unauthorized)?;
+    let expected = hash(&csrf_token).ok_or(Error::Unavailable)?;
+    if !bool::from(stored.ct_eq(&expected)) {
+        return Err(Error::Unauthorized);
+    }
+    Ok(Json(Current {
+        handle,
+        expires_in,
+        csrf_token,
+    }))
 }
 
 pub struct Session {
@@ -319,7 +376,8 @@ async fn issue(
 ) -> Api<Issued> {
     let (token, token_hash) = new_secret_with_hash()?;
     let (csrf_token, csrf_hash) = if transport == Transport::Cookie {
-        let (csrf, digest) = new_secret_with_hash()?;
+        let csrf = browser_csrf(&token);
+        let digest = hash(&csrf).ok_or(Error::Unavailable)?;
         (Some(csrf), Some(digest))
     } else {
         (None, None)

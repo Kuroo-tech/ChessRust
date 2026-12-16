@@ -474,6 +474,22 @@ def main():
             assert subprocess.run([binary, "serve"], env=database("task22"), capture_output=True).returncode == 1
             with service(binary, database("task22", "task22_service"), listen) as client:
                 outsider = exercise(client, sql)
+                cookie, issued = client.sign("/v1/guest", {}, 201)
+                path = "/v1/session"
+                for origin in (False, "https://example.invalid"):
+                    client.request("POST", path, 403, {}, cookie, origin=origin)
+                client.request("POST", path, 401, {}, ("Cookie", "; ".join([cookie[1]] * 2)))
+                client.request("POST", path, 400, {"token": "invalid"}, cookie)
+                native, _ = client.sign("/v1/guest", {}, 201, native=True)
+                client.request("POST", path, 401, {}, native)
+                for _ in range(2):
+                    restored, replacement = client.request("POST", path, 200, {}, cookie)
+                    assert replacement is None and set(restored) == {"csrf_token", "handle", "expires_in"}
+                    assert restored["handle"] is None and 0 < restored["expires_in"] <= 900
+                    assert restored["csrf_token"] == issued["csrf_token"]
+                client.request("POST", "/v1/logout", 204, {}, cookie, csrf=issued["csrf_token"])
+                client.request("POST", path, 401, {}, cookie)
+                print("Cookie resume, origin, duplicates, bearer rejection, CSRF stability and revocation")
                 browser(client, spki)
             with service(binary, database("task22", "task22_service"), listen) as client:
                 client.request("GET", "/v1/account", 200, credential=outsider)
