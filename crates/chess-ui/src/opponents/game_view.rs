@@ -95,7 +95,12 @@ pub(super) fn view(arena: Arena, id: GameId, human: Option<Color>) -> impl IntoV
     })
     .into();
     // The panel is rebuilt on each ply. Keep the keyboard disclosure for this game.
-    let advanced = StoredValue::new(false);
+    let advanced = RwSignal::new(false);
+    Effect::new(move |_| {
+        if arena.save_error.get().is_some() {
+            advanced.set(true);
+        }
+    });
     let clock = Memo::new(move |_| {
         let now = arena.now.get();
         arena.game.with(|g| {
@@ -214,7 +219,7 @@ fn game_panel(
     arena: Arena,
     game: &LocalGame,
     settings: Settings,
-    advanced: StoredValue<bool>,
+    advanced: RwSignal<bool>,
 ) -> impl IntoView + use<> {
     let board = &game.board;
     let human = game.human();
@@ -499,14 +504,12 @@ fn game_panel(
             </div>
         })}
 
-        <details class="game-advanced" prop:open=move || arena.save_error.get().is_some() || advanced.get_value()
-            on:toggle=move |event| {
-                let element = event_target::<web_sys::HtmlElement>(&event);
-                if element.is_connected() {
-                    advanced.set_value(element.has_attribute("open"));
-                }
-            }>
-            <summary>{lang.label("Accessibility, keyboard & save details", "Trợ năng, phím tắt & lưu trữ")}</summary>
+        <details class="game-advanced" prop:open=advanced>
+            // Native toggle is queued and can arrive after a move replaces the panel.
+            <summary on:click=move |event| {
+                event.prevent_default();
+                advanced.update(|open| *open = !*open);
+            }>{lang.label("Accessibility, keyboard & save details", "Trợ năng, phím tắt & lưu trữ")}</summary>
             <div class="game-advanced-body">
                 {save_banner(arena)}
                 {human_turn.then(|| view! {

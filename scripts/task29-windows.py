@@ -257,6 +257,15 @@ def journey(executable):
         for square in ("e2", "e4", "d7", "d5", "e4", "d5"):
             game.locator(f"[data-square={square}]").click()
         expect(game.locator(".moves li")).to_have_count(3)
+        summary = game.locator(".game-advanced summary")
+        summary.press("Enter")
+        for move in ("d8d5", "g1f3"):
+            game.locator("#practice-move").select_option(move)
+            expect(game.locator("#practice-move")).to_be_visible()
+        expect(game.locator(".moves li")).to_have_count(5)
+        summary.press("Space")
+        expect(game.locator("#practice-move")).to_be_hidden()
+        print("Keyboard move list stayed open through Qxd5 and Nf3")
         cdp = page.context.new_cdp_session(page)
         win = cdp.send("Browser.getWindowForTarget")["windowId"]
         for width, height in ((1280, 720), (900, 900)):

@@ -144,6 +144,35 @@ def claims(variant, count):
 
 with sync_playwright() as runner, import_module("task12-browser").serve(sys.argv[1]) as url:
     browser = runner.chromium.launch()
+    with browser.new_context(locale="en-US") as c:
+        p = open_game(c)
+        open_play(p)
+        p.locator("#start-hotseat").click()
+        drawer = p.locator("#practice-game details.game-advanced")
+        expect(drawer).to_be_visible()
+        expect(p.locator("#local-save-status")).to_have_text("Saved on this device")
+        # Dispatch before the browser delivers its deferred details toggle.
+        drawer.evaluate("""async d => {
+            d.querySelector('summary').click();
+            // Flush the reactive property inside this task, before the queued toggle event.
+            await Promise.resolve();
+            const moves = d.querySelector('#practice-move');
+            if (!d.open || moves.disabled) throw Error('inaccessible keyboard selector');
+            moves.value = 'e2e4';
+            moves.dispatchEvent(new Event('change', {bubbles:true}));
+        }""")
+        expect(p.locator("#practice-game .moves li").first).to_have_text("e4")
+        expect(p.locator("#practice-move")).to_be_visible()
+        p.locator("#practice-move").select_option("e7e5")
+        expect(p.locator("#practice-game .moves li")).to_have_count(2)
+        expect(p.locator("#practice-move")).to_be_visible()
+        drawer.locator("summary").press("Enter")
+        expect(p.locator("#practice-move")).to_be_hidden()
+        drawer.locator("summary").press("Space")
+        expect(p.locator("#practice-move")).to_be_visible()
+        saved(p)
+        assert read_game(p)[1] == ["e2e4", "e7e5"]
+        print("Immediate keyboard selection persisted through two plies and keyboard toggles")
     for variant in ("standard", "960"):
         for count in (7,8,16):
             claims(variant, count)
