@@ -38,6 +38,8 @@ if ($Initialize) {
     if ((Get-FileHash -LiteralPath $apk).Hash -ne $meta.sha256) {throw 'APK hash mismatch'}
     $dest = Join-Path $Destination "ChessRust-v$version-android-arm64.apk"
     if (Test-Path -LiteralPath $Destination) {throw 'Use a new output directory.'}
+    python -B -c "import runpy,sys;print(runpy.run_path('scripts/native-candidate.py')['verify_arm64'](sys.argv[1]))" $apk
+    if ($LASTEXITCODE) {throw 'Incompatible ARM64 library'}
     $inspector = Join-Path $BuildTools 'aapt.exe'
     $signer = Join-Path $BuildTools 'lib/apksigner.jar'
     $info = & $inspector dump badging $apk
@@ -64,6 +66,8 @@ try {
 $pin = (Get-FileHash -LiteralPath $cert).Hash.ToLowerInvariant()
 Write-Output "Testing certificate SHA-256 $pin"
 if (!$Initialize) {
+    & (Join-Path $BuildTools 'zipalign.exe') -c -P 16 4 $dest
+    if ($LASTEXITCODE) {throw 'Invalid signed APK alignment'}
     $verified = & $java -jar $signer verify --verbose --print-certs $dest
     if ($LASTEXITCODE -or !($verified -contains "Signer #1 certificate SHA-256 digest: $pin")) {throw 'Unverified APK'}
     $verified | Select-String 'Verified using|certificate SHA-256'

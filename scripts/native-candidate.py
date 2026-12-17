@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import struct
 import subprocess
 import tomllib
 from zipfile import ZipFile
@@ -12,6 +13,35 @@ from zipfile import ZipFile
 
 def run(*args):
     return subprocess.check_output(args, text=True).strip()
+
+
+def arm64_alignment(data):
+    """Check every PT_LOAD in an AArch64 ELF64 shared object, independently of ZIP alignment."""
+    if data[:6] != b"\x7fELF\x02\x01" or struct.unpack_from("<HH", data, 16) != (3, 183):
+        raise ValueError("Expected little-endian ARM64 shared library")
+    offset, = struct.unpack_from("<Q", data, 32)
+    stride, count = struct.unpack_from("<HH", data, 54)
+    if stride != 56 or offset + stride * count > len(data):
+        raise ValueError("Malformed program headers")
+    alignments = []
+    for pos in range(offset, offset + count * stride, stride):
+        kind, _, file_offset, addr, _, _, _, alignment = struct.unpack_from("<II6Q", data, pos)
+        if kind == 1:
+            if alignment < 16384 or alignment & (alignment - 1) or (addr - file_offset) % alignment:
+                raise ValueError(f"Incompatible ARM64 load segment alignment {alignment}")
+            alignments.append(alignment)
+    if not alignments:
+        raise ValueError("No loadable segments")
+    return alignments
+
+
+def verify_arm64(file):
+    with ZipFile(file) as apk:
+        assert apk.testzip() is None
+        libraries = [n for n in apk.namelist() if n.startswith("lib/") and n.endswith(".so")]
+        assert "lib/arm64-v8a/libchessrust_shell.so" in libraries
+        assert all(n.startswith("lib/arm64-v8a/") for n in libraries)
+        return {path: arm64_alignment(apk.read(path)) for path in libraries}
 
 
 def package(platform, file, out):
@@ -39,14 +69,11 @@ def package(platform, file, out):
     else:
         signed = platform == "android"
         suffix = "android-arm64.apk" if signed else "android-arm64-UNSIGNED.apk"
-        with ZipFile(file) as apk:
-            assert apk.testzip() is None
-            libraries = [n for n in apk.namelist() if n.startswith("lib/") and n.endswith(".so")]
-            assert "lib/arm64-v8a/libchessrust_shell.so" in libraries
-            assert all(n.startswith("lib/arm64-v8a/") for n in libraries)
+        extra["elf_alignment"] = verify_arm64(file)
         sdk = Path(os.environ["ANDROID_HOME"]) / "build-tools"
         build = max((d for d in sdk.iterdir() if d.name.replace(".", "").isdigit()),
                     key=lambda d: tuple(map(int, d.name.split("."))))
+        run(build / "zipalign", "-c", "-P", "16", "4", file)
         badging = run(build / "aapt", "dump", "badging", file)
         for prop, val in [("name", config["identifier"]), ("versionName", version),
                           ("versionCode", config["bundle"]["android"]["versionCode"])]:

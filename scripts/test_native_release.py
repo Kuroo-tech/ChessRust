@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import runpy
+import struct
 import tempfile
 import unittest
 
@@ -9,6 +10,23 @@ q = runpy.run_path("scripts/qualify-native.py")
 
 
 class Qualification(unittest.TestCase):
+    def test_android_load_segments(self):
+        check = runpy.run_path("scripts/native-candidate.py")["arm64_alignment"]
+        elf = bytearray(64 + 2 * 56)
+        elf[:6] = b"\x7fELF\x02\x01"
+        struct.pack_into("<HH", elf, 16, 3, 183)
+        struct.pack_into("<Q", elf, 32, 64)
+        struct.pack_into("<HH", elf, 54, 56, 2)
+        with self.assertRaises(ValueError):
+            check(elf)
+        for i in (64, 120):
+            struct.pack_into("<II6Q", elf, i, 1, 0, 0, 16384, 0, 0, 0, 16384)
+        self.assertEqual(check(elf), [16384, 16384])
+        for addr, alignment in ((16384, 4096), (4096, 16384)):
+            struct.pack_into("<II6Q", elf, 120, 1, 0, 0, addr, 0, 0, 0, alignment)
+            with self.assertRaises(ValueError):
+                check(elf)
+
     def test_staging(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
