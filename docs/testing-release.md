@@ -1,4 +1,4 @@
-# ChessRust v0.0.1 testing guide / Hướng dẫn thử nghiệm
+# ChessRust v0.0.2 testing guide / Hướng dẫn thử nghiệm
 
 ChessRust is an independent GPL-3.0-or-later chess application. This public test series starts at v0.0.1. Earlier 0.1.0 development builds were never public releases. Use a separate testing profile. No auto-update, account requirement for offline play or public matchmaking service. Do not use real credentials or valuable games in a test profile.
 
@@ -16,6 +16,26 @@ Compare the downloaded filename and SHA-256 against `SHA256SUMS` and the source 
 | web-connected.zip | Local TLS test on the exact origin below / Thử nghiệm HTTPS nội bộ, cần cấu hình máy chủ |
 | self-host-source.zip | Locked Rust source, PostgreSQL migrations, tests, build scripts / Mã Rust, thiết lập cơ sở dữ liệu và kiểm thử |
 | Native | Only if listed in the release manifest. Offline only. No native online service / Chỉ có nếu ghi trong bản kê, chỉ chơi ngoại tuyến |
+
+## Native installation / Cài ứng dụng
+
+Use [GitHub Releases](https://github.com/Kuroo-tech/ChessRust/releases). Look for the exact name in the public manifest. A missing package is withheld. Only the designated owner may test a withheld build from the private draft using the separate candidate hash. Never install an UNSIGNED APK. Native packages contain offline play and embedded assets. They need no server, compiler, account or developer commands.
+
+Mở trang tải ở trên và kiểm tra đúng tên trong bản kê công khai. Gói còn thiếu chưa đủ điều kiện phát hành. Chỉ chủ dự án thử gói trong bản nháp riêng sau khi đối chiếu mã băm riêng. Không cài APK chưa ký. Ứng dụng gốc có sẵn tài nguyên, chơi ngoại tuyến không cần máy chủ, công cụ lập trình hay tài khoản.
+
+* **Windows x64** — `ChessRust-v0.0.2-windows-x64-setup.exe`. On Windows 11 with [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) installed, close the app, open the per-user installer and launch ChessRust Testing. No Authenticode signature. If blocked, stop and report the warning. Run newer testing installers over the same profile. Remove through Installed apps. Keep the data and backup.
+* **Android ARM64** — `ChessRust-v0.0.2-android-arm64.apk`. Owner test only. Minimum SDK 24, current Android System WebView required. Verify the testing signature and hash. Open in Files and use the OS install or update prompt only for this trusted source. Stop on any warning or signature mismatch. The same application ID and key are required for updates. Never uninstall to work around a mismatch.
+* **Linux x64** — `ChessRust-v0.0.2-linux-x64.AppImage`. Owner test only. Use a desktop with compatible glibc, WebKitGTK 4.1 and AppImage runtime support (typically FUSE 2). In file properties allow this verified file to run, then open it as your user. Close before replacing the file. Keep private application data.
+
+**Tiếng Việt**
+
+* **Windows x64** — Trên Windows 11 có WebView2, đóng ứng dụng, mở bộ cài EXE rồi chạy ChessRust Testing. Bản thử chưa ký Authenticode. Nếu bị chặn, dừng lại và báo lỗi. Cài bản mới lên cùng hồ sơ. Gỡ qua Ứng dụng đã cài đặt và giữ dữ liệu.
+* **Android ARM64** — Chỉ dành cho chủ dự án, SDK 24 trở lên với WebView cập nhật. Kiểm tra mã băm và chữ ký thử nghiệm. Mở APK trong Tệp, dùng lời nhắc cài đặt hoặc cập nhật cho đúng nguồn tin cậy. Nếu có cảnh báo hay khác chữ ký, dừng lại. Không gỡ ứng dụng để lách lỗi cập nhật.
+* **Linux x64** — Chỉ dành cho chủ dự án. Cần môi trường đồ họa, glibc tương thích, WebKitGTK 4.1 và hỗ trợ AppImage (thường dùng FUSE 2). Cho phép chạy tệp đã kiểm tra trong Thuộc tính, mở với tài khoản thường. Đóng trước khi thay tệp, giữ dữ liệu riêng.
+
+Before upgrading or removing, open Games → Library transfer, prepare and download a local backup, then preview recovery on a separate test profile. Confirm only after reviewing conflicts. Finalized records persist. Do not rely on resuming an unfinished local game after a crash. Check Settings for the testing version.
+
+Trước khi cập nhật hoặc gỡ, vào kho ván cờ, tạo và tải bản sao lưu về máy. Xem trước việc khôi phục trong hồ sơ thử riêng, kiểm tra xung đột rồi mới xác nhận. Ván đã lưu được giữ lại. Ván đang chơi có thể mất khi ứng dụng bị đóng đột ngột. Xem phiên bản thử nghiệm trong Cài đặt.
 
 ## Offline Web / Web ngoại tuyến
 

@@ -1,5 +1,5 @@
 # Run from a disposable Windows profile with no earlier testing installation.
-param([Parameter(Mandatory)][string]$Installer)
+param([Parameter(Mandatory)][string]$Installer, [string]$PreviousInstaller, [switch]$Extended, [switch]$MeasureStartup)
 $ErrorActionPreference = 'Stop'
 $product = 'ChessRust Testing'
 $binary = "$env:LOCALAPPDATA/$product/chessrust-native.exe"
@@ -15,8 +15,20 @@ function Invoke-TestingInstaller([string]$path) {
 $version = (Get-Content -Raw src-tauri/tauri.conf.json | ConvertFrom-Json).version
 Write-Output "Installer SHA-256 $((Get-FileHash -LiteralPath $Installer).Hash)"
 if ((Get-AuthenticodeSignature $Installer).Status -ne 'NotSigned') {throw 'Unexpected signing status'}
+if ($PreviousInstaller) {
+    Invoke-TestingInstaller $PreviousInstaller
+    $prior = (Get-Item -LiteralPath $binary).VersionInfo.ProductVersion
+    if ([version]$prior -ge [version]$version) {throw 'Expected previous testing version'}
+    python -B -u scripts/task29-windows.py $binary journey
+    if ($LASTEXITCODE) {throw 'Prior journey failed'}
+    $database = (Get-FileHash -LiteralPath $repository).Hash
+}
 Invoke-TestingInstaller $Installer
 try {
+    if ($PreviousInstaller) {
+        if ($database -ne (Get-FileHash -LiteralPath $repository).Hash) {throw 'Upgrade changed the repository'}
+        Write-Output "Upgraded $prior to $version without changing saved data"
+    }
     $actual = (Get-Item -LiteralPath $binary).VersionInfo.ProductVersion
     if ($actual -notlike "$version*") {throw "Version mismatch $actual"}
     Write-Output "Installed $actual SHA-256 $((Get-FileHash -LiteralPath $binary).Hash)"
@@ -26,6 +38,17 @@ try {
     Invoke-TestingInstaller $Installer
     if ($before -ne (Get-FileHash -LiteralPath $repository).Hash) {throw 'Reinstall changed the repository'}
     Write-Output 'Same-version reinstall preserved repository'
+    if ($MeasureStartup -and !$Extended) {throw "Startup needs populated extended fixtures"}
+    if ($Extended) {
+        foreach ($mode in @('lifecycle','portable','chooser','recover','grade','board','premove','system_picker')) {
+            python -B -u scripts/task29-windows.py $binary $mode
+            if ($LASTEXITCODE) { throw "Failed $mode" }
+        }
+    }
+    if ($MeasureStartup) {
+        python -B -u scripts/task29-windows.py $binary cold
+        if ($LASTEXITCODE) {throw 'Cold launch test failed'}
+    }
 } finally {
     $before = if (Test-Path $repository) {(Get-FileHash -LiteralPath $repository).Hash}
     Invoke-TestingInstaller "$env:LOCALAPPDATA/$product/uninstall.exe"

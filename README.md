@@ -4,9 +4,13 @@ See the [ChessRust design guide](docs/design/README.md) for the visual specifica
 
 ChessRust is a local-first chess application written in Rust (native and WebAssembly) with a single canonical rules engine for Standard and Chess960, local client storage (`IndexedDB` on Web, `redb` on native), and an authoritative Rust game/rating server (`chess-server`).
 
-> [!IMPORTANT]
-> **Project Status:** Development milestone only — **no public release or production server deployment**.
-> **Supported Targets:** Web/PWA, Windows, Linux, and Android only (no Apple platform support).
+## Download / Tải xuống
+
+[GitHub testing releases](https://github.com/Kuroo-tech/ChessRust/releases) · [Installation and backup / Cài đặt và sao lưu](docs/testing-release.md)
+
+The public testing series began with v0.0.1. For v0.0.2, use only the packages listed in its published manifest. Native builds play offline. Account and multiplayer require the separate local HTTPS lab. There is no hosted service.
+
+Chỉ tải các gói có trong bản kê của từng phiên bản. Ứng dụng gốc chơi ngoại tuyến. Tài khoản và ghép cặp chỉ hoạt động trong môi trường HTTPS thử nghiệm nội bộ.
 
 ## Implementation & Qualification Status
 
@@ -15,8 +19,8 @@ ChessRust is a local-first chess application written in Rust (native and WebAsse
 | Offline App & PWA (Tasks 1–21, 27, UX-01..UX-10, V01–V10) | `main` | **Accepted (Disabled Capabilities)** | Local play, Review, FSRS Trainer, Study, Opening Explorer, Library backup/restore, brand/UX polish, V01–V10 correctness/recovery fixes, and PWA offline update safety verified locally. |
 | Authoritative Server & Match Actor (Tasks 22–23) | `main` | **Accepted (Loopback Qualified)** | Argon2id auth, `__Host-` cookies + CSRF, PostgreSQL 16 migrations/grants, WSS match actor, atomic two-player Elo, and Ed25519 receipts verified on disposable PostgreSQL 16. |
 | Offline Native Shell & Hardening (Task 29) | `main` | **Partially Verified (Blocked on Full Device Matrix)** | Single `local_repository` IPC, `local_document` origin/navigation hardening, cross-platform `redb` tests, and Windows NSIS/WebView2 CI checks integrated on `main`; interactive Linux desktop and physical Android device runtime qualification remain pending. |
-| Human matchmaking and friend rooms (Task 24) | Pending | **Blocked** | Requires fresh pool-aware qualification and authorized staging. |
-| Correspondence / Online UX / Security / Release (Tasks 25, 26, 28, 30) | — | **Not Started** | Blocked by upstream prerequisites (Tasks 24 and 29). |
+| Human matchmaking and friend rooms (Task 24) | `main` | **Verified locally** | PT-07 and PT-08 cover two browser sessions over loopback TLS with PostgreSQL. Public staging remains unavailable. |
+| Correspondence / Online UX / Security / Release (Tasks 25, 26, 28, 30) | — | **Not Started** | Separate authorization and applicable prerequisites required. |
 
 ### Disabled & Unqualified Capabilities
 

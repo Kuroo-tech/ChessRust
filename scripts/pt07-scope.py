@@ -19,9 +19,14 @@ def require_task(task):
             require_task(dependency)
 
 
-for root in manifest[24]["dependencies"]:
+native = "--native" in sys.argv[2:]
+for root in ([24, *manifest[29]["dependencies"]] if native else manifest[24]["dependencies"]):
     require_task(root)
-assert closure == {*range(1, 16), 22, 23}
+if native:
+    snapshots[24] = "fe93a13"
+    assert closure == {*range(1, 25), 27}
+else:
+    assert closure == {*range(1, 16), 22, 23}
 scope = set(source["scope_paths"])
 result = {"current_source": source, "closure": sorted(closure), "retained": {}}
 digest = history["digest"]
@@ -29,7 +34,7 @@ with subprocess.Popen(["git", "cat-file", "--batch"], stdin=subprocess.PIPE, std
     try:
         for task in sorted(manifest):
             path = Path(f"evidence/task_{task}/result.json")
-            if task == 24:  # Current admission work is outside the retained historical set.
+            if task == 24 and not native:  # Retain the historical PT-07 audit mode.
                 continue
             if not path.exists():
                 assert task not in closure
@@ -71,5 +76,5 @@ with subprocess.Popen(["git", "cat-file", "--batch"], stdin=subprocess.PIPE, std
             print(task, original, record["status"], len(superseded), "generated outputs superseded", flush=True)
     finally:
         batch.stdin.close()
-assert len(result["retained"]) == 25
+assert len(result["retained"]) == (26 if native else 25)
 Path(sys.argv[1]).write_text(json.dumps(result, indent=2) + "\n", encoding="utf8", newline="\n")

@@ -46,3 +46,16 @@ jobs:
     uses: ./.github/workflows/web.yml
     permissions:
       contents: read
+  desktop:
+    needs: identity
+    uses: ./.github/workflows/native.yml
+    permissions:
+      contents: read
+  linux-android:
+    needs: identity
+    uses: ./.github/workflows/task29.yml
+    permissions:
+      contents: read
+    secrets:
+      ANDROID_TEST_STORE: ${{ secrets.ANDROID_TEST_STORE }}
+      ANDROID_TEST_PASSWORD: ${{ secrets.ANDROID_TEST_PASSWORD }}

@@ -765,7 +765,7 @@ pub(crate) fn view(
                                     <span id="search-status" aria-live="polite">{state.status}</span>
                                 </span>
                             </div>
-                            <output id="search-result" class="analysis-output" aria-label=lang.label("Engine move", "Nước máy đề xuất")>{state.result}</output>
+                            <output id="search-result" class="analysis-output" class:sr-only=move || state.best_uci.get().is_some() aria-label=lang.label("Engine move", "Nước máy đề xuất")>{state.result}</output>
                         </div>
 
                         <div class="button-row">
@@ -800,7 +800,8 @@ pub(crate) fn view(
                         {move || {
                             let lines = state.pv_lines.get();
                             (!lines.is_empty()).then(|| view! {
-                                <div class="analysis-pv-list">
+                                <div class="analysis-pv-list" role="group" aria-label=lang.label("Engine line", "Biến máy đề xuất")>
+                                    <strong class="muted">{lang.label("Engine line", "Biến máy đề xuất")}</strong>
                                     {lines.into_iter().map(|(score, moves)| view! {
                                         <div class="analysis-pv-row">
                                             <span class="analysis-pv-score">{score}</span>
@@ -844,7 +845,7 @@ pub(crate) fn view(
                             let (_, branches) = line_data.get();
                             (!branches.is_empty()).then(|| view! {
                                 <div class="analysis-tools-body">
-                                    <span class="muted">{lang.label("Variations", "Nhánh biến")}</span>
+                                    <strong class="muted">{lang.label("Variations", "Nhánh biến")}</strong>
                                     {branches.into_iter().map(|group| view! {
                                         <div class="chip-row variation-row" role="group" aria-label=lang.label("Variation choices", "Chọn nhánh biến")>
                                             <span class="muted">{group.ply_label}</span>
@@ -900,6 +901,7 @@ pub(crate) fn view(
                     <details class="analysis-tools-details">
                         <summary>{lang.label("Engine diagnostics", "Thông số máy cờ")}</summary>
                         <div class="analysis-tools-body">
+                            {move || state.best_uci.get().map(|uci| view! { <code>{format!("UCI · {uci}")}</code> })}
                             <p class="review-technical">{move || {
                                 let tel = state.telemetry.get();
                                 if tel.is_empty() {

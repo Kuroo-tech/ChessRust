@@ -42,8 +42,20 @@ def notices():
     for component in ("web", "account", "multiplayer"):
         packages |= graph("Cargo.toml", target, "chess-ui", component)
     packages |= graph("Cargo.toml", target, "chess-bot", "web-worker")
+    return collect_notices(packages, "Cargo.toml")
+
+
+def native_notices():
+    packages = set()
+    for target in ("x86_64-pc-windows-msvc", "x86_64-unknown-linux-gnu", "aarch64-linux-android"):
+        packages |= graph("src-tauri/Cargo.toml", target, "chessrust-native")
+    return collect_notices(packages, "src-tauri/Cargo.toml")
+
+
+def collect_notices(packages, path):
     result = {}
-    manifest = json.loads(cargo("metadata", "--locked", "--format-version", "1", "--all-features"))
+    manifest = json.loads(cargo("metadata", "--locked", "--format-version", "1", "--all-features",
+                                "--manifest-path", path))
     for pkg in manifest["packages"]:
         if not pkg["source"] or (pkg["name"], pkg["version"], pkg["source"]) not in packages:
             continue
@@ -99,6 +111,8 @@ def stage(offline, connected, directory, *, preview=False):
     # Keep all corresponding source and build inputs. No local files, database or secrets.
     with ZipFile(directory / (prefix + "self-host-source.zip"), "x") as bundle:
         add(bundle, "SOURCE.txt", common["SOURCE.txt"])
+        for name, data in sorted(native_notices().items()):
+            add(bundle, "native-" + name, data)
         for path in sorted(git("ls-files", "-z").strip("\0").split("\0")):
             if path.startswith(("evidence/", "docs/audits/")):
                 continue

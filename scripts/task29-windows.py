@@ -13,6 +13,8 @@ import time
 
 from playwright.sync_api import expect, sync_playwright
 
+FIXTURE = Path(os.getenv("CHESSRUST_BACKUP_FIXTURE", "target/task29/fixture-backup.json"))
+
 
 @contextmanager
 def launch(runner, executable, samples=None):
@@ -66,6 +68,7 @@ def launch(runner, executable, samples=None):
                 return true;
             }""")
             print("Removed probe, malformed request and filesystem IPC rejected")
+            page.native_process_id = process.pid
             yield page
         finally:
             if process.poll() is None:
@@ -164,16 +167,17 @@ def recover(executable):
         web["navigate"](page, "library", "#library")
         library = page.locator("#library")
         library.locator("#library-transfer summary").click()
-        library.get_by_label("Preview backup recovery").set_input_files("target/task29/fixture-backup.json")
+        library.get_by_label("Preview backup recovery").set_input_files(FIXTURE)
         status = library.locator("#library-transfer-status")
         expect(status).to_contain_text("Preview ready")
         library.get_by_role("button", name="Confirm import").click()
         expect(status).to_have_text("Import committed")
         expect(library.get_by_role("link", name=re.compile("Imported PGN"))).to_have_count(3)
         print("Offline IndexedDB backup recovered in Windows redb")
-        library.get_by_role("link", name=re.compile(r"Standard.*20 plies")).click()
+        library.get_by_role("link", name=re.compile(r"Standard.*10 moves")).click()
         review = page.locator("#local-review")
         expect(review.locator("#review-status")).to_have_text("Review complete")
+        expect(review).to_contain_text("All moves reviewed (20)")
         review.get_by_role("button", name="Next ply").click()
         expect(review.locator("#review-evidence")).to_contain_text("Ply 1")
         print("Recovered Review navigable")
@@ -185,6 +189,36 @@ def recover(executable):
         study.get_by_role("button", name="Create study").click()
         expect(study.locator("#study-status")).to_have_text("Study ready", timeout=15000)
         expect(study.get_by_role("button", name="d4", exact=True)).to_be_visible()
+        with tempfile.TemporaryDirectory() as temp:
+            session = page.context.new_cdp_session(page)
+            session.send("Browser.setDownloadBehavior", {"behavior":"allow", "downloadPath":temp})
+            study.get_by_role("button", name="Export original PGN").press("Enter")
+            original = Path(temp) / "original.pgn"
+            for _ in range(100):
+                if original.exists():
+                    break
+                page.wait_for_timeout(100)
+            assert original.read_text().strip() == web["ANNOTATED"].strip()
+            web["navigate"](page, "study", "#new-study-title")
+            study.get_by_label("Title", exact=True).fill("Custom root")
+            field = study.get_by_label("Custom FEN")
+            field.fill("invalid")
+            study.get_by_role("button", name="Create study").click()
+            expect(study.get_by_text("Could not read this game", exact=False)).to_be_visible()
+            field.fill("4k3/8/8/8/8/8/R7/4K3 w - - 0 1")
+            study.get_by_role("button", name="Create study").click()
+            expect(study.locator("#study-status")).to_have_text("Study ready")
+            tree = study.locator("#study-tree")
+            web["move"](tree, "a2", "a3")
+            expect(study.locator("#study-node")).to_have_text("Ra3")
+            tree.get_by_role("button", name="Export annotated PGN").press("Enter")
+            archive = Path(temp) / "study.pgn"
+            for _ in range(100):
+                if archive.exists():
+                    break
+                page.wait_for_timeout(100)
+            assert '[FEN "4k3/8/8/8/8/8/R7/4K3 w - - 0 1"]' in archive.read_text()
+            print("Original PGN round trip and custom FEN in annotated export verified")
         assert all(url.startswith(("http://tauri.localhost/", "http://ipc.localhost/", "blob:", "data:")) for url in urls)
         print("Study branch recovered, observed request origins restricted to local data", len(urls))
 
@@ -240,12 +274,40 @@ def picker(executable, automated=False):
             expect(library.get_by_role("button", name="Confirm import")).to_have_count(0)
             with page.expect_file_chooser() as selected:
                 field.click()
-            selected.value.set_files("target/task29/fixture-backup.json")
+            selected.value.set_files(FIXTURE)
         else:
             field.click(timeout=120000)
         expect(library.locator("#library-transfer-status")).to_contain_text("Preview ready", timeout=120000)
         expect(field).to_have_value("")
         print("Playwright chooser" if automated else "System picker", "backup preview ready, no commit requested")
+
+
+def system_picker(executable):
+    with sync_playwright() as runner, launch(runner, executable) as page:
+        page.evaluate("location.hash='library'")
+        library = page.locator("#library")
+        library.locator("#library-transfer summary").click()
+        field = library.get_by_label("Preview backup recovery")
+        # Let the real system picker own these requests even under CDP.
+        session = page.context.new_cdp_session(page)
+        session.send("Page.setInterceptFileChooserDialog", {"enabled": False})
+        page.evaluate("""() => ['cancel','change','input'].forEach(e => document.addEventListener(e, ev => console.log('picker ' + e + ' ' + ev.target.type),true))""")
+        for selection in ([], ["-FileName", str(FIXTURE)]):
+            args = ["pwsh", "-NoProfile", "-File", "scripts/windows-picker.ps1",
+                    "-Application", str(page.native_process_id), *selection]
+            with subprocess.Popen(args) as dialog:
+                try:
+                    field.click(timeout=22000)
+                    assert dialog.wait(timeout=25) == 0
+                finally:
+                    if dialog.poll() is None:
+                        dialog.kill()
+            expect(field).to_have_value("")
+            if selection:
+                expect(library.locator("#library-transfer-status")).to_have_text("Preview ready. Existing conflicts will be kept.")
+            else:
+                expect(library.get_by_role("button", name="Confirm import")).to_have_count(0)
+        print("Installed common picker cancellation and backup preview passed")
 
 
 def journey(executable):
@@ -290,6 +352,7 @@ def journey(executable):
             expect(game.locator(".board")).to_be_in_viewport(ratio=0.999)
             for clock in game.locator(".clock").all():
                 expect(clock).to_be_in_viewport(ratio=0.999)
+            page.wait_for_timeout(450)
             page.screenshot(path=f"target/windows-{width}.png")
         game.locator("#resign-practice").click()
         game.locator("#confirm-end-game").click()
@@ -299,6 +362,50 @@ def journey(executable):
         page.get_by_role("button", name="Start Review").click()
         expect(page.locator("#review-status")).to_have_text("Review complete", timeout=45000)
         print("Windows WebView2 local game, captures, resizing viewport, redb review passed")
+
+
+def lifecycle(executable):
+    version = json.loads(Path("src-tauri/tauri.conf.json").read_bytes())["version"]
+    with sync_playwright() as runner:
+        with launch(runner, executable) as page:
+            page.evaluate("location.hash='settings'")
+            expect(page.locator("#app-version")).to_contain_text(version)
+            expect(page.locator("#account-link, a[href*='account.html'], a[href*='online.html']")).to_have_count(0)
+            page.evaluate("location.hash='play/local'")
+            page.locator("#local-play-workspace").get_by_role("button", name="Chess960", exact=True).click()
+            page.locator("#start-hotseat").click()
+            game = page.locator("#practice-game")
+            game.locator(".game-advanced summary").click()
+            game.locator("#practice-move").select_option(index=1)
+            expect(game.locator(".moves li")).to_have_count(1)
+            game.locator("#resign-practice").click()
+            game.locator("#confirm-end-game").click()
+            expect(game.locator("#local-save-status")).to_have_text("Saved on this device")
+        with launch(runner, executable) as page:
+            page.evaluate("location.hash='library'")
+            expect(page.locator("#library .library-list li").filter(has_text="Chess960").first).to_be_visible()
+            page.evaluate("location.hash='play/local'")
+            page.locator("#start-hotseat").click()
+            for square in ("e2", "e4"):
+                page.locator(f"#practice-game button[data-square={square}]").click()
+            expect(page.locator("#practice-game .moves li")).to_have_count(1)
+            print("Killing with one unfinalized ply")
+        with launch(runner, executable) as page:
+            page.evaluate("location.hash='library'")
+            expect(page.locator("#library .library-list li").filter(has_text="Chess960").first).to_be_visible()
+            print("App relaunched with last finalized Chess960 intact after midgame process death")
+            page.evaluate("location.hash='play'")
+            page.locator("#play-workspace").get_by_role("button", name="Blitz", exact=True).click()
+            page.locator("#play-workspace").locator('.bot-card[aria-label="Porcelain Reef"]').click()
+            page.locator("#challenge-bot").click()
+            game = page.locator("#practice-game")
+            game.locator(".game-advanced summary").click()
+            game.locator("#practice-move").select_option(index=1)
+            expect(game.locator(".moves li")).to_have_count(2, timeout=15000)
+            game.locator("#resign-practice").click()
+            game.locator("#confirm-end-game").click()
+            expect(game.locator("#local-save-status")).to_have_text("Saved on this device")
+            print("Computer practice and offline persistence passed")
 
 
 def cold(executable):
@@ -313,7 +420,7 @@ def cold(executable):
 
 
 if __name__ == "__main__":
-    suite = {"grade": grade, "portable": portable, "recover": recover, "play": run,
+    suite = {"system_picker": system_picker, "lifecycle": lifecycle, "grade": grade, "portable": portable, "recover": recover, "play": run,
              "premove": premove, "board": board, "journey": journey, "cold": cold, "picker": picker,
              "chooser": lambda path: picker(path, automated=True)}
     suite[sys.argv[2] if len(sys.argv) > 2 else "play"](Path(sys.argv[1]).resolve(strict=True))

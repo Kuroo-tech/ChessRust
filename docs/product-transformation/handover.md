@@ -1,6 +1,12 @@
 # Agent handover
 
-## Current checkpoint · PT-08 on 17 December 2026
+## v0.0.2 · Native testing · 17 December 2026
+
+Resume on main from [actual releases](https://github.com/Kuroo-tech/ChessRust/releases) and the exact tag workflow. The previous public checkpoint was fe93a13. Read the [visual audit](../../evidence/product-transformation/ui-hardening/report.md), [Task 29 supplement](../../evidence/task_29/native-v002/report.md), [testing guide](../testing-release.md) and [qualification procedure](../native-qualification.md). The public manifest determines which candidates shipped. A draft, successful build or Xvfb smoke does not qualify a device.
+
+Keep the Windows user's approved testing signer private and unchanged. Match signed APK hash and certificate before device tests. Complete physical ARM64 lifecycle and interactive WebKitGTK testing, including offline isolation and restore. Preserve existing test profiles and the narrow native IPC. Keep multiplayer Warning visible, investigate contention and rerun reachability when compiler features change. Do not start PT-09 without owner authorization, current dependency evidence, staging and privacy review.
+
+## Historical checkpoint · PT-08 on 17 December 2026
 
 Start with the [local qualification](../../evidence/product-transformation/pt08/report.md), [Task 24](../../evidence/task_24/report.md), [testing guide](../testing-release.md) and [release notes](../release-v0.0.1.md). The owner accepted PT-07 and authorized human multiplayer and the v0.0.1 testing series. The reference on main was 0043176. Preserve the established design, independent account and multiplayer modules, offline isolation and Rust authority. Multiplayer reached Warning locally. Keep investigating saturated ACK tails and deadline bursts without changing budgets.
 

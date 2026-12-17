@@ -2,6 +2,12 @@ name: Task 29 Development Packages
 
 on:
   workflow_dispatch:
+  workflow_call:
+    secrets:
+      ANDROID_TEST_STORE:
+        required: false
+      ANDROID_TEST_PASSWORD:
+        required: false
 
 permissions:
   contents: read
@@ -18,7 +24,7 @@ jobs:
         package: [appimage, android]
     name: Development ${{ matrix.package }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - name: Checkout exact source revision
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -135,7 +141,7 @@ jobs:
           appimages=(src-tauri/target/release/bundle/appimage/*.AppImage)
           test "${#appimages[@]}" = 1
           export package=$(realpath "${appimages[0]}")
-          export db="$XDG_DATA_HOME/dev.chessrust.offline/repository/chess_rust.redb"
+          export db="$XDG_DATA_HOME/dev.chessrust.testing/repository/chess_rust.redb"
           for phase in cold reopen; do
             echo "AppImage phase=$phase"
             timeout 90s xvfb-run -a dbus-run-session -- bash -euc '
@@ -144,7 +150,7 @@ jobs:
               for i in {1..75}; do
                 sleep 1
                 kill -0 "$pid"
-                if test -s "$db" && xwininfo -root -tree | grep -F "ChessRust Offline Dev"; then
+                if test -s "$db" && xwininfo -root -tree | grep -F "ChessRust Testing"; then
                   stat -c "%a %s %n" "$db"
                   test "$(stat -c %a "$(dirname "$db")")" = 700
                   kill -TERM "$pid"
@@ -177,10 +183,42 @@ jobs:
           unzip -Z1 "$apk" | grep '^lib/arm64-v8a/.*[.]so$'
           grep -E 'minSdk|targetSdk|compileSdk' src-tauri/gen/android/app/build.gradle.kts
 
+      - name: Bind AppImage to the exact checkout
+        if: matrix.package == 'appimage'
+        run: python3 -B scripts/native-candidate.py linux src-tauri/target/release/bundle/appimage/*.AppImage target/native-candidate
+
+      - name: Verify ARM64 identity and sign only with a provisioned testing key
+        if: matrix.package == 'android'
+        env:
+          TESTING_STORE: ${{ secrets.ANDROID_TEST_STORE }}
+          TESTING_PASSWORD: ${{ secrets.ANDROID_TEST_PASSWORD }}
+          TESTING_CERT_SHA256: ${{ vars.ANDROID_TEST_CERT_SHA256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk=$(find src-tauri/gen/android/app/build/outputs/apk -name '*unsigned.apk' -print -quit)
+          test -s "$apk"
+          if [[ -z "$TESTING_STORE$TESTING_PASSWORD$TESTING_CERT_SHA256" ]]; then
+            python3 -B scripts/native-candidate.py android-unsigned "$apk" target/native-candidate
+            echo "::warning::No approved Android signing identity. Build inspection only. Do not install or publish."
+          else
+            test -n "$TESTING_STORE" && test -n "$TESTING_PASSWORD"
+            [[ "$TESTING_CERT_SHA256" =~ ^[0-9a-fA-F]{64}$ ]]
+            signer=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+            umask 077
+            store=$(mktemp "$RUNNER_TEMP/chessrust.XXXXXX")
+            trap 'rm -f -- "$store"' EXIT
+            printf '%s' "$TESTING_STORE" | base64 --decode > "$store"
+            unset TESTING_STORE
+            "$signer" sign --ks "$store" --ks-pass env:TESTING_PASSWORD --key-pass env:TESTING_PASSWORD --out "$RUNNER_TEMP/test.apk" "$apk"
+            unset TESTING_PASSWORD
+            python3 -B scripts/native-candidate.py android "$RUNNER_TEMP/test.apk" target/native-candidate
+          fi
+
       - name: Retain development package for owner testing
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: chessrust-${{ matrix.package }}-${{ github.sha }}
-          path: ${{ matrix.package == 'appimage' && 'src-tauri/target/release/bundle/appimage/*.AppImage' || 'src-tauri/gen/android/app/build/outputs/apk/**/*.apk' }}
+          path: target/native-candidate/
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 30

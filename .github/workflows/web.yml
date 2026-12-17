@@ -78,7 +78,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m venv "$RUNNER_TEMP/chessrust-web"
-          "$RUNNER_TEMP/chessrust-web/bin/python" -m pip install --quiet jsonschema==4.26.0 playwright
+          "$RUNNER_TEMP/chessrust-web/bin/python" -m pip install --quiet jsonschema==4.26.0 playwright==1.66.0
           "$RUNNER_TEMP/chessrust-web/bin/python" -m playwright install chromium --with-deps
 
       - name: Build production Trunk bundle

@@ -227,7 +227,7 @@ def premove(page):
     page.evaluate("location.hash = 'play'")
     play = page.locator("#play-workspace")
     play.get_by_role("button", name="Blitz", exact=True).click()
-    play.get_by_role("button", name="Porcelain Reef").click()
+    play.locator('.bot-card[aria-label="Porcelain Reef"]').click()
     page.locator("#challenge-bot").click()
     expect(page.locator(PRACTICE)).to_be_visible(timeout=15000)
     open_drawer(page.locator(PRACTICE), ".board-tools-drawer")

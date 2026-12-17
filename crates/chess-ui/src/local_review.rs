@@ -968,9 +968,9 @@ fn coach_card(
                     Some(Either::Left(view! {
                         <div class="review-retry-banner" role="status">
                             <span>{if try_again {
-                                lang.label("Not quite — try another move on the board.", "Chưa đúng — thử một nước khác trên bàn cờ.")
+                                lang.label("Try a different move from the same position.", "Thử nước khác từ cùng thế cờ.")
                             } else {
-                                lang.label("Play the best move on the board.", "Hãy đi nước tốt nhất trên bàn cờ.")
+                                lang.label("Your turn. Find the best move on the board.", "Hãy đi nước tốt nhất trên bàn cờ.")
                             }}</span>
                             <button type="button" class="btn-ghost btn-sm" on:click=move |_| {
                                 retry.set(None);
@@ -982,7 +982,7 @@ fn coach_card(
                     let answer = coach.with(|c| c.as_ref().map_or_else(String::new, |c| c.best_san.clone()));
                     Some(Either::Right(view! {
                         <div class="review-retry-banner" role="status">
-                            <span>{format!("{} {answer}", lang.label("Great find! Best move:", "Chuẩn xác! Nước tốt nhất:"))}</span>
+                            <span>{format!("{} {answer}", lang.label("Correct. Best move:", "Chuẩn xác! Nước tốt nhất:"))}</span>
                         </div>
                     }))
                 } else {

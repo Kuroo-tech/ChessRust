@@ -13,14 +13,16 @@
 | **PT-06A** | Supporting workspace consistency (`Games`, `Puzzles`, `Learn`, `Profile`, `Settings`) & `legacy_practice` `web_sys` migration | **Completed & Verified** | `library.rs`, `trainer.rs`, `study_workspace.rs`, `explorer.rs`, `personal_stats.rs`, `settings.rs`, `chess-store/src/web.rs` |
 | **PT-06B** | Performance recovery (`-46.5%` main task CPU, `-18.1%` retained JS heap vs `54254dc`), 12-viewport + dark/light + EN/VI + 200% zoom + keyboard qualification, WebM recordings | **Completed & Verified** (Windows + Chromium 160 emulation; Linux/Android/physical touch NOT RUN) | `evidence/product-transformation/rebuild/` |
 
-## Remaining roadmap (preserved — NOT started)
+## Connected browser qualification
 
-These milestones depend on staging/server product integration and remain **explicitly out of scope / not started** in this rebuild:
+PT-07 account sessions and recovery and PT-08 human matchmaking, friend rooms and reconnect were verified with disposable PostgreSQL over local TLS. Only the connected Web build offers these routes. v0.0.2 focuses on offline packaging and existing UI defects. See the [handover](handover.md).
+
+## Remaining roadmap
+
+Separate authorization and current evidence are required.
 
 | Slice | Responsibility | Prerequisite / Blocker |
 |---|---|---|
-| **PT-07** | Rust connectivity client, login/session lifecycle & synced account UI | Authorized staging server + client auth/token UX |
-| **PT-08** | Live human matchmaking queue, friend invitation rooms & online disconnect/reconnect recovery | Two-client server qualification & queue UI (`Play Online` / `Play a Friend` currently disabled) |
 | **PT-09** | Verified competitive profiles, pool-separated ELO cards, privacy toggles & opt-in leaderboards | Staging pool traffic & moderation tooling |
 | **PT-10** | Expanded tactical puzzle bank, themed lessons & structured learning courses | Authored & licensed puzzle/lesson corpus |
 | **PT-11** | Asynchronous Daily Chess lifecycle, push/inbox reminders & multi-day clock/timeout UX | Server Daily scheduler & notification infrastructure |

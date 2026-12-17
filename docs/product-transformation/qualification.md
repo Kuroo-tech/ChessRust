@@ -1,5 +1,9 @@
 # Qualification and test matrix
 
+For current installation scope see the [v0.0.2 testing guide](../testing-release.md) and [published downloads](https://github.com/Kuroo-tech/ChessRust/releases). PT-07 and PT-08 passed local browser qualification. Interactive Linux and physical Android remain open.
+
+## Historical record
+
 Baseline commit: `54254dc` (building on server `9cb291c` and prior pass `accd0a7`). Rebuild qualification evidence is recorded in [evidence/product-transformation/rebuild/report.md](../../evidence/product-transformation/rebuild/report.md) and [result.json](../../evidence/product-transformation/rebuild/result.json). Historical evidence in `evidence/product-transformation/` and `evidence/task_*/` remains untouched.
 
 ## 1. Platform qualification matrix

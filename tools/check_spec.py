@@ -120,9 +120,13 @@ for n,t in tasks.items():
     require(row in roadmap, f'Roadmap mismatch task {n}')
 require(len(all_ids)==120, 'Expected 120 acceptance IDs')
 
-# Validate every Markdown relative link and absence of obsolete project branding.
+# Include untracked documentation and evidence. Cargo output can contain entire
+# extracted historical releases whose relative links belong to a different tree.
 link_count = 0
 for p in sorted(ROOT.rglob('*.md')):
+    parts = p.relative_to(ROOT).parts
+    if parts[0] == "target" or parts[:2] == ("src-tauri", "target"):
+        continue
     s=p.read_text(encoding='utf-8')
     require(not re.search(r'\b(?:[Vv][67](?:\.\d+)?|7\.0(?!\.\d))\b',s),f'Obsolete project label: {p.name}')
     for link in re.findall(r'\]\(([^)\s]+)\)',s):

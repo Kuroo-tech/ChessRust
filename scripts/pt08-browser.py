@@ -130,6 +130,53 @@ def control(client, sql):
     print("Public wait bands at 150 and 350 Elo, explicit abort, operator review signal and shared five-game cap")
 
 
+def settled(page):
+    page.evaluate("""async () => {
+        await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+        await Promise.allSettled(document.querySelector('.board').getAnimations({subtree:true})
+            .filter(a=>Number.isFinite(a.effect.getTiming().iterations)).map(a=>a.finished));
+    }""")
+
+
+def verify_replay(page, label, output):
+    english = label == "desktop"
+    previous, following = page.locator("#replay-previous"), page.locator("#replay-next")
+    expect(previous).to_have_text("Previous" if english else "Trước")
+    expect(following).to_have_text("Next" if english else "Tiếp")
+    assert "cursor.update" not in page.inner_text("body")
+    expect(page.locator("#result")).to_have_text("Black wins" if english else "Đen thắng")
+    expect(page.locator(".game-result")).to_contain_text("Checkmate" if english else "Chiếu hết")
+    expect(page.locator(".online-moves button")).to_have_text(["1. f3", "e5", "2. g4", "Qh4#"])
+    board = page.locator(".board")
+    width = board.bounding_box()["width"]
+    for step, ply in enumerate((4, 3, 2, 1, 0, 1, 2, 3, 4)):
+        expect(page.locator("#phase")).to_have_attribute("data-cursor", str(ply))
+        expect(page.locator("#phase")).to_have_attribute("data-ply", "4")
+        assert previous.is_disabled() == (ply == 0)
+        assert following.is_disabled() == (ply == 4)
+        selected = page.locator(".online-moves [aria-pressed=true]")
+        expect(selected).to_have_count(int(ply != 0))
+        if ply:
+            expect(selected).to_have_text(["1. f3", "e5", "2. g4", "Qh4#"][ply-1])
+        settled(page)
+        assert abs(board.bounding_box()["width"] - width) < 1
+        for square, piece in [("h4" if ply == 4 else "d8", "Black Queen"),
+                              ("g4" if ply >= 3 else "g2", "White Pawn"),
+                              ("e5" if ply >= 2 else "e7", "Black Pawn"),
+                              ("f3" if ply >= 1 else "f2", "White Pawn")]:
+            tile = board.locator(f'button[data-square="{square}"] [data-piece="{piece}"]')
+            expect(tile).to_have_count(1)
+            assert tile.evaluate("""piece => {
+                const a=piece.getBoundingClientRect(), b=piece.closest("button").getBoundingClientRect();
+                return Math.abs(a.x+a.width/2-b.x-b.width/2)<1 && Math.abs(a.y+a.height/2-b.y-b.height/2)<1;
+            }""")
+        if ply == 3:
+            page.screenshot(path=output / f"{label}-replay.png", full_page=True, animations="disabled")
+        if step < 8:
+            (previous if step < 4 else following).click()
+    print(label, "localized replay labels, disabled endpoints, SAN, 4→0→4 positions and settled Qh4# passed")
+
+
 def exercise(browser, origin, sql, output):
     pages = []
     errors = []
@@ -160,6 +207,8 @@ def exercise(browser, origin, sql, output):
         p.wait_for_selector("#queue")
         assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
         p.screenshot(path=output / f"{locale}-queue.png")
+        expect(p.locator("header h1")).to_have_text("ChessRust")
+        assert p.locator("#queue").bounding_box()["height"] >= 44
         p.check("#ranked")
         pages.append(p)
     a, b = pages
@@ -167,6 +216,7 @@ def exercise(browser, origin, sql, output):
     a.click("#cancel")
     a.click("#queue")
     a.wait_for_selector("#waiting")
+    a.screenshot(path=output / "waiting.png")
     b.click("#queue")
     for p in pages:
         p.wait_for_selector("#ready")
@@ -212,13 +262,31 @@ def exercise(browser, origin, sql, output):
     white.wait_for_selector('#online-state[data-live="true"]')
     print(f"Browser reload, offline interruption and resynchronization {(time.monotonic()-start)*1000:.1f}ms")
     for p, label in zip(pages, ["desktop", "mobile"]):
+        settled(p)
         p.screenshot(path=output / f"{label}-game.png")
+    print("Desktop White", white == pages[0])
     play(white, "g2g4", 3)
     play(black, "d8h4", 4)
+    assert sql("""SELECT string_agg(input->'action'->>'uci',',' ORDER BY seq)
+        FROM chess.move_inputs JOIN chess.live_matches USING (game_id)
+        WHERE projection->'terminal'->>'termination'='checkmate'""", "task22") == "f2f3,e7e5,g2g4,d8h4"
     for p, label in zip(pages, ["desktop", "mobile"]):
         expect(p.locator("#rating")).to_contain_text("rook_test")
         expect(p.locator("#rating")).to_contain_text("file_test")
-        p.screenshot(path=output / f"{label}-result.png")
+        settled(p)
+        p.screenshot(path=output / f"{label}-result.png", full_page=True)
+        verify_replay(p, label, output)
+        original = p.viewport_size
+        for w,h in [(320,640), (360,740), (390,844), (430,932), (768,1024), (640,320), (1280,720)]:
+            p.set_viewport_size({"width":w, "height":h})
+            settled(p)
+            bounds = p.locator(".board").bounding_box()
+            assert bounds and abs(bounds["width"] - bounds["height"]) < 1, (w, h, bounds)
+            assert bounds["x"] >= -1 and bounds["x"]+bounds["width"] <= w+1
+            assert p.evaluate("document.documentElement.scrollWidth <= innerWidth"), (w,h)
+            assert p.locator("#again").bounding_box()["height"] >= 44
+        p.set_viewport_size(original)
+        p.evaluate("window.scrollTo(0,0)")
         p.reload()
         expect(p.locator("#rating")).to_contain_text("rook_test")
     assert sql("SELECT count(*) FROM chess.rating_events WHERE pool='rapid'", "task22") == "2"
@@ -240,6 +308,7 @@ def exercise(browser, origin, sql, output):
         p.click("#friend")
         p.select_option("#variant", "960")
         p.click("#blitz_3_2")
+    host.screenshot(path=output / "friend.png")
     host.click("#create-room")
     code = host.input_value("#room-code")
     assert len(code) == 43 and code not in host.url

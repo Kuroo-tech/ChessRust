@@ -118,6 +118,12 @@ def run_responsive_and_a11y(browser, url):
     expect(page.locator("#local-play-workspace")).to_be_visible()
     page.screenshot(path=shots / "play-local-1440.png")
 
+    version = json.loads(Path("src-tauri/tauri.conf.json").read_bytes())["version"]
+    page.evaluate("location.hash = 'settings'")
+    expect(page.locator("#app-version")).to_contain_text(version)
+    expect(page.locator("#app-version")).to_contain_text("Testing release")
+    page.locator("#app-version").scroll_into_view_if_needed()
+    page.screenshot(path=shots / "settings-version.png")
     assert not errors, errors
     ctx.close()
 
@@ -217,10 +223,12 @@ def run_responsive_and_a11y(browser, url):
         pr.locator(f"#practice-game button[data-square={a}]").click()
         pr.locator(f"#practice-game button[data-square={b}]").click()
     expect(pr.locator("#practice-game .moves li")).to_have_count(8)
+    pr.wait_for_timeout(450)
     pr.screenshot(path=shots / "midgame-1440.png")
     pr.set_viewport_size({"width": 390, "height": 844})
     pr.wait_for_timeout(80)
     assert pr.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    pr.wait_for_timeout(450)
     pr.screenshot(path=shots / "midgame-390.png")
     pr.set_viewport_size({"width": 1440, "height": 900})
     pr.locator("#resign-practice").click()
@@ -250,6 +258,7 @@ def run_responsive_and_a11y(browser, url):
     # Summary screenshot (at Start ply=0 so full accuracy & summary chart are shown cleanly)
     review.get_by_role("button", name="Start", exact=True).click()
     pr.wait_for_timeout(80)
+    pr.wait_for_timeout(450)
     pr.screenshot(path=shots / "review-summary-1440.png")
 
     # Click a Key Moment button or eval graph point
@@ -271,6 +280,7 @@ def run_responsive_and_a11y(browser, url):
     expect(review.locator("#review-accuracy")).to_be_in_viewport()
     review.get_by_role("button", name="Guided review").click()
     assert coach.inner_text() == heading
+    pr.wait_for_timeout(450)
     pr.screenshot(path=shots / "review-guided-1440.png")
 
     # Verify PV step playback & Retry button
@@ -293,6 +303,7 @@ def run_responsive_and_a11y(browser, url):
     assert pr.evaluate("document.documentElement.scrollWidth <= innerWidth")
     expect(coach).to_be_in_viewport()
     expect(review.locator(".board")).to_be_in_viewport(ratio=0.999)
+    pr.wait_for_timeout(450)
     pr.screenshot(path=shots / "review-guided-390.png")
     pr.set_viewport_size({"width": 1440, "height": 900})
 
@@ -319,6 +330,7 @@ def run_responsive_and_a11y(browser, url):
     expect(pr.locator("#search-status")).to_have_text("Analysis complete", timeout=15000)
     choices = analysis.locator(".variation-row")
     expect(choices.locator("button")).to_have_count(2)
+    pr.wait_for_timeout(450)
     pr.screenshot(path=shots / "analysis-branched-1440.png")
     for san, square in [("e5", "e5"), ("c5", "c5")]:
         choices.get_by_role("button", name=san, exact=True).click()

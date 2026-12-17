@@ -1,5 +1,9 @@
 # ChessRust Development Status
 
+For current installation scope see the [v0.0.2 testing guide](testing-release.md) and [published downloads](https://github.com/Kuroo-tech/ChessRust/releases). PT-07 and PT-08 passed local browser qualification. Interactive Linux and physical Android remain open.
+
+## Historical record
+
 **Offline preview · 2026-12-14.** See [current verification and owner testing](#9-current-verification-and-owner-testing). Sections 1–8 retain the earlier consolidation record through `9ae234e`.
 
 ## 1. Repository State Before & After

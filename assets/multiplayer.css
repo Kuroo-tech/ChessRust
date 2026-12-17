@@ -1,10 +1,20 @@
-.app.online { display:block; padding:0 max(.5rem,env(safe-area-inset-left)) 1rem; }
+.app.online { display:block; padding:env(safe-area-inset-top) max(.5rem,env(safe-area-inset-right)) max(1rem,env(safe-area-inset-bottom)) max(.5rem,env(safe-area-inset-left)); }
 .online header { display:flex; gap:1rem; align-items:center; min-height:3.5rem; max-width:72rem; margin:auto; }
-.online .wordmark { margin-right:auto; font-size:1.25rem; }
+.online .wordmark { margin-right:auto; font-size:1.25rem; gap:0; }
+.online .wordmark h1 {font-size:inherit;}
+.online .wordmark h1::before {width:1.35rem;height:1.35rem;margin-inline-end:.3rem;}
+.online .online-tools details.settings:not([open]) {padding:0;}
+.online .online-tools details.settings:not([open]) summary {min-height:44px;padding-inline:.7rem;display:flex;align-items:center;}
+.online header a:not(.wordmark) {min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; line-height:var(--touch);}
+.online .game-result {order:0; gap:var(--s2); border-inline-start:4px solid var(--accent);}
+.online .game-result #rating {font-variant-numeric:tabular-nums; font-size:var(--small);}
+.online .online-tools details {flex:1; min-width:min(11rem,100%);}
+.online .online-tools details[open] {flex-basis:100%;}
+.online .replay-controls button,.online .online-presets button,.online .btn-primary {min-height:44px;}
 .online .wordmark span {color:var(--accent);}
 .online a {color:inherit; text-decoration:none; font-weight:700;}
 .online main {max-width:76rem; margin:auto;}
-.online h1 {font-size:clamp(1.25rem,2.6vw,1.65rem); line-height:1.2; margin:0;}
+.online h2 {font-size:clamp(1.25rem,2.6vw,1.65rem); line-height:1.2; margin:0;}
 .online p {margin:0;}
 .online .online-notice:not(:empty) {padding:.65rem; margin:0 auto .5rem; background:var(--accent-soft); max-width:66rem; border-radius:var(--radius);}
 .online .workspace {--board-max:min(44rem,max(16rem,calc(100svh - 15rem)));}
@@ -24,6 +34,7 @@
  .online header {gap:.5rem;min-height:3rem;font-size:.88rem;}
  .app.online .game-workspace .workspace:not(:has(#phase)) .board-column {display:none;}
  .online .game-actions-bar {grid-row:auto!important;}
+ .online .game-workspace .game-panel .game-result {order:0;}
  .online .game-panel #phase {font-size:1.18rem;}
  .online .board-tools-drawer {margin-top:.25rem;}
 }

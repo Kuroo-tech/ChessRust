@@ -13,7 +13,7 @@ pub(super) fn layout(a: Online, settings: Settings) -> impl IntoView {
     view! {
         <div class="app online" data-theme=move||settings.theme() data-palette=move||settings.palette()>
             <header>
-                <a class="wordmark" href="/">"Chess"<span>"Rust"</span></a>
+                <a class="brand-link wordmark" aria-label="ChessRust" href="/"><h1>"Chess"<span>"Rust"</span></h1></a>
                 <a href="/account.html">{move||if a.identity.get().is_empty(){t("Account","Tài khoản").to_string()}else{a.identity.get()}}</a>
                 <button class="btn-ghost btn-sm" on:click=move |_|settings.cycle_theme()>{t("Theme","Giao diện")}</button>
             </header>
@@ -25,7 +25,7 @@ pub(super) fn layout(a: Online, settings: Settings) -> impl IntoView {
                         <section class="side-panel card game-panel">
                             {move||match a.screen.get(){
                                 Screen::Login=>view!{
-                                    <h1>{t("Play Online","Chơi trực tuyến")}</h1>
+                                    <h2>{t("Play Online","Chơi trực tuyến")}</h2>
                                     <a href="/account.html" class="btn-primary">{t("Sign in or play as guest","Đăng nhập hoặc chơi với tư cách khách")}</a>
                                     <button class="btn-secondary" disabled=a.busy on:click=move |_|a.lobby("status",None)>{t("Check session","Kiểm tra phiên")}</button>
                                 }.into_any(),
@@ -50,7 +50,7 @@ fn setup(a: Online) -> impl IntoView {
     let input = NodeRef::<leptos::html::Input>::new();
     let lang = display_language();
     view! {
-        <h1>{t("Play Online","Chơi trực tuyến")}</h1>
+        <h2>{t("Play Online","Chơi trực tuyến")}</h2>
         <div class="online-pair">
             <button id="public" class="btn-secondary" aria-pressed=move||(!a.private.get()).to_string() on:click=move |_|a.private.set(false)>{t("Find a game","Tìm ván đấu")}</button>
             <button id="friend" class="btn-secondary" aria-pressed=move||a.private.get().to_string() on:click=move |_|a.private.set(true)>{t("Play a Friend","Chơi với bạn")}</button>
@@ -90,7 +90,7 @@ fn setup(a: Online) -> impl IntoView {
 fn waiting(a: Online) -> impl IntoView {
     let room = a.private.get_untracked();
     view! {
-        <h1 id="waiting" role="status">{if room{t("Waiting for a friend","Đang chờ bạn")}else{t("Searching for an opponent","Đang tìm đối thủ")}}</h1>
+        <h2 id="waiting" role="status">{if room{t("Waiting for a friend","Đang chờ bạn")}else{t("Searching for an opponent","Đang tìm đối thủ")}}</h2>
         <p>{display_language().variant(a.variant.get_untracked())}" · "{time(a.preset.get_untracked())}" · "{rated(a.ranked.get_untracked())}</p>
         <p class="muted">{t("Expires in five minutes. No computer substitutes.","Hết hạn sau năm phút. Không thay người chơi bằng máy.")}</p>
         {room.then(||view!{
@@ -240,7 +240,7 @@ fn actions(a: Online, r: &Record) -> impl IntoView + use<> {
         Phase::Finished => t("Game complete", "Ván đấu kết thúc"),
     };
     view! {
-        <h1 id="phase" data-ply=count data-side=format!("{me:?}")>{heading}</h1>
+        <h2 id="phase" data-ply=count data-cursor=move || a.cursor.get() data-side=format!("{me:?}")>{heading}</h2>
         <p class="game-meta">{display_language().variant(snap.settings.variant)}" · "{time(r.preset)}" · "{rated(snap.settings.mode!=MatchMode::Casual)}</p>
         {(phase!=Phase::Finished).then(||view!{
             <div role="status" id="online-state" data-live=move||a.live.get().to_string()>{move||if a.pending.get().is_some(){t("Awaiting confirmation…","Đang chờ xác nhận…")}else if a.live.get(){t("Connected","Đã kết nối")}else{t("Synchronizing…","Đang đồng bộ…")}}</div>
@@ -273,7 +273,7 @@ fn actions(a: Online, r: &Record) -> impl IntoView + use<> {
                     Outcome::Unresolved=>t("Unresolved","Chưa phân định"),
                 };
                 view!{
-                    <strong class="game-result" id="result">{result}</strong>
+                    <div class="game-result"><div class="result-headline"><strong id="result">{result}</strong>
                     <span>{match f.termination.as_str(){
                         "checkmate"=>t("Checkmate","Chiếu hết"),
                         "resignation"=>t("Resignation","Đầu hàng"),
@@ -285,24 +285,24 @@ fn actions(a: Online, r: &Record) -> impl IntoView + use<> {
                         "fifty_move"|"seventy_five_move"=>t("Move limit","Giới hạn nước đi"),
                         "dead_position"=>t("Dead position","Thế cờ chết"),
                         _=>t("Awaiting adjudication","Chờ phân xử")
-                    }}</span>
+                    }}</span></div>
                     <p id="rating">{r.result.clone().unwrap_or_else(||if f.rating_status==RatingStatus::Rated{t("Receipt unverified · Reload to retry","Chưa xác minh biên nhận · Tải lại để thử lại").into()}else{rated(false).into()})}</p>
                     <button class="btn-primary" id="again" on:click=move |_|{
                         a.screen.set(Screen::Setup);a.game.set(None);a.cursor.set(0);a.message.set("");a.interaction.set(BoardInteraction::default());
-                    }>{t("New game","Ván mới")}</button>
+                    }>{t("New game","Ván mới")}</button></div>
                 }
             }).into_any()
         }}
-        <div class="online-moves" aria-label=t("Moves","Nước đi")>
+        <div class="online-moves" role="group" aria-label=t("Moves","Nước đi")>
             {snap.moves.iter().enumerate().map(|(index,m)|{
                 let label=if index%2==0{format!("{}. {}",index/2+1,m.san)}else{m.san.clone()};
                 view!{<button class="btn-ghost btn-sm" disabled=phase!=Phase::Finished aria-pressed=move||(a.cursor.get()==index+1).to_string() on:click=move |_|a.cursor.set(index+1)>{label}</button>}
             }).collect_view()}
         </div>
         {(phase==Phase::Finished&&count>0).then(||view!{
-            <div class="online-pair">
-                <button class="btn-secondary" disabled=move||a.cursor.get()==0 on:click=move |_|a.cursor.update(|p|*p=p.saturating_sub(1))>{t("Previous","Trước")}</button>
-                <button class="btn-secondary" disabled=move||a.cursor.get()>=count on:click=move |_|a.cursor.update(|p|*p=(*p+1).min(count))>{t("Next","Tiếp")}</button>
+            <div class="online-pair replay-controls">
+                <button class="btn-secondary" id="replay-previous" disabled={move || a.cursor.get() == 0} on:click=move |_|a.cursor.update(|p|*p=p.saturating_sub(1))>{t("Previous","Trước")}</button>
+                <button class="btn-secondary" id="replay-next" disabled={move || a.cursor.get() >= count} on:click=move |_|a.cursor.update(|p|*p=(*p+1).min(count))>{t("Next","Tiếp")}</button>
             </div>
         })}
     }

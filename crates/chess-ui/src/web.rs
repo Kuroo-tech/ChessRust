@@ -253,6 +253,9 @@ fn settings_workspace(settings: Settings, audio: crate::audio::Audio) -> impl In
             </section>
             <section class="card settings-card" aria-labelledby="language-about-title">
                 <h3 id="language-about-title">{lang.label("Language, data & about", "Ngôn ngữ, dữ liệu & thông tin")}</h3>
+                <p id="app-version"><strong>"ChessRust " {env!("CARGO_PKG_VERSION")}</strong>
+                    " · " {lang.label("Testing release", "Bản thử nghiệm")}
+                </p>
                 <p class="muted">{format!(
                     "{}: {}",
                     lang.label("Active display language (follows browser locale)", "Ngôn ngữ hiển thị hiện tại (theo trình duyệt)"),
