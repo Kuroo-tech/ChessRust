@@ -1,0 +1,3104 @@
+{
+  "schema_version": 1,
+  "spec_id": "chessrust",
+  "task_id": 29,
+  "status": "blocked",
+  "source_identity": {
+    "git_commit": "09b8803c91021f14713c108c462c1bbd384a2c9784d9e0d7ec439045a158d871",
+    "tree_sha256": "81e70c92f050f30950443dfb0284d6c9b1dc64b89985238c599c7f218b17f3b2",
+    "diff_sha256": null,
+    "spec_sha256": "943cfbbd08892ef78d4287b265bdf8b8675c160d29d723a9f46e904f7d913716",
+    "scope_sha256": "5380d6928b84d7b02463e7fcbc2b34e6d75e2c554764eb109b972a673d139f73",
+    "scope_paths": [
+      ".github/ISSUE_TEMPLATE/bug_report.md",
+      ".github/ISSUE_TEMPLATE/feature_request.md",
+      ".github/PULL_REQUEST_TEMPLATE.md",
+      ".github/dependabot.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/native.yml",
+      ".github/workflows/security.yml",
+      ".github/workflows/server.yml",
+      ".github/workflows/task29.yml",
+      ".github/workflows/testing-release.yml",
+      ".github/workflows/web.yml",
+      ".gitignore",
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "CODE_OF_CONDUCT.md",
+      "CONTRACTS/01-product.md",
+      "CONTRACTS/02-architecture.md",
+      "CONTRACTS/03-chess-rules.md",
+      "CONTRACTS/04-unified-elo.md",
+      "CONTRACTS/05-engine.md",
+      "CONTRACTS/06-review-training.md",
+      "CONTRACTS/07-gameplay-ux.md",
+      "CONTRACTS/08-storage.md",
+      "CONTRACTS/09-universe-study.md",
+      "CONTRACTS/10-online-private.md",
+      "CONTRACTS/11-runtime-distribution.md",
+      "CONTRACTS/12-quality-release.md",
+      "CONTRACTS/wasm-budgets.json",
+      "CONTRIBUTING.md",
+      "Cargo.lock",
+      "Cargo.toml",
+      "LICENSE",
+      "SCHEMAS/README.md",
+      "SCHEMAS/export-bundle.v1.schema.json",
+      "SCHEMAS/match-receipt.v1.schema.json",
+      "SCHEMAS/online-protocol.v1.schema.json",
+      "SCHEMAS/signed-envelope.v1.schema.json",
+      "SCHEMAS/task-manifest.schema.json",
+      "SCHEMAS/task-result.v1.schema.json",
+      "SCHEMAS/worker-protocol.v1.schema.json",
+      "SECURITY.md",
+      "TASKS/tasks_1.md",
+      "TASKS/tasks_10.md",
+      "TASKS/tasks_11.md",
+      "TASKS/tasks_12.md",
+      "TASKS/tasks_13.md",
+      "TASKS/tasks_14.md",
+      "TASKS/tasks_15.md",
+      "TASKS/tasks_16.md",
+      "TASKS/tasks_17.md",
+      "TASKS/tasks_18.md",
+      "TASKS/tasks_19.md",
+      "TASKS/tasks_2.md",
+      "TASKS/tasks_20.md",
+      "TASKS/tasks_21.md",
+      "TASKS/tasks_22.md",
+      "TASKS/tasks_23.md",
+      "TASKS/tasks_24.md",
+      "TASKS/tasks_25.md",
+      "TASKS/tasks_26.md",
+      "TASKS/tasks_27.md",
+      "TASKS/tasks_28.md",
+      "TASKS/tasks_29.md",
+      "TASKS/tasks_3.md",
+      "TASKS/tasks_30.md",
+      "TASKS/tasks_4.md",
+      "TASKS/tasks_5.md",
+      "TASKS/tasks_6.md",
+      "TASKS/tasks_7.md",
+      "TASKS/tasks_8.md",
+      "TASKS/tasks_9.md",
+      "TASKS/tasks_manifest.json",
+      "TASKS/tasks_roadmap.md",
+      "THIRD_PARTY_NOTICES.md",
+      "Trunk.toml",
+      "account.html",
+      "assets/account.css",
+      "assets/bot-avatars/README.md",
+      "assets/bot-avatars/basalt-heron.svg",
+      "assets/bot-avatars/cinder-kite.svg",
+      "assets/bot-avatars/copper-comet.svg",
+      "assets/bot-avatars/ember-pike.svg",
+      "assets/bot-avatars/flint-moth.svg",
+      "assets/bot-avatars/glacier-fern.svg",
+      "assets/bot-avatars/granite-quill.svg",
+      "assets/bot-avatars/indigo-ford.svg",
+      "assets/bot-avatars/ivory-tern.svg",
+      "assets/bot-avatars/juniper-loom.svg",
+      "assets/bot-avatars/marble-finch.svg",
+      "assets/bot-avatars/moss-lantern.svg",
+      "assets/bot-avatars/ochre-latch.svg",
+      "assets/bot-avatars/opal-thimble.svg",
+      "assets/bot-avatars/orbit-wren.svg",
+      "assets/bot-avatars/porcelain-reef.svg",
+      "assets/bot-avatars/prism-nettle.svg",
+      "assets/bot-avatars/quartz-jackal.svg",
+      "assets/bot-avatars/saffron-cairn.svg",
+      "assets/bot-avatars/silver-vesper.svg",
+      "assets/bot-avatars/slate-shell.svg",
+      "assets/bot-avatars/teal-kestrel.svg",
+      "assets/bot-avatars/umber-dune.svg",
+      "assets/bot-avatars/velvet-rook.svg",
+      "assets/bot-corpus/README.md",
+      "assets/bot-corpus/v1/games.jsonl",
+      "assets/bot-corpus/v1/manifest.json",
+      "assets/bot-corpus/v1/manifest.sha256",
+      "assets/branding/android/drawable/chessrust.xml",
+      "assets/branding/android/mipmap-anydpi-v26/ic_launcher.xml",
+      "assets/branding/android/values/colors.xml",
+      "assets/branding/app-128.png",
+      "assets/branding/app-16.png",
+      "assets/branding/app-192.png",
+      "assets/branding/app-24.png",
+      "assets/branding/app-256.png",
+      "assets/branding/app-32.png",
+      "assets/branding/app-48.png",
+      "assets/branding/app-512.png",
+      "assets/branding/app-64.png",
+      "assets/branding/app.svg",
+      "assets/branding/chessrust-mark.svg",
+      "assets/branding/chessrust.ico",
+      "assets/branding/favicon-16.png",
+      "assets/branding/favicon-32.png",
+      "assets/branding/favicon-48.png",
+      "assets/branding/favicon.svg",
+      "assets/branding/lettering.svg",
+      "assets/branding/lockup-dark.svg",
+      "assets/branding/lockup-light.svg",
+      "assets/branding/lockup-mono-ink.svg",
+      "assets/branding/lockup-mono-ivory.svg",
+      "assets/branding/manifest.json",
+      "assets/branding/mark-dark.svg",
+      "assets/branding/mark-light.svg",
+      "assets/branding/mark-mono-ink.svg",
+      "assets/branding/mark-mono-ivory.svg",
+      "assets/branding/maskable-192.png",
+      "assets/branding/maskable-512.png",
+      "assets/branding/maskable.svg",
+      "assets/multiplayer.css",
+      "assets/opponents.css",
+      "crates/chess-bot/Cargo.toml",
+      "crates/chess-bot/examples/task10_policy.rs",
+      "crates/chess-bot/examples/task12_corpus.rs",
+      "crates/chess-bot/examples/task13_review.rs",
+      "crates/chess-bot/examples/task2_parity.rs",
+      "crates/chess-bot/examples/task3_parity.rs",
+      "crates/chess-bot/examples/task4_parity.rs",
+      "crates/chess-bot/examples/task5_parity.rs",
+      "crates/chess-bot/examples/task6_scalar.rs",
+      "crates/chess-bot/examples/task8_eval.rs",
+      "crates/chess-bot/examples/task9_wire.rs",
+      "crates/chess-bot/src/bin/compat-worker.rs",
+      "crates/chess-bot/src/bin/task1-worker.rs",
+      "crates/chess-bot/src/eval.rs",
+      "crates/chess-bot/src/lib.rs",
+      "crates/chess-bot/src/matchmaking.rs",
+      "crates/chess-bot/src/policy.rs",
+      "crates/chess-bot/src/review/mod.rs",
+      "crates/chess-bot/src/review/model.rs",
+      "crates/chess-bot/src/review/puzzle.rs",
+      "crates/chess-bot/src/search/mod.rs",
+      "crates/chess-bot/src/search/tt.rs",
+      "crates/chess-bot/src/universe.rs",
+      "crates/chess-bot/src/worker.rs",
+      "crates/chess-bot/tests/task11_universe.rs",
+      "crates/chess-bot/tests/task13_review.rs",
+      "crates/chess-bot/tests/task14_training.rs",
+      "crates/chess-bot/tests/task5_matchmaking.rs",
+      "crates/chess-bot/tests/task6_search.rs",
+      "crates/chess-bot/tests/task8_evaluation.rs",
+      "crates/chess-connect/Cargo.toml",
+      "crates/chess-connect/src/browser.rs",
+      "crates/chess-connect/src/lib.rs",
+      "crates/chess-core/Cargo.toml",
+      "crates/chess-core/examples/task14_trainer.rs",
+      "crates/chess-core/src/adjudication.rs",
+      "crates/chess-core/src/clock.rs",
+      "crates/chess-core/src/corpus.rs",
+      "crates/chess-core/src/game.rs",
+      "crates/chess-core/src/lib.rs",
+      "crates/chess-core/src/pgn/lexer.rs",
+      "crates/chess-core/src/pgn/mod.rs",
+      "crates/chess-core/src/pgn/write.rs",
+      "crates/chess-core/src/position.rs",
+      "crates/chess-core/src/queue.rs",
+      "crates/chess-core/src/rating.rs",
+      "crates/chess-core/src/record.rs",
+      "crates/chess-core/src/review_data.rs",
+      "crates/chess-core/src/search_position.rs",
+      "crates/chess-core/src/trainer/attempt.rs",
+      "crates/chess-core/src/trainer/log.rs",
+      "crates/chess-core/src/trainer/mod.rs",
+      "crates/chess-core/src/trainer/queue.rs",
+      "crates/chess-core/src/trainer/scheduler.rs",
+      "crates/chess-core/src/tree.rs",
+      "crates/chess-core/src/universe.rs",
+      "crates/chess-core/src/variant.rs",
+      "crates/chess-core/src/worker.rs",
+      "crates/chess-core/tests/chess960.rs",
+      "crates/chess-core/tests/claims.rs",
+      "crates/chess-core/tests/records.rs",
+      "crates/chess-core/tests/standard.rs",
+      "crates/chess-core/tests/support/task14.rs",
+      "crates/chess-core/tests/task12_corpus.rs",
+      "crates/chess-core/tests/task14_trainer.rs",
+      "crates/chess-core/tests/task5_policy.rs",
+      "crates/chess-server/Cargo.toml",
+      "crates/chess-server/migrations/0001_foundation.down.sql",
+      "crates/chess-server/migrations/0001_foundation.up.sql",
+      "crates/chess-server/migrations/0002_live_authority.down.sql",
+      "crates/chess-server/migrations/0002_live_authority.up.sql",
+      "crates/chess-server/migrations/0003_pools.down.sql",
+      "crates/chess-server/migrations/0003_pools.up.sql",
+      "crates/chess-server/migrations/0004_lobby.down.sql",
+      "crates/chess-server/migrations/0004_lobby.up.sql",
+      "crates/chess-server/migrations/match-grants.psql",
+      "crates/chess-server/migrations/runtime-grants.psql",
+      "crates/chess-server/src/auth.rs",
+      "crates/chess-server/src/db.rs",
+      "crates/chess-server/src/game_wire.rs",
+      "crates/chess-server/src/main.rs",
+      "crates/chess-server/src/match_game.rs",
+      "crates/chess-server/src/match_rating.rs",
+      "crates/chess-server/src/match_service.rs",
+      "crates/chess-server/src/match_service/deadlines.rs",
+      "crates/chess-server/src/match_service/lobby.rs",
+      "crates/chess-server/src/protocol.rs",
+      "crates/chess-server/src/site.rs",
+      "crates/chess-server/tests/bot_policy.rs",
+      "crates/chess-server/tests/postgres.rs",
+      "crates/chess-store/Cargo.toml",
+      "crates/chess-store/examples/task15_repository.rs",
+      "crates/chess-store/src/backup.rs",
+      "crates/chess-store/src/backup/copy.rs",
+      "crates/chess-store/src/ipc.rs",
+      "crates/chess-store/src/lib.rs",
+      "crates/chess-store/src/native.rs",
+      "crates/chess-store/src/native/tests.rs",
+      "crates/chess-store/src/opening.rs",
+      "crates/chess-store/src/personal.rs",
+      "crates/chess-store/src/receipt.rs",
+      "crates/chess-store/src/receipt/transcript.rs",
+      "crates/chess-store/src/records.rs",
+      "crates/chess-store/src/repository.rs",
+      "crates/chess-store/src/web.rs",
+      "crates/chess-store/tests/process_kill.rs",
+      "crates/chess-store/tests/task11_profiles.rs",
+      "crates/chess-store/tests/task17_study.rs",
+      "crates/chess-store/tests/task18_gameplay.rs",
+      "crates/chess-store/tests/task21_opening.rs",
+      "crates/chess-store/tests/task21_study.rs",
+      "crates/chess-store/tests/ux_display.rs",
+      "crates/chess-ui/Cargo.toml",
+      "crates/chess-ui/examples/task16_transitions.rs",
+      "crates/chess-ui/examples/task17_trace.rs",
+      "crates/chess-ui/src/account.rs",
+      "crates/chess-ui/src/analysis.rs",
+      "crates/chess-ui/src/audio.rs",
+      "crates/chess-ui/src/bin/account.rs",
+      "crates/chess-ui/src/bin/multiplayer.rs",
+      "crates/chess-ui/src/board.rs",
+      "crates/chess-ui/src/board_model.rs",
+      "crates/chess-ui/src/explorer.rs",
+      "crates/chess-ui/src/game_lease.rs",
+      "crates/chess-ui/src/history.rs",
+      "crates/chess-ui/src/home.rs",
+      "crates/chess-ui/src/interaction.rs",
+      "crates/chess-ui/src/lib.rs",
+      "crates/chess-ui/src/library.rs",
+      "crates/chess-ui/src/local_game.rs",
+      "crates/chess-ui/src/local_review.rs",
+      "crates/chess-ui/src/main.rs",
+      "crates/chess-ui/src/online/mod.rs",
+      "crates/chess-ui/src/online/record.rs",
+      "crates/chess-ui/src/online/view.rs",
+      "crates/chess-ui/src/opponents/game_view.rs",
+      "crates/chess-ui/src/opponents/mod.rs",
+      "crates/chess-ui/src/opponents/persistence.rs",
+      "crates/chess-ui/src/opponents/roster.rs",
+      "crates/chess-ui/src/opponents/session.rs",
+      "crates/chess-ui/src/personal_stats.rs",
+      "crates/chess-ui/src/router.rs",
+      "crates/chess-ui/src/settings.rs",
+      "crates/chess-ui/src/study.rs",
+      "crates/chess-ui/src/study_marks.rs",
+      "crates/chess-ui/src/study_workspace.rs",
+      "crates/chess-ui/src/trainer.rs",
+      "crates/chess-ui/src/ui.rs",
+      "crates/chess-ui/src/update.rs",
+      "crates/chess-ui/src/web.rs",
+      "crates/chess-ui/src/worker_client.rs",
+      "crates/chess-ui/tests/support/interaction_trace.rs",
+      "crates/chess-ui/tests/task17.rs",
+      "docs.md",
+      "docs/AGENTS.md",
+      "docs/audits/principal-review-implementation/README.md",
+      "docs/audits/principal-review-implementation/architecture-decisions.md",
+      "docs/audits/principal-review-implementation/evidence/960-claim.png",
+      "docs/audits/principal-review-implementation/evidence/SHA256SUMS",
+      "docs/audits/principal-review-implementation/evidence/arena7.log",
+      "docs/audits/principal-review-implementation/evidence/artifacts.json",
+      "docs/audits/principal-review-implementation/evidence/baseperf.log",
+      "docs/audits/principal-review-implementation/evidence/before-960.png",
+      "docs/audits/principal-review-implementation/evidence/before-standard.png",
+      "docs/audits/principal-review-implementation/evidence/changes.json",
+      "docs/audits/principal-review-implementation/evidence/claims.rs",
+      "docs/audits/principal-review-implementation/evidence/commands.md",
+      "docs/audits/principal-review-implementation/evidence/compare.png",
+      "docs/audits/principal-review-implementation/evidence/conflict.png",
+      "docs/audits/principal-review-implementation/evidence/exe.log",
+      "docs/audits/principal-review-implementation/evidence/exit-codes.json",
+      "docs/audits/principal-review-implementation/evidence/full18b.log",
+      "docs/audits/principal-review-implementation/evidence/lastg1.log",
+      "docs/audits/principal-review-implementation/evidence/lastg10.log",
+      "docs/audits/principal-review-implementation/evidence/lastg11.log",
+      "docs/audits/principal-review-implementation/evidence/lastg12.log",
+      "docs/audits/principal-review-implementation/evidence/lastg2.log",
+      "docs/audits/principal-review-implementation/evidence/lastg3.log",
+      "docs/audits/principal-review-implementation/evidence/lastg4.log",
+      "docs/audits/principal-review-implementation/evidence/lastg5.log",
+      "docs/audits/principal-review-implementation/evidence/lastg6.log",
+      "docs/audits/principal-review-implementation/evidence/lastg7.log",
+      "docs/audits/principal-review-implementation/evidence/lastg8.log",
+      "docs/audits/principal-review-implementation/evidence/lastg9.log",
+      "docs/audits/principal-review-implementation/evidence/lastgates.log",
+      "docs/audits/principal-review-implementation/evidence/load2.log",
+      "docs/audits/principal-review-implementation/evidence/measure.log",
+      "docs/audits/principal-review-implementation/evidence/neg.log",
+      "docs/audits/principal-review-implementation/evidence/paired.py",
+      "docs/audits/principal-review-implementation/evidence/paired6.log",
+      "docs/audits/principal-review-implementation/evidence/paired7.log",
+      "docs/audits/principal-review-implementation/evidence/paired8.log",
+      "docs/audits/principal-review-implementation/evidence/paired9.log",
+      "docs/audits/principal-review-implementation/evidence/perf5.log",
+      "docs/audits/principal-review-implementation/evidence/play.log",
+      "docs/audits/principal-review-implementation/evidence/prerequisites.json",
+      "docs/audits/principal-review-implementation/evidence/purity5.log",
+      "docs/audits/principal-review-implementation/evidence/red.log",
+      "docs/audits/principal-review-implementation/evidence/review5.log",
+      "docs/audits/principal-review-implementation/evidence/security2.log",
+      "docs/audits/principal-review-implementation/evidence/shelltest.py",
+      "docs/audits/principal-review-implementation/evidence/size.log",
+      "docs/audits/principal-review-implementation/evidence/size5.log",
+      "docs/audits/principal-review-implementation/evidence/standard-claim.png",
+      "docs/audits/principal-review-implementation/evidence/temporary.png",
+      "docs/audits/principal-review-implementation/evidence/v07-plan.txt",
+      "docs/audits/principal-review-implementation/evidence/v07-plan2.txt",
+      "docs/audits/principal-review-implementation/evidence/vboard.log",
+      "docs/audits/principal-review-implementation/evidence/verifiedbuild.log",
+      "docs/audits/principal-review-implementation/evidence/vi-claim.png",
+      "docs/audits/principal-review-implementation/evidence/vi.png",
+      "docs/audits/principal-review-implementation/evidence/vinstall.log",
+      "docs/audits/principal-review-implementation/evidence/vlayout.log",
+      "docs/audits/principal-review-implementation/evidence/vnative.log",
+      "docs/audits/principal-review-implementation/evidence/vnclippy.log",
+      "docs/audits/principal-review-implementation/evidence/vntest.log",
+      "docs/audits/principal-review-implementation/evidence/vshell.log",
+      "docs/audits/principal-review-implementation/evidence/vstudy.log",
+      "docs/audits/principal-review-implementation/evidence/wss.log",
+      "docs/audits/principal-review-implementation/execution-plan.md",
+      "docs/audits/principal-review-implementation/final-verdict.md",
+      "docs/audits/principal-review-implementation/implementation-report.md",
+      "docs/audits/principal-review-implementation/performance-comparison.md",
+      "docs/audits/principal-review-implementation/platform-qualification.md",
+      "docs/audits/principal-review-implementation/regression-report.md",
+      "docs/audits/principal-review-implementation/release-readiness.md",
+      "docs/audits/principal-review-implementation/source-review-coverage.json",
+      "docs/audits/principal-review-implementation/task-status.json",
+      "docs/audits/principal-review-validation/00-validation-summary.md",
+      "docs/audits/principal-review-validation/01-original-audit-coverage.md",
+      "docs/audits/principal-review-validation/02-findings-validation.md",
+      "docs/audits/principal-review-validation/03-state-ownership.md",
+      "docs/audits/principal-review-validation/04-chess-correctness-design.md",
+      "docs/audits/principal-review-validation/05-persistence-conflict-design.md",
+      "docs/audits/principal-review-validation/06-persistence-contract-design.md",
+      "docs/audits/principal-review-validation/07-rust-frontend-solution-review.md",
+      "docs/audits/principal-review-validation/08-ui-ux-solution-design.md",
+      "docs/audits/principal-review-validation/09-platform-qualification.md",
+      "docs/audits/principal-review-validation/10-revised-scorecard.md",
+      "docs/audits/principal-review-validation/11-final-architecture-decisions.md",
+      "docs/audits/principal-review-validation/12-final-implementation-roadmap.md",
+      "docs/audits/principal-review-validation/13-release-gates.md",
+      "docs/audits/principal-review-validation/14-final-verdict.md",
+      "docs/audits/principal-review-validation/README.md",
+      "docs/audits/principal-review-validation/SHA256SUMS",
+      "docs/audits/principal-review-validation/coverage-validated.json",
+      "docs/audits/principal-review-validation/evidence/960-five.png",
+      "docs/audits/principal-review-validation/evidence/auto.log",
+      "docs/audits/principal-review-validation/evidence/automatic.py",
+      "docs/audits/principal-review-validation/evidence/claims.log",
+      "docs/audits/principal-review-validation/evidence/claims.py",
+      "docs/audits/principal-review-validation/evidence/claims.rs",
+      "docs/audits/principal-review-validation/evidence/claims2.log",
+      "docs/audits/principal-review-validation/evidence/core.log",
+      "docs/audits/principal-review-validation/evidence/en/1024-dark.png",
+      "docs/audits/principal-review-validation/evidence/en/1024-light.png",
+      "docs/audits/principal-review-validation/evidence/en/1440-dark.png",
+      "docs/audits/principal-review-validation/evidence/en/1440-light.png",
+      "docs/audits/principal-review-validation/evidence/en/320-dark.png",
+      "docs/audits/principal-review-validation/evidence/en/320-light.png",
+      "docs/audits/principal-review-validation/evidence/en/360-dark.png",
+      "docs/audits/principal-review-validation/evidence/en/360-light.png",
+      "docs/audits/principal-review-validation/evidence/en/390-dark.png",
+      "docs/audits/principal-review-validation/evidence/en/390-light.png",
+      "docs/audits/principal-review-validation/evidence/en/768-dark.png",
+      "docs/audits/principal-review-validation/evidence/en/768-light.png",
+      "docs/audits/principal-review-validation/evidence/en/keyboard.png",
+      "docs/audits/principal-review-validation/evidence/en/landscape-dark.png",
+      "docs/audits/principal-review-validation/evidence/en/landscape-light.png",
+      "docs/audits/principal-review-validation/evidence/en/shell-desktop.png",
+      "docs/audits/principal-review-validation/evidence/en/touch-pen-reduced-motion.png",
+      "docs/audits/principal-review-validation/evidence/en/zoom-200-controls.png",
+      "docs/audits/principal-review-validation/evidence/en/zoom-200.png",
+      "docs/audits/principal-review-validation/evidence/fault.log",
+      "docs/audits/principal-review-validation/evidence/fault.py",
+      "docs/audits/principal-review-validation/evidence/installEN.log",
+      "docs/audits/principal-review-validation/evidence/installVI.log",
+      "docs/audits/principal-review-validation/evidence/layout/1024-dark.png",
+      "docs/audits/principal-review-validation/evidence/layout/1024-light.png",
+      "docs/audits/principal-review-validation/evidence/layout/1440-dark.png",
+      "docs/audits/principal-review-validation/evidence/layout/1440-light.png",
+      "docs/audits/principal-review-validation/evidence/layout/320-dark.png",
+      "docs/audits/principal-review-validation/evidence/layout/320-light.png",
+      "docs/audits/principal-review-validation/evidence/layout/360-dark.png",
+      "docs/audits/principal-review-validation/evidence/layout/360-light.png",
+      "docs/audits/principal-review-validation/evidence/layout/390-dark.png",
+      "docs/audits/principal-review-validation/evidence/layout/390-light.png",
+      "docs/audits/principal-review-validation/evidence/layout/768-dark.png",
+      "docs/audits/principal-review-validation/evidence/layout/768-light.png",
+      "docs/audits/principal-review-validation/evidence/layout/keyboard.png",
+      "docs/audits/principal-review-validation/evidence/layout/landscape-dark.png",
+      "docs/audits/principal-review-validation/evidence/layout/landscape-light.png",
+      "docs/audits/principal-review-validation/evidence/layout/shell-desktop.png",
+      "docs/audits/principal-review-validation/evidence/layout/touch-pen-reduced-motion.png",
+      "docs/audits/principal-review-validation/evidence/layout/zoom-200.png",
+      "docs/audits/principal-review-validation/evidence/layoutEN.log",
+      "docs/audits/principal-review-validation/evidence/layoutVI.log",
+      "docs/audits/principal-review-validation/evidence/measure.log",
+      "docs/audits/principal-review-validation/evidence/measure.py",
+      "docs/audits/principal-review-validation/evidence/native.log",
+      "docs/audits/principal-review-validation/evidence/permission.png",
+      "docs/audits/principal-review-validation/evidence/play.log",
+      "docs/audits/principal-review-validation/evidence/play.py",
+      "docs/audits/principal-review-validation/evidence/play2.log",
+      "docs/audits/principal-review-validation/evidence/play2.py",
+      "docs/audits/principal-review-validation/evidence/recovery-paused.png",
+      "docs/audits/principal-review-validation/evidence/recovery.log",
+      "docs/audits/principal-review-validation/evidence/review.log",
+      "docs/audits/principal-review-validation/evidence/run.py",
+      "docs/audits/principal-review-validation/evidence/runs.ndjson",
+      "docs/audits/principal-review-validation/evidence/scope.log",
+      "docs/audits/principal-review-validation/evidence/scope.py",
+      "docs/audits/principal-review-validation/evidence/server.log",
+      "docs/audits/principal-review-validation/evidence/server.py",
+      "docs/audits/principal-review-validation/evidence/sheet0.png",
+      "docs/audits/principal-review-validation/evidence/sheet12.png",
+      "docs/audits/principal-review-validation/evidence/sheet24.png",
+      "docs/audits/principal-review-validation/evidence/shellgraph.log",
+      "docs/audits/principal-review-validation/evidence/standard-five.png",
+      "docs/audits/principal-review-validation/evidence/tracker.md",
+      "docs/audits/principal-review-validation/evidence/verify.log",
+      "docs/audits/principal-review-validation/evidence/verify.py",
+      "docs/audits/principal-review-validation/evidence/version.png",
+      "docs/audits/principal-review-validation/evidence/vi.png",
+      "docs/audits/principal-review-validation/findings-validated.json",
+      "docs/audits/principal-review-validation/tasks/V01.md",
+      "docs/audits/principal-review-validation/tasks/V02.md",
+      "docs/audits/principal-review-validation/tasks/V03.md",
+      "docs/audits/principal-review-validation/tasks/V04.md",
+      "docs/audits/principal-review-validation/tasks/V05.md",
+      "docs/audits/principal-review-validation/tasks/V06.md",
+      "docs/audits/principal-review-validation/tasks/V07.md",
+      "docs/audits/principal-review-validation/tasks/V08.md",
+      "docs/audits/principal-review-validation/tasks/V09.md",
+      "docs/audits/principal-review-validation/tasks/V10.md",
+      "docs/audits/principal-review/00-executive-summary.md",
+      "docs/audits/principal-review/01-repository-inventory.md",
+      "docs/audits/principal-review/02-architecture-audit.md",
+      "docs/audits/principal-review/03-rust-engineering-audit.md",
+      "docs/audits/principal-review/04-frontend-engineering-audit.md",
+      "docs/audits/principal-review/05-ui-ux-product-design-audit.md",
+      "docs/audits/principal-review/06-chess-correctness-audit.md",
+      "docs/audits/principal-review/07-performance-audit.md",
+      "docs/audits/principal-review/08-security-reliability-audit.md",
+      "docs/audits/principal-review/09-cross-platform-audit.md",
+      "docs/audits/principal-review/10-open-source-sustainability.md",
+      "docs/audits/principal-review/11-technical-debt-simplification.md",
+      "docs/audits/principal-review/12-quality-scorecard.md",
+      "docs/audits/principal-review/13-target-architecture.md",
+      "docs/audits/principal-review/14-master-roadmap.md",
+      "docs/audits/principal-review/15-final-verdict.md",
+      "docs/audits/principal-review/README.md",
+      "docs/audits/principal-review/SHA256SUMS",
+      "docs/audits/principal-review/coverage.json",
+      "docs/audits/principal-review/evidence/02-architecture-audit.mmd",
+      "docs/audits/principal-review/evidence/13-target-architecture.mmd",
+      "docs/audits/principal-review/evidence/arena.log",
+      "docs/audits/principal-review/evidence/arena2.log",
+      "docs/audits/principal-review/evidence/baseline.log",
+      "docs/audits/principal-review/evidence/board.log",
+      "docs/audits/principal-review/evidence/branch.log",
+      "docs/audits/principal-review/evidence/bundle.log",
+      "docs/audits/principal-review/evidence/check.log",
+      "docs/audits/principal-review/evidence/clippy.log",
+      "docs/audits/principal-review/evidence/counts.log",
+      "docs/audits/principal-review/evidence/db22.log",
+      "docs/audits/principal-review/evidence/db23.log",
+      "docs/audits/principal-review/evidence/english.py",
+      "docs/audits/principal-review/evidence/features.log",
+      "docs/audits/principal-review/evidence/flag.log",
+      "docs/audits/principal-review/evidence/fmt.log",
+      "docs/audits/principal-review/evidence/gestures.log",
+      "docs/audits/principal-review/evidence/graph.log",
+      "docs/audits/principal-review/evidence/install.log",
+      "docs/audits/principal-review/evidence/installEN.log",
+      "docs/audits/principal-review/evidence/inventory.py",
+      "docs/audits/principal-review/evidence/journey.log",
+      "docs/audits/principal-review/evidence/layout.log",
+      "docs/audits/principal-review/evidence/layoutEN.log",
+      "docs/audits/principal-review/evidence/nav.log",
+      "docs/audits/principal-review/evidence/pack.log",
+      "docs/audits/principal-review/evidence/prefs.log",
+      "docs/audits/principal-review/evidence/probe.log",
+      "docs/audits/principal-review/evidence/probe.py",
+      "docs/audits/principal-review/evidence/progress.md",
+      "docs/audits/principal-review/evidence/purity.log",
+      "docs/audits/principal-review/evidence/pwa.log",
+      "docs/audits/principal-review/evidence/pwa2.log",
+      "docs/audits/principal-review/evidence/recovery.log",
+      "docs/audits/principal-review/evidence/redb.log",
+      "docs/audits/principal-review/evidence/review.log",
+      "docs/audits/principal-review/evidence/run.py",
+      "docs/audits/principal-review/evidence/runs.ndjson",
+      "docs/audits/principal-review/evidence/screens.log",
+      "docs/audits/principal-review/evidence/server.log",
+      "docs/audits/principal-review/evidence/shell.log",
+      "docs/audits/principal-review/evidence/shell2.log",
+      "docs/audits/principal-review/evidence/shellfmt.log",
+      "docs/audits/principal-review/evidence/shelllint.log",
+      "docs/audits/principal-review/evidence/shelltest.log",
+      "docs/audits/principal-review/evidence/spec-root.log",
+      "docs/audits/principal-review/evidence/spec.log",
+      "docs/audits/principal-review/evidence/storage.log",
+      "docs/audits/principal-review/evidence/storage.py",
+      "docs/audits/principal-review/evidence/study.log",
+      "docs/audits/principal-review/evidence/test.log",
+      "docs/audits/principal-review/evidence/train.log",
+      "docs/audits/principal-review/evidence/tree.log",
+      "docs/audits/principal-review/evidence/trunk.log",
+      "docs/audits/principal-review/evidence/ux.log",
+      "docs/audits/principal-review/evidence/verify.log",
+      "docs/audits/principal-review/evidence/verify.py",
+      "docs/audits/principal-review/evidence/views/claim7.png",
+      "docs/audits/principal-review/evidence/views/claim8.png",
+      "docs/audits/principal-review/evidence/views/conflict.png",
+      "docs/audits/principal-review/evidence/views/dark-1024.png",
+      "docs/audits/principal-review/evidence/views/dark-1440.png",
+      "docs/audits/principal-review/evidence/views/dark-320.png",
+      "docs/audits/principal-review/evidence/views/dark-360.png",
+      "docs/audits/principal-review/evidence/views/dark-390.png",
+      "docs/audits/principal-review/evidence/views/dark-768.png",
+      "docs/audits/principal-review/evidence/views/dark-844.png",
+      "docs/audits/principal-review/evidence/views/hot.png",
+      "docs/audits/principal-review/evidence/views/library-1440.png",
+      "docs/audits/principal-review/evidence/views/library-320.png",
+      "docs/audits/principal-review/evidence/views/library-390.png",
+      "docs/audits/principal-review/evidence/views/library-844.png",
+      "docs/audits/principal-review/evidence/views/light-1024.png",
+      "docs/audits/principal-review/evidence/views/light-1440.png",
+      "docs/audits/principal-review/evidence/views/light-320.png",
+      "docs/audits/principal-review/evidence/views/light-360.png",
+      "docs/audits/principal-review/evidence/views/light-390.png",
+      "docs/audits/principal-review/evidence/views/light-768.png",
+      "docs/audits/principal-review/evidence/views/light-844.png",
+      "docs/audits/principal-review/evidence/views/modal.png",
+      "docs/audits/principal-review/evidence/views/status.png",
+      "docs/audits/principal-review/evidence/views/study-1440.png",
+      "docs/audits/principal-review/evidence/views/study-320.png",
+      "docs/audits/principal-review/evidence/views/study-390.png",
+      "docs/audits/principal-review/evidence/views/study-844.png",
+      "docs/audits/principal-review/evidence/views/trainer-1440.png",
+      "docs/audits/principal-review/evidence/views/trainer-320.png",
+      "docs/audits/principal-review/evidence/views/trainer-390.png",
+      "docs/audits/principal-review/evidence/views/trainer-844.png",
+      "docs/audits/principal-review/evidence/views/vi.png",
+      "docs/audits/principal-review/evidence/wasm.log",
+      "docs/audits/principal-review/evidence/wasmlint.log",
+      "docs/audits/principal-review/findings.json",
+      "docs/audits/principal-review/tasks/R01.md",
+      "docs/audits/principal-review/tasks/R02.md",
+      "docs/audits/principal-review/tasks/R03.md",
+      "docs/audits/principal-review/tasks/R04.md",
+      "docs/audits/principal-review/tasks/R05.md",
+      "docs/audits/principal-review/tasks/R06.md",
+      "docs/audits/principal-review/tasks/R07.md",
+      "docs/audits/principal-review/tasks/R08.md",
+      "docs/design/README.md",
+      "docs/design/UX-01.md",
+      "docs/design/UX-02.md",
+      "docs/design/UX-03.md",
+      "docs/design/UX-04.md",
+      "docs/design/UX-05.md",
+      "docs/design/UX-06.md",
+      "docs/design/UX-07.md",
+      "docs/design/UX-08.md",
+      "docs/design/UX-09.md",
+      "docs/design/UX-10.md",
+      "docs/design/brand-identity.md",
+      "docs/design/design-system.md",
+      "docs/design/implementation-roadmap.md",
+      "docs/design/interaction-design.md",
+      "docs/design/references/brand-concept.png",
+      "docs/design/references/lockup-detail.png",
+      "docs/design/responsive-layout.md",
+      "docs/design/sources.md",
+      "docs/design/states.md",
+      "docs/design/workspaces.md",
+      "docs/development-status.md",
+      "docs/native-qualification.md",
+      "docs/offline-milestone.md",
+      "docs/offline-preview.md",
+      "docs/product-transformation/README.md",
+      "docs/product-transformation/design-system.md",
+      "docs/product-transformation/experience.md",
+      "docs/product-transformation/handover.md",
+      "docs/product-transformation/implementation-roadmap.md",
+      "docs/product-transformation/interaction-design.md",
+      "docs/product-transformation/migration-strategy.md",
+      "docs/product-transformation/performance.md",
+      "docs/product-transformation/product-architecture.md",
+      "docs/product-transformation/pt07.md",
+      "docs/product-transformation/qualification.md",
+      "docs/product-transformation/research.md",
+      "docs/purity-exceptions.md",
+      "docs/release-v0.0.1.md",
+      "docs/release-v0.0.2.md",
+      "docs/task-1-adr.md",
+      "docs/task-1-reproduction.md",
+      "docs/task-16-design.md",
+      "docs/task-22-server.md",
+      "docs/testing-release.md",
+      "docs/workflow.md",
+      "index.html",
+      "online.html",
+      "pwa/sw.js",
+      "rust-toolchain.toml",
+      "scripts/brand.py",
+      "scripts/deadline-load.py",
+      "scripts/game_fixture.py",
+      "scripts/milestone-audit.py",
+      "scripts/milestone-browser.py",
+      "scripts/native-candidate.py",
+      "scripts/package-pwa.py",
+      "scripts/principal-browser.py",
+      "scripts/product-browser.py",
+      "scripts/product-geometry.py",
+      "scripts/product-impact.py",
+      "scripts/product-perf.py",
+      "scripts/product-qualify.py",
+      "scripts/production_graph.py",
+      "scripts/pt07-browser.py",
+      "scripts/pt07-cost.py",
+      "scripts/pt07-graph.py",
+      "scripts/pt07-scope.py",
+      "scripts/pt07-startup.py",
+      "scripts/pt07-verify.py",
+      "scripts/pt07-worker.py",
+      "scripts/pt08-browser.py",
+      "scripts/qualify-native.py",
+      "scripts/sign-android-test.ps1",
+      "scripts/task1-ablation.sh",
+      "scripts/task1-browser.py",
+      "scripts/task1-bundles.mjs",
+      "scripts/task1-deps.py",
+      "scripts/task1-diff.py",
+      "scripts/task1-env.sh",
+      "scripts/task1-evidence.py",
+      "scripts/task1-gates.sh",
+      "scripts/task1-postgres.sh",
+      "scripts/task1-purity.py",
+      "scripts/task1-record.py",
+      "scripts/task1-server.py",
+      "scripts/task10-browser.py",
+      "scripts/task10-calibrate.py",
+      "scripts/task10-evidence.py",
+      "scripts/task10-gates.sh",
+      "scripts/task10-platform.py",
+      "scripts/task10-prerequisite.py",
+      "scripts/task10-record.py",
+      "scripts/task10-wire.py",
+      "scripts/task11-assets.mjs",
+      "scripts/task11-browser.py",
+      "scripts/task11-evidence.py",
+      "scripts/task11-gates.sh",
+      "scripts/task11-platform.py",
+      "scripts/task11-prerequisite.py",
+      "scripts/task12-assets.mjs",
+      "scripts/task12-browser.py",
+      "scripts/task12-evidence.py",
+      "scripts/task12-gates.sh",
+      "scripts/task12-generate.sh",
+      "scripts/task12-prerequisite.py",
+      "scripts/task13-browser.py",
+      "scripts/task13-evidence.py",
+      "scripts/task13-gates.sh",
+      "scripts/task13-prerequisite.py",
+      "scripts/task13-reference.py",
+      "scripts/task14-browser.py",
+      "scripts/task14-evidence.py",
+      "scripts/task14-gates.sh",
+      "scripts/task14-native-metrics.py",
+      "scripts/task14-reference.py",
+      "scripts/task15-browser.py",
+      "scripts/task15-disk-full.sh",
+      "scripts/task15-evidence.py",
+      "scripts/task15-gates.sh",
+      "scripts/task15-ipc.sh",
+      "scripts/task15-schema-parity.py",
+      "scripts/task16-browser.py",
+      "scripts/task16-evidence.py",
+      "scripts/task16-gates.sh",
+      "scripts/task17-browser.py",
+      "scripts/task17-evidence.py",
+      "scripts/task17-gates.sh",
+      "scripts/task18-browser.py",
+      "scripts/task18-evidence.py",
+      "scripts/task18-gates.sh",
+      "scripts/task18-prerequisite.py",
+      "scripts/task19-browser.py",
+      "scripts/task19-evidence.py",
+      "scripts/task19-gates.ps1",
+      "scripts/task2-evidence.py",
+      "scripts/task2-parity.py",
+      "scripts/task2-reference.py",
+      "scripts/task20-browser.py",
+      "scripts/task20-evidence.py",
+      "scripts/task20-gates.ps1",
+      "scripts/task21-browser.py",
+      "scripts/task21-evidence.py",
+      "scripts/task21-gates.ps1",
+      "scripts/task21-prerequisite.py",
+      "scripts/task22-evidence.py",
+      "scripts/task22-gates.ps1",
+      "scripts/task22-graph.py",
+      "scripts/task22-server.py",
+      "scripts/task23-evidence.py",
+      "scripts/task23-prerequisite.py",
+      "scripts/task23-server.py",
+      "scripts/task27-audit.py",
+      "scripts/task27-browser.py",
+      "scripts/task27-evidence.py",
+      "scripts/task27-gates.ps1",
+      "scripts/task29-audit.py",
+      "scripts/task29-evidence.py",
+      "scripts/task29-gates.ps1",
+      "scripts/task29-graph.py",
+      "scripts/task29-package.ps1",
+      "scripts/task29-windows.py",
+      "scripts/task3-evidence.py",
+      "scripts/task3-parity.py",
+      "scripts/task3-reference.py",
+      "scripts/task4-evidence.py",
+      "scripts/task4-parity.py",
+      "scripts/task4-reference.py",
+      "scripts/task5-evidence.py",
+      "scripts/task5-parity.py",
+      "scripts/task5-reference.py",
+      "scripts/task6-browser.py",
+      "scripts/task6-evidence.py",
+      "scripts/task6-prerequisite.py",
+      "scripts/task6-reference.py",
+      "scripts/task6-size.mjs",
+      "scripts/task7-replay.sh",
+      "scripts/task7-summary.py",
+      "scripts/task8-evidence.py",
+      "scripts/task8-gates.sh",
+      "scripts/task8-prerequisite.py",
+      "scripts/task8-reference.py",
+      "scripts/task9-browser.py",
+      "scripts/task9-evidence.py",
+      "scripts/task9-gates.sh",
+      "scripts/task9-prerequisite.py",
+      "scripts/task9-wire.py",
+      "scripts/test_native_release.py",
+      "scripts/test_production_graph.py",
+      "scripts/testing-disk-full.ps1",
+      "scripts/testing-release.py",
+      "scripts/testing-windows.ps1",
+      "scripts/ux-audit.py",
+      "scripts/ux-availability.py",
+      "scripts/ux-board.py",
+      "scripts/ux-cancel.py",
+      "scripts/ux-icons.py",
+      "scripts/ux-journey.py",
+      "scripts/ux-layout.py",
+      "scripts/ux-motion.py",
+      "scripts/ux-navigation.py",
+      "scripts/ux-preferences.py",
+      "scripts/ux-qualify.py",
+      "scripts/ux-recovery.py",
+      "scripts/ux-review.py",
+      "scripts/ux-screens.py",
+      "scripts/ux-study.py",
+      "scripts/wasm-budget.mjs",
+      "scripts/wasm-budget.test.mjs",
+      "scripts/wasm-overlap.py",
+      "scripts/windows-picker.ps1",
+      "src-tauri/Cargo.lock",
+      "src-tauri/Cargo.toml",
+      "src-tauri/build.rs",
+      "src-tauri/capabilities/offline.json",
+      "src-tauri/icons/128x128.png",
+      "src-tauri/icons/icon.ico",
+      "src-tauri/prerequisites.nsh",
+      "src-tauri/src/lib.rs",
+      "src-tauri/src/main.rs",
+      "src-tauri/tauri.conf.json",
+      "src-tauri/testing.json",
+      "tests/fixtures/fsrs6.json",
+      "tools/README.md",
+      "tools/check_spec.py"
+    ]
+  },
+  "prerequisite_evidence": [
+    {
+      "task_id": 1,
+      "path": "evidence/task_1/result.json",
+      "sha256": "d73a23e059f3c62e91f5d5ce4f801cbfdd1dfd1fd403e81ae89296abd802381c"
+    },
+    {
+      "task_id": 15,
+      "path": "evidence/task_15/result.json",
+      "sha256": "ffb6da1571186f66883bcd5c1ccd6e3d535cdd79c8bb1d7da393cddaab2dba7c"
+    },
+    {
+      "task_id": 16,
+      "path": "evidence/task_16/result.json",
+      "sha256": "ae0b9a154bc6e95ecd2bd196e4b277e33d19f5b260e2ce34a18de66b3c6b82a5"
+    },
+    {
+      "task_id": 17,
+      "path": "evidence/task_17/result.json",
+      "sha256": "ef11104bed495013b46a474e6bfa770a12d289c6c9019678f098ec72d78b946d"
+    },
+    {
+      "task_id": 18,
+      "path": "evidence/task_18/result.json",
+      "sha256": "76950bf33ea3e1abb82f98c6d4ae5b341dcf2e257f359f89116341ba13d458e6"
+    },
+    {
+      "task_id": 19,
+      "path": "evidence/task_19/result.json",
+      "sha256": "53fcdc69f39e9ec6f1d42ef10f1fc340e83af7dae86124cee79ed95f85383fd4"
+    },
+    {
+      "task_id": 20,
+      "path": "evidence/task_20/result.json",
+      "sha256": "b7101be1d32bf88370c5216764b17fabae1c5bd0b3d8c246221ac50adb93e8ec"
+    },
+    {
+      "task_id": 21,
+      "path": "evidence/task_21/result.json",
+      "sha256": "25df43d18a7abbf155b4816ddb996e999b7251bfda81d0f332371ce8894f71af"
+    },
+    {
+      "task_id": 27,
+      "path": "evidence/task_27/result.json",
+      "sha256": "aca056f640ce19a2c7c24fb71723ea7d1260ab109d5705e811b4a9f801b43fbf"
+    }
+  ],
+  "commands": [
+    {
+      "command": "python -B scripts/pt07-scope.py target/n2/history.json",
+      "duration_ms": 18597,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/history.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo test -p chess-store --features native --locked",
+      "duration_ms": 14589,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/smoke.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B -u scripts/product-qualify.py target/mp-dist target/n2/before",
+      "duration_ms": 16809,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/before.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B -u scripts/pt07-browser.py target/release/chess-server.exe C:/Program Files/PostgreSQL/16/bin C:/Program Files/Git/usr/bin/openssl.exe target/mp-dist target/mp-account target/n2/before-auth",
+      "duration_ms": 40167,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/before_auth.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B -u target/n2/probe.py target/release/chess-server.exe C:/Program Files/PostgreSQL/16/bin C:/Program Files/Git/usr/bin/openssl.exe target/mp-dist target/mp-account target/mp-online target/n2/before-online",
+      "duration_ms": 36847,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/repro.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo fmt --all -- --check",
+      "duration_ms": 828,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/fmt.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "trunk build --release --locked --dist target/n2/desk-dist",
+      "duration_ms": 128913,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/dist.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B -u scripts/product-qualify.py target/n2/desk-dist target/n2/after",
+      "duration_ms": 8836,
+      "exit_code": 1,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "fail",
+      "evidence_path": "evidence/task_29/native-v002/logs/qual.log.gz",
+      "reason": "Retained failure or audit finding. See report and subsequent runs."
+    },
+    {
+      "command": "python -B -u scripts/product-geometry.py target/n2/desk-dist target/n2/geometry",
+      "duration_ms": 11812,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/geometry.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B scripts/task1-purity.py --dist target/n2/desk-dist",
+      "duration_ms": 317,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/purity.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "trunk build online.html --release --locked --dist target/n2/online",
+      "duration_ms": 58107,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/online.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B -u scripts/principal-browser.py target/n2/desk-dist target/n2/review",
+      "duration_ms": 33881,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/review.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B -u scripts/task21-browser.py target/n2/desk-dist target/n2/study",
+      "duration_ms": 12715,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/study.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "trunk build account.html --release --locked --dist target/n2/account",
+      "duration_ms": 44018,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/account.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B -u scripts/milestone-browser.py arena target/n2/desk-dist target/n2/arena",
+      "duration_ms": 14063,
+      "exit_code": 1,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "fail",
+      "evidence_path": "evidence/task_29/native-v002/logs/arena.log.gz",
+      "reason": "Retained failure or audit finding. See report and subsequent runs."
+    },
+    {
+      "command": "python -B -u scripts/milestone-browser.py board target/n2/desk-dist target/n2/board",
+      "duration_ms": 14067,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/board.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B scripts/package-pwa.py target/n2/desk-dist target/n2/desk/site",
+      "duration_ms": 313,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/pack.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "node scripts/task1-bundles.mjs --profile=offline target/n2/desk/site",
+      "duration_ms": 29864,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/offsize.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo build --release --locked -p chess-server",
+      "duration_ms": 84722,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/server.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B scripts/pt07-scope.py target/n2/scope.json --native",
+      "duration_ms": 42703,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/scope.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B -u scripts/product-qualify.py target/n2/desk-dist target/n2/after",
+      "duration_ms": 17409,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/qual2.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B scripts/package-pwa.py target/n2/desk-dist target/n2/connected --account target/n2/account --multiplayer target/n2/online --origin https://127.0.0.1:8443",
+      "duration_ms": 358,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/conn.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "node scripts/task1-bundles.mjs --profile=connected target/n2/connected",
+      "duration_ms": 23199,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/size.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B -u scripts/task27-browser.py target/n2/desk/site",
+      "duration_ms": 82349,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/pwa.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B -u scripts/task27-browser.py target/n2/desk/site installed",
+      "duration_ms": 20139,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/installed.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B -u scripts/ux-review.py target/n2/desk-dist target/n2/soak",
+      "duration_ms": 19029,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/soak.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B -u scripts/pt08-browser.py $exe $pg $ssl target/n2/desk-dist target/n2/account target/n2/online target/n2/after-online",
+      "duration_ms": 61716,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/replay.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "& \"$env:TEMP/chessrust-task29-cli/node_modules/.bin/tauri.cmd\" build --ci --bundles nsis --target x86_64-pc-windows-msvc --config (Resolve-Path target/n2/config.json).Path -- --locked",
+      "duration_ms": 134909,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/nsk.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B -u scripts/pt07-browser.py $exe $pg $ssl target/n2/desk-dist target/n2/account target/n2/after-auth",
+      "duration_ms": 50022,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/auth.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B -u scripts/task22-server.py $exe $pg $ssl",
+      "duration_ms": 35047,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/pg22.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "pwsh -NoProfile -File target/n2/isolated.ps1 -Name trial1 -Extended",
+      "duration_ms": 34288,
+      "exit_code": 1,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "fail",
+      "evidence_path": "evidence/task_29/native-v002/logs/win1.log.gz",
+      "reason": "Retained failure or audit finding. See report and subsequent runs."
+    },
+    {
+      "command": "python -B -u scripts/task23-server.py $exe $pg $ssl",
+      "duration_ms": 73483,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/pg23.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo fmt --all -- --check",
+      "duration_ms": 838,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/format.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo fmt --manifest-path src-tauri/Cargo.toml -- --check",
+      "duration_ms": 130,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/nativefmt.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo check --workspace --all-targets --locked",
+      "duration_ms": 13406,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/check.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "pwsh -NoProfile -File target/n2/isolated.ps1 -Name trial2 -Upgrade -Extended",
+      "duration_ms": 39322,
+      "exit_code": 1,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "fail",
+      "evidence_path": "evidence/task_29/native-v002/logs/win2.log.gz",
+      "reason": "Retained failure or audit finding. See report and subsequent runs."
+    },
+    {
+      "command": "cargo clippy --workspace --all-targets --locked -- -D warnings",
+      "duration_ms": 9274,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/lint.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "trunk build online.html --release --locked --dist target/n2/online2",
+      "duration_ms": 63077,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/online2.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B scripts/package-pwa.py target/n2/desk-dist target/n2/connected2 --account target/n2/account --multiplayer target/n2/online2 --origin https://127.0.0.1:8443",
+      "duration_ms": 291,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/conn2.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "node scripts/task1-bundles.mjs --profile=connected target/n2/connected2",
+      "duration_ms": 15730,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/size2.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo test --workspace --locked",
+      "duration_ms": 54757,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/test.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo check -p chess-core -p chess-bot -p chess-store -p chess-connect -p chess-ui --target wasm32-unknown-unknown --locked",
+      "duration_ms": 7497,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/wasm.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo clippy -p chess-ui --features multiplayer --bin multiplayer --target wasm32-unknown-unknown --locked -- -D warnings",
+      "duration_ms": 18274,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/clm.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo clippy -p chess-ui --features account --target wasm32-unknown-unknown --locked -- -D warnings",
+      "duration_ms": 1916,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/cla.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B -u scripts/pt08-browser.py $exe $pg $ssl target/n2/desk-dist target/n2/account target/n2/online2 target/n2/settled-online",
+      "duration_ms": 40750,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/replay2.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "pwsh -NoProfile -File target/n2/isolated.ps1 -Name trial3 -Upgrade -Extended",
+      "duration_ms": 62962,
+      "exit_code": 1,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "fail",
+      "evidence_path": "evidence/task_29/native-v002/logs/win3.log.gz",
+      "reason": "Retained failure or audit finding. See report and subsequent runs."
+    },
+    {
+      "command": "cargo test -p chess-store --features native --locked",
+      "duration_ms": 36764,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/native.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B -u scripts/milestone-browser.py arena target/n2/desk-dist target/n2/arena2",
+      "duration_ms": 103261,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/arena2.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "trunk build online.html --release --locked --dist target/n2/online3",
+      "duration_ms": 87125,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/online3.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B scripts/package-pwa.py target/n2/desk-dist target/n2/connected3 --account target/n2/account --multiplayer target/n2/online3 --origin https://127.0.0.1:8443",
+      "duration_ms": 192,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/conn3.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B scripts/product-perf.py target/mp-dist target/n2/desk-dist",
+      "duration_ms": 21862,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/perf.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo test --manifest-path src-tauri/Cargo.toml --lib --locked --target x86_64-pc-windows-msvc",
+      "duration_ms": 103075,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/shell.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "node scripts/task1-bundles.mjs --profile=connected target/n2/connected3",
+      "duration_ms": 23835,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/size3.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B scripts/product-perf.py target/n2/desk-dist target/mp-dist",
+      "duration_ms": 23965,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/reverse.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets --locked --target x86_64-pc-windows-msvc -- -D warnings",
+      "duration_ms": 36584,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/nlint.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B scripts/production_graph.py",
+      "duration_ms": 9118,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/graph.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B scripts/test_production_graph.py",
+      "duration_ms": 201,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/graphTests.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B scripts/pt07-graph.py --account",
+      "duration_ms": 2477,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/reach.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "node --test scripts/wasm-budget.test.mjs",
+      "duration_ms": 713,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/budget.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B -u scripts/pt08-browser.py $exe $pg $ssl target/n2/desk-dist target/n2/account target/n2/online3 target/n2/final-online",
+      "duration_ms": 44005,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/replay3.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo clippy -p chess-ui --features multiplayer --bin multiplayer --target wasm32-unknown-unknown --locked -- -D warnings",
+      "duration_ms": 925,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/clm3.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "pwsh -NoProfile -File target/n2/isopick.ps1 -Name trial4 -Extended",
+      "duration_ms": 25212,
+      "exit_code": 1,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "fail",
+      "evidence_path": "evidence/task_29/native-v002/logs/win4.log.gz",
+      "reason": "Retained failure or audit finding. See report and subsequent runs."
+    },
+    {
+      "command": "pwsh -NoProfile -File target/n2/isopick.ps1 -Name trial5 -Extended",
+      "duration_ms": 11833,
+      "exit_code": 1,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "fail",
+      "evidence_path": "evidence/task_29/native-v002/logs/win5.log.gz",
+      "reason": "Retained failure or audit finding. See report and subsequent runs."
+    },
+    {
+      "command": "python -B -u scripts/deadline-load.py $exe $pg 1",
+      "duration_ms": 48153,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/deadline.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "pwsh -NoProfile -File target/n2/isopick.ps1 -Name trial6 -Extended",
+      "duration_ms": 38280,
+      "exit_code": 1,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "fail",
+      "evidence_path": "evidence/task_29/native-v002/logs/win6.log.gz",
+      "reason": "Retained failure or audit finding. See report and subsequent runs."
+    },
+    {
+      "command": "cargo build --release --locked -p chess-server --features lobby-timing",
+      "duration_ms": 25988,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/timed.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "& \"$env:TEMP/chessrust-task29-cli/node_modules/.bin/tauri.cmd\" build --ci --bundles nsis --target x86_64-pc-windows-msvc --config (Resolve-Path target/n2/config.json).Path -- --locked",
+      "duration_ms": 22302,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/nsk2.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B -u scripts/pt08-browser.py target/n2/timed.exe $pg $ssl target/n2/desk-dist target/n2/account target/n2/online3 target/n2/trace",
+      "duration_ms": 12102,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/trace.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo build --release --locked -p chess-server",
+      "duration_ms": 321,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/normal.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "pwsh -NoProfile -File target/n2/isolated.ps1 -Name trial7 -Upgrade -Extended",
+      "duration_ms": 49147,
+      "exit_code": 1,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "fail",
+      "evidence_path": "evidence/task_29/native-v002/logs/win7.log.gz",
+      "reason": "Retained failure or audit finding. See report and subsequent runs."
+    },
+    {
+      "command": "pwsh -NoProfile -File target/n2/isopick.ps1 -Name trial8 -Extended",
+      "duration_ms": 18856,
+      "exit_code": 1,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "fail",
+      "evidence_path": "evidence/task_29/native-v002/logs/win8.log.gz",
+      "reason": "Retained failure or audit finding. See report and subsequent runs."
+    },
+    {
+      "command": "python -B -u scripts/ux-layout.py target/n2/desk-dist target/n2/zoom",
+      "duration_ms": 10913,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/zoom.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B -u evidence/product-transformation/pt08/deadlines.py $exe $pg $ssl",
+      "duration_ms": 131358,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/expiry.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "pwsh -NoProfile -File target/n2/isopick.ps1 -Name trial9 -Extended",
+      "duration_ms": 12961,
+      "exit_code": 1,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "fail",
+      "evidence_path": "evidence/task_29/native-v002/logs/win9.log.gz",
+      "reason": "Retained failure or audit finding. See report and subsequent runs."
+    },
+    {
+      "command": "python -B tools/check_spec.py",
+      "duration_ms": 2216,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/spec.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B -u scripts/pt08-browser.py $exe $pg $ssl target/n2/desk-dist target/n2/account target/n2/online3 target/n2/pair4",
+      "duration_ms": 38292,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/pair.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "pwsh -NoProfile -File target/n2/isopick.ps1 -Name trial10 -Extended",
+      "duration_ms": 19331,
+      "exit_code": 1,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "fail",
+      "evidence_path": "evidence/task_29/native-v002/logs/win10.log.gz",
+      "reason": "Retained failure or audit finding. See report and subsequent runs."
+    },
+    {
+      "command": "python -B scripts/test_native_release.py",
+      "duration_ms": 171,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/promotion.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B scripts/native-candidate.py windows \"src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/ChessRust Testing_0.0.2_x64-setup.exe\" target/n2/local-nsis",
+      "duration_ms": 141,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/candidate.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "pwsh -NoProfile -File target/n2/isopick.ps1 -Name trial11 -Extended",
+      "duration_ms": 20044,
+      "exit_code": 1,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "fail",
+      "evidence_path": "evidence/task_29/native-v002/logs/win11.log.gz",
+      "reason": "Retained failure or audit finding. See report and subsequent runs."
+    },
+    {
+      "command": "pwsh -NoProfile -File target/n2/isopick.ps1 -Name trial12 -Extended",
+      "duration_ms": 15334,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/win12.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B scripts/wasm-overlap.py target/n2/connected3",
+      "duration_ms": 95,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/overlap.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B -u scripts/pt08-browser.py $exe $pg $ssl target/n2/desk-dist target/n2/account target/n2/online3 target/n2/pair5",
+      "duration_ms": 39429,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/pair5.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B -u target/n2/compare.py $exe $pg $ssl target/mp-dist target/mp-account target/mp-online target/n2/compare",
+      "duration_ms": 417,
+      "exit_code": 1,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "fail",
+      "evidence_path": "evidence/task_29/native-v002/logs/compare.log.gz",
+      "reason": "Retained failure or audit finding. See report and subsequent runs."
+    },
+    {
+      "command": "pwsh -NoProfile -File target/n2/isolong.ps1 -Name trial13 -Extended -Upgrade",
+      "duration_ms": 40138,
+      "exit_code": 1,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "fail",
+      "evidence_path": "evidence/task_29/native-v002/logs/win13.log.gz",
+      "reason": "Retained failure or audit finding. See report and subsequent runs."
+    },
+    {
+      "command": "python -B -u target/n2/compare.py $exe $pg $ssl target/mp-dist target/mp-account target/mp-online target/n2/compare2",
+      "duration_ms": 37241,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/compare2.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B -u scripts/pt08-browser.py $exe $pg $ssl target/n2/desk-dist target/n2/account target/n2/online3 target/n2/pair6",
+      "duration_ms": 37311,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/pair6.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "pwsh -NoProfile -File target/n2/isolong.ps1 -Name trial14 -Extended -Upgrade",
+      "duration_ms": 71741,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/win14.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "git -C \"$env:TEMP/chessrust-task29-cli/advisory-db\" pull --ff-only",
+      "duration_ms": 2374,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/securitydb.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B -u scripts/pt08-browser.py $exe $pg $ssl target/n2/desk-dist target/n2/account target/n2/online3 target/n2/pair7",
+      "duration_ms": 42213,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/pair7.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B scripts/task22-graph.py --advisories",
+      "duration_ms": 24210,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/advisory.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "& \"$env:TEMP/chessrust-task29-cli/cargo-audit-x86_64-pc-windows-msvc-v0.23.0/cargo-audit.exe\" audit --no-fetch --db \"$env:TEMP/chessrust-task29-cli/advisory-db\" -f src-tauri/Cargo.lock",
+      "duration_ms": 415,
+      "exit_code": 1,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "fail",
+      "evidence_path": "evidence/task_29/native-v002/logs/advshell.log.gz",
+      "reason": "Retained failure or audit finding. See report and subsequent runs."
+    },
+    {
+      "command": "pwsh -NoProfile -File target/n2/isolated.ps1 -Name trial15 -Extended",
+      "duration_ms": 38043,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/win15.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B scripts/testing-release.py target/n2/desk/site target/n2/connected3 target/n2/preview --preview",
+      "duration_ms": 34988,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/preview.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B scripts/test_native_release.py",
+      "duration_ms": 236,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/promote2.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B tools/check_spec.py",
+      "duration_ms": 2021,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/spec2.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "python -B scripts/pt07-scope.py target/n2/scope-final.json --native",
+      "duration_ms": 8362,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/scopeFinal.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo fmt --all -- --check",
+      "duration_ms": 744,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/fmtFinal.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo check --workspace --all-targets --locked",
+      "duration_ms": 340,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/checkFinal.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo clippy --workspace --all-targets --locked -- -D warnings",
+      "duration_ms": 433,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/lintFinal.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo check --manifest-path src-tauri/Cargo.toml --all-targets --locked --target x86_64-pc-windows-msvc",
+      "duration_ms": 1850,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/nativeCheck.log.gz",
+      "reason": ""
+    },
+    {
+      "command": "cargo test --workspace --locked",
+      "duration_ms": 8823,
+      "exit_code": 0,
+      "environment": "Windows 11 26300 x64 MSVC Rust 1.100.1, see report",
+      "status": "pass",
+      "evidence_path": "evidence/task_29/native-v002/logs/testFinal.log.gz",
+      "reason": ""
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "29-A",
+      "status": "not-run",
+      "reason": "Native installation, upgrade and disconnected lifecycle remain incomplete on interactive Linux and Android.",
+      "evidence_paths": [
+        "evidence/task_29/native-v002/report.md"
+      ]
+    },
+    {
+      "id": "29-B",
+      "status": "not-run",
+      "reason": "Portable restore and offline gameplay still require Linux desktop and physical Android tests.",
+      "evidence_paths": [
+        "evidence/task_29/native-v002/report.md"
+      ]
+    },
+    {
+      "id": "29-C",
+      "status": "not-run",
+      "reason": "Physical picker, permissions, IPC, egress, capacity and host disconnect matrix incomplete.",
+      "evidence_paths": [
+        "evidence/task_29/native-v002/report.md"
+      ]
+    },
+    {
+      "id": "29-D",
+      "status": "not-run",
+      "reason": "ARM64 device latency, thermal and interactive Linux evidence unavailable.",
+      "evidence_paths": [
+        "evidence/task_29/native-v002/report.md"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "native-install",
+      "tier": "Core",
+      "status": "blocked",
+      "reason": "Native installation, upgrade and disconnected lifecycle remain incomplete on interactive Linux and Android.",
+      "evidence_paths": [
+        "evidence/task_29/native-v002/report.md"
+      ]
+    },
+    {
+      "id": "portable-restore",
+      "tier": "Core",
+      "status": "blocked",
+      "reason": "Portable restore and offline gameplay still require Linux desktop and physical Android tests.",
+      "evidence_paths": [
+        "evidence/task_29/native-v002/report.md"
+      ]
+    },
+    {
+      "id": "native-isolation",
+      "tier": "Core",
+      "status": "blocked",
+      "reason": "Physical picker, permissions, IPC, egress, capacity and host disconnect matrix incomplete.",
+      "evidence_paths": [
+        "evidence/task_29/native-v002/report.md"
+      ]
+    },
+    {
+      "id": "device-matrix",
+      "tier": "Core",
+      "status": "blocked",
+      "reason": "ARM64 device latency, thermal and interactive Linux evidence unavailable.",
+      "evidence_paths": [
+        "evidence/task_29/native-v002/report.md"
+      ]
+    }
+  ],
+  "blockers": [
+    "Native installation, upgrade and disconnected lifecycle remain incomplete on interactive Linux and Android.",
+    "Portable restore and offline gameplay still require Linux desktop and physical Android tests.",
+    "Physical picker, permissions, IPC, egress, capacity and host disconnect matrix incomplete.",
+    "ARM64 device latency, thermal and interactive Linux evidence unavailable."
+  ],
+  "branch_blockers": [],
+  "rollback": "Keep profile and exports intact. Use a fresh profile to rehearse recovery with a compatible installer.",
+  "purity": {
+    "status": "not-run",
+    "reason": "Physical picker, permissions, IPC, egress, capacity and host disconnect matrix incomplete.",
+    "evidence_path": "evidence/task_29/native-v002/report.md"
+  },
+  "offline_egress": {
+    "status": "not-run",
+    "reason": "Physical picker, permissions, IPC, egress, capacity and host disconnect matrix incomplete.",
+    "evidence_path": "evidence/task_29/native-v002/report.md"
+  },
+  "artifacts": [
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/analysis-branched-1440.png",
+      "sha256": "e03cb343f13cb909ea1b288634f0bf94f29064d77995ef27e9b98bfb052af19d",
+      "bytes": 107092
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/analysis-initial-1440.png",
+      "sha256": "b9768da7fcf398f4ca38a9d6ab373aaa51c9d4dd6e019a8414bf4dd545849cb0",
+      "bytes": 95847
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/analysis-initial-390.png",
+      "sha256": "d8ba87e5abc62bc3ba2a40e91718bdadd6bac814d79ae06a80b3acab52793fc0",
+      "bytes": 45015
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/auth-account.png",
+      "sha256": "ffd4f728a45a1dca1e7e21f4c31d8bbb6560e133a7d4e085ae18b32f0ae7160d",
+      "bytes": 22457
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/auth-mobile.png",
+      "sha256": "2a175756a90635c61f46eeea6a1bc82ae563af90626eb50637770b983cf75202",
+      "bytes": 20738
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/desktop-game.png",
+      "sha256": "da07d205cf295afe5b550902c2cb3bbc7fc0e37c6e9d89b81f076ac7dd862930",
+      "bytes": 75355
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/desktop-replay.png",
+      "sha256": "166af95269a32ceb46ea12bdc8b1628d6621f007d5976eacfd863a4fdb0cf08d",
+      "bytes": 82212
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/desktop-result.png",
+      "sha256": "ee7a1d8bf7a2cb5520f9e3604c87fcb75965e757f40829fb4f50f2c350480601",
+      "bytes": 86257
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/en-US-queue.png",
+      "sha256": "8d36fabba62f18dd30953252eea09949c33fd7763549075a924c2b3622a73b4c",
+      "bytes": 81895
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/explorer-initial-1440.png",
+      "sha256": "1912ef8da65abaa5176755bb3b10d839b4cc04ec5b8710069768378431d5e70e",
+      "bytes": 110461
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/explorer-initial-390.png",
+      "sha256": "6a6d2e4009cbe6d5f5559c6e7dcb4a15fdd664eb495004d680c10b2d4f0285d1",
+      "bytes": 46943
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/friend.png",
+      "sha256": "2ca020307bb347c2864f60a9ba294d046d38408bfddb9aaa8c8acdf8afc36948",
+      "bytes": 73765
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/games-initial-1440.png",
+      "sha256": "19c3c920a16fd75b19d28b4f0668053f21b13f3ce52c7f39a247974e28615a74",
+      "bytes": 46988
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/games-initial-390.png",
+      "sha256": "2659a63aebec065a5d8014f304014e559e3273560d64d71f4917df3d070b0743",
+      "bytes": 33206
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/home-initial-1440.png",
+      "sha256": "43c409d75e8fed3b773b7a300b7d468fd8c47679f8c20f0a94e741c0ef981c65",
+      "bytes": 95080
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/home-initial-390.png",
+      "sha256": "a47772164ed21657bf273b3235d6e7d3fda4ff734f11e5cb71b7483d7d902151",
+      "bytes": 55339
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/home-light-1440.png",
+      "sha256": "864c19fc050f650de3327df4a94c01853a6ac251a30c1da11394ed6a1e18e294",
+      "bytes": 100871
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/home-vi-1440.png",
+      "sha256": "9a706bf7546cc5d49cb433d486e6fd97497deaced25f1f2725e533ac4cfffffa",
+      "bytes": 96820
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/midgame-1440.png",
+      "sha256": "b9a17104c2b38dd52cdd32ad9b463080fb17a1eea3cfe352ae5f4327b7453e2c",
+      "bytes": 101138
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/midgame-390.png",
+      "sha256": "bd7b6846f05adf4590126bd1f1abbf50aede4d1b963b271128493addac3296a3",
+      "bytes": 53894
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/mobile-game.png",
+      "sha256": "85346e39488173751f628bd4ef12d07ca1561f9b2b2c78e8f482c9144f671b4b",
+      "bytes": 48026
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/mobile-replay.png",
+      "sha256": "2e798baa3c43af8d9bd8675d9f171a38174aa24fff4d6a058c5039410c2cc209",
+      "bytes": 59124
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/mobile-result.png",
+      "sha256": "5d933ae8de6746ae701d074aa826c742b4500c0869c3655e62b8fef7e166298b",
+      "bytes": 60789
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/play-initial-1440.png",
+      "sha256": "6bd2f55ab01bdc47844b21eb0f78efc107fb5a2d6045fdd148f901a42d523826",
+      "bytes": 188627
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/play-initial-390.png",
+      "sha256": "251f9b61ff9e8d9bc658c08de61755a1883af2c7e056b6fe87cfec1453ebf80c",
+      "bytes": 45479
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/play-local-1440.png",
+      "sha256": "947d0da4055ddd082dad6b803919df69838d8bacb56c41232b46f192972f32a1",
+      "bytes": 52027
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/play-local-initial-1440.png",
+      "sha256": "947d0da4055ddd082dad6b803919df69838d8bacb56c41232b46f192972f32a1",
+      "bytes": 52027
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/play-local-initial-390.png",
+      "sha256": "473146efc06b926040e240bd996e60e0edfe31ce201aaaa68348f5a32b451a04",
+      "bytes": 33728
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/profile-initial-1440.png",
+      "sha256": "3f47925fa4dd8639cf62e18f9f8252ce2a4f832c5b36d41d66af3e81475a194b",
+      "bytes": 35923
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/profile-initial-390.png",
+      "sha256": "0a54c1c5084eaeaa5a088ec03a81484d8529e8348521c96f2eedcce853f32c21",
+      "bytes": 22687
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/review-guided-1440.png",
+      "sha256": "aa7688350aae0b1dbae0109500a957783d4259ed98276b00e5aa6d6892da2c00",
+      "bytes": 129983
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/review-guided-390.png",
+      "sha256": "6c72798b6e809ce0e50a22d604b483e84c95d441887744db0e9f43f2937c431a",
+      "bytes": 52828
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/review-summary-1440.png",
+      "sha256": "ab65a18c1c3ad14ff006ce6fceb73b32d94ed8943ca2960a8103b597b7cba0ed",
+      "bytes": 115941
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/settings-initial-1440.png",
+      "sha256": "7a790bdf3e966e90282cca21fdc30082b120a52755059ed587c176478149f842",
+      "bytes": 60732
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/settings-initial-390.png",
+      "sha256": "8ec90844730186a0765b3ccaac8c9454721453705c855f2bab47a680e0c70f7b",
+      "bytes": 31072
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/settings-version.png",
+      "sha256": "7a790bdf3e966e90282cca21fdc30082b120a52755059ed587c176478149f842",
+      "bytes": 60732
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/study-initial-1440.png",
+      "sha256": "94a0347f723c6893bd343529f2044b7a8dd7a02f5c14d75d69718a07d26c2306",
+      "bytes": 53083
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/study-initial-390.png",
+      "sha256": "c32b8f3d919842114ab3223ff4345797e9ec9397a2c8ff336299256bc70ac82a",
+      "bytes": 33439
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/train-mate-initial-1440.png",
+      "sha256": "5f8db18a245b0bc5ed14afed65ef8f6eedc6d4f18be85b48bf176ce46f8c0186",
+      "bytes": 57280
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/train-mate-initial-390.png",
+      "sha256": "49e0df71868b9d0d98935a3ec829127e8adc58d6176538feef744258bc1cfaf0",
+      "bytes": 31210
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/vi-VN-queue.png",
+      "sha256": "b555d1e9f5099ea633655c34790b96ff66245712dc7ba5700ce4e91a2664ab9c",
+      "bytes": 28017
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/waiting.png",
+      "sha256": "2dcdf543d4097516ffbacb106fca4ad84c42052d619f6b2d5a43fd355630d3c4",
+      "bytes": 73189
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/after/windows.png",
+      "sha256": "33cd7e53284b15d54271cd47cb768b8c04ada27018e47a25534e4a9bbdd843b6",
+      "bytes": 99652
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/analysis-branched-1440.png",
+      "sha256": "114f190e3fc3211facc44d122914ab2f2da93257a7f60ebc67fcae16270509b8",
+      "bytes": 108324
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/analysis-initial-1440.png",
+      "sha256": "b9768da7fcf398f4ca38a9d6ab373aaa51c9d4dd6e019a8414bf4dd545849cb0",
+      "bytes": 95847
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/analysis-initial-390.png",
+      "sha256": "d8ba87e5abc62bc3ba2a40e91718bdadd6bac814d79ae06a80b3acab52793fc0",
+      "bytes": 45015
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/auth-account.png",
+      "sha256": "ffd4f728a45a1dca1e7e21f4c31d8bbb6560e133a7d4e085ae18b32f0ae7160d",
+      "bytes": 22457
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/auth-mobile.png",
+      "sha256": "2a175756a90635c61f46eeea6a1bc82ae563af90626eb50637770b983cf75202",
+      "bytes": 20738
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/desktop-game.png",
+      "sha256": "f933f76e24f472cab29b9309fdea37b853cfd79168922ed053c834a380068487",
+      "bytes": 75909
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/desktop-replay.png",
+      "sha256": "0454e090814bec6107ed1e8ee1ca04a8f034d653c52cacba9b96ac7bac9051b1",
+      "bytes": 87456
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/desktop-result.png",
+      "sha256": "19cedd77d305ca2566b7f72c937bdc232239d24eeef49b5c8c7c1bc49aa08121",
+      "bytes": 91626
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/en-US-queue.png",
+      "sha256": "4b91571ff2531fac968543ac679916b9cad2185604d58093ad455a83d277b6e5",
+      "bytes": 82445
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/explorer-initial-1440.png",
+      "sha256": "b3c13503318f1f1ab440fa36d50d7a6f7015c658216457c5e81c655e4c40eabb",
+      "bytes": 110458
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/explorer-initial-390.png",
+      "sha256": "6a6d2e4009cbe6d5f5559c6e7dcb4a15fdd664eb495004d680c10b2d4f0285d1",
+      "bytes": 46943
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/games-initial-1440.png",
+      "sha256": "19c3c920a16fd75b19d28b4f0668053f21b13f3ce52c7f39a247974e28615a74",
+      "bytes": 46988
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/games-initial-390.png",
+      "sha256": "2659a63aebec065a5d8014f304014e559e3273560d64d71f4917df3d070b0743",
+      "bytes": 33206
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/home-initial-1440.png",
+      "sha256": "43c409d75e8fed3b773b7a300b7d468fd8c47679f8c20f0a94e741c0ef981c65",
+      "bytes": 95080
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/home-initial-390.png",
+      "sha256": "a47772164ed21657bf273b3235d6e7d3fda4ff734f11e5cb71b7483d7d902151",
+      "bytes": 55339
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/home-light-1440.png",
+      "sha256": "864c19fc050f650de3327df4a94c01853a6ac251a30c1da11394ed6a1e18e294",
+      "bytes": 100871
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/home-vi-1440.png",
+      "sha256": "3fc39eda3e04d6c3888a8b3fe302ea4b74d2218829ba13dfc0eb079ae4afd802",
+      "bytes": 96764
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/midgame-1440.png",
+      "sha256": "9edbf3aa9ed6412289d90f9d64384e1c6a0518d2fa329f8542c63d6ac693371f",
+      "bytes": 101419
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/midgame-390.png",
+      "sha256": "bd7b6846f05adf4590126bd1f1abbf50aede4d1b963b271128493addac3296a3",
+      "bytes": 53894
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/mobile-game.png",
+      "sha256": "2fba568565e0df08b991d5d0f8c557f7f811969555ad59faa031202b6ed32d3d",
+      "bytes": 48387
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/mobile-replay.png",
+      "sha256": "4168b9db463ce34ab61e49c1745c4bc1c183fd4c33291a2335e61c940631654b",
+      "bytes": 64199
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/mobile-result.png",
+      "sha256": "496c3734f92860e9b42b11231957079438f1fb3aa2e10307c63c34e2dcf03cae",
+      "bytes": 65820
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/play-initial-1440.png",
+      "sha256": "6bd2f55ab01bdc47844b21eb0f78efc107fb5a2d6045fdd148f901a42d523826",
+      "bytes": 188627
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/play-initial-390.png",
+      "sha256": "251f9b61ff9e8d9bc658c08de61755a1883af2c7e056b6fe87cfec1453ebf80c",
+      "bytes": 45479
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/play-local-1440.png",
+      "sha256": "947d0da4055ddd082dad6b803919df69838d8bacb56c41232b46f192972f32a1",
+      "bytes": 52027
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/play-local-initial-1440.png",
+      "sha256": "947d0da4055ddd082dad6b803919df69838d8bacb56c41232b46f192972f32a1",
+      "bytes": 52027
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/play-local-initial-390.png",
+      "sha256": "473146efc06b926040e240bd996e60e0edfe31ce201aaaa68348f5a32b451a04",
+      "bytes": 33728
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/profile-initial-1440.png",
+      "sha256": "3f47925fa4dd8639cf62e18f9f8252ce2a4f832c5b36d41d66af3e81475a194b",
+      "bytes": 35923
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/profile-initial-390.png",
+      "sha256": "0a54c1c5084eaeaa5a088ec03a81484d8529e8348521c96f2eedcce853f32c21",
+      "bytes": 22687
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/review-guided-1440.png",
+      "sha256": "2d2cdbc06c7e777643853931b6e9e7eeaf4a007a68ebd1e64f20b01ff74c9f21",
+      "bytes": 129973
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/review-guided-390.png",
+      "sha256": "acf77021a2e417f2307db71ad6fef14832671357d569dcc31954293e3c1732d9",
+      "bytes": 54495
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/review-summary-1440.png",
+      "sha256": "6ac9fe0b6877aa8a3539344c69f99b59837acf7034c9a74a8818551a0df946bc",
+      "bytes": 116111
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/settings-initial-1440.png",
+      "sha256": "869ef401df8131630b42fa59f21748bcd70ddf2ccd38f1a9918112c06bbd3a82",
+      "bytes": 58854
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/settings-initial-390.png",
+      "sha256": "8ec90844730186a0765b3ccaac8c9454721453705c855f2bab47a680e0c70f7b",
+      "bytes": 31072
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/study-initial-1440.png",
+      "sha256": "94a0347f723c6893bd343529f2044b7a8dd7a02f5c14d75d69718a07d26c2306",
+      "bytes": 53083
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/study-initial-390.png",
+      "sha256": "c32b8f3d919842114ab3223ff4345797e9ec9397a2c8ff336299256bc70ac82a",
+      "bytes": 33439
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/train-mate-initial-1440.png",
+      "sha256": "5f8db18a245b0bc5ed14afed65ef8f6eedc6d4f18be85b48bf176ce46f8c0186",
+      "bytes": 57280
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/train-mate-initial-390.png",
+      "sha256": "49e0df71868b9d0d98935a3ec829127e8adc58d6176538feef744258bc1cfaf0",
+      "bytes": 31210
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/vi-VN-queue.png",
+      "sha256": "1747f30f1254f57ed6e8283c4de7c376c88dbc492bfa54003326a543d503ac21",
+      "bytes": 28337
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/before/windows.png",
+      "sha256": "33cd7e53284b15d54271cd47cb768b8c04ada27018e47a25534e4a9bbdd843b6",
+      "bytes": 99652
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/recordings/desktop.webm",
+      "sha256": "ee577a20c8f5db33ffa96b8818f2ad70cd0a9a7b5e8121107e57c3866ed26112",
+      "bytes": 2533199
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/recordings/mobile.webm",
+      "sha256": "79dd1d85ae544ab0f9fd1f53266b961e1dd43c1e8e7875d58f9973da85a5ff41",
+      "bytes": 1230510
+    },
+    {
+      "path": "evidence/product-transformation/ui-hardening/report.md",
+      "sha256": "e002f63cf581bb09a7ec748960f66123dc088bb7b171b4cbedf0812ca79e5544",
+      "bytes": 5323
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/account.log.gz",
+      "sha256": "0bba428aa9b3c038438e55a41016cf6408b2ae3a5024303e02602b454f9b7888",
+      "bytes": 276
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/advisory.log.gz",
+      "sha256": "f208b0e52c066f28b4c3ac23df3576152fcf98155fac413bfdc7e76e5668125b",
+      "bytes": 2390
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/advshell.log.gz",
+      "sha256": "a2f03897e2474a7067d7bbf20b093a9dde8b6123192c9b576dfddda15aa0aaf8",
+      "bytes": 445
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/arena.log.gz",
+      "sha256": "98fe569743f39d33ff1c2caa829bb849d266f08f27cb417143426995d1327cfc",
+      "bytes": 479
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/arena2.log.gz",
+      "sha256": "a7b3937b0d5fba1af4f069611bd65416af90ae48e9d69411ee715c9ce187feef",
+      "bytes": 810
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/auth.log.gz",
+      "sha256": "cd18d54df98d124e6563c2c48fdfa68d356fddbfdcb48baa8eb99340bcff193d",
+      "bytes": 275
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/before.log.gz",
+      "sha256": "57063a1abf3eafca93d9664909f407d72ec18a0956231bafc476915cb5a725d0",
+      "bytes": 326
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/before_auth.log.gz",
+      "sha256": "cd18d54df98d124e6563c2c48fdfa68d356fddbfdcb48baa8eb99340bcff193d",
+      "bytes": 275
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/board.log.gz",
+      "sha256": "f24bc5420be75542d462404267a3bb2e5c909f7fd9a0f213851c1c7e094b19d9",
+      "bytes": 437
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/budget.log.gz",
+      "sha256": "c0db86a4df8a86b69f7e055ee89075689b95a84fbaabf7cf8cb1a1156886404f",
+      "bytes": 380
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/candidate.log.gz",
+      "sha256": "044f9e31c732a19e24f5a0613de60afabad228e311d6326d525a7729c0dd6ff4",
+      "bytes": 288
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/check.log.gz",
+      "sha256": "ada575858b0f3b791ec8ca12b2126b863d891b5f8bb37394b17adeead495b59e",
+      "bytes": 189
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/checkFinal.log.gz",
+      "sha256": "d0e5ef0f56b2f9d843a87e1dd89eceb2848d165ea7b920a7bbd356338cb1e96b",
+      "bytes": 92
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/chess-bot-features.txt.gz",
+      "sha256": "e2995d936eb6c976d1e2c2fed725905c53d4c8a0b681da637d61bca1ff96ced8",
+      "bytes": 1628
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/chess-server-features.txt.gz",
+      "sha256": "fb6d03a4f9e0c735d3b36776ae96e9cadaff298fb20c32d1aabee5f6c2539616",
+      "bytes": 8435
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/chess-ui-features.txt.gz",
+      "sha256": "03b70b6f9e1c54007139301804b76f274a8296c8308f740ae372b48a6300715f",
+      "bytes": 11886
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/cla.log.gz",
+      "sha256": "a9b5ba37234ecd4446b794a56f20f9f7d6ed1143305ea58927fa096a97680d84",
+      "bytes": 157
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/clm.log.gz",
+      "sha256": "4ad9d2c04a8c417389d44fa60a21ad77fc274ae100e4a6a51a56d9ff72b255d8",
+      "bytes": 173
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/clm3.log.gz",
+      "sha256": "2cd84d3e5fdb2ffe2400e93aed4d5de05dddea9fc769292f70daead0229de255",
+      "bytes": 143
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/compare.log.gz",
+      "sha256": "7e8d42197e2cae5fda098b4306112d7bb5fe28773b80ac1e2f263f291013e4dc",
+      "bytes": 352
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/compare2.log.gz",
+      "sha256": "8461b35fcd1ef610e463aff3cec5dcca4be9f7acb1931c3bf50b9d3cd4718a7e",
+      "bytes": 680
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/conn.log.gz",
+      "sha256": "f5cc78c8f7a5b6e0c4173f8400ffe19820b8819b35f8a287389522669dd043d1",
+      "bytes": 1593
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/conn2.log.gz",
+      "sha256": "8428407e9a4c6a3ab7bca22d34f88f8e9cdb6f625ca5db51928f1c62f81f7595",
+      "bytes": 1589
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/conn3.log.gz",
+      "sha256": "3f930b47e2b538d07835f76ba6e66c23596921f3fd59b325f8e7478347834cb7",
+      "bytes": 1593
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/deadline.log.gz",
+      "sha256": "1b784d9aa27f7ceba04d5e34b48addda04614093b219469529c136b421cd3144",
+      "bytes": 2030
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/dist.log.gz",
+      "sha256": "bc34f97368ff387de42d2e1581b81c056e686581ab684ae311ca2b53d0dc2e38",
+      "bytes": 315
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/expiry.log.gz",
+      "sha256": "dab4cc95c11573ff503683492cddd99b5fc592b23cf41d31fc25a9ff99f8258d",
+      "bytes": 308
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/fmt.log.gz",
+      "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/fmtFinal.log.gz",
+      "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/format.log.gz",
+      "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/geometry.log.gz",
+      "sha256": "9cfb8814f48d4f7a92ddacd47cdc03e6b75a5fbdeca2519f4aee753a5e2ad8b4",
+      "bytes": 625
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/graph.log.gz",
+      "sha256": "3927e46597278898a3c1a646183d0ac62a2f209d505bf9b3a979879b561c8e1d",
+      "bytes": 239
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/graphTests.log.gz",
+      "sha256": "ad6dacaa351a075f61916e034add7093d22861639473b260ff2b6a5a38e76996",
+      "bytes": 105
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/history.log.gz",
+      "sha256": "535ae53810e4119230c1600e105ed161d84e34f710cb96d3419427cf59bc7bd0",
+      "bytes": 311
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/installed.log.gz",
+      "sha256": "0182b1a5751bd934256175a8a248d48371b47b2c8618bb84949c64bfc8dc8c16",
+      "bytes": 247
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/lint.log.gz",
+      "sha256": "436df62fe112f495056888b9113846c86dcda5a17949968e2e284d4748c535d1",
+      "bytes": 189
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/lintFinal.log.gz",
+      "sha256": "f8e4101c0e6103d16e8e055a33e1fb7217096f20cccf0dab149f5a3db6c045d4",
+      "bytes": 92
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/native.log.gz",
+      "sha256": "c4258b93c0e177a6d2a46cf5244c62fc11610b43454209993b51aba20b0ff1dc",
+      "bytes": 979
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/nativeCheck.log.gz",
+      "sha256": "b56b1c559df89be19e6977a2a8403a6169021aafcec375c6f09fc829885a5b66",
+      "bytes": 147
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/nativefmt.log.gz",
+      "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/nlint.log.gz",
+      "sha256": "935f1af1856375204fe6394a162ae6ecbc4fab012c26068101a4bfa5c55dc5f6",
+      "bytes": 1502
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/normal.log.gz",
+      "sha256": "fee21a95a1adb5422d32f4aab9c62f9b08ef8d02f76b68560bab1aef9824ff34",
+      "bytes": 83
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/nsk.log.gz",
+      "sha256": "ad47d169a595e93dc6ba74c6c7254d13a24e4f1d1d06f5eb3f361bab936faf37",
+      "bytes": 381
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/nsk2.log.gz",
+      "sha256": "1c0ca8bc08d19d21f7d1e082dfd8a5351f0e4aec528dbb9f1fdaef737c010e4d",
+      "bytes": 335
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/offsize.log.gz",
+      "sha256": "d1d17098ac3e9fc0c92980d78b12a1cb300195294fdc0c93c702dc175736a712",
+      "bytes": 1523
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/online.log.gz",
+      "sha256": "1fbfa2b0eebaae168418a06835f78996dfab3312c0d85c2a28e930c94bc44f71",
+      "bytes": 276
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/online2.log.gz",
+      "sha256": "463d0160caa7b8ce1d482321f1327cde3ffbd9c8b979ed24d4a7e6ecff0a7926",
+      "bytes": 264
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/online3.log.gz",
+      "sha256": "9f8ced99777a4b6776bab79bc0ab6cd39400c7207d0bceb115b8ed638ae39f46",
+      "bytes": 263
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/overlap.log.gz",
+      "sha256": "dec38356bcea98f17b3b9e5853f287f008a26111a646162b2f16a3b657fb895e",
+      "bytes": 211
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/pack.log.gz",
+      "sha256": "8f1cf5e765510dc4f56f1f9c663f063fa4eb861cd260fec2a0016a6270309364",
+      "bytes": 1008
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/pair.log.gz",
+      "sha256": "2c8ce4c3915440c11af2c85ea63f39bcd30866117abf2a87b154dc0c68da0568",
+      "bytes": 558
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/pair5.log.gz",
+      "sha256": "26af0eaa4c7270b31d8fcf093ba1897803d810dfdd80ef9847a4ee3f41911061",
+      "bytes": 558
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/pair6.log.gz",
+      "sha256": "8245b00010c09fdf95d253d04fb9a9de9d1f3a3705bbda94adbb8de1377fd4e7",
+      "bytes": 573
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/pair7.log.gz",
+      "sha256": "e4344a847ecd2b281890cf16110a657e3540caec1c4b5af4624fcc251ad97d9c",
+      "bytes": 572
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/perf.log.gz",
+      "sha256": "555c967f6a77c7058f43b0d1bc5be9edb8c9986a74a21888a18e96c1f3ec5e09",
+      "bytes": 784
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/pg22.log.gz",
+      "sha256": "d1d399cb7ba0060b542c39306c3667409120e4a1360b003253600e120c26a540",
+      "bytes": 348
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/pg23.log.gz",
+      "sha256": "74465ee9f2c2e48ccc1f0e65c4aa7789d3b3ec0a0c16b3df148ca48666407701",
+      "bytes": 596
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/preview.log.gz",
+      "sha256": "b6553ef4a648a2d9c12574d7052f968a148c844ae2706777542319b746094938",
+      "bytes": 2775
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/promote2.log.gz",
+      "sha256": "3fee6e50b7e4e1e64ed9955eb17a83d91ef563018593119236087f9bd1f874c8",
+      "bytes": 56
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/promotion.log.gz",
+      "sha256": "232f13575c08668df1da5fb7e31a28cb0be15465a04126d61c845db69623c256",
+      "bytes": 56
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/purity.log.gz",
+      "sha256": "3d24834fdb2c3b81f1e115f1e7afdfc0663929af58e0215b7584163b7a1a87b9",
+      "bytes": 209
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/pwa.log.gz",
+      "sha256": "63863592b6e40edec57ba9ad0a6c6ba65dd5586ca8211a0dd4a791ae2bc8b5c4",
+      "bytes": 2514
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/qual.log.gz",
+      "sha256": "1b610315e6df2d0f716a1ed7654884e691a3e783a9e60d80159e385226bcc2db",
+      "bytes": 568
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/qual2.log.gz",
+      "sha256": "57063a1abf3eafca93d9664909f407d72ec18a0956231bafc476915cb5a725d0",
+      "bytes": 326
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/reach.log.gz",
+      "sha256": "b2b9da6ffa26ee84ab51d3e5313992e0067400b9af2dc97aa5eb661d806896bc",
+      "bytes": 787
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/replay.log.gz",
+      "sha256": "2c8ce4c3915440c11af2c85ea63f39bcd30866117abf2a87b154dc0c68da0568",
+      "bytes": 558
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/replay2.log.gz",
+      "sha256": "3b908d162e6bffd7d89a59b59d1708e5691a63c3d8b74fa0041edfc35550e27c",
+      "bytes": 558
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/replay3.log.gz",
+      "sha256": "26af0eaa4c7270b31d8fcf093ba1897803d810dfdd80ef9847a4ee3f41911061",
+      "bytes": 558
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/repro.log.gz",
+      "sha256": "a353a5cc5ef52f7b0d1c113bccc946d3dd5c8bfac1e1e82dc02c87b61e0db751",
+      "bytes": 670
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/reverse.log.gz",
+      "sha256": "18b06a863ad6395dfbcffbfe96b1132e5b1043b7428f78db36ce960720d221cc",
+      "bytes": 778
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/review.log.gz",
+      "sha256": "cc490ec0056226fade4e06d8b204acfbc35c61e1ce49e5e29012f11cb29de30e",
+      "bytes": 453
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/rustsec-workspace.json.gz",
+      "sha256": "08fe89e3b27c5afbfe0cc7552c049b4d8d8f8b54417cc2cca79d626c6ca9d979",
+      "bytes": 3870
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/scope-final.json.gz",
+      "sha256": "9b6e36315605514e6eca0b0be5640773cfffd20837273f8ba47ed69dff7cf08f",
+      "bytes": 121880
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/scope.log.gz",
+      "sha256": "4fd17af59d6e76b64f2f5aea8db39f8d64476d2696a4c9366272f024c3380b28",
+      "bytes": 319
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/scopeFinal.log.gz",
+      "sha256": "4fd17af59d6e76b64f2f5aea8db39f8d64476d2696a4c9366272f024c3380b28",
+      "bytes": 319
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/securitydb.log.gz",
+      "sha256": "414bc47f708e55199da05835c5c86004edf849245755ab3f15daca73f763090c",
+      "bytes": 521
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/server.log.gz",
+      "sha256": "e15406781e10aed9595b375dd108a6105871f33f3e33a76c5a6142fb50d54c81",
+      "bytes": 157
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/shell.log.gz",
+      "sha256": "2f665a7630002b00f4003daccea75e0b88d303807c2284df6195511f0d165078",
+      "bytes": 2412
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/size.log.gz",
+      "sha256": "d116963fa60fd6aef810e95e44c86920fa8f4e731e73f3d3c85f0b3d5e3a5347",
+      "bytes": 2401
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/size2.log.gz",
+      "sha256": "6afdfa807c22c144620718184466295081487aa9000c8f2026aedc0dbfb2e95c",
+      "bytes": 2397
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/size3.log.gz",
+      "sha256": "90cf05372cc7bf4938554ab4e3ec240ef24431946560835528db3189be9e3e75",
+      "bytes": 2398
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/smoke.log.gz",
+      "sha256": "45d3c52a9499138c3f5adef0f7b1511ef5024e0a55ea1401e38535a8bdcb7ea8",
+      "bytes": 926
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/soak.log.gz",
+      "sha256": "ed9e98ab9261ab8f4b0b6ab3e4824e6220986360cb30398cce9a5f812318ec75",
+      "bytes": 249
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/spec.log.gz",
+      "sha256": "1fbbca05e3c81e463acee45a2501e6961e00790287ef87e6f50529844de85c3d",
+      "bytes": 244
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/spec2.log.gz",
+      "sha256": "9a850c709106a9acd3fba25e4dabb14a32a62d08cde62a7cd7088e2ea1ef6d5e",
+      "bytes": 244
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/study.log.gz",
+      "sha256": "38a3a40f79eaaf227fdfc51a069bfa6d367ec95ab4257d0a7152309395c24f19",
+      "bytes": 219
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/test.log.gz",
+      "sha256": "d185e2c1509fb76273ae3c7da2627876bb6ca4309dce8a8518cfaedea7ff1584",
+      "bytes": 3762
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/testFinal.log.gz",
+      "sha256": "fe98906dbea21aa40537d35b977ca3815b4dd9e845f60e360ca010ab2c6d12ed",
+      "bytes": 3673
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/timed.log.gz",
+      "sha256": "53e700ca3be3a10a407219b04009456560140d7bce275092b25c9f983dc2698a",
+      "bytes": 140
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/trace.log.gz",
+      "sha256": "dae54636f2c0620c6106bd54ba7b777f679d7149abd3d9ab27715824b7a3446f",
+      "bytes": 369
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/wasm.log.gz",
+      "sha256": "ec7df426e669c99cc5216f8a0b9b8f904d3edb895ddc464c56066d478b1c4e93",
+      "bytes": 181
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/win1.log.gz",
+      "sha256": "1db28dcf2d34c688ad7b8d073f1ad5db0151ca196f1c8484e05e82d8427fe234",
+      "bytes": 1613
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/win10.log.gz",
+      "sha256": "89e989852c3883e84d5fb220299c5c2213afb8e7871476cca6791c093aba6c87",
+      "bytes": 2043
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/win11.log.gz",
+      "sha256": "6311d02191eada95954da1f98ed289039b15752b97a30c7063f540738430b9dc",
+      "bytes": 2100
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/win12.log.gz",
+      "sha256": "b277534473cfe8a37ead1ed6d06da2dd312b13d71d84a5787365be8fe1db35c2",
+      "bytes": 846
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/win13.log.gz",
+      "sha256": "decce32f8749dddedae6a4f5c754a166d2f18e1642c91752dcde04ff0c386ed4",
+      "bytes": 1562
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/win14.log.gz",
+      "sha256": "260fa0bf3f0ed61dc89f5fc99cd1c533edb3f32c7af76579326697c9a2a422c1",
+      "bytes": 1782
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/win15.log.gz",
+      "sha256": "d5f6c41eacbab0cd0fda957f1a71c6444b29cfb8d95cd0c5718c9c470bffb551",
+      "bytes": 1410
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/win2.log.gz",
+      "sha256": "6412585eac4b70dbea0f940572ceb7089e2cc5387340eda0f8983a3310af3256",
+      "bytes": 2090
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/win3.log.gz",
+      "sha256": "5dd80ace80e25e95f9e187e29eaa87a098c2c57acac81e8c90c66ffffbf7d0a1",
+      "bytes": 1727
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/win4.log.gz",
+      "sha256": "f4fd455a95b2c7d6a473149f8eb78b496d703822f63cf865913761dfe9e5fb14",
+      "bytes": 1048
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/win5.log.gz",
+      "sha256": "64cf9124a553bed9ca0f9f031fe5264d816936de7a5eb3aee68b77eaf94a130d",
+      "bytes": 1076
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/win6.log.gz",
+      "sha256": "a2bdb0bc31810e3ff348ccebb3e7cff4748dc25d550462c1e0e4dd900a8d4b82",
+      "bytes": 1287
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/win7.log.gz",
+      "sha256": "e0d3a27277d7a97dd1832ac1d4bff1e38f3169682e8d0d1702f8300b26cadaa3",
+      "bytes": 1879
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/win8.log.gz",
+      "sha256": "1d80c4f31330d530802e20449b66c24ca97b0da76e049d03d6acbd459b8b4850",
+      "bytes": 2016
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/win9.log.gz",
+      "sha256": "458dad3e6505a19d35fa2acb635adcf5778dea881bd83d2d6c423f8ca35a61df",
+      "bytes": 1166
+    },
+    {
+      "path": "evidence/task_29/native-v002/logs/zoom.log.gz",
+      "sha256": "c93ea1fba68924c70736f94db01ca4fad634185c288218a2693b61fde3f44865",
+      "bytes": 505
+    },
+    {
+      "path": "evidence/task_29/native-v002/report.md",
+      "sha256": "5dc751efcfb632b8e4f0a95d965fad733ebff739a4ce9f3887444125e1df263e",
+      "bytes": 7278
+    },
+    {
+      "path": "src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/ChessRust Testing_0.0.1_x64-setup.exe",
+      "sha256": "50301d5b0ef461dde9be7fb7fbdcf1725aa53bd932b7f6d655283247532e3eac",
+      "bytes": 3998241
+    },
+    {
+      "path": "src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/ChessRust Testing_0.0.2_x64-setup.exe",
+      "sha256": "feded8369c9bd5668243aa4e73e0ab28bfc146eff0197cff61f2bd555a774da5",
+      "bytes": 3997452
+    },
+    {
+      "path": "src-tauri/target/x86_64-pc-windows-msvc/release/chessrust-native.exe",
+      "sha256": "c177fbd96dc48d4efbf446b8e168e17673d1bb3ee357b1ca9c6236613b26736b",
+      "bytes": 27004928
+    },
+    {
+      "path": "target/n2/connected3/account-23b48fab9eb3a70e.css",
+      "sha256": "ea9e6f0b8da90f4309e8cdf78cb1bf6aa854d590cf7f4e49404099fa19405c9d",
+      "bytes": 1571
+    },
+    {
+      "path": "target/n2/connected3/account-2941ec776a78cb1e_bg.wasm",
+      "sha256": "997fa778e07cdc12e4a8e3b1a3bfdbd9a22be2e6a69bfaa742ff89d1a98956c8",
+      "bytes": 242391
+    },
+    {
+      "path": "target/n2/connected3/account-b52c8f114ac66fbd.js",
+      "sha256": "8ab47e28fd5a2957b51b8b8180e3d2393de7a926aadc06c6a4c151fa1722423f",
+      "bytes": 37742
+    },
+    {
+      "path": "target/n2/connected3/account-start-439513aa92360530d7ed.js",
+      "sha256": "439513aa92360530d7ed692e78540d9fcf5f349ec17fe54848dfebe719d88cfe",
+      "bytes": 262
+    },
+    {
+      "path": "target/n2/connected3/account.html",
+      "sha256": "fa5d041676366febc799ff66f413b54c5bad90460afaea4d24ae35ee6a9b612d",
+      "bytes": 1938
+    },
+    {
+      "path": "target/n2/connected3/app-bf52b68c1105221c13f4.png",
+      "sha256": "bf52b68c1105221c13f4b9b58d1e79c45cbabdd4ed689b05b4167bebf2ff1dfa",
+      "bytes": 3072
+    },
+    {
+      "path": "target/n2/connected3/app-ddcdb695870c889aa801.png",
+      "sha256": "ddcdb695870c889aa801857a0a7103c06e4de5be76423c0067dad17b4266079e",
+      "bytes": 8435
+    },
+    {
+      "path": "target/n2/connected3/chess-ui-3a88228ef8f71861_bg.wasm",
+      "sha256": "c309ad7161065f69b9a5eb28086d70103ce5b6c624c380bb62031f0208d4cbd9",
+      "bytes": 4038436
+    },
+    {
+      "path": "target/n2/connected3/chess-ui-cd5a5212c87aa94.js",
+      "sha256": "780179dd940c0058842f762fff39fea194648fb5f1d1c5dee65a1a96b624fb36",
+      "bytes": 68237
+    },
+    {
+      "path": "target/n2/connected3/chessrust-48ea19c3a5a098f6038a.webmanifest",
+      "sha256": "48ea19c3a5a098f6038a6f78ec21d8faf3d223dbafa884940433349dede019ef",
+      "bytes": 628
+    },
+    {
+      "path": "target/n2/connected3/compat-worker-433cbe445c8c7c3963c0.wasm",
+      "sha256": "433cbe445c8c7c3963c0234b475a4ae6e2fdd90b65e5d951f580821f2fc1bae7",
+      "bytes": 6432658
+    },
+    {
+      "path": "target/n2/connected3/compat-worker-ba38034ff8ed39b2a86b.js",
+      "sha256": "ba38034ff8ed39b2a86bb05ca6cdd118876976e5f8570b52f01a98137bd0c61b",
+      "bytes": 12151
+    },
+    {
+      "path": "target/n2/connected3/compat-worker-loader-2ff5ff01cc1617998060.js",
+      "sha256": "2ff5ff01cc1617998060545075fedb1a95bc4d39820693a8ad9f431804ca391a",
+      "bytes": 71
+    },
+    {
+      "path": "target/n2/connected3/index.html",
+      "sha256": "4e7ccb02a41a92d0df2d11055820e8a9464be2a8ac270550f2f00a1f5028bdd0",
+      "bytes": 1930
+    },
+    {
+      "path": "target/n2/connected3/maskable-4995d2ebba16d4d71f02.png",
+      "sha256": "4995d2ebba16d4d71f0223901c4cd236f7dad90076a0e89c5676e12bc8725539",
+      "bytes": 7558
+    },
+    {
+      "path": "target/n2/connected3/maskable-51ea4241cba336c373ed.png",
+      "sha256": "51ea4241cba336c373ed8d847a68bf6a0ae570124fea39c43f47eef5034641f7",
+      "bytes": 2707
+    },
+    {
+      "path": "target/n2/connected3/multiplayer-1c5d1fb2a2943fee_bg.wasm",
+      "sha256": "f37574e5665b3691a3a2f53fc254de69fdbdf5e31507eb146a799d42136644c2",
+      "bytes": 2446933
+    },
+    {
+      "path": "target/n2/connected3/multiplayer-26b70761e3546617.css",
+      "sha256": "31a8bd601d1f7f87e52fdef3a3316654d4ced8d6eb77737f5225b9fc96e5d3b7",
+      "bytes": 3472
+    },
+    {
+      "path": "target/n2/connected3/multiplayer-c4279883f564069d.js",
+      "sha256": "617c254c0295b7ed5d2906296e31ce651fc02d89025acb83b63608333c43832d",
+      "bytes": 54980
+    },
+    {
+      "path": "target/n2/connected3/multiplayer-start-b1524757948d2b64fd55.js",
+      "sha256": "b1524757948d2b64fd5534e6c9881bb33dd264e539e76db12db34730c1e543bc",
+      "bytes": 270
+    },
+    {
+      "path": "target/n2/connected3/online.html",
+      "sha256": "efb1f81c36e34804eb63bc21944f44eab6b582ce56513fb2567cd3491a902b27",
+      "bytes": 1958
+    },
+    {
+      "path": "target/n2/connected3/opponents-42cc028abecc4aa7.css",
+      "sha256": "e7697a33164519a22c1c3b2087f59dd4427ce004ad8a0143f75dd7f09ea97163",
+      "bytes": 62941
+    },
+    {
+      "path": "target/n2/connected3/start-d7e333a8266868e75cc2.js",
+      "sha256": "d7e333a8266868e75cc2b1e86fcd1cde65569868243924b99b8eb0bb9a39fedb",
+      "bytes": 263
+    },
+    {
+      "path": "target/n2/connected3/sw.js",
+      "sha256": "d8a4950fc5aea75a5a3c038923e6d638c568547d98a709fbd5c85e451b8e9866",
+      "bytes": 7699
+    },
+    {
+      "path": "target/n2/desk/site/app-bf52b68c1105221c13f4.png",
+      "sha256": "bf52b68c1105221c13f4b9b58d1e79c45cbabdd4ed689b05b4167bebf2ff1dfa",
+      "bytes": 3072
+    },
+    {
+      "path": "target/n2/desk/site/app-ddcdb695870c889aa801.png",
+      "sha256": "ddcdb695870c889aa801857a0a7103c06e4de5be76423c0067dad17b4266079e",
+      "bytes": 8435
+    },
+    {
+      "path": "target/n2/desk/site/chess-ui-3a88228ef8f71861_bg.wasm",
+      "sha256": "c309ad7161065f69b9a5eb28086d70103ce5b6c624c380bb62031f0208d4cbd9",
+      "bytes": 4038436
+    },
+    {
+      "path": "target/n2/desk/site/chess-ui-cd5a5212c87aa94.js",
+      "sha256": "780179dd940c0058842f762fff39fea194648fb5f1d1c5dee65a1a96b624fb36",
+      "bytes": 68237
+    },
+    {
+      "path": "target/n2/desk/site/chessrust-48ea19c3a5a098f6038a.webmanifest",
+      "sha256": "48ea19c3a5a098f6038a6f78ec21d8faf3d223dbafa884940433349dede019ef",
+      "bytes": 628
+    },
+    {
+      "path": "target/n2/desk/site/compat-worker-433cbe445c8c7c3963c0.wasm",
+      "sha256": "433cbe445c8c7c3963c0234b475a4ae6e2fdd90b65e5d951f580821f2fc1bae7",
+      "bytes": 6432658
+    },
+    {
+      "path": "target/n2/desk/site/compat-worker-ba38034ff8ed39b2a86b.js",
+      "sha256": "ba38034ff8ed39b2a86bb05ca6cdd118876976e5f8570b52f01a98137bd0c61b",
+      "bytes": 12151
+    },
+    {
+      "path": "target/n2/desk/site/compat-worker-loader-2ff5ff01cc1617998060.js",
+      "sha256": "2ff5ff01cc1617998060545075fedb1a95bc4d39820693a8ad9f431804ca391a",
+      "bytes": 71
+    },
+    {
+      "path": "target/n2/desk/site/index.html",
+      "sha256": "d586b5fe5c6896bef7b0c27b2d5add0085673213393ecd57638ba9dde81424c0",
+      "bytes": 1830
+    },
+    {
+      "path": "target/n2/desk/site/maskable-4995d2ebba16d4d71f02.png",
+      "sha256": "4995d2ebba16d4d71f0223901c4cd236f7dad90076a0e89c5676e12bc8725539",
+      "bytes": 7558
+    },
+    {
+      "path": "target/n2/desk/site/maskable-51ea4241cba336c373ed.png",
+      "sha256": "51ea4241cba336c373ed8d847a68bf6a0ae570124fea39c43f47eef5034641f7",
+      "bytes": 2707
+    },
+    {
+      "path": "target/n2/desk/site/opponents-42cc028abecc4aa7.css",
+      "sha256": "e7697a33164519a22c1c3b2087f59dd4427ce004ad8a0143f75dd7f09ea97163",
+      "bytes": 62941
+    },
+    {
+      "path": "target/n2/desk/site/start-d7e333a8266868e75cc2.js",
+      "sha256": "d7e333a8266868e75cc2b1e86fcd1cde65569868243924b99b8eb0bb9a39fedb",
+      "bytes": 263
+    },
+    {
+      "path": "target/n2/desk/site/sw.js",
+      "sha256": "b2aef39942d6ff27961dc2971600db75280692c46300ef0d8b7151d312e567b8",
+      "bytes": 6081
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "WebView2",
+      "configuration": {
+        "profile": "release compat"
+      },
+      "evidence_path": "evidence/task_29/native-v002/logs/win14.log.gz",
+      "summary": "30 fresh profiles p50 625 ms p95 921 ms"
+    },
+    {
+      "name": "Production WASM",
+      "configuration": {
+        "profile": "release compat"
+      },
+      "evidence_path": "evidence/task_29/native-v002/logs/size3.log.gz",
+      "summary": "Offline 1131707 connected 1709572 multiplayer Warning 493878 Brotli bytes"
+    },
+    {
+      "name": "PWA",
+      "configuration": {
+        "profile": "release compat"
+      },
+      "evidence_path": "evidence/task_29/native-v002/logs/pwa.log.gz",
+      "summary": "Cached p95 376 ms paint 34.57 ms ACK 105.945 ms"
+    },
+    {
+      "name": "Loopback acknowledgement",
+      "configuration": {
+        "profile": "release lobby-timing"
+      },
+      "evidence_path": "evidence/task_29/native-v002/logs/trace.log.gz",
+      "summary": "Idle and saturated p95 5.675 and 14.406 ms"
+    }
+  ]
+}
