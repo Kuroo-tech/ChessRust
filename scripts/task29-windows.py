@@ -1,6 +1,7 @@
 """Development-only WebView2 exercise. Requires an isolated dev repository."""
 from contextlib import contextmanager
 import os
+import http.client
 import json
 import socket
 from pathlib import Path
@@ -24,19 +25,38 @@ def launch(runner, executable, samples=None):
         sink.bind(("127.0.0.1", 0))
         proxy = f"127.0.0.1:{sink.getsockname()[1]}"
         netlog = Path(profile) / "net.json"
+        # Server images can omit DevToolsActivePort. Probe a test-only loopback endpoint.
+        with socket.socket() as debug:
+            debug.bind(("127.0.0.1", 0))
+            port = debug.getsockname()[1]
         env = dict(os.environ, WEBVIEW2_USER_DATA_FOLDER=profile,
                    WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=(
-                       "--remote-debugging-port=0 --lang=en-US --disable-background-networking --disable-quic "
+                       f"--remote-debugging-port={port} --lang=en-US --disable-background-networking --disable-quic "
                        f'--proxy-server=http://{proxy} --proxy-bypass-list=<-loopback> '
                        f'--host-resolver-rules="MAP * ~NOTFOUND" --log-net-log="{netlog}"'))
         start = time.monotonic()
         process = subprocess.Popen([executable], env=env)
         try:
-            port = Path(profile) / "EBWebView" / "DevToolsActivePort"
-            while not port.exists():
-                assert process.poll() is None and time.monotonic() - start < 25
+            while True:
+                code = process.poll()
+                if code is not None or time.monotonic() - start >= 25:
+                    raise RuntimeError(f"WebView2 unavailable, exit={code}, "
+                                       f"profile={(Path(profile) / 'EBWebView').exists()}, "
+                                       f"netlog={netlog.exists()}")
+                endpoint = http.client.HTTPConnection("127.0.0.1", port, timeout=1)
+                try:
+                    endpoint.request("GET", "/json/version")
+                    response = endpoint.getresponse()
+                    if response.status == 200:
+                        info = json.loads(response.read())
+                        assert "webSocketDebuggerUrl" in info
+                        break
+                except (OSError, http.client.HTTPException):
+                    pass
+                finally:
+                    endpoint.close()
                 time.sleep(.1)
-            browser = runner.chromium.connect_over_cdp("http://127.0.0.1:" + port.read_text().splitlines()[0])
+            browser = runner.chromium.connect_over_cdp(f"http://127.0.0.1:{port}")
             context = browser.contexts[0]
             page = context.pages[0] if context.pages else context.wait_for_event("page", timeout=10000)
             page.on("console", lambda msg: print(msg.type, msg.text[:300]))
