@@ -4,6 +4,7 @@ use serde::Deserialize;
 
 #[cfg(target_arch = "wasm32")]
 pub mod browser;
+pub mod world_explorer;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Error {

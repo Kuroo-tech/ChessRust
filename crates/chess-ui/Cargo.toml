@@ -22,6 +22,7 @@ required-features = ["multiplayer"]
 multiplayer = ["dep:leptos","dep:web-sys","dep:chess-connect","dep:chess-store","chess-store/web","dep:serde","dep:serde_json","dep:base64","dep:wasm-bindgen","dep:js-sys"]
 account = ["dep:leptos", "dep:web-sys", "dep:chess-connect"]
 web = ["dep:leptos", "dep:wasm-bindgen", "dep:web-sys", "dep:js-sys", "dep:chess-bot", "dep:chess-store", "chess-store/web"]
+world-explorer = ["web", "dep:chess-connect"]
 
 [dependencies]
 chess-core.workspace = true

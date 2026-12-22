@@ -35,6 +35,8 @@ pub(crate) const ICON_UNDO: &str = "M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11
 pub(crate) const ICON_SUN_MOON: &str = "M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z";
 pub(crate) const ICON_CLOCK: &str = "M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z";
 pub(crate) const ICON_ARROW_RIGHT: &str = "M5 12h14m-6-6 6 6-6 6";
+#[cfg(feature = "world-explorer")]
+pub(crate) const ICON_GLOBE: &str = "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-9.5 10h19M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z";
 
 pub(crate) fn icon(path: &'static str, size: u32) -> impl IntoView {
     view! {

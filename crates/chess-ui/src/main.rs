@@ -44,6 +44,8 @@ mod update;
 mod web;
 #[cfg(all(feature = "web", target_arch = "wasm32"))]
 mod worker_client;
+#[cfg(all(feature = "world-explorer", target_arch = "wasm32"))]
+mod world_explorer;
 
 #[cfg(all(feature = "web", target_arch = "wasm32"))]
 fn main() {

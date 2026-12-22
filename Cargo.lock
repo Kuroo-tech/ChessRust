@@ -309,6 +309,7 @@ dependencies = [
 name = "chess-connect"
 version = "0.0.2"
 dependencies = [
+ "chess-core",
  "serde",
  "serde_json",
  "wasm-bindgen",

@@ -17,6 +17,8 @@ pub fn mount() {
     mount_to_body(|| {
         let settings = Settings::mount();
         let router = Router::mount();
+        #[cfg(feature = "world-explorer")]
+        let world = crate::world_explorer::State::mount();
         // Profile is unmounted while a player card is open. Keep the bounded replay cache.
         let history = StoredValue::new(crate::history::Navigation::default());
         let lang = display_language();
@@ -148,6 +150,20 @@ pub fn mount() {
                         ).into_any(),
                         Route::Profile => profile_workspace(arena, router, history).into_any(),
                         Route::Settings => settings_workspace(settings, arena.audio).into_any(),
+                        #[cfg(feature = "world-explorer")]
+                        Route::World(target) => {
+                            if arena_active.get() {
+                                active_game_guard(
+                                    arena,
+                                    lang.label(
+                                        "Finish your active game before opening World Explorer.",
+                                        "Hãy hoàn tất ván đang chơi trước khi mở Khám phá Thế giới.",
+                                    ),
+                                ).into_any()
+                            } else {
+                                crate::world_explorer::view(world, router, target).into_any()
+                            }
+                        }
                     }}
                     {arena.comparison_dialog()}
                     {install}
@@ -356,6 +372,14 @@ fn navigation(router: Router, arena: Arena, settings: Settings) -> impl IntoView
             ICON_PROFILE,
             true,
         ),
+        #[cfg(feature = "world-explorer")]
+        (
+            "world",
+            "#world",
+            label("World", "Thế giới"),
+            crate::ui::ICON_GLOBE,
+            true,
+        ),
     ];
 
     view! {
@@ -435,6 +459,8 @@ fn navigation(router: Router, arena: Arena, settings: Settings) -> impl IntoView
                         ("#analysis", label("Analysis", "Phân tích")),
                         ("#study", label("Learn · Studies", "Học · Bài học")),
                         ("#explorer", label("Opening Explorer", "Khai cuộc")),
+                        #[cfg(feature = "world-explorer")]
+                        ("#world", label("World Explorer", "Khám phá Thế giới")),
                         ("#profile", label("Profile & Stats", "Hồ sơ & Thống kê")),
                         ("#play/local", label("Local Two Players", "Hai người tại chỗ")),
                         ("#settings", label("Settings", "Cài đặt")),

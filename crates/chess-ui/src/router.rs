@@ -24,6 +24,8 @@ pub(crate) enum Route {
     Review(String),
     Profile,
     Settings,
+    #[cfg(feature = "world-explorer")]
+    World(Option<String>),
 }
 
 impl Route {
@@ -70,7 +72,13 @@ impl Route {
                 from_position: false,
             };
         }
+        #[cfg(feature = "world-explorer")]
+        if let Some(name) = hash.strip_prefix("#world/") {
+            return Self::World((!name.is_empty()).then(|| name.to_owned()));
+        }
         match hash {
+            #[cfg(feature = "world-explorer")]
+            "#world" => Self::World(None),
             "#home" => Self::Home,
             "#play" | "#play/computer" | "#opponents" | "#opponents-heading" => {
                 if let Some(slug) = pathname.strip_prefix("/opponents/")
@@ -119,6 +127,8 @@ impl Route {
             Self::Games | Self::Review(_) => "games",
             Self::Profile => "profile",
             Self::Settings => "settings",
+            #[cfg(feature = "world-explorer")]
+            Self::World(_) => "world",
         }
     }
 
@@ -137,6 +147,8 @@ impl Route {
             Self::Review(_) => "local-review",
             Self::Profile => "profile-workspace",
             Self::Settings => "settings-workspace",
+            #[cfg(feature = "world-explorer")]
+            Self::World(_) => "world-explorer",
         }
     }
 }
