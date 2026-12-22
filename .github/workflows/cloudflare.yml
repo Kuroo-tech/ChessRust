@@ -1,0 +1,120 @@
+name: Cloudflare Pages
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cloudflare-pages:
+    name: Build World Explorer & Deploy to Cloudflare Pages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - name: Checkout exact source revision
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Verify SHA-256 object format and checked-out commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse --show-object-format)" = "sha256"
+          head_sha=$(git rev-parse HEAD)
+          echo "checked_out_head=$head_sha"
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            test "$head_sha" = "${{ github.sha }}"
+          fi
+
+      - name: Verify pinned Rust toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup show
+          rustc --version
+          cargo --version
+          rustup target list --installed
+
+      - name: Cache Cargo and Trunk
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            ~/.cargo/bin/trunk
+            target/size
+            target/wasm32-unknown-unknown
+          key: ${{ runner.os }}-cloudflare-trunk0.22.2-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cloudflare-trunk0.22.2-
+
+      - name: Install pinned Trunk 0.22.2 if not cached
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -x "$HOME/.cargo/bin/trunk" ] || ! trunk --version | grep -q "0.22.2"; then
+            cargo install trunk --locked --version 0.22.2
+          fi
+          trunk --version
+
+      - name: Clippy and build Cloudflare Pages bundle (world-explorer)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo clippy -p chess-ui --features world-explorer --target wasm32-unknown-unknown --locked -- -D warnings
+          rm -rf target/cloudflare-dist target/cloudflare-site
+          trunk build cloudflare.html --release --locked --dist target/cloudflare-dist
+          python3 -B scripts/package-cloudflare.py target/cloudflare-dist target/cloudflare-site --verify
+
+      - name: Check Cloudflare deployment secrets
+        id: cf_secrets
+        if: github.event_name != 'pull_request'
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "### Cloudflare Pages deployment skipped"
+              echo "Missing GitHub repository secrets: \`CLOUDFLARE_API_TOKEN\` and/or \`CLOUDFLARE_ACCOUNT_ID\`."
+              echo "Add both secrets under **Settings > Secrets and variables > Actions**, then re-run this workflow to deploy to \`https://chessrust.pages.dev\`."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Ensure Cloudflare Pages project exists
+        if: github.event_name != 'pull_request' && steps.cf_secrets.outputs.ready == 'true'
+        continue-on-error: true
+        uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages project create chessrust --production-branch=main
+
+      - name: Deploy static site to Cloudflare Pages (chessrust)
+        if: github.event_name != 'pull_request' && steps.cf_secrets.outputs.ready == 'true'
+        uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy target/cloudflare-site --project-name=chessrust --branch=main
