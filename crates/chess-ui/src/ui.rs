@@ -45,38 +45,12 @@ pub(crate) fn icon(path: &'static str, size: u32) -> impl IntoView {
 }
 
 pub(crate) fn player_names(dto: &GameRecordDto, lang: DisplayLanguage) -> (String, String) {
-    let from_parts = dto.metadata.participants.as_ref().map(|[w, b]| {
-        (
-            w.label
-                .as_deref()
-                .map(str::trim)
-                .filter(|s| !s.is_empty())
-                .map(str::to_owned),
-            b.label
-                .as_deref()
-                .map(str::trim)
-                .filter(|s| !s.is_empty())
-                .map(str::to_owned),
-        )
-    });
-    let tag_val = |name: &str| {
-        dto.tags
-            .iter()
-            .find(|t| t.name.eq_ignore_ascii_case(name))
-            .map(|t| t.value.trim())
-            .filter(|s| !s.is_empty() && *s != "?")
-            .map(str::to_owned)
+    let name = |side| {
+        dto.player_name(side)
+            .unwrap_or_else(|| lang.color(side))
+            .to_owned()
     };
-    let white = from_parts
-        .as_ref()
-        .and_then(|(w, _)| w.clone())
-        .or_else(|| tag_val("White"))
-        .unwrap_or_else(|| lang.color(Color::White).into());
-    let black = from_parts
-        .and_then(|(_, b)| b)
-        .or_else(|| tag_val("Black"))
-        .unwrap_or_else(|| lang.color(Color::Black).into());
-    (white, black)
+    (name(Color::White), name(Color::Black))
 }
 
 pub(crate) fn format_time_control(tc: Option<TimeControl>, lang: DisplayLanguage) -> String {

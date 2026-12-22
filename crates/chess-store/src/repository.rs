@@ -213,13 +213,17 @@ impl<B: Backend> Repository<B> {
         &self,
         after: Option<&str>,
         limit: usize,
-        filter: crate::ipc::GameFilter,
+        mut filter: crate::ipc::GameFilter,
     ) -> Result<Page> {
         if !(1..=MAX_PAGE).contains(&limit) {
             return Err(StorageError::Capacity);
         }
         let mut next = after.map(str::to_owned);
         let mut records = Vec::new();
+        if filter.player.len() > 512 {
+            return Err(StorageError::Capacity);
+        }
+        filter.player = filter.player.trim().to_lowercase();
         // Limit each UI request even when there are no matches in a large library.
         for _ in 0..8 {
             let page = self.library(next.as_deref(), MAX_PAGE).await?;

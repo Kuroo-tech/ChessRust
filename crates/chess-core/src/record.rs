@@ -395,6 +395,27 @@ impl RecordedGame {
 }
 
 impl GameRecordDto {
+    /// Name shown in the archive. Participant labels take precedence over PGN tags.
+    pub fn player_name(&self, side: Color) -> Option<&str> {
+        let (index, tag) = match side {
+            Color::White => (0, "White"),
+            Color::Black => (1, "Black"),
+        };
+        self.metadata
+            .participants
+            .as_ref()
+            .and_then(|players| players[index].label.as_deref())
+            .map(str::trim)
+            .filter(|name| !name.is_empty() && *name != "?")
+            .or_else(|| {
+                self.tags
+                    .iter()
+                    .find(|item| item.name.eq_ignore_ascii_case(tag))
+                    .map(|item| item.value.trim())
+                    .filter(|name| !name.is_empty() && *name != "?")
+            })
+    }
+
     pub fn is_study_root(&self) -> bool {
         self.source == RecordSource::Local
             && self.moves.is_empty()

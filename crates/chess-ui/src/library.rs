@@ -1,7 +1,7 @@
-use chess_core::{RecordSource, RecordedGame, Variant, trainer::ReviewEventId};
+use chess_core::{Color, GameResult, RecordSource, RecordedGame, Variant, trainer::ReviewEventId};
 use chess_store::{
     Key, Page, StorageError,
-    ipc::{GameFilter, GameSource, ImportPreview, Request},
+    ipc::{GameFilter, GameSource, ImportPreview, PlayerSide, Request},
     records::{Data, Kind, Record},
     web::{export_local, import_local, local_game, local_page},
 };
@@ -48,6 +48,31 @@ struct Library {
 }
 
 impl Library {
+    fn player_search(self) -> impl IntoView {
+        let lang = crate::settings::display_language();
+        // A reset, tab change or newer load supersedes the pending keystrokes.
+        let mut search = leptos::leptos_dom::helpers::debounce(
+            std::time::Duration::from_millis(250),
+            move |id| {
+                if self.request.try_get_value() == Some(id) {
+                    self.reset();
+                }
+            },
+        );
+        view! {
+            <label class="field" for="library-player">{lang.label("Player name", "Tên kỳ thủ")}
+                <input type="search" id="library-player" maxlength="128" autocomplete="off"
+                    placeholder=lang.label("Search by name", "Tìm theo tên")
+                    on:input=move |event| {
+                        self.filter.update(|filter| filter.player = event_target_value(&event));
+                        self.request.update_value(|request| *request += 1);
+                        self.busy.set(true);
+                        search(self.request.get_value());
+                    }/>
+            </label>
+        }
+    }
+
     fn load(self) {
         let tab = self.tab.get_untracked();
         let after = self
@@ -136,7 +161,40 @@ pub(crate) fn view() -> impl IntoView {
             </div>
 
             {move || (library.tab.get() == Tab::Games).then(|| view! {
-                <div class="library-filters card" aria-label=lang.label("Game filters", "Bộ lọc ván cờ")>
+                <form class="library-filters card" aria-label=lang.label("Game filters", "Bộ lọc ván cờ")
+                    on:submit=move |event| { event.prevent_default(); library.reset(); }
+                    on:reset=move |_| { library.filter.set(GameFilter::default()); library.reset(); }>
+                    {library.player_search()}
+                    <label class="field" for="library-side">{lang.label("Player color", "Màu quân của kỳ thủ")}
+                        <select id="library-side" on:change=move |event| {
+                            library.filter.update(|filter| filter.side = match event_target_value(&event).as_str() {
+                                "white" => Some(PlayerSide::White), "black" => Some(PlayerSide::Black), _ => None,
+                            });
+                            library.reset();
+                        }>
+                            <option value="">{lang.label("Either color", "Cả hai màu")}</option>
+                            <option value="white">{lang.color(Color::White)}</option>
+                            <option value="black">{lang.color(Color::Black)}</option>
+                        </select>
+                    </label>
+                    <label class="field" for="library-result">{lang.label("Result", "Kết quả")}
+                        <select id="library-result" on:change=move |event| {
+                            library.filter.update(|filter| filter.result = match event_target_value(&event).as_str() {
+                                "white" => Some(GameResult::Win(Color::White)),
+                                "black" => Some(GameResult::Win(Color::Black)),
+                                "draw" => Some(GameResult::Draw),
+                                "unfinished" => Some(GameResult::Unfinished),
+                                _ => None,
+                            });
+                            library.reset();
+                        }>
+                            <option value="">{lang.label("All", "Tất cả")}</option>
+                            <option value="white">{lang.label("White wins", "Trắng thắng")}</option>
+                            <option value="black">{lang.label("Black wins", "Đen thắng")}</option>
+                            <option value="draw">{lang.label("Draw", "Hòa")}</option>
+                            <option value="unfinished">{lang.label("Unfinished", "Chưa kết thúc")}</option>
+                        </select>
+                    </label>
                     <label class="field" for="library-variant">{lang.label("Variant", "Biến thể")}
                         <select id="library-variant" on:change=move |event| {
                             library.filter.update(|filter| filter.variant = match event_target_value(&event).as_str() {
@@ -171,7 +229,8 @@ pub(crate) fn view() -> impl IntoView {
                             <option value="untimed">{lang.label("Untimed", "Không đồng hồ")}</option>
                         </select>
                     </label>
-                </div>
+                    <button type="reset" class="btn-secondary btn-sm">{lang.label("Clear filters", "Xóa bộ lọc")}</button>
+                </form>
             })}
 
             <div class="card library-card">

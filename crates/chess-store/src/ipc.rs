@@ -100,12 +100,26 @@ pub(crate) enum Response {
     Committed,
 }
 
-#[derive(Clone, Copy, Default, Serialize, Deserialize)]
+#[derive(Clone, Default, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct GameFilter {
     pub variant: Option<chess_core::Variant>,
     pub source: Option<GameSource>,
     pub timed: Option<bool>,
+    // Keep the original IPC shape when no additional filters are active.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub result: Option<chess_core::GameResult>,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub player: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub side: Option<PlayerSide>,
+}
+
+#[derive(Clone, Copy, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum PlayerSide {
+    White,
+    Black,
 }
 
 #[derive(Clone, Copy, PartialEq, Serialize, Deserialize)]
@@ -117,17 +131,29 @@ pub enum GameSource {
 }
 
 impl GameFilter {
-    pub(crate) fn matches(self, game: &chess_core::GameRecordDto) -> bool {
+    pub(crate) fn matches(&self, game: &chess_core::GameRecordDto) -> bool {
+        use chess_core::Color;
+        let name_matches = |side| {
+            game.player_name(side)
+                .is_some_and(|name| name.to_lowercase().contains(&self.player))
+        };
         let source = match game.source {
             chess_core::RecordSource::Local => GameSource::Local,
             chess_core::RecordSource::ImportedPgn => GameSource::Pgn,
             chess_core::RecordSource::OfficialMatch { .. } => GameSource::Official,
         };
-        self.variant.is_none_or(|value| game.variant == value)
+        self.result.is_none_or(|value| game.outcome.result == value)
+            && self.variant.is_none_or(|value| game.variant == value)
             && self.source.is_none_or(|value| source == value)
             && self
                 .timed
                 .is_none_or(|value| game.time_control.is_some() == value)
+            && (self.player.is_empty()
+                || match self.side {
+                    Some(PlayerSide::White) => name_matches(Color::White),
+                    Some(PlayerSide::Black) => name_matches(Color::Black),
+                    None => name_matches(Color::White) || name_matches(Color::Black),
+                })
     }
 }
 

@@ -1802,7 +1802,7 @@ dialog, .modal-dialog {
   .analysis-eval-card .button-row { gap: var(--s1); }
   .analysis-eval-card button { padding-inline: var(--s2); }
   .library-filters { grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--s2); }
-  .library-filters label:last-child { grid-column: 1/-1; }
+  .library-filters label:last-child, .library-filters button[type="reset"] { grid-column: 1/-1; }
   .library-row { padding-inline: 0; }
 }
 @media (min-width: 720px) {
